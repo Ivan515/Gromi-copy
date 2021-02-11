@@ -8,16 +8,24 @@
 
 /* Begin PBXBuildFile section */
 		1B0A2AAC1E9CBCDC02834812 /* Pods_Gromi.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 74E4E8AE71A161197EB3C974 /* Pods_Gromi.framework */; };
+		AB29C4C425D56F9600E89FCD /* NibLoadableView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB29C4C325D56F9600E89FCD /* NibLoadableView.swift */; };
 		AB34280625D53E4900C30B61 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB34280525D53E4900C30B61 /* AppDelegate.swift */; };
 		AB34280A25D53E4900C30B61 /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB34280925D53E4900C30B61 /* ViewController.swift */; };
 		AB34280D25D53E4900C30B61 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = AB34280B25D53E4900C30B61 /* Main.storyboard */; };
 		AB34280F25D53E4B00C30B61 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AB34280E25D53E4B00C30B61 /* Assets.xcassets */; };
 		AB34281225D53E4B00C30B61 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = AB34281025D53E4B00C30B61 /* LaunchScreen.storyboard */; };
+		AB40144225D54CE50081D004 /* UIView+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB40144125D54CE50081D004 /* UIView+Extension.swift */; };
+		AB40145625D551700081D004 /* UIColor+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB40145525D551700081D004 /* UIColor+Extension.swift */; };
+		AB7004A525D571C40002D475 /* BaseNibView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB7004A425D571C40002D475 /* BaseNibView.swift */; };
+		AB72709725D5753A00C42871 /* UICollectionView+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB72709625D5753A00C42871 /* UICollectionView+Extension.swift */; };
+		ABCD94B025D5761000CDD383 /* UITableView+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABCD94AF25D5761000CDD383 /* UITableView+Extension.swift */; };
+		ABD9405225D570D700834E83 /* NSObject+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABD9405125D570D700834E83 /* NSObject+Extension.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		113EF9D191E05D3FB33E0975 /* Pods-Gromi.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Gromi.release.xcconfig"; path = "Target Support Files/Pods-Gromi/Pods-Gromi.release.xcconfig"; sourceTree = "<group>"; };
 		74E4E8AE71A161197EB3C974 /* Pods_Gromi.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_Gromi.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		AB29C4C325D56F9600E89FCD /* NibLoadableView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NibLoadableView.swift; sourceTree = "<group>"; };
 		AB34280225D53E4900C30B61 /* Gromi.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Gromi.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		AB34280525D53E4900C30B61 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		AB34280925D53E4900C30B61 /* ViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewController.swift; sourceTree = "<group>"; };
@@ -25,6 +33,12 @@
 		AB34280E25D53E4B00C30B61 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		AB34281125D53E4B00C30B61 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		AB34281325D53E4B00C30B61 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		AB40144125D54CE50081D004 /* UIView+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIView+Extension.swift"; sourceTree = "<group>"; };
+		AB40145525D551700081D004 /* UIColor+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIColor+Extension.swift"; sourceTree = "<group>"; };
+		AB7004A425D571C40002D475 /* BaseNibView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BaseNibView.swift; sourceTree = "<group>"; };
+		AB72709625D5753A00C42871 /* UICollectionView+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UICollectionView+Extension.swift"; sourceTree = "<group>"; };
+		ABCD94AF25D5761000CDD383 /* UITableView+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UITableView+Extension.swift"; sourceTree = "<group>"; };
+		ABD9405125D570D700834E83 /* NSObject+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "NSObject+Extension.swift"; sourceTree = "<group>"; };
 		C2B846B7075945774FE7C517 /* Pods-Gromi.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Gromi.debug.xcconfig"; path = "Target Support Files/Pods-Gromi/Pods-Gromi.debug.xcconfig"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -69,6 +83,7 @@
 		AB34280425D53E4900C30B61 /* Gromi */ = {
 			isa = PBXGroup;
 			children = (
+				AB40144525D54D530081D004 /* Core */,
 				AB40143D25D541BE0081D004 /* AppCore */,
 				AB34280925D53E4900C30B61 /* ViewController.swift */,
 				AB34280B25D53E4900C30B61 /* Main.storyboard */,
@@ -85,6 +100,36 @@
 				AB34281325D53E4B00C30B61 /* Info.plist */,
 			);
 			path = AppCore;
+			sourceTree = "<group>";
+		};
+		AB40143E25D54CC40081D004 /* Extensions */ = {
+			isa = PBXGroup;
+			children = (
+				AB40145525D551700081D004 /* UIColor+Extension.swift */,
+				AB40143F25D54CCC0081D004 /* UI */,
+				ABD9405125D570D700834E83 /* NSObject+Extension.swift */,
+			);
+			path = Extensions;
+			sourceTree = "<group>";
+		};
+		AB40143F25D54CCC0081D004 /* UI */ = {
+			isa = PBXGroup;
+			children = (
+				AB40144125D54CE50081D004 /* UIView+Extension.swift */,
+				AB72709625D5753A00C42871 /* UICollectionView+Extension.swift */,
+				ABCD94AF25D5761000CDD383 /* UITableView+Extension.swift */,
+			);
+			path = UI;
+			sourceTree = "<group>";
+		};
+		AB40144525D54D530081D004 /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				AB40143E25D54CC40081D004 /* Extensions */,
+				AB7004A425D571C40002D475 /* BaseNibView.swift */,
+				AB29C4C325D56F9600E89FCD /* NibLoadableView.swift */,
+			);
+			path = Core;
 			sourceTree = "<group>";
 		};
 		F70939416CA33E863A497D66 /* Pods */ = {
@@ -192,8 +237,15 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				AB72709725D5753A00C42871 /* UICollectionView+Extension.swift in Sources */,
+				AB40144225D54CE50081D004 /* UIView+Extension.swift in Sources */,
+				ABCD94B025D5761000CDD383 /* UITableView+Extension.swift in Sources */,
+				AB7004A525D571C40002D475 /* BaseNibView.swift in Sources */,
+				AB29C4C425D56F9600E89FCD /* NibLoadableView.swift in Sources */,
 				AB34280A25D53E4900C30B61 /* ViewController.swift in Sources */,
 				AB34280625D53E4900C30B61 /* AppDelegate.swift in Sources */,
+				AB40145625D551700081D004 /* UIColor+Extension.swift in Sources */,
+				ABD9405225D570D700834E83 /* NSObject+Extension.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -343,7 +395,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = ECY5US287K;
-				INFOPLIST_FILE = Gromi/Info.plist;
+				INFOPLIST_FILE = "$(SRCROOT)/Gromi/AppCore/Info.plist";
 				IPHONEOS_DEPLOYMENT_TARGET = 12.1;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -364,7 +416,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = ECY5US287K;
-				INFOPLIST_FILE = Gromi/Info.plist;
+				INFOPLIST_FILE = "$(SRCROOT)/Gromi/AppCore/Info.plist";
 				IPHONEOS_DEPLOYMENT_TARGET = 12.1;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
