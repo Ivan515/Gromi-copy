@@ -18,6 +18,12 @@
 		AB40145625D551700081D004 /* UIColor+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB40145525D551700081D004 /* UIColor+Extension.swift */; };
 		AB7004A525D571C40002D475 /* BaseNibView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB7004A425D571C40002D475 /* BaseNibView.swift */; };
 		AB72709725D5753A00C42871 /* UICollectionView+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB72709625D5753A00C42871 /* UICollectionView+Extension.swift */; };
+		ABC60A8C25D57886000A4323 /* MainViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABC60A8A25D57886000A4323 /* MainViewController.swift */; };
+		ABC60A8D25D57886000A4323 /* MainViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = ABC60A8B25D57886000A4323 /* MainViewController.xib */; };
+		ABC7459925D581570099E848 /* AllAffirmationsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABC7459725D581570099E848 /* AllAffirmationsViewController.swift */; };
+		ABC7459A25D581570099E848 /* AllAffirmationsViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = ABC7459825D581570099E848 /* AllAffirmationsViewController.xib */; };
+		ABC7459E25D5835D0099E848 /* Constants.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABC7459D25D5835D0099E848 /* Constants.swift */; };
+		ABC745A125D585320099E848 /* UIViewController+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABC745A025D585320099E848 /* UIViewController+Extension.swift */; };
 		ABCD94B025D5761000CDD383 /* UITableView+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABCD94AF25D5761000CDD383 /* UITableView+Extension.swift */; };
 		ABD9405225D570D700834E83 /* NSObject+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABD9405125D570D700834E83 /* NSObject+Extension.swift */; };
 /* End PBXBuildFile section */
@@ -37,6 +43,12 @@
 		AB40145525D551700081D004 /* UIColor+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIColor+Extension.swift"; sourceTree = "<group>"; };
 		AB7004A425D571C40002D475 /* BaseNibView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BaseNibView.swift; sourceTree = "<group>"; };
 		AB72709625D5753A00C42871 /* UICollectionView+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UICollectionView+Extension.swift"; sourceTree = "<group>"; };
+		ABC60A8A25D57886000A4323 /* MainViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainViewController.swift; sourceTree = "<group>"; };
+		ABC60A8B25D57886000A4323 /* MainViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = MainViewController.xib; sourceTree = "<group>"; };
+		ABC7459725D581570099E848 /* AllAffirmationsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AllAffirmationsViewController.swift; sourceTree = "<group>"; };
+		ABC7459825D581570099E848 /* AllAffirmationsViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = AllAffirmationsViewController.xib; sourceTree = "<group>"; };
+		ABC7459D25D5835D0099E848 /* Constants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Constants.swift; sourceTree = "<group>"; };
+		ABC745A025D585320099E848 /* UIViewController+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIViewController+Extension.swift"; sourceTree = "<group>"; };
 		ABCD94AF25D5761000CDD383 /* UITableView+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UITableView+Extension.swift"; sourceTree = "<group>"; };
 		ABD9405125D570D700834E83 /* NSObject+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "NSObject+Extension.swift"; sourceTree = "<group>"; };
 		C2B846B7075945774FE7C517 /* Pods-Gromi.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Gromi.debug.xcconfig"; path = "Target Support Files/Pods-Gromi/Pods-Gromi.debug.xcconfig"; sourceTree = "<group>"; };
@@ -83,8 +95,9 @@
 		AB34280425D53E4900C30B61 /* Gromi */ = {
 			isa = PBXGroup;
 			children = (
-				AB40144525D54D530081D004 /* Core */,
 				AB40143D25D541BE0081D004 /* AppCore */,
+				AB40144525D54D530081D004 /* Core */,
+				ABC60A8525D57681000A4323 /* Groups */,
 				AB34280925D53E4900C30B61 /* ViewController.swift */,
 				AB34280B25D53E4900C30B61 /* Main.storyboard */,
 				AB34281025D53E4B00C30B61 /* LaunchScreen.storyboard */,
@@ -118,6 +131,7 @@
 				AB40144125D54CE50081D004 /* UIView+Extension.swift */,
 				AB72709625D5753A00C42871 /* UICollectionView+Extension.swift */,
 				ABCD94AF25D5761000CDD383 /* UITableView+Extension.swift */,
+				ABC745A025D585320099E848 /* UIViewController+Extension.swift */,
 			);
 			path = UI;
 			sourceTree = "<group>";
@@ -128,8 +142,60 @@
 				AB40143E25D54CC40081D004 /* Extensions */,
 				AB7004A425D571C40002D475 /* BaseNibView.swift */,
 				AB29C4C325D56F9600E89FCD /* NibLoadableView.swift */,
+				ABC7459D25D5835D0099E848 /* Constants.swift */,
 			);
 			path = Core;
+			sourceTree = "<group>";
+		};
+		ABC60A8525D57681000A4323 /* Groups */ = {
+			isa = PBXGroup;
+			children = (
+				ABC60A8825D5786A000A4323 /* Statistic */,
+				ABC60A8725D57693000A4323 /* AllAffirmations */,
+				ABC60A8625D5768B000A4323 /* Main */,
+			);
+			path = Groups;
+			sourceTree = "<group>";
+		};
+		ABC60A8625D5768B000A4323 /* Main */ = {
+			isa = PBXGroup;
+			children = (
+				ABC60A8925D57878000A4323 /* ViewController */,
+			);
+			path = Main;
+			sourceTree = "<group>";
+		};
+		ABC60A8725D57693000A4323 /* AllAffirmations */ = {
+			isa = PBXGroup;
+			children = (
+				ABC7459625D581460099E848 /* ViewController */,
+			);
+			path = AllAffirmations;
+			sourceTree = "<group>";
+		};
+		ABC60A8825D5786A000A4323 /* Statistic */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = Statistic;
+			sourceTree = "<group>";
+		};
+		ABC60A8925D57878000A4323 /* ViewController */ = {
+			isa = PBXGroup;
+			children = (
+				ABC60A8A25D57886000A4323 /* MainViewController.swift */,
+				ABC60A8B25D57886000A4323 /* MainViewController.xib */,
+			);
+			path = ViewController;
+			sourceTree = "<group>";
+		};
+		ABC7459625D581460099E848 /* ViewController */ = {
+			isa = PBXGroup;
+			children = (
+				ABC7459725D581570099E848 /* AllAffirmationsViewController.swift */,
+				ABC7459825D581570099E848 /* AllAffirmationsViewController.xib */,
+			);
+			path = ViewController;
 			sourceTree = "<group>";
 		};
 		F70939416CA33E863A497D66 /* Pods */ = {
@@ -202,6 +268,8 @@
 				AB34281225D53E4B00C30B61 /* LaunchScreen.storyboard in Resources */,
 				AB34280F25D53E4B00C30B61 /* Assets.xcassets in Resources */,
 				AB34280D25D53E4900C30B61 /* Main.storyboard in Resources */,
+				ABC60A8D25D57886000A4323 /* MainViewController.xib in Resources */,
+				ABC7459A25D581570099E848 /* AllAffirmationsViewController.xib in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -238,7 +306,9 @@
 			buildActionMask = 2147483647;
 			files = (
 				AB72709725D5753A00C42871 /* UICollectionView+Extension.swift in Sources */,
+				ABC745A125D585320099E848 /* UIViewController+Extension.swift in Sources */,
 				AB40144225D54CE50081D004 /* UIView+Extension.swift in Sources */,
+				ABC7459925D581570099E848 /* AllAffirmationsViewController.swift in Sources */,
 				ABCD94B025D5761000CDD383 /* UITableView+Extension.swift in Sources */,
 				AB7004A525D571C40002D475 /* BaseNibView.swift in Sources */,
 				AB29C4C425D56F9600E89FCD /* NibLoadableView.swift in Sources */,
@@ -246,6 +316,8 @@
 				AB34280625D53E4900C30B61 /* AppDelegate.swift in Sources */,
 				AB40145625D551700081D004 /* UIColor+Extension.swift in Sources */,
 				ABD9405225D570D700834E83 /* NSObject+Extension.swift in Sources */,
+				ABC60A8C25D57886000A4323 /* MainViewController.swift in Sources */,
+				ABC7459E25D5835D0099E848 /* Constants.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
