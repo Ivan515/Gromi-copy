@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="17701" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_1" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="17703"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <collectionViewCell opaque="NO" multipleTouchEnabled="YES" contentMode="center" id="WR2-n5-pth" customClass="AffirmationCollectionCell" customModule="Gromi" customModuleProvider="target">
+            <rect key="frame" x="0.0" y="0.0" width="100" height="116"/>
+            <autoresizingMask key="autoresizingMask"/>
+            <view key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center">
+                <rect key="frame" x="0.0" y="0.0" width="100" height="116"/>
+                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                <subviews>
+                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="35x-cc-GZD">
+                        <rect key="frame" x="0.0" y="0.0" width="100" height="116"/>
+                        <subviews>
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="xRm-ih-lOE">
+                                <rect key="frame" x="0.0" y="0.0" width="100" height="116"/>
+                            </imageView>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="OfW-RT-505">
+                                <rect key="frame" x="6" y="83.5" width="88" height="26.5"/>
+                                <fontDescription key="fontDescription" type="system" weight="light" pointSize="22"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                        </subviews>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="xRm-ih-lOE" firstAttribute="top" secondItem="35x-cc-GZD" secondAttribute="top" id="5oa-t5-ad1"/>
+                            <constraint firstAttribute="bottom" secondItem="xRm-ih-lOE" secondAttribute="bottom" id="6ot-cK-DAA"/>
+                            <constraint firstAttribute="bottom" secondItem="OfW-RT-505" secondAttribute="bottom" constant="6" id="Dpg-Pa-rKG"/>
+                            <constraint firstAttribute="trailing" secondItem="xRm-ih-lOE" secondAttribute="trailing" id="J9J-x3-iiJ"/>
+                            <constraint firstItem="xRm-ih-lOE" firstAttribute="leading" secondItem="35x-cc-GZD" secondAttribute="leading" id="QFA-9C-VfX"/>
+                            <constraint firstItem="OfW-RT-505" firstAttribute="leading" secondItem="35x-cc-GZD" secondAttribute="leading" constant="6" id="bkC-EH-5f5"/>
+                            <constraint firstAttribute="trailing" secondItem="OfW-RT-505" secondAttribute="trailing" constant="6" id="nOr-yk-opv"/>
+                        </constraints>
+                    </view>
+                </subviews>
+            </view>
+            <viewLayoutGuide key="safeArea" id="eaj-Rt-yp0"/>
+            <constraints>
+                <constraint firstItem="35x-cc-GZD" firstAttribute="top" secondItem="WR2-n5-pth" secondAttribute="top" id="6it-d6-mda"/>
+                <constraint firstAttribute="trailing" secondItem="35x-cc-GZD" secondAttribute="trailing" id="W5K-v0-9FQ"/>
+                <constraint firstAttribute="bottom" secondItem="35x-cc-GZD" secondAttribute="bottom" id="sBh-VN-MQo"/>
+                <constraint firstItem="35x-cc-GZD" firstAttribute="leading" secondItem="WR2-n5-pth" secondAttribute="leading" id="yDb-gr-DdM"/>
+            </constraints>
+            <size key="customSize" width="176" height="130"/>
+            <connections>
+                <outlet property="backView" destination="35x-cc-GZD" id="ENk-a5-F0q"/>
+                <outlet property="imageView" destination="xRm-ih-lOE" id="5rB-uT-OD0"/>
+                <outlet property="titleLbl" destination="OfW-RT-505" id="PNW-dm-fij"/>
+            </connections>
+            <point key="canvasLocation" x="115.94202898550725" y="179.46428571428569"/>
+        </collectionViewCell>
+    </objects>
+    <resources>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+    </resources>
+</document>

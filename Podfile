@@ -7,4 +7,6 @@ target 'Gromi' do
 
   # Pods for Gromi
 
+pod 'R.swift'
+
 end

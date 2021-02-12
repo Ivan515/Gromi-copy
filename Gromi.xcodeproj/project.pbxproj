@@ -3,7 +3,7 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 50;
+	objectVersion = 51;
 	objects = {
 
 /* Begin PBXBuildFile section */
@@ -14,6 +14,11 @@
 		AB34280D25D53E4900C30B61 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = AB34280B25D53E4900C30B61 /* Main.storyboard */; };
 		AB34280F25D53E4B00C30B61 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AB34280E25D53E4B00C30B61 /* Assets.xcassets */; };
 		AB34281225D53E4B00C30B61 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = AB34281025D53E4B00C30B61 /* LaunchScreen.storyboard */; };
+		AB3A237325D6848100755EC7 /* R.generated.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB3A237225D6848100755EC7 /* R.generated.swift */; };
+		AB3A237625D6881B00755EC7 /* MainTabBarController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB3A237525D6881B00755EC7 /* MainTabBarController.swift */; };
+		AB3A237B25D68CF700755EC7 /* AffirmationCollectionCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB3A237925D68CF700755EC7 /* AffirmationCollectionCell.swift */; };
+		AB3A237C25D68CF700755EC7 /* AffirmationCollectionCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB3A237A25D68CF700755EC7 /* AffirmationCollectionCell.xib */; };
+		AB3A238025D69B4B00755EC7 /* UIImage+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB3A237F25D69B4B00755EC7 /* UIImage+Extension.swift */; };
 		AB40144225D54CE50081D004 /* UIView+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB40144125D54CE50081D004 /* UIView+Extension.swift */; };
 		AB40145625D551700081D004 /* UIColor+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB40145525D551700081D004 /* UIColor+Extension.swift */; };
 		AB7004A525D571C40002D475 /* BaseNibView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB7004A425D571C40002D475 /* BaseNibView.swift */; };
@@ -39,6 +44,11 @@
 		AB34280E25D53E4B00C30B61 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		AB34281125D53E4B00C30B61 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		AB34281325D53E4B00C30B61 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		AB3A237225D6848100755EC7 /* R.generated.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = R.generated.swift; sourceTree = SOURCE_ROOT; };
+		AB3A237525D6881B00755EC7 /* MainTabBarController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainTabBarController.swift; sourceTree = "<group>"; };
+		AB3A237925D68CF700755EC7 /* AffirmationCollectionCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AffirmationCollectionCell.swift; sourceTree = "<group>"; };
+		AB3A237A25D68CF700755EC7 /* AffirmationCollectionCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = AffirmationCollectionCell.xib; sourceTree = "<group>"; };
+		AB3A237F25D69B4B00755EC7 /* UIImage+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIImage+Extension.swift"; sourceTree = "<group>"; };
 		AB40144125D54CE50081D004 /* UIView+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIView+Extension.swift"; sourceTree = "<group>"; };
 		AB40145525D551700081D004 /* UIColor+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIColor+Extension.swift"; sourceTree = "<group>"; };
 		AB7004A425D571C40002D475 /* BaseNibView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BaseNibView.swift; sourceTree = "<group>"; };
@@ -105,12 +115,22 @@
 			path = Gromi;
 			sourceTree = "<group>";
 		};
+		AB3A237825D68CDA00755EC7 /* Cell */ = {
+			isa = PBXGroup;
+			children = (
+				AB3A237925D68CF700755EC7 /* AffirmationCollectionCell.swift */,
+				AB3A237A25D68CF700755EC7 /* AffirmationCollectionCell.xib */,
+			);
+			path = Cell;
+			sourceTree = "<group>";
+		};
 		AB40143D25D541BE0081D004 /* AppCore */ = {
 			isa = PBXGroup;
 			children = (
 				AB34280525D53E4900C30B61 /* AppDelegate.swift */,
 				AB34280E25D53E4B00C30B61 /* Assets.xcassets */,
 				AB34281325D53E4B00C30B61 /* Info.plist */,
+				AB3A237225D6848100755EC7 /* R.generated.swift */,
 			);
 			path = AppCore;
 			sourceTree = "<group>";
@@ -132,6 +152,7 @@
 				AB72709625D5753A00C42871 /* UICollectionView+Extension.swift */,
 				ABCD94AF25D5761000CDD383 /* UITableView+Extension.swift */,
 				ABC745A025D585320099E848 /* UIViewController+Extension.swift */,
+				AB3A237F25D69B4B00755EC7 /* UIImage+Extension.swift */,
 			);
 			path = UI;
 			sourceTree = "<group>";
@@ -139,10 +160,11 @@
 		AB40144525D54D530081D004 /* Core */ = {
 			isa = PBXGroup;
 			children = (
+				ABC7459D25D5835D0099E848 /* Constants.swift */,
 				AB40143E25D54CC40081D004 /* Extensions */,
 				AB7004A425D571C40002D475 /* BaseNibView.swift */,
 				AB29C4C325D56F9600E89FCD /* NibLoadableView.swift */,
-				ABC7459D25D5835D0099E848 /* Constants.swift */,
+				AB3A237525D6881B00755EC7 /* MainTabBarController.swift */,
 			);
 			path = Core;
 			sourceTree = "<group>";
@@ -168,6 +190,7 @@
 		ABC60A8725D57693000A4323 /* AllAffirmations */ = {
 			isa = PBXGroup;
 			children = (
+				AB3A237825D68CDA00755EC7 /* Cell */,
 				ABC7459625D581460099E848 /* ViewController */,
 			);
 			path = AllAffirmations;
@@ -215,9 +238,11 @@
 			buildConfigurationList = AB34281625D53E4B00C30B61 /* Build configuration list for PBXNativeTarget "Gromi" */;
 			buildPhases = (
 				3CA6F44CB9EA8A14CE71E444 /* [CP] Check Pods Manifest.lock */,
+				AB3A237025D682AB00755EC7 /* ShellScript */,
 				AB3427FE25D53E4900C30B61 /* Sources */,
 				AB3427FF25D53E4900C30B61 /* Frameworks */,
 				AB34280025D53E4900C30B61 /* Resources */,
+				3160ADB2DBF06094C73C4F33 /* [CP] Embed Pods Frameworks */,
 			);
 			buildRules = (
 			);
@@ -267,6 +292,7 @@
 			files = (
 				AB34281225D53E4B00C30B61 /* LaunchScreen.storyboard in Resources */,
 				AB34280F25D53E4B00C30B61 /* Assets.xcassets in Resources */,
+				AB3A237C25D68CF700755EC7 /* AffirmationCollectionCell.xib in Resources */,
 				AB34280D25D53E4900C30B61 /* Main.storyboard in Resources */,
 				ABC60A8D25D57886000A4323 /* MainViewController.xib in Resources */,
 				ABC7459A25D581570099E848 /* AllAffirmationsViewController.xib in Resources */,
@@ -276,6 +302,23 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXShellScriptBuildPhase section */
+		3160ADB2DBF06094C73C4F33 /* [CP] Embed Pods Frameworks */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-Gromi/Pods-Gromi-frameworks-${CONFIGURATION}-input-files.xcfilelist",
+			);
+			name = "[CP] Embed Pods Frameworks";
+			outputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-Gromi/Pods-Gromi-frameworks-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-Gromi/Pods-Gromi-frameworks.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
 		3CA6F44CB9EA8A14CE71E444 /* [CP] Check Pods Manifest.lock */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
@@ -298,6 +341,25 @@
 			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
 			showEnvVarsInLog = 0;
 		};
+		AB3A237025D682AB00755EC7 /* ShellScript */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"$TEMP_DIR/rswift-lastrun",
+			);
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				$SRCROOT/R.generated.swift,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"$PODS_ROOT/R.swift/rswift\" generate \"$SRCROOT/R.generated.swift\"\n";
+		};
 /* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
@@ -306,14 +368,18 @@
 			buildActionMask = 2147483647;
 			files = (
 				AB72709725D5753A00C42871 /* UICollectionView+Extension.swift in Sources */,
+				AB3A237325D6848100755EC7 /* R.generated.swift in Sources */,
+				AB3A237625D6881B00755EC7 /* MainTabBarController.swift in Sources */,
 				ABC745A125D585320099E848 /* UIViewController+Extension.swift in Sources */,
 				AB40144225D54CE50081D004 /* UIView+Extension.swift in Sources */,
 				ABC7459925D581570099E848 /* AllAffirmationsViewController.swift in Sources */,
+				AB3A237B25D68CF700755EC7 /* AffirmationCollectionCell.swift in Sources */,
 				ABCD94B025D5761000CDD383 /* UITableView+Extension.swift in Sources */,
 				AB7004A525D571C40002D475 /* BaseNibView.swift in Sources */,
 				AB29C4C425D56F9600E89FCD /* NibLoadableView.swift in Sources */,
 				AB34280A25D53E4900C30B61 /* ViewController.swift in Sources */,
 				AB34280625D53E4900C30B61 /* AppDelegate.swift in Sources */,
+				AB3A238025D69B4B00755EC7 /* UIImage+Extension.swift in Sources */,
 				AB40145625D551700081D004 /* UIColor+Extension.swift in Sources */,
 				ABD9405225D570D700834E83 /* NSObject+Extension.swift in Sources */,
 				ABC60A8C25D57886000A4323 /* MainViewController.swift in Sources */,

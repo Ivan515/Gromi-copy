@@ -19,6 +19,9 @@ class MainViewController: UIViewController {
 
 extension MainViewController {
     func configure() {
+        title = "Mental activity"
+        tabBarItem.title = "Main"
+        
         tableView.backgroundColor = .mainColor
         tableView.separatorStyle = .none
         view.backgroundColor = .mainColor

@@ -22,6 +22,8 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
 extension AppDelegate {
     func configure() {
+        configureNavigation()
+        configureTab()
         configureViewControllers()
     }
     
@@ -30,17 +32,46 @@ extension AppDelegate {
         
         let mainVC = MainViewController.loadFromNib()
         let mainVCNavig = UINavigationController(rootViewController: mainVC)
-        mainVC.tabBarItem = tabItemBuilder(title: "Main", icon: UIImage())
+        mainVC.tabBarItem = tabItemBuilder(icon: R.image.mainIc(), selectedIcon: R.image.mainIcFull())
         
-        let tabBarVC = UITabBarController()
-        tabBarVC.viewControllers = [mainVCNavig]
+        let allAffirmVC = AllAffirmationsViewController.loadFromNib()
+        let progressNavig = UINavigationController(rootViewController: allAffirmVC)
+        allAffirmVC.tabBarItem = tabItemBuilder(icon: R.image.progressIc(), selectedIcon: R.image.progressIcFull())
+        
+        let tabBarVC = MainTabBarController()
+        tabBarVC.setupTabBar(vcs: [mainVCNavig, progressNavig])
+        tabBarVC.selectedIndex = 0
+        tabBarVC.tabBar.tintColor = .selectedTabBarColor
+        tabBarVC.tabBar.unselectedItemTintColor = .unSelectedTabColor
+
         
         window?.makeKeyAndVisible()
         window?.rootViewController = tabBarVC
     }
     
-    func tabItemBuilder(title: String, icon: UIImage? ) -> UITabBarItem {
-        let item = UITabBarItem(title: title, image: icon, selectedImage: icon)
+    func tabItemBuilder(icon: UIImage?, selectedIcon: UIImage?) -> UITabBarItem {
+        let item = UITabBarItem(title:"", image: icon, selectedImage: selectedIcon)
         return item
     }
+    
+    func configureNavigation() {
+        UIBarButtonItem.appearance().setTitleTextAttributes([NSAttributedString.Key.foregroundColor: UIColor.clear], for: .normal)
+        UIBarButtonItem.appearance().setTitleTextAttributes([NSAttributedString.Key.foregroundColor: UIColor.clear], for: .selected)
+        UIBarButtonItem.appearance().setTitleTextAttributes([NSAttributedString.Key.foregroundColor: UIColor.clear], for: .highlighted)
+        UINavigationBar.appearance().tintColor = .black
+        
+        let font = UIFont.systemFont(ofSize: 24, weight: .bold)
+        UINavigationBar.appearance().titleTextAttributes = [NSAttributedString.Key.font : font,
+                                                            NSAttributedString.Key.foregroundColor : UIColor.black]
+        UINavigationBar.appearance().shadowImage = UIImage()
+        UINavigationBar.appearance().setBackgroundImage(UIImage(), for: .default)
+    }
+    
+    func configureTab() {
+        UITabBarItem.appearance().setTitleTextAttributes([NSAttributedString.Key.foregroundColor: UIColor.unSelectedTabColor,
+                                                          NSAttributedString.Key.font: UIFont.systemFont(ofSize: 11, weight: .semibold)], for: .normal)
+
+        UITabBarItem.appearance().setTitleTextAttributes([NSAttributedString.Key.foregroundColor:UIColor.selectedTabBarColor], for: .selected)
+    }
+
 }
