@@ -21,14 +21,14 @@
             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
             <subviews>
                 <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="28" sectionFooterHeight="28" translatesAutoresizingMaskIntoConstraints="NO" id="XEo-DG-Jb0">
-                    <rect key="frame" x="0.0" y="44" width="414" height="818"/>
+                    <rect key="frame" x="0.0" y="44" width="414" height="852"/>
                     <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                 </tableView>
             </subviews>
             <viewLayoutGuide key="safeArea" id="fnl-2z-Ty3"/>
             <color key="backgroundColor" systemColor="systemBackgroundColor"/>
             <constraints>
-                <constraint firstItem="fnl-2z-Ty3" firstAttribute="bottom" secondItem="XEo-DG-Jb0" secondAttribute="bottom" id="LcC-An-om6"/>
+                <constraint firstAttribute="bottom" secondItem="XEo-DG-Jb0" secondAttribute="bottom" id="LcC-An-om6"/>
                 <constraint firstItem="XEo-DG-Jb0" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" id="QMH-zL-zWM"/>
                 <constraint firstItem="XEo-DG-Jb0" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" id="Za4-kO-ZNR"/>
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="XEo-DG-Jb0" secondAttribute="trailing" id="wBx-ET-AKu"/>

@@ -25,12 +25,20 @@ extension UIView {
         layer.add(animation, forKey: "shake")
     }
     
-    func baseConfig() {
-        layer.cornerRadius = 8
+    func baseConfig(isRound: Bool = false) {
+        layer.cornerRadius = isRound ? frame.height/2 : 8
         layer.borderColor = UIColor.white.withAlphaComponent(0.2).cgColor
         layer.borderWidth = 1
         
         backgroundColor = .mainColor
+    }
+    
+    func makeSmallShadowOnBottom(shadowColor: UIColor) {
+        layer.masksToBounds = false
+        layer.shadowColor = shadowColor.cgColor
+        layer.shadowOpacity = 1.0
+        layer.shadowOffset = CGSize(width: 0, height: 1)
+        layer.shadowRadius = 3
     }
 }
 
@@ -61,6 +69,7 @@ extension UIView {
         shadowPathBlack.addLine(to: CGPoint(x: frame.width + 2, y: frame.height + 2))
         shadowPathBlack.addLine(to: CGPoint(x: -2, y: frame.height + 2))
         
+        
         let firstLayer = CALayer()
         firstLayer.frame = CGRect(x: 0, y: 0, width: frame.width, height: frame.height)
         firstLayer.shadowPath = shadowPathBlack.cgPath
@@ -89,7 +98,7 @@ extension UIView {
         
         layer.insertSublayer(secLayer, at: 1)
         
-        layer.cornerRadius = 8
+//        layer.cornerRadius = 8
     }
     
 }

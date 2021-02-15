@@ -47,7 +47,7 @@ class MainTabBarController: UITabBarController, UITabBarControllerDelegate {
         var newSafeArea = UIEdgeInsets()
 
         newSafeArea.bottom += customTabBarView.bounds.size.height
-        self.children.forEach({$0.additionalSafeAreaInsets = newSafeArea})
+//        self.children.forEach({$0.additionalSafeAreaInsets = newSafeArea})
     }
 
     private func addCustomTabBarView() {

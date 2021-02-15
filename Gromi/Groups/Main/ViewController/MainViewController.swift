@@ -15,16 +15,27 @@ class MainViewController: UIViewController {
         super.viewDidLoad()
         configure()
     }
+    
+    override func viewDidLayoutSubviews() {
+        super.viewDidLayoutSubviews()
+        tableView.dataSource = self
+    }
 }
 
 extension MainViewController {
     func configure() {
         title = "Mental activity"
         tabBarItem.title = "Main"
+        view.backgroundColor = .mainColor
+        
+        tableView.register(cellClass: MainActivityTableCell.self)
+        tableView.register(cellClass: MainCollectionTableCell.self)
+        tableView.tableFooterView = UIView()
         
         tableView.backgroundColor = .mainColor
         tableView.separatorStyle = .none
-        view.backgroundColor = .mainColor
+        tableView.delegate = self
+        
     }
 }
 
@@ -35,7 +46,16 @@ extension MainViewController: UITableViewDataSource {
     }
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
-        return UITableViewCell()
+        if indexPath.row == 0 {
+            let cell = tableView.dequeueReusableCell(ofType: MainActivityTableCell.self)
+//            cell.set()
+            return cell
+        }
+        
+        let cell = tableView.dequeueReusableCell(ofType: MainCollectionTableCell.self)
+        cell.set()
+        return cell
+        
     }
 }
 

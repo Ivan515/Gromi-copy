@@ -15,6 +15,11 @@ class AffirmationCollectionCell: UICollectionViewCell {
     
     override func awakeFromNib() {
         super.awakeFromNib()
+//        configure()
+    }
+    
+    override func draw(_ rect: CGRect) {
+        super.draw(rect)
         configure()
     }
     
