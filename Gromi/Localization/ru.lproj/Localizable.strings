@@ -1,0 +1,28 @@
+/* 
+  Localizable.strings
+  Gromi
+
+  Created by Ivan Apet on 15.02.21.
+  
+*/
+
+// Affirmations
+
+"AfSelf" = "Для себя";
+"AfSuccess" = "Успех";
+"AfRelieve" = "От тревоги";
+"AfConfidence" = "Уверенность";
+"AfFriends" = "Друзья и семья";
+"AfMoney" = "Деньги";
+"AfPotential" = "Возможности";
+"AfCareer" = "Карьера";
+"AfMind" = "Осознанность";
+"AfLove" = "Любовь";
+"AfRelation" = "Отношения";
+"AfIHave" = "У меня есть все";
+"AfCreator" = "Творец жизни";
+"AfHealth" = "Здоровье";
+"AfDaily" = "Ежедневная";
+"AfHappiness" = "Счастье";
+"AfFood" = "Питание";
+"AfCommon" = "Общая";

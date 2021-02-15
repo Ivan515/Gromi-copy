@@ -23,6 +23,8 @@
 		AB3A238725D6A08200755EC7 /* MainActivityTableCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB3A238525D6A08200755EC7 /* MainActivityTableCell.xib */; };
 		AB3A238D25D6CD7200755EC7 /* MainCollectionTableCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB3A238B25D6CD7200755EC7 /* MainCollectionTableCell.swift */; };
 		AB3A238E25D6CD7200755EC7 /* MainCollectionTableCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB3A238C25D6CD7200755EC7 /* MainCollectionTableCell.xib */; };
+		AB3A239425DA806C00755EC7 /* AffirmationModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB3A239325DA806C00755EC7 /* AffirmationModel.swift */; };
+		AB3A239C25DAA19A00755EC7 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = AB3A239E25DAA19A00755EC7 /* Localizable.strings */; };
 		AB40144225D54CE50081D004 /* UIView+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB40144125D54CE50081D004 /* UIView+Extension.swift */; };
 		AB40145625D551700081D004 /* UIColor+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB40145525D551700081D004 /* UIColor+Extension.swift */; };
 		AB7004A525D571C40002D475 /* BaseNibView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB7004A425D571C40002D475 /* BaseNibView.swift */; };
@@ -57,6 +59,9 @@
 		AB3A238525D6A08200755EC7 /* MainActivityTableCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = MainActivityTableCell.xib; sourceTree = "<group>"; };
 		AB3A238B25D6CD7200755EC7 /* MainCollectionTableCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainCollectionTableCell.swift; sourceTree = "<group>"; };
 		AB3A238C25D6CD7200755EC7 /* MainCollectionTableCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = MainCollectionTableCell.xib; sourceTree = "<group>"; };
+		AB3A239325DA806C00755EC7 /* AffirmationModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AffirmationModel.swift; sourceTree = "<group>"; };
+		AB3A239D25DAA19A00755EC7 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
+		AB3A23A025DAA1B800755EC7 /* ru */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ru; path = ru.lproj/Localizable.strings; sourceTree = "<group>"; };
 		AB40144125D54CE50081D004 /* UIView+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIView+Extension.swift"; sourceTree = "<group>"; };
 		AB40145525D551700081D004 /* UIColor+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIColor+Extension.swift"; sourceTree = "<group>"; };
 		AB7004A425D571C40002D475 /* BaseNibView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BaseNibView.swift; sourceTree = "<group>"; };
@@ -113,6 +118,8 @@
 		AB34280425D53E4900C30B61 /* Gromi */ = {
 			isa = PBXGroup;
 			children = (
+				AB3A239725DAA18D00755EC7 /* Localization */,
+				AB3A239225DA805000755EC7 /* Models */,
 				AB40143D25D541BE0081D004 /* AppCore */,
 				AB40144525D54D530081D004 /* Core */,
 				ABC60A8525D57681000A4323 /* Groups */,
@@ -149,6 +156,22 @@
 				AB3A238C25D6CD7200755EC7 /* MainCollectionTableCell.xib */,
 			);
 			path = CellWithCollection;
+			sourceTree = "<group>";
+		};
+		AB3A239225DA805000755EC7 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				AB3A239325DA806C00755EC7 /* AffirmationModel.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		AB3A239725DAA18D00755EC7 /* Localization */ = {
+			isa = PBXGroup;
+			children = (
+				AB3A239E25DAA19A00755EC7 /* Localizable.strings */,
+			);
+			path = Localization;
 			sourceTree = "<group>";
 		};
 		AB40143D25D541BE0081D004 /* AppCore */ = {
@@ -302,6 +325,7 @@
 			knownRegions = (
 				en,
 				Base,
+				ru,
 			);
 			mainGroup = AB3427F925D53E4900C30B61;
 			productRefGroup = AB34280325D53E4900C30B61 /* Products */;
@@ -322,6 +346,7 @@
 				AB34280F25D53E4B00C30B61 /* Assets.xcassets in Resources */,
 				AB3A237C25D68CF700755EC7 /* AffirmationCollectionCell.xib in Resources */,
 				AB34280D25D53E4900C30B61 /* Main.storyboard in Resources */,
+				AB3A239C25DAA19A00755EC7 /* Localizable.strings in Resources */,
 				AB3A238725D6A08200755EC7 /* MainActivityTableCell.xib in Resources */,
 				AB3A238E25D6CD7200755EC7 /* MainCollectionTableCell.xib in Resources */,
 				ABC60A8D25D57886000A4323 /* MainViewController.xib in Resources */,
@@ -399,6 +424,7 @@
 			files = (
 				AB72709725D5753A00C42871 /* UICollectionView+Extension.swift in Sources */,
 				AB3A237325D6848100755EC7 /* R.generated.swift in Sources */,
+				AB3A239425DA806C00755EC7 /* AffirmationModel.swift in Sources */,
 				AB3A237625D6881B00755EC7 /* MainTabBarController.swift in Sources */,
 				ABC745A125D585320099E848 /* UIViewController+Extension.swift in Sources */,
 				AB40144225D54CE50081D004 /* UIView+Extension.swift in Sources */,
@@ -438,6 +464,15 @@
 			name = LaunchScreen.storyboard;
 			sourceTree = "<group>";
 		};
+		AB3A239E25DAA19A00755EC7 /* Localizable.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				AB3A239D25DAA19A00755EC7 /* en */,
+				AB3A23A025DAA1B800755EC7 /* ru */,
+			);
+			name = Localizable.strings;
+			sourceTree = "<group>";
+		};
 /* End PBXVariantGroup section */
 
 /* Begin XCBuildConfiguration section */
@@ -445,6 +480,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
@@ -506,6 +542,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
