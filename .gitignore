@@ -5,6 +5,8 @@ Gromi.xcodeproj/xcuserdata/
 *.generated.swift
 Keys.plist
 
+*.mp3
+
 ## Various settings
 *.pbxuser
 !default.pbxuser
