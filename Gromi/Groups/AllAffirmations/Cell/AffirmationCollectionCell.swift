@@ -26,12 +26,19 @@ class AffirmationCollectionCell: UICollectionViewCell {
     func set(model: AffirmationModel) {
         imageView.image = model.image
         titleLbl.text = model.title.name.localized
+        
+//        let paragraphStyle = NSMutableParagraphStyle()
+//        paragraphStyle.lineHeightMultiple = 1.01
+//
+//        titleLbl.attributedText = NSMutableAttributedString(string: model.title.name.localized, attributes: [NSAttributedString.Key.paragraphStyle: paragraphStyle])
     }
 }
 
 extension AffirmationCollectionCell {
     func configure() {
-        configureShadow()
+        imageView.baseConfig()
+        backView.configureShadow()
         backView.baseConfig()
+        titleLbl.textAlignment = .center
     }
 }

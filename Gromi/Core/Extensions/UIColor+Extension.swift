@@ -12,6 +12,9 @@ extension UIColor {
     static let darkShadowColor = UIColor(red: 5/255, green: 5/255, blue: 5/255, alpha: 0.25)
     static let selectedTabBarColor = #colorLiteral(red: 0.1235336438, green: 0.1913871765, blue: 0.30323717, alpha: 1)
     static let unSelectedTabColor = #colorLiteral(red: 0.4638357162, green: 0.5419210792, blue: 0.6547273993, alpha: 1)
+    
+    static let affirmationsColor = #colorLiteral(red: 0.9172858596, green: 0.3729098439, blue: 0, alpha: 1)
+    static let breathColor = #colorLiteral(red: 0, green: 0.4134434462, blue: 0.9060568213, alpha: 1)
 }
 
 

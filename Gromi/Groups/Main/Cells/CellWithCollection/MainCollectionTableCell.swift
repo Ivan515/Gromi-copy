@@ -7,6 +7,25 @@
 
 import UIKit
 
+enum ContentState {
+    case affirmations
+    case breath
+    
+    func title() -> String {
+        switch self {
+        case .affirmations: return "Affirmations".localized
+        case .breath: return "Breath".localized
+        }
+    }
+    
+    func color() -> UIColor {
+        switch self {
+        case .affirmations: return .affirmationsColor
+        case .breath: return .breathColor
+        }
+    }
+}
+
 class MainCollectionTableCell: UITableViewCell {
 
     @IBOutlet weak var colorView: UIView!
@@ -21,8 +40,9 @@ class MainCollectionTableCell: UITableViewCell {
         configure()
     }
     
-    func set() {
-        
+    func set(state: ContentState) {
+        titleLbl.text = state.title()
+        colorView.backgroundColor = state.color()
     }
     
 }
@@ -31,6 +51,9 @@ extension MainCollectionTableCell {
     func configure() {
         backgroundColor = .mainColor
         selectionStyle = .none
+        
+        colorView.baseConfig(isRound: true)
+        
         collectionView.register(cellClass: AffirmationCollectionCell.self)
         
         configureCollectionLayout()
@@ -44,7 +67,7 @@ extension MainCollectionTableCell {
         layout.minimumLineSpacing = 22
         layout.minimumInteritemSpacing = 22
         layout.sectionInset = UIEdgeInsets(top: 0, left: 22, bottom: 0, right: 22)
-        layout.itemSize = CGSize(width: 108, height: 128)
+        layout.itemSize = CGSize(width: 100, height: 140)
         layout.scrollDirection = .horizontal
         collectionView.collectionViewLayout = layout
         

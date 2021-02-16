@@ -53,7 +53,7 @@ extension MainViewController: UITableViewDataSource {
         }
         
         let cell = tableView.dequeueReusableCell(ofType: MainCollectionTableCell.self)
-        cell.set()
+        cell.set(state: indexPath.row == 1 ? .affirmations : .breath)
         return cell
         
     }
