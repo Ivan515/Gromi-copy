@@ -23,8 +23,9 @@ class AffirmationCollectionCell: UICollectionViewCell {
         configure()
     }
     
-    func set() {
-        
+    func set(model: AffirmationModel) {
+        imageView.image = model.image
+        titleLbl.text = model.title.name.localized
     }
 }
 

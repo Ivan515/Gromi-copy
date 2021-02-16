@@ -16,7 +16,7 @@
 "AfMoney" = "Деньги";
 "AfPotential" = "Возможности";
 "AfCareer" = "Карьера";
-"AfMind" = "Осознанность";
+"AfMindfulness" = "Осознанность";
 "AfLove" = "Любовь";
 "AfRelation" = "Отношения";
 "AfIHave" = "У меня есть все";
@@ -26,3 +26,25 @@
 "AfHappiness" = "Счастье";
 "AfFood" = "Питание";
 "AfCommon" = "Общая";
+
+//Affirmations File Names
+
+"forSelf" = "af_%@_002_Для себя";
+"fSuccess" = "af_%@_001_Успех";
+"fRelieve" = "af_%@_003_От тревоги";
+"fConfidence" = "af_%@_004_Уверенность";
+"fFamily" = "af_%@_010_Друзья и семья";
+"fMoney" = "af_%@_007_Деньги";
+"fPotential" = "af_%@_005_Возможности";
+"fCareer" = "af_%@_006_Карьера";
+"fMindfulness" = "af_%@_008_Осознанность";
+"fLove" = "af_%@_011_Любовь";
+"fRelation" = "af_%@_009_Для отношении";
+"fIHave" = "af_%@_012_У меня есть всё необходимо";
+"fCreator" = "af_%@_017_Творец жизни";
+"fHealth" = "af_%@_013_Здоровье";
+"fDaily" = "af_%@_016_Ежедневная";
+"fHappiness" = "af_%@_014_Счастье";
+"fFood" = "af_%@_015_Правильное питание";
+"fCommon" = "af_%@_018_Общая";
+

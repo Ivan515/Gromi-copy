@@ -16,7 +16,7 @@
 "AfMoney" = "Money";
 "AfPotential" = "Potential";
 "AfCareer" = "Career";
-"AfMind" = "Mind fulness";
+"AfMindfulness" = "Mindfulness";
 "AfLove" = "Love";
 "AfRelation" = "Relationships";
 "AfIHave" = "I have it all";
@@ -26,3 +26,24 @@
 "AfHappiness" = "Happiness";
 "AfFood" = "Food";
 "AfCommon" = "Common";
+
+//Affirmations File Names
+
+"forSelf" = "af_%@_002_Self";
+"fSuccess" = "af_%@_001_Success";
+"fRelieve" = "af_%@_003_Relieve Anxiety";
+"fConfidence" = "af_%@_004_Confidence";
+"fFamily" = "af_%@_010_Friends & family";
+"fMoney" = "af_%@_007_Money";
+"fPotential" = "af_%@_005_Potential";
+"fCareer" = "af_%@_006_Career";
+"fMindfulness" = "af_%@_008_Mindfullness";
+"fLove" = "af_%@_011_Love";
+"fRelation" = "af_%@_009_Relationships";
+"fIHave" = "af_%@_012_I have all that I need";
+"fCreator" = "af_%@_017_Creator of life";
+"fHealth" = "af_%@_013_Health";
+"fDaily" = "af_%@_016_Daily";
+"fHappiness" = "af_%@_014_Happiness";
+"fFood" = "af_%@_015_Food";
+"fCommon" = "af_%@_018_Common";

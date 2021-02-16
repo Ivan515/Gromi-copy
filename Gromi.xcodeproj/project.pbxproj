@@ -44,25 +44,6 @@
 		AB3A240425DAAFFB00755EC7 /* af_ru1_016_Ежедневная.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = AB3A23F125DAAFFB00755EC7 /* af_ru1_016_Ежедневная.mp3 */; };
 		AB3A240525DAAFFB00755EC7 /* af_ru1_011_Любовь.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = AB3A23F225DAAFFB00755EC7 /* af_ru1_011_Любовь.mp3 */; };
 		AB3A240625DAAFFB00755EC7 /* af_ru1_006_Карьера.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = AB3A23F325DAAFFB00755EC7 /* af_ru1_006_Карьера.mp3 */; };
-		AB3A242825DAB07300755EC7 /* af_ru2_013_Здоровье.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = AB3A241525DAB07100755EC7 /* af_ru2_013_Здоровье.mp3 */; };
-		AB3A242925DAB07300755EC7 /* af_ru2_017_Творец жизни.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = AB3A241625DAB07100755EC7 /* af_ru2_017_Творец жизни.mp3 */; };
-		AB3A242A25DAB07300755EC7 /* af_ru2_008_Осознанность.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = AB3A241725DAB07100755EC7 /* af_ru2_008_Осознанность.mp3 */; };
-		AB3A242B25DAB07300755EC7 /* af_ru2_009_Для отношений.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = AB3A241825DAB07100755EC7 /* af_ru2_009_Для отношений.mp3 */; };
-		AB3A242C25DAB07300755EC7 /* af_ru2_003_От тревоги.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = AB3A241925DAB07100755EC7 /* af_ru2_003_От тревоги.mp3 */; };
-		AB3A242D25DAB07300755EC7 /* af_ru2_015_Правильное питание.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = AB3A241A25DAB07100755EC7 /* af_ru2_015_Правильное питание.mp3 */; };
-		AB3A242E25DAB07300755EC7 /* af_ru2_016_Ежедневная.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = AB3A241B25DAB07200755EC7 /* af_ru2_016_Ежедневная.mp3 */; };
-		AB3A242F25DAB07300755EC7 /* af_ru2_005_Возможности.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = AB3A241C25DAB07200755EC7 /* af_ru2_005_Возможности.mp3 */; };
-		AB3A243025DAB07300755EC7 /* af_ru2_004_Уверенность.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = AB3A241D25DAB07200755EC7 /* af_ru2_004_Уверенность.mp3 */; };
-		AB3A243125DAB07300755EC7 /* af_ru2_007_Деньги.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = AB3A241E25DAB07200755EC7 /* af_ru2_007_Деньги.mp3 */; };
-		AB3A243225DAB07300755EC7 /* af_ru2_012_У меня есть всё необходимое.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = AB3A241F25DAB07200755EC7 /* af_ru2_012_У меня есть всё необходимое.mp3 */; };
-		AB3A243325DAB07300755EC7 /* af_ru2_006_Карьера.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = AB3A242025DAB07200755EC7 /* af_ru2_006_Карьера.mp3 */; };
-		AB3A243425DAB07300755EC7 /* af_ru2_011_Любовь.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = AB3A242125DAB07200755EC7 /* af_ru2_011_Любовь.mp3 */; };
-		AB3A243525DAB07300755EC7 /* af_ru2_001_Успех.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = AB3A242225DAB07200755EC7 /* af_ru2_001_Успех.mp3 */; };
-		AB3A243625DAB07300755EC7 /* af_ru2_014_Счастье.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = AB3A242325DAB07200755EC7 /* af_ru2_014_Счастье.mp3 */; };
-		AB3A243725DAB07300755EC7 /* af_ru2_018_Общая.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = AB3A242425DAB07300755EC7 /* af_ru2_018_Общая.mp3 */; };
-		AB3A243825DAB07300755EC7 /* af_ru2_019_Ум.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = AB3A242525DAB07300755EC7 /* af_ru2_019_Ум.mp3 */; };
-		AB3A243925DAB07300755EC7 /* af_ru2_002_Для себя.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = AB3A242625DAB07300755EC7 /* af_ru2_002_Для себя.mp3 */; };
-		AB3A243A25DAB07300755EC7 /* af_ru2_010_Друзья и семья.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = AB3A242725DAB07300755EC7 /* af_ru2_010_Друзья и семья.mp3 */; };
 		AB3A244F25DAB2F800755EC7 /* af_en2_016_Daily.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = AB3A243D25DAB2F600755EC7 /* af_en2_016_Daily.mp3 */; };
 		AB3A245025DAB2F800755EC7 /* af_en2_009_Relationships.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = AB3A243E25DAB2F600755EC7 /* af_en2_009_Relationships.mp3 */; };
 		AB3A245125DAB2F800755EC7 /* af_en2_001_Success.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = AB3A243F25DAB2F700755EC7 /* af_en2_001_Success.mp3 */; };
@@ -117,6 +98,27 @@
 		AB3A24AA25DAB35200755EC7 /* af_en3_015_Food.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = AB3A249825DAB35200755EC7 /* af_en3_015_Food.mp3 */; };
 		AB3A24AB25DAB35200755EC7 /* af_en3_007_Money.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = AB3A249925DAB35200755EC7 /* af_en3_007_Money.mp3 */; };
 		AB3A24AC25DAB35200755EC7 /* af_en3_016_Daily.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = AB3A249A25DAB35200755EC7 /* af_en3_016_Daily.mp3 */; };
+		AB3A24B025DACD8E00755EC7 /* String+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB3A24AF25DACD8E00755EC7 /* String+Extension.swift */; };
+		AB3A24B325DAD0F400755EC7 /* UserDefaults+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB3A24B225DAD0F400755EC7 /* UserDefaults+Extension.swift */; };
+		AB3A24CB25DC0B0C00755EC7 /* af_ru2_008_Осознанность.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = AB3A24B825DC0B0B00755EC7 /* af_ru2_008_Осознанность.mp3 */; };
+		AB3A24CC25DC0B0C00755EC7 /* af_ru2_017_Творец жизни.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = AB3A24B925DC0B0B00755EC7 /* af_ru2_017_Творец жизни.mp3 */; };
+		AB3A24CD25DC0B0C00755EC7 /* af_ru2_009_Для отношений.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = AB3A24BA25DC0B0B00755EC7 /* af_ru2_009_Для отношений.mp3 */; };
+		AB3A24CE25DC0B0C00755EC7 /* af_ru2_012_У меня есть всё необходимое.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = AB3A24BB25DC0B0B00755EC7 /* af_ru2_012_У меня есть всё необходимое.mp3 */; };
+		AB3A24CF25DC0B0C00755EC7 /* af_ru2_002_Для себя.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = AB3A24BC25DC0B0C00755EC7 /* af_ru2_002_Для себя.mp3 */; };
+		AB3A24D025DC0B0C00755EC7 /* af_ru2_004_Уверенность.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = AB3A24BD25DC0B0C00755EC7 /* af_ru2_004_Уверенность.mp3 */; };
+		AB3A24D125DC0B0C00755EC7 /* af_ru2_005_Возможности.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = AB3A24BE25DC0B0C00755EC7 /* af_ru2_005_Возможности.mp3 */; };
+		AB3A24D225DC0B0C00755EC7 /* af_ru2_010_Друзья и семья.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = AB3A24BF25DC0B0C00755EC7 /* af_ru2_010_Друзья и семья.mp3 */; };
+		AB3A24D325DC0B0C00755EC7 /* af_ru2_014_Счастье.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = AB3A24C025DC0B0C00755EC7 /* af_ru2_014_Счастье.mp3 */; };
+		AB3A24D425DC0B0C00755EC7 /* af_ru2_015_Правильное питание.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = AB3A24C125DC0B0C00755EC7 /* af_ru2_015_Правильное питание.mp3 */; };
+		AB3A24D525DC0B0C00755EC7 /* af_ru2_016_Ежедневная.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = AB3A24C225DC0B0C00755EC7 /* af_ru2_016_Ежедневная.mp3 */; };
+		AB3A24D625DC0B0C00755EC7 /* af_ru2_006_Карьера.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = AB3A24C325DC0B0C00755EC7 /* af_ru2_006_Карьера.mp3 */; };
+		AB3A24D725DC0B0C00755EC7 /* af_ru2_019_Ум.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = AB3A24C425DC0B0C00755EC7 /* af_ru2_019_Ум.mp3 */; };
+		AB3A24D825DC0B0C00755EC7 /* af_ru2_007_Деньги.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = AB3A24C525DC0B0C00755EC7 /* af_ru2_007_Деньги.mp3 */; };
+		AB3A24D925DC0B0C00755EC7 /* af_ru2_018_Общая.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = AB3A24C625DC0B0C00755EC7 /* af_ru2_018_Общая.mp3 */; };
+		AB3A24DA25DC0B0C00755EC7 /* af_ru2_011_Любовь.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = AB3A24C725DC0B0C00755EC7 /* af_ru2_011_Любовь.mp3 */; };
+		AB3A24DB25DC0B0C00755EC7 /* af_ru2_003_От тревоги.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = AB3A24C825DC0B0C00755EC7 /* af_ru2_003_От тревоги.mp3 */; };
+		AB3A24DC25DC0B0C00755EC7 /* af_ru2_013_Здоровье.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = AB3A24C925DC0B0C00755EC7 /* af_ru2_013_Здоровье.mp3 */; };
+		AB3A24DD25DC0B0C00755EC7 /* af_ru2_001_Успех.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = AB3A24CA25DC0B0C00755EC7 /* af_ru2_001_Успех.mp3 */; };
 		AB40144225D54CE50081D004 /* UIView+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB40144125D54CE50081D004 /* UIView+Extension.swift */; };
 		AB40145625D551700081D004 /* UIColor+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB40145525D551700081D004 /* UIColor+Extension.swift */; };
 		AB7004A525D571C40002D475 /* BaseNibView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB7004A425D571C40002D475 /* BaseNibView.swift */; };
@@ -173,25 +175,6 @@
 		AB3A23F125DAAFFB00755EC7 /* af_ru1_016_Ежедневная.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "af_ru1_016_Ежедневная.mp3"; sourceTree = "<group>"; };
 		AB3A23F225DAAFFB00755EC7 /* af_ru1_011_Любовь.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "af_ru1_011_Любовь.mp3"; sourceTree = "<group>"; };
 		AB3A23F325DAAFFB00755EC7 /* af_ru1_006_Карьера.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "af_ru1_006_Карьера.mp3"; sourceTree = "<group>"; };
-		AB3A241525DAB07100755EC7 /* af_ru2_013_Здоровье.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "af_ru2_013_Здоровье.mp3"; sourceTree = "<group>"; };
-		AB3A241625DAB07100755EC7 /* af_ru2_017_Творец жизни.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "af_ru2_017_Творец жизни.mp3"; sourceTree = "<group>"; };
-		AB3A241725DAB07100755EC7 /* af_ru2_008_Осознанность.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "af_ru2_008_Осознанность.mp3"; sourceTree = "<group>"; };
-		AB3A241825DAB07100755EC7 /* af_ru2_009_Для отношений.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "af_ru2_009_Для отношений.mp3"; sourceTree = "<group>"; };
-		AB3A241925DAB07100755EC7 /* af_ru2_003_От тревоги.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "af_ru2_003_От тревоги.mp3"; sourceTree = "<group>"; };
-		AB3A241A25DAB07100755EC7 /* af_ru2_015_Правильное питание.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "af_ru2_015_Правильное питание.mp3"; sourceTree = "<group>"; };
-		AB3A241B25DAB07200755EC7 /* af_ru2_016_Ежедневная.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "af_ru2_016_Ежедневная.mp3"; sourceTree = "<group>"; };
-		AB3A241C25DAB07200755EC7 /* af_ru2_005_Возможности.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "af_ru2_005_Возможности.mp3"; sourceTree = "<group>"; };
-		AB3A241D25DAB07200755EC7 /* af_ru2_004_Уверенность.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "af_ru2_004_Уверенность.mp3"; sourceTree = "<group>"; };
-		AB3A241E25DAB07200755EC7 /* af_ru2_007_Деньги.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "af_ru2_007_Деньги.mp3"; sourceTree = "<group>"; };
-		AB3A241F25DAB07200755EC7 /* af_ru2_012_У меня есть всё необходимое.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "af_ru2_012_У меня есть всё необходимое.mp3"; sourceTree = "<group>"; };
-		AB3A242025DAB07200755EC7 /* af_ru2_006_Карьера.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "af_ru2_006_Карьера.mp3"; sourceTree = "<group>"; };
-		AB3A242125DAB07200755EC7 /* af_ru2_011_Любовь.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "af_ru2_011_Любовь.mp3"; sourceTree = "<group>"; };
-		AB3A242225DAB07200755EC7 /* af_ru2_001_Успех.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "af_ru2_001_Успех.mp3"; sourceTree = "<group>"; };
-		AB3A242325DAB07200755EC7 /* af_ru2_014_Счастье.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "af_ru2_014_Счастье.mp3"; sourceTree = "<group>"; };
-		AB3A242425DAB07300755EC7 /* af_ru2_018_Общая.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "af_ru2_018_Общая.mp3"; sourceTree = "<group>"; };
-		AB3A242525DAB07300755EC7 /* af_ru2_019_Ум.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "af_ru2_019_Ум.mp3"; sourceTree = "<group>"; };
-		AB3A242625DAB07300755EC7 /* af_ru2_002_Для себя.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "af_ru2_002_Для себя.mp3"; sourceTree = "<group>"; };
-		AB3A242725DAB07300755EC7 /* af_ru2_010_Друзья и семья.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "af_ru2_010_Друзья и семья.mp3"; sourceTree = "<group>"; };
 		AB3A243D25DAB2F600755EC7 /* af_en2_016_Daily.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = af_en2_016_Daily.mp3; sourceTree = "<group>"; };
 		AB3A243E25DAB2F600755EC7 /* af_en2_009_Relationships.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = af_en2_009_Relationships.mp3; sourceTree = "<group>"; };
 		AB3A243F25DAB2F700755EC7 /* af_en2_001_Success.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = af_en2_001_Success.mp3; sourceTree = "<group>"; };
@@ -246,6 +229,27 @@
 		AB3A249825DAB35200755EC7 /* af_en3_015_Food.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = af_en3_015_Food.mp3; sourceTree = "<group>"; };
 		AB3A249925DAB35200755EC7 /* af_en3_007_Money.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = af_en3_007_Money.mp3; sourceTree = "<group>"; };
 		AB3A249A25DAB35200755EC7 /* af_en3_016_Daily.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = af_en3_016_Daily.mp3; sourceTree = "<group>"; };
+		AB3A24AF25DACD8E00755EC7 /* String+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "String+Extension.swift"; sourceTree = "<group>"; };
+		AB3A24B225DAD0F400755EC7 /* UserDefaults+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UserDefaults+Extension.swift"; sourceTree = "<group>"; };
+		AB3A24B825DC0B0B00755EC7 /* af_ru2_008_Осознанность.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "af_ru2_008_Осознанность.mp3"; sourceTree = "<group>"; };
+		AB3A24B925DC0B0B00755EC7 /* af_ru2_017_Творец жизни.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "af_ru2_017_Творец жизни.mp3"; sourceTree = "<group>"; };
+		AB3A24BA25DC0B0B00755EC7 /* af_ru2_009_Для отношений.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "af_ru2_009_Для отношений.mp3"; sourceTree = "<group>"; };
+		AB3A24BB25DC0B0B00755EC7 /* af_ru2_012_У меня есть всё необходимое.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "af_ru2_012_У меня есть всё необходимое.mp3"; sourceTree = "<group>"; };
+		AB3A24BC25DC0B0C00755EC7 /* af_ru2_002_Для себя.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "af_ru2_002_Для себя.mp3"; sourceTree = "<group>"; };
+		AB3A24BD25DC0B0C00755EC7 /* af_ru2_004_Уверенность.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "af_ru2_004_Уверенность.mp3"; sourceTree = "<group>"; };
+		AB3A24BE25DC0B0C00755EC7 /* af_ru2_005_Возможности.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "af_ru2_005_Возможности.mp3"; sourceTree = "<group>"; };
+		AB3A24BF25DC0B0C00755EC7 /* af_ru2_010_Друзья и семья.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "af_ru2_010_Друзья и семья.mp3"; sourceTree = "<group>"; };
+		AB3A24C025DC0B0C00755EC7 /* af_ru2_014_Счастье.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "af_ru2_014_Счастье.mp3"; sourceTree = "<group>"; };
+		AB3A24C125DC0B0C00755EC7 /* af_ru2_015_Правильное питание.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "af_ru2_015_Правильное питание.mp3"; sourceTree = "<group>"; };
+		AB3A24C225DC0B0C00755EC7 /* af_ru2_016_Ежедневная.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "af_ru2_016_Ежедневная.mp3"; sourceTree = "<group>"; };
+		AB3A24C325DC0B0C00755EC7 /* af_ru2_006_Карьера.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "af_ru2_006_Карьера.mp3"; sourceTree = "<group>"; };
+		AB3A24C425DC0B0C00755EC7 /* af_ru2_019_Ум.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "af_ru2_019_Ум.mp3"; sourceTree = "<group>"; };
+		AB3A24C525DC0B0C00755EC7 /* af_ru2_007_Деньги.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "af_ru2_007_Деньги.mp3"; sourceTree = "<group>"; };
+		AB3A24C625DC0B0C00755EC7 /* af_ru2_018_Общая.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "af_ru2_018_Общая.mp3"; sourceTree = "<group>"; };
+		AB3A24C725DC0B0C00755EC7 /* af_ru2_011_Любовь.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "af_ru2_011_Любовь.mp3"; sourceTree = "<group>"; };
+		AB3A24C825DC0B0C00755EC7 /* af_ru2_003_От тревоги.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "af_ru2_003_От тревоги.mp3"; sourceTree = "<group>"; };
+		AB3A24C925DC0B0C00755EC7 /* af_ru2_013_Здоровье.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "af_ru2_013_Здоровье.mp3"; sourceTree = "<group>"; };
+		AB3A24CA25DC0B0C00755EC7 /* af_ru2_001_Успех.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "af_ru2_001_Успех.mp3"; sourceTree = "<group>"; };
 		AB40144125D54CE50081D004 /* UIView+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIView+Extension.swift"; sourceTree = "<group>"; };
 		AB40145525D551700081D004 /* UIColor+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIColor+Extension.swift"; sourceTree = "<group>"; };
 		AB7004A425D571C40002D475 /* BaseNibView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BaseNibView.swift; sourceTree = "<group>"; };
@@ -424,25 +428,25 @@
 		AB3A23E025DAAFBD00755EC7 /* Sati */ = {
 			isa = PBXGroup;
 			children = (
-				AB3A242225DAB07200755EC7 /* af_ru2_001_Успех.mp3 */,
-				AB3A242625DAB07300755EC7 /* af_ru2_002_Для себя.mp3 */,
-				AB3A241925DAB07100755EC7 /* af_ru2_003_От тревоги.mp3 */,
-				AB3A241D25DAB07200755EC7 /* af_ru2_004_Уверенность.mp3 */,
-				AB3A241C25DAB07200755EC7 /* af_ru2_005_Возможности.mp3 */,
-				AB3A242025DAB07200755EC7 /* af_ru2_006_Карьера.mp3 */,
-				AB3A241E25DAB07200755EC7 /* af_ru2_007_Деньги.mp3 */,
-				AB3A241725DAB07100755EC7 /* af_ru2_008_Осознанность.mp3 */,
-				AB3A241825DAB07100755EC7 /* af_ru2_009_Для отношений.mp3 */,
-				AB3A242725DAB07300755EC7 /* af_ru2_010_Друзья и семья.mp3 */,
-				AB3A242125DAB07200755EC7 /* af_ru2_011_Любовь.mp3 */,
-				AB3A241F25DAB07200755EC7 /* af_ru2_012_У меня есть всё необходимое.mp3 */,
-				AB3A241525DAB07100755EC7 /* af_ru2_013_Здоровье.mp3 */,
-				AB3A242325DAB07200755EC7 /* af_ru2_014_Счастье.mp3 */,
-				AB3A241A25DAB07100755EC7 /* af_ru2_015_Правильное питание.mp3 */,
-				AB3A241B25DAB07200755EC7 /* af_ru2_016_Ежедневная.mp3 */,
-				AB3A241625DAB07100755EC7 /* af_ru2_017_Творец жизни.mp3 */,
-				AB3A242425DAB07300755EC7 /* af_ru2_018_Общая.mp3 */,
-				AB3A242525DAB07300755EC7 /* af_ru2_019_Ум.mp3 */,
+				AB3A24CA25DC0B0C00755EC7 /* af_ru2_001_Успех.mp3 */,
+				AB3A24BC25DC0B0C00755EC7 /* af_ru2_002_Для себя.mp3 */,
+				AB3A24C825DC0B0C00755EC7 /* af_ru2_003_От тревоги.mp3 */,
+				AB3A24BD25DC0B0C00755EC7 /* af_ru2_004_Уверенность.mp3 */,
+				AB3A24BE25DC0B0C00755EC7 /* af_ru2_005_Возможности.mp3 */,
+				AB3A24C325DC0B0C00755EC7 /* af_ru2_006_Карьера.mp3 */,
+				AB3A24C525DC0B0C00755EC7 /* af_ru2_007_Деньги.mp3 */,
+				AB3A24B825DC0B0B00755EC7 /* af_ru2_008_Осознанность.mp3 */,
+				AB3A24BA25DC0B0B00755EC7 /* af_ru2_009_Для отношений.mp3 */,
+				AB3A24BF25DC0B0C00755EC7 /* af_ru2_010_Друзья и семья.mp3 */,
+				AB3A24C725DC0B0C00755EC7 /* af_ru2_011_Любовь.mp3 */,
+				AB3A24BB25DC0B0B00755EC7 /* af_ru2_012_У меня есть всё необходимое.mp3 */,
+				AB3A24C925DC0B0C00755EC7 /* af_ru2_013_Здоровье.mp3 */,
+				AB3A24C025DC0B0C00755EC7 /* af_ru2_014_Счастье.mp3 */,
+				AB3A24C125DC0B0C00755EC7 /* af_ru2_015_Правильное питание.mp3 */,
+				AB3A24C225DC0B0C00755EC7 /* af_ru2_016_Ежедневная.mp3 */,
+				AB3A24B925DC0B0B00755EC7 /* af_ru2_017_Творец жизни.mp3 */,
+				AB3A24C625DC0B0C00755EC7 /* af_ru2_018_Общая.mp3 */,
+				AB3A24C425DC0B0C00755EC7 /* af_ru2_019_Ум.mp3 */,
 			);
 			path = Sati;
 			sourceTree = "<group>";
@@ -539,6 +543,7 @@
 				AB40145525D551700081D004 /* UIColor+Extension.swift */,
 				AB40143F25D54CCC0081D004 /* UI */,
 				ABD9405125D570D700834E83 /* NSObject+Extension.swift */,
+				AB3A24AF25DACD8E00755EC7 /* String+Extension.swift */,
 			);
 			path = Extensions;
 			sourceTree = "<group>";
@@ -563,6 +568,7 @@
 				AB7004A425D571C40002D475 /* BaseNibView.swift */,
 				AB29C4C325D56F9600E89FCD /* NibLoadableView.swift */,
 				AB3A237525D6881B00755EC7 /* MainTabBarController.swift */,
+				AB3A24B225DAD0F400755EC7 /* UserDefaults+Extension.swift */,
 			);
 			path = Core;
 			sourceTree = "<group>";
@@ -691,41 +697,42 @@
 			buildActionMask = 2147483647;
 			files = (
 				AB3A247C25DAB32A00755EC7 /* af_en1_007_Money.mp3 in Resources */,
+				AB3A24D325DC0B0C00755EC7 /* af_ru2_014_Счастье.mp3 in Resources */,
 				AB3A24A025DAB35200755EC7 /* af_en3_006_Career.mp3 in Resources */,
 				AB3A24A825DAB35200755EC7 /* af_en3_017_Creator of life.mp3 in Resources */,
 				AB3A245725DAB2F800755EC7 /* af_en2_015_Food.mp3 in Resources */,
 				AB3A248225DAB32A00755EC7 /* af_en1_015_Food.mp3 in Resources */,
+				AB3A24D625DC0B0C00755EC7 /* af_ru2_006_Карьера.mp3 in Resources */,
+				AB3A24CC25DC0B0C00755EC7 /* af_ru2_017_Творец жизни.mp3 in Resources */,
 				AB34281225D53E4B00C30B61 /* LaunchScreen.storyboard in Resources */,
 				AB3A248125DAB32A00755EC7 /* af_en1_013_Health.mp3 in Resources */,
+				AB3A24DD25DC0B0C00755EC7 /* af_ru2_001_Успех.mp3 in Resources */,
 				AB3A23F825DAAFFB00755EC7 /* af_ru1_013_Здоровье.mp3 in Resources */,
-				AB3A243925DAB07300755EC7 /* af_ru2_002_Для себя.mp3 in Resources */,
 				AB3A24AA25DAB35200755EC7 /* af_en3_015_Food.mp3 in Resources */,
 				AB3A24A625DAB35200755EC7 /* af_en3_013_Health.mp3 in Resources */,
 				AB34280F25D53E4B00C30B61 /* Assets.xcassets in Resources */,
 				AB3A248525DAB32A00755EC7 /* af_en1_012_I have all that I need.mp3 in Resources */,
 				AB3A240225DAAFFB00755EC7 /* af_ru1_007_Деньги.mp3 in Resources */,
+				AB3A24CE25DC0B0C00755EC7 /* af_ru2_012_У меня есть всё необходимое.mp3 in Resources */,
 				AB3A245425DAB2F800755EC7 /* af_en2_003_Relieve Anxiety.mp3 in Resources */,
 				AB3A244F25DAB2F800755EC7 /* af_en2_016_Daily.mp3 in Resources */,
 				AB3A237C25D68CF700755EC7 /* AffirmationCollectionCell.xib in Resources */,
+				AB3A24DC25DC0B0C00755EC7 /* af_ru2_013_Здоровье.mp3 in Resources */,
 				AB3A23FD25DAAFFB00755EC7 /* af_ru1_002_Для себя.mp3 in Resources */,
 				AB3A245B25DAB2F800755EC7 /* af_en2_008_Mindfullness.mp3 in Resources */,
 				AB3A23FF25DAAFFB00755EC7 /* af_ru1_014_Счастье.mp3 in Resources */,
-				AB3A243A25DAB07300755EC7 /* af_ru2_010_Друзья и семья.mp3 in Resources */,
 				AB3A23FB25DAAFFB00755EC7 /* af_ru1_015_Правильное питание.mp3 in Resources */,
 				AB3A24A325DAB35200755EC7 /* af_en3_004_Confidence.mp3 in Resources */,
 				AB3A247525DAB32A00755EC7 /* af_en1_014_Happiness.mp3 in Resources */,
 				AB3A245025DAB2F800755EC7 /* af_en2_009_Relationships.mp3 in Resources */,
 				AB3A245325DAB2F800755EC7 /* af_en2_006_Career.mp3 in Resources */,
 				AB3A248425DAB32A00755EC7 /* af_en1_005_Potential.mp3 in Resources */,
-				AB3A243125DAB07300755EC7 /* af_ru2_007_Деньги.mp3 in Resources */,
 				AB3A245C25DAB2F800755EC7 /* af_en2_005_Potential.mp3 in Resources */,
 				AB3A24A525DAB35200755EC7 /* af_en3_009_Relationships.mp3 in Resources */,
 				AB34280D25D53E4900C30B61 /* Main.storyboard in Resources */,
 				AB3A247F25DAB32A00755EC7 /* af_en1_018_Common.mp3 in Resources */,
-				AB3A242C25DAB07300755EC7 /* af_ru2_003_От тревоги.mp3 in Resources */,
-				AB3A243525DAB07300755EC7 /* af_ru2_001_Успех.mp3 in Resources */,
 				AB3A24A725DAB35200755EC7 /* af_en3_014_Happiness.mp3 in Resources */,
-				AB3A242A25DAB07300755EC7 /* af_ru2_008_Осознанность.mp3 in Resources */,
+				AB3A24CB25DC0B0C00755EC7 /* af_ru2_008_Осознанность.mp3 in Resources */,
 				AB3A249D25DAB35200755EC7 /* af_en3_002_Self.mp3 in Resources */,
 				AB3A24A225DAB35200755EC7 /* af_en3_005_Potential.mp3 in Resources */,
 				AB3A23F625DAAFFB00755EC7 /* af_ru1_001_Успех.mp3 in Resources */,
@@ -733,8 +740,9 @@
 				AB3A245925DAB2F800755EC7 /* af_en2_011_Love.mp3 in Resources */,
 				AB3A239C25DAA19A00755EC7 /* Localizable.strings in Resources */,
 				AB3A240425DAAFFB00755EC7 /* af_ru1_016_Ежедневная.mp3 in Resources */,
+				AB3A24DB25DC0B0C00755EC7 /* af_ru2_003_От тревоги.mp3 in Resources */,
 				AB3A240625DAAFFB00755EC7 /* af_ru1_006_Карьера.mp3 in Resources */,
-				AB3A243425DAB07300755EC7 /* af_ru2_011_Любовь.mp3 in Resources */,
+				AB3A24CF25DC0B0C00755EC7 /* af_ru2_002_Для себя.mp3 in Resources */,
 				AB3A240125DAAFFB00755EC7 /* af_ru1_019_Ум.mp3 in Resources */,
 				AB3A238725D6A08200755EC7 /* MainActivityTableCell.xib in Resources */,
 				AB3A23FC25DAAFFB00755EC7 /* af_ru1_003_От тревоги.mp3 in Resources */,
@@ -744,53 +752,51 @@
 				AB3A23F725DAAFFB00755EC7 /* af_ru1_004_Уверенность.mp3 in Resources */,
 				AB3A247D25DAB32A00755EC7 /* af_en1_017_Creator of life.mp3 in Resources */,
 				AB3A24AC25DAB35200755EC7 /* af_en3_016_Daily.mp3 in Resources */,
-				AB3A243025DAB07300755EC7 /* af_ru2_004_Уверенность.mp3 in Resources */,
+				AB3A24D225DC0B0C00755EC7 /* af_ru2_010_Друзья и семья.mp3 in Resources */,
 				AB3A23FE25DAAFFB00755EC7 /* af_ru1_008_Осознанность.mp3 in Resources */,
 				AB3A245E25DAB2F800755EC7 /* af_en2_004_Confidence.mp3 in Resources */,
 				AB3A249F25DAB35200755EC7 /* af_en3_008_Mindfullness.mp3 in Resources */,
-				AB3A242825DAB07300755EC7 /* af_ru2_013_Здоровье.mp3 in Resources */,
 				AB3A245F25DAB2F800755EC7 /* af_en2_013_Health.mp3 in Resources */,
+				AB3A24D725DC0B0C00755EC7 /* af_ru2_019_Ум.mp3 in Resources */,
 				AB3A245825DAB2F800755EC7 /* af_en2_012_I have all that I need.mp3 in Resources */,
 				AB3A249C25DAB35200755EC7 /* af_en3_018_Common.mp3 in Resources */,
+				AB3A24D125DC0B0C00755EC7 /* af_ru2_005_Возможности.mp3 in Resources */,
 				AB3A24A125DAB35200755EC7 /* af_en3_010_Friends & family.mp3 in Resources */,
 				AB3A245D25DAB2F800755EC7 /* af_en2_018_Common.mp3 in Resources */,
-				AB3A243725DAB07300755EC7 /* af_ru2_018_Общая.mp3 in Resources */,
-				AB3A242F25DAB07300755EC7 /* af_ru2_005_Возможности.mp3 in Resources */,
 				AB3A245525DAB2F800755EC7 /* af_en2_014_Happiness.mp3 in Resources */,
 				AB3A247725DAB32A00755EC7 /* af_en1_011_Love.mp3 in Resources */,
 				AB3A245A25DAB2F800755EC7 /* af_en2_010_Friends & family.mp3 in Resources */,
 				AB3A24A925DAB35200755EC7 /* af_en3_003_Relieve Anxiety.mp3 in Resources */,
+				AB3A24D825DC0B0C00755EC7 /* af_ru2_007_Деньги.mp3 in Resources */,
 				AB3A245125DAB2F800755EC7 /* af_en2_001_Success.mp3 in Resources */,
-				AB3A243325DAB07300755EC7 /* af_ru2_006_Карьера.mp3 in Resources */,
 				AB3A23F425DAAFFB00755EC7 /* af_ru1_010_Друзья и семья.mp3 in Resources */,
 				AB3A248625DAB32A00755EC7 /* af_en1_001_Success.mp3 in Resources */,
 				AB3A249B25DAB35200755EC7 /* af_en3_011_Love.mp3 in Resources */,
 				AB3A23F925DAAFFB00755EC7 /* af_ru1_017_Творец жизни.mp3 in Resources */,
+				AB3A24CD25DC0B0C00755EC7 /* af_ru2_009_Для отношений.mp3 in Resources */,
 				AB3A247825DAB32A00755EC7 /* af_en1_010_Friends & family.mp3 in Resources */,
-				AB3A242E25DAB07300755EC7 /* af_ru2_016_Ежедневная.mp3 in Resources */,
-				AB3A243625DAB07300755EC7 /* af_ru2_014_Счастье.mp3 in Resources */,
 				AB3A248025DAB32A00755EC7 /* af_en1_016_Daily.mp3 in Resources */,
-				AB3A242925DAB07300755EC7 /* af_ru2_017_Творец жизни.mp3 in Resources */,
 				AB3A238E25D6CD7200755EC7 /* MainCollectionTableCell.xib in Resources */,
-				AB3A242B25DAB07300755EC7 /* af_ru2_009_Для отношений.mp3 in Resources */,
+				AB3A24DA25DC0B0C00755EC7 /* af_ru2_011_Любовь.mp3 in Resources */,
+				AB3A24D425DC0B0C00755EC7 /* af_ru2_015_Правильное питание.mp3 in Resources */,
 				AB3A247925DAB32A00755EC7 /* af_en1_004_Confidence.mp3 in Resources */,
 				ABC60A8D25D57886000A4323 /* MainViewController.xib in Resources */,
-				AB3A243225DAB07300755EC7 /* af_ru2_012_У меня есть всё необходимое.mp3 in Resources */,
 				AB3A23FA25DAAFFB00755EC7 /* af_ru1_018_Общая.mp3 in Resources */,
 				AB3A240325DAAFFB00755EC7 /* af_ru1_009_Для отношений.mp3 in Resources */,
 				AB3A248325DAB32A00755EC7 /* af_en1_002_Self.mp3 in Resources */,
 				ABC7459A25D581570099E848 /* AllAffirmationsViewController.xib in Resources */,
+				AB3A24D925DC0B0C00755EC7 /* af_ru2_018_Общая.mp3 in Resources */,
 				AB3A247B25DAB32A00755EC7 /* af_en1_009_Relationships.mp3 in Resources */,
+				AB3A24D025DC0B0C00755EC7 /* af_ru2_004_Уверенность.mp3 in Resources */,
 				AB3A245625DAB2F800755EC7 /* af_en2_007_Money.mp3 in Resources */,
 				AB3A246025DAB2F800755EC7 /* af_en2_002_Self.mp3 in Resources */,
 				AB3A240025DAAFFB00755EC7 /* af_ru1_012_У меня есть всё необходимое.mp3 in Resources */,
+				AB3A24D525DC0B0C00755EC7 /* af_ru2_016_Ежедневная.mp3 in Resources */,
 				AB3A249E25DAB35200755EC7 /* af_en3_012_I have all that I need.mp3 in Resources */,
 				AB3A247625DAB32A00755EC7 /* af_en1_008_Mindfullness.mp3 in Resources */,
 				AB3A24AB25DAB35200755EC7 /* af_en3_007_Money.mp3 in Resources */,
-				AB3A243825DAB07300755EC7 /* af_ru2_019_Ум.mp3 in Resources */,
 				AB3A247E25DAB32A00755EC7 /* af_en1_003_Relieve Anxiety.mp3 in Resources */,
 				AB3A245225DAB2F800755EC7 /* af_en2_017_Creator of life.mp3 in Resources */,
-				AB3A242D25DAB07300755EC7 /* af_ru2_015_Правильное питание.mp3 in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -863,6 +869,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				AB72709725D5753A00C42871 /* UICollectionView+Extension.swift in Sources */,
+				AB3A24B025DACD8E00755EC7 /* String+Extension.swift in Sources */,
 				AB3A237325D6848100755EC7 /* R.generated.swift in Sources */,
 				AB3A239425DA806C00755EC7 /* AffirmationModel.swift in Sources */,
 				AB3A237625D6881B00755EC7 /* MainTabBarController.swift in Sources */,
@@ -875,6 +882,7 @@
 				AB29C4C425D56F9600E89FCD /* NibLoadableView.swift in Sources */,
 				AB34280A25D53E4900C30B61 /* ViewController.swift in Sources */,
 				AB34280625D53E4900C30B61 /* AppDelegate.swift in Sources */,
+				AB3A24B325DAD0F400755EC7 /* UserDefaults+Extension.swift in Sources */,
 				AB3A238625D6A08200755EC7 /* MainActivityTableCell.swift in Sources */,
 				AB3A238025D69B4B00755EC7 /* UIImage+Extension.swift in Sources */,
 				AB40145625D551700081D004 /* UIColor+Extension.swift in Sources */,

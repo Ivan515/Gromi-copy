@@ -14,6 +14,8 @@ class MainCollectionTableCell: UITableViewCell {
     @IBOutlet weak var seeAllLbl: UILabel!
     @IBOutlet weak var collectionView: UICollectionView!
     
+    let data = Affirmations_Array
+    
     override func awakeFromNib() {
         super.awakeFromNib()
         configure()
@@ -54,16 +56,20 @@ extension MainCollectionTableCell {
 
 extension MainCollectionTableCell: UICollectionViewDataSource {
     func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
-        return 5
+//        return 3
+        return data.count
     }
-    
+
     func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
         let cell = collectionView.dequeueReusableCell(ofType: AffirmationCollectionCell.self, indexPath: indexPath)
-        cell.set()
+        cell.set(model: data[indexPath.row])
         return cell
     }
 }
 
 extension MainCollectionTableCell: UICollectionViewDelegate {
-    
+    func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
+        print(data[indexPath.row].makeFilePath())
+//        guard let url = Bundle.main.url(forResource: fileName, withExtension: "mp3") else { return }
+    }
 }

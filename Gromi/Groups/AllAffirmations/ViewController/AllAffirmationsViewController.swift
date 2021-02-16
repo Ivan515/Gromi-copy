@@ -51,7 +51,7 @@ extension AllAffirmationsViewController: UICollectionViewDataSource {
     
     func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
         let cell = collectionView.dequeueReusableCell(ofType: AffirmationCollectionCell.self, indexPath: indexPath)
-        cell.set()
+//        cell.set()
         return cell
     }
 }

@@ -25,6 +25,8 @@ extension AppDelegate {
         configureNavigation()
         configureTab()
         configureViewControllers()
+        
+        UserDefaults.standard.save(value: "ru1", key: .selectedVoiceId)
     }
     
     func configureViewControllers() {
