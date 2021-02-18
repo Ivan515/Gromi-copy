@@ -40,6 +40,12 @@ extension UIView {
         layer.shadowOffset = CGSize(width: 0, height: 1)
         layer.shadowRadius = 3
     }
+    
+    func animate() {
+        UIView.animate(withDuration: 0.3) {
+            self.layoutIfNeeded()
+        }
+    }
 }
 
 // MARK: -

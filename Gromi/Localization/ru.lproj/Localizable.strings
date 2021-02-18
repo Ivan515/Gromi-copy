@@ -53,3 +53,11 @@
 "Affirmations" = "Аффирмации";
 "Breath" = "Дыхание";
 "See_all" = "Посмотреть все";
+
+//
+"Progress" = "Прогресс";
+//"Total" = "Total";
+"Sessions" = "Сессии";
+"Day" = "День";
+"Week" = "Неделя";
+"Month" = "Месяц";

@@ -15,6 +15,8 @@ extension UIColor {
     
     static let affirmationsColor = #colorLiteral(red: 0.9172858596, green: 0.3729098439, blue: 0, alpha: 1)
     static let breathColor = #colorLiteral(red: 0, green: 0.4134434462, blue: 0.9060568213, alpha: 1)
+    
+    static let textMainColor = #colorLiteral(red: 0.4650049806, green: 0.5415430069, blue: 0.6530135274, alpha: 1)
 }
 
 

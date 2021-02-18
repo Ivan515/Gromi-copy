@@ -15,6 +15,9 @@ class MainActivityTableCell: UITableViewCell {
     @IBOutlet weak var backBreathView: UIView!
     @IBOutlet weak var viewForAnimation: UIView!
     
+    @IBOutlet weak var affirmationsLbl: UILabel!
+    @IBOutlet weak var breathLbl: UILabel!
+    
     private var isFirst = true
     
     override func awakeFromNib() {
@@ -57,6 +60,11 @@ extension MainActivityTableCell {
         
         backBreathView.baseConfig(isRound: true)
         backBreathView.makeSmallShadowOnBottom(shadowColor: UIColor.black)
+        
+        affirmationsLbl.textColor = .textMainColor
+        breathLbl.textColor = .textMainColor
+        affirmationsLbl.text = "Affirmations".localized
+        breathLbl.text = "Breath".localized
     }
 }
 

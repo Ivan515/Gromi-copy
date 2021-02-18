@@ -53,3 +53,11 @@
 "Affirmations" = "Affirmations";
 "Breath" = "Breath";
 "See_all" = "See all";
+
+//
+"Progress" = "Progress";
+"Total" = "Total";
+"Sessions" = "Sessions";
+"Day" = "Day";
+"Week" = "Week";
+"Month" = "Month";

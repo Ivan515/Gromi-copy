@@ -36,9 +36,9 @@ extension AppDelegate {
         let mainVCNavig = UINavigationController(rootViewController: mainVC)
         mainVC.tabBarItem = tabItemBuilder(icon: R.image.mainIc(), selectedIcon: R.image.mainIcFull())
         
-        let allAffirmVC = AllAffirmationsViewController.loadFromNib()
-        let progressNavig = UINavigationController(rootViewController: allAffirmVC)
-        allAffirmVC.tabBarItem = tabItemBuilder(icon: R.image.progressIc(), selectedIcon: R.image.progressIcFull())
+        let statisticsVC = StatisticsViewController.loadFromNib()
+        let progressNavig = UINavigationController(rootViewController: statisticsVC)
+        statisticsVC.tabBarItem = tabItemBuilder(title: "Progress".localized, icon: R.image.progressIc(), selectedIcon: R.image.progressIcFull())
         
         let tabBarVC = UITabBarController()
 //        let tabBarVC = MainTabBarController()
@@ -53,8 +53,8 @@ extension AppDelegate {
         window?.rootViewController = tabBarVC
     }
     
-    func tabItemBuilder(icon: UIImage?, selectedIcon: UIImage?) -> UITabBarItem {
-        let item = UITabBarItem(title:"", image: icon, selectedImage: selectedIcon)
+    func tabItemBuilder(title: String? = nil, icon: UIImage?, selectedIcon: UIImage?) -> UITabBarItem {
+        let item = UITabBarItem(title: title, image: icon, selectedImage: selectedIcon)
         return item
     }
     

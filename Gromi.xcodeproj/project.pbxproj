@@ -119,6 +119,16 @@
 		AB3A24DB25DC0B0C00755EC7 /* af_ru2_003_От тревоги.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = AB3A24C825DC0B0C00755EC7 /* af_ru2_003_От тревоги.mp3 */; };
 		AB3A24DC25DC0B0C00755EC7 /* af_ru2_013_Здоровье.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = AB3A24C925DC0B0C00755EC7 /* af_ru2_013_Здоровье.mp3 */; };
 		AB3A24DD25DC0B0C00755EC7 /* af_ru2_001_Успех.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = AB3A24CA25DC0B0C00755EC7 /* af_ru2_001_Успех.mp3 */; };
+		AB3A24E825DE77AE00755EC7 /* StatisticsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB3A24E625DE77AE00755EC7 /* StatisticsViewController.swift */; };
+		AB3A24E925DE77AE00755EC7 /* StatisticsViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB3A24E725DE77AE00755EC7 /* StatisticsViewController.xib */; };
+		AB3A24EE25DE783600755EC7 /* StatisticView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB3A24ED25DE783600755EC7 /* StatisticView.swift */; };
+		AB3A24F225DE784600755EC7 /* StatisticView.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB3A24F125DE784600755EC7 /* StatisticView.xib */; };
+		AB3A24F625DE78E600755EC7 /* DateSelectorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB3A24F525DE78E600755EC7 /* DateSelectorView.swift */; };
+		AB3A24FA25DE78FC00755EC7 /* CustomSegmentSelector.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB3A24F925DE78FC00755EC7 /* CustomSegmentSelector.swift */; };
+		AB3A24FD25DEBAA100755EC7 /* TotalProgressView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB3A24FC25DEBAA100755EC7 /* TotalProgressView.swift */; };
+		AB3A250125DEC1C100755EC7 /* BaseViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB3A250025DEC1C100755EC7 /* BaseViewModel.swift */; };
+		AB3A250525DEC1F600755EC7 /* AffirmationViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB3A250425DEC1F600755EC7 /* AffirmationViewModel.swift */; };
+		AB3A250825DEC20000755EC7 /* BreathViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB3A250725DEC20000755EC7 /* BreathViewModel.swift */; };
 		AB40144225D54CE50081D004 /* UIView+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB40144125D54CE50081D004 /* UIView+Extension.swift */; };
 		AB40145625D551700081D004 /* UIColor+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB40145525D551700081D004 /* UIColor+Extension.swift */; };
 		AB7004A525D571C40002D475 /* BaseNibView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB7004A425D571C40002D475 /* BaseNibView.swift */; };
@@ -250,6 +260,16 @@
 		AB3A24C825DC0B0C00755EC7 /* af_ru2_003_От тревоги.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "af_ru2_003_От тревоги.mp3"; sourceTree = "<group>"; };
 		AB3A24C925DC0B0C00755EC7 /* af_ru2_013_Здоровье.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "af_ru2_013_Здоровье.mp3"; sourceTree = "<group>"; };
 		AB3A24CA25DC0B0C00755EC7 /* af_ru2_001_Успех.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "af_ru2_001_Успех.mp3"; sourceTree = "<group>"; };
+		AB3A24E625DE77AE00755EC7 /* StatisticsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatisticsViewController.swift; sourceTree = "<group>"; };
+		AB3A24E725DE77AE00755EC7 /* StatisticsViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = StatisticsViewController.xib; sourceTree = "<group>"; };
+		AB3A24ED25DE783600755EC7 /* StatisticView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatisticView.swift; sourceTree = "<group>"; };
+		AB3A24F125DE784600755EC7 /* StatisticView.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = StatisticView.xib; sourceTree = "<group>"; };
+		AB3A24F525DE78E600755EC7 /* DateSelectorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DateSelectorView.swift; sourceTree = "<group>"; };
+		AB3A24F925DE78FC00755EC7 /* CustomSegmentSelector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomSegmentSelector.swift; sourceTree = "<group>"; };
+		AB3A24FC25DEBAA100755EC7 /* TotalProgressView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TotalProgressView.swift; sourceTree = "<group>"; };
+		AB3A250025DEC1C100755EC7 /* BaseViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BaseViewModel.swift; sourceTree = "<group>"; };
+		AB3A250425DEC1F600755EC7 /* AffirmationViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AffirmationViewModel.swift; sourceTree = "<group>"; };
+		AB3A250725DEC20000755EC7 /* BreathViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BreathViewModel.swift; sourceTree = "<group>"; };
 		AB40144125D54CE50081D004 /* UIView+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIView+Extension.swift"; sourceTree = "<group>"; };
 		AB40145525D551700081D004 /* UIColor+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIColor+Extension.swift"; sourceTree = "<group>"; };
 		AB7004A425D571C40002D475 /* BaseNibView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BaseNibView.swift; sourceTree = "<group>"; };
@@ -350,6 +370,7 @@
 		AB3A239225DA805000755EC7 /* Models */ = {
 			isa = PBXGroup;
 			children = (
+				AB3A24FF25DEC1AC00755EC7 /* ViewModels */,
 				AB3A239325DA806C00755EC7 /* AffirmationModel.swift */,
 			);
 			path = Models;
@@ -526,6 +547,45 @@
 			path = RusiaShuma;
 			sourceTree = "<group>";
 		};
+		AB3A24E525DE779500755EC7 /* ViewController */ = {
+			isa = PBXGroup;
+			children = (
+				AB3A24E625DE77AE00755EC7 /* StatisticsViewController.swift */,
+				AB3A24E725DE77AE00755EC7 /* StatisticsViewController.xib */,
+			);
+			path = ViewController;
+			sourceTree = "<group>";
+		};
+		AB3A24EC25DE781400755EC7 /* View */ = {
+			isa = PBXGroup;
+			children = (
+				AB3A24F425DE78DA00755EC7 /* views */,
+				AB3A24ED25DE783600755EC7 /* StatisticView.swift */,
+				AB3A24F125DE784600755EC7 /* StatisticView.xib */,
+			);
+			path = View;
+			sourceTree = "<group>";
+		};
+		AB3A24F425DE78DA00755EC7 /* views */ = {
+			isa = PBXGroup;
+			children = (
+				AB3A24F525DE78E600755EC7 /* DateSelectorView.swift */,
+				AB3A24F925DE78FC00755EC7 /* CustomSegmentSelector.swift */,
+				AB3A24FC25DEBAA100755EC7 /* TotalProgressView.swift */,
+			);
+			path = views;
+			sourceTree = "<group>";
+		};
+		AB3A24FF25DEC1AC00755EC7 /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				AB3A250025DEC1C100755EC7 /* BaseViewModel.swift */,
+				AB3A250425DEC1F600755EC7 /* AffirmationViewModel.swift */,
+				AB3A250725DEC20000755EC7 /* BreathViewModel.swift */,
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
 		AB40143D25D541BE0081D004 /* AppCore */ = {
 			isa = PBXGroup;
 			children = (
@@ -604,6 +664,8 @@
 		ABC60A8825D5786A000A4323 /* Statistic */ = {
 			isa = PBXGroup;
 			children = (
+				AB3A24EC25DE781400755EC7 /* View */,
+				AB3A24E525DE779500755EC7 /* ViewController */,
 			);
 			path = Statistic;
 			sourceTree = "<group>";
@@ -699,6 +761,7 @@
 				AB3A247C25DAB32A00755EC7 /* af_en1_007_Money.mp3 in Resources */,
 				AB3A24D325DC0B0C00755EC7 /* af_ru2_014_Счастье.mp3 in Resources */,
 				AB3A24A025DAB35200755EC7 /* af_en3_006_Career.mp3 in Resources */,
+				AB3A24E925DE77AE00755EC7 /* StatisticsViewController.xib in Resources */,
 				AB3A24A825DAB35200755EC7 /* af_en3_017_Creator of life.mp3 in Resources */,
 				AB3A245725DAB2F800755EC7 /* af_en2_015_Food.mp3 in Resources */,
 				AB3A248225DAB32A00755EC7 /* af_en1_015_Food.mp3 in Resources */,
@@ -774,6 +837,7 @@
 				AB3A249B25DAB35200755EC7 /* af_en3_011_Love.mp3 in Resources */,
 				AB3A23F925DAAFFB00755EC7 /* af_ru1_017_Творец жизни.mp3 in Resources */,
 				AB3A24CD25DC0B0C00755EC7 /* af_ru2_009_Для отношений.mp3 in Resources */,
+				AB3A24F225DE784600755EC7 /* StatisticView.xib in Resources */,
 				AB3A247825DAB32A00755EC7 /* af_en1_010_Friends & family.mp3 in Resources */,
 				AB3A248025DAB32A00755EC7 /* af_en1_016_Daily.mp3 in Resources */,
 				AB3A238E25D6CD7200755EC7 /* MainCollectionTableCell.xib in Resources */,
@@ -869,8 +933,11 @@
 			buildActionMask = 2147483647;
 			files = (
 				AB72709725D5753A00C42871 /* UICollectionView+Extension.swift in Sources */,
+				AB3A24F625DE78E600755EC7 /* DateSelectorView.swift in Sources */,
+				AB3A24EE25DE783600755EC7 /* StatisticView.swift in Sources */,
 				AB3A24B025DACD8E00755EC7 /* String+Extension.swift in Sources */,
 				AB3A237325D6848100755EC7 /* R.generated.swift in Sources */,
+				AB3A24FD25DEBAA100755EC7 /* TotalProgressView.swift in Sources */,
 				AB3A239425DA806C00755EC7 /* AffirmationModel.swift in Sources */,
 				AB3A237625D6881B00755EC7 /* MainTabBarController.swift in Sources */,
 				ABC745A125D585320099E848 /* UIViewController+Extension.swift in Sources */,
@@ -881,11 +948,16 @@
 				AB7004A525D571C40002D475 /* BaseNibView.swift in Sources */,
 				AB29C4C425D56F9600E89FCD /* NibLoadableView.swift in Sources */,
 				AB34280A25D53E4900C30B61 /* ViewController.swift in Sources */,
+				AB3A24FA25DE78FC00755EC7 /* CustomSegmentSelector.swift in Sources */,
+				AB3A250125DEC1C100755EC7 /* BaseViewModel.swift in Sources */,
 				AB34280625D53E4900C30B61 /* AppDelegate.swift in Sources */,
+				AB3A24E825DE77AE00755EC7 /* StatisticsViewController.swift in Sources */,
 				AB3A24B325DAD0F400755EC7 /* UserDefaults+Extension.swift in Sources */,
 				AB3A238625D6A08200755EC7 /* MainActivityTableCell.swift in Sources */,
 				AB3A238025D69B4B00755EC7 /* UIImage+Extension.swift in Sources */,
 				AB40145625D551700081D004 /* UIColor+Extension.swift in Sources */,
+				AB3A250825DEC20000755EC7 /* BreathViewModel.swift in Sources */,
+				AB3A250525DEC1F600755EC7 /* AffirmationViewModel.swift in Sources */,
 				ABD9405225D570D700834E83 /* NSObject+Extension.swift in Sources */,
 				ABC60A8C25D57886000A4323 /* MainViewController.swift in Sources */,
 				ABC7459E25D5835D0099E848 /* Constants.swift in Sources */,

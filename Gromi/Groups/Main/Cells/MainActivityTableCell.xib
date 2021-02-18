@@ -54,14 +54,30 @@
                                     <constraint firstAttribute="width" constant="84" id="6gP-Eg-uPD"/>
                                 </constraints>
                             </view>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Kzs-kM-mkh">
+                                <rect key="frame" x="47" y="381" width="30" height="14"/>
+                                <fontDescription key="fontDescription" type="system" weight="medium" pointSize="11"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="GHJ-fS-bfp">
+                                <rect key="frame" x="294" y="381" width="30" height="14"/>
+                                <fontDescription key="fontDescription" type="system" weight="medium" pointSize="11"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
                         </subviews>
                         <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                         <constraints>
+                            <constraint firstItem="Kzs-kM-mkh" firstAttribute="centerX" secondItem="707-4B-r1g" secondAttribute="centerX" id="0UJ-rJ-L6q"/>
                             <constraint firstAttribute="bottom" secondItem="707-4B-r1g" secondAttribute="bottom" constant="25" id="8bl-La-fEm"/>
+                            <constraint firstItem="GHJ-fS-bfp" firstAttribute="top" secondItem="lqb-Fp-O2V" secondAttribute="bottom" id="9m5-YT-YbS"/>
                             <constraint firstItem="qmg-uM-dTE" firstAttribute="top" secondItem="Clf-nZ-v5A" secondAttribute="top" constant="5" id="BgG-ki-hRI"/>
                             <constraint firstItem="707-4B-r1g" firstAttribute="leading" secondItem="Clf-nZ-v5A" secondAttribute="leading" constant="20" symbolic="YES" id="C2g-zx-nzE"/>
                             <constraint firstItem="lqb-Fp-O2V" firstAttribute="width" secondItem="lqb-Fp-O2V" secondAttribute="height" multiplier="1:1" id="Fi1-0K-KR0"/>
                             <constraint firstItem="lqb-Fp-O2V" firstAttribute="top" secondItem="qmg-uM-dTE" secondAttribute="bottom" id="SXQ-dD-axq"/>
+                            <constraint firstItem="GHJ-fS-bfp" firstAttribute="centerX" secondItem="lqb-Fp-O2V" secondAttribute="centerX" id="ben-xe-6CC"/>
+                            <constraint firstItem="Kzs-kM-mkh" firstAttribute="top" secondItem="707-4B-r1g" secondAttribute="bottom" id="cEm-LZ-8iS"/>
                             <constraint firstItem="qmg-uM-dTE" firstAttribute="leading" secondItem="Clf-nZ-v5A" secondAttribute="leading" constant="42" id="cJg-yf-Ho3"/>
                             <constraint firstAttribute="trailing" secondItem="qmg-uM-dTE" secondAttribute="trailing" constant="41" id="k8N-kk-onD"/>
                             <constraint firstItem="707-4B-r1g" firstAttribute="top" secondItem="qmg-uM-dTE" secondAttribute="bottom" id="kqQ-h9-iLV"/>
@@ -79,9 +95,11 @@
             <viewLayoutGuide key="safeArea" id="njF-e1-oar"/>
             <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
             <connections>
+                <outlet property="affirmationsLbl" destination="Kzs-kM-mkh" id="7vZ-3p-nvt"/>
                 <outlet property="backAffirmationsView" destination="707-4B-r1g" id="iMh-8V-zTA"/>
                 <outlet property="backBreathView" destination="lqb-Fp-O2V" id="F5J-Qp-Vqr"/>
                 <outlet property="backViewWithAnimation" destination="qmg-uM-dTE" id="WcL-aR-Wb0"/>
+                <outlet property="breathLbl" destination="GHJ-fS-bfp" id="NtQ-Pa-cN4"/>
                 <outlet property="mainBackView" destination="Clf-nZ-v5A" id="j7T-Aa-MA5"/>
                 <outlet property="viewForAnimation" destination="0he-ar-VFU" id="sXr-ZE-SDh"/>
             </connections>
