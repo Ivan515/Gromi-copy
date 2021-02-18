@@ -15,6 +15,8 @@ class MainActivityTableCell: UITableViewCell {
     @IBOutlet weak var backBreathView: UIView!
     @IBOutlet weak var viewForAnimation: UIView!
     
+    private var isFirst = true
+    
     override func awakeFromNib() {
         super.awakeFromNib()
 
@@ -22,7 +24,9 @@ class MainActivityTableCell: UITableViewCell {
     }
     
     override func draw(_ rect: CGRect) {
+        if isFirst == false {return}
         configure()
+        isFirst = false
     }
    
     
@@ -34,18 +38,25 @@ extension MainActivityTableCell {
         selectionStyle = .none
         
         backViewWithAnimation.baseConfig(isRound: true)
-        backViewWithAnimation.configureShadow()
-        backViewWithAnimation.clipsToBounds = true
+        backViewWithAnimation.makeSmallShadowOnBottom(shadowColor: UIColor.black)
+//        backViewWithAnimation.configureShadow()
+//        backViewWithAnimation.clipsToBounds = true
         
-        backAffirmationsView.baseConfig(isRound: true)
+//        backAffirmationsView.baseConfig(isRound: true)
         backBreathView.baseConfig(isRound: true)
         
         viewForAnimation.baseConfig(isRound: true)
         
         viewForAnimation.backgroundColor = .mainColor
         
-        backAffirmationsView.configureShadow()
-        backBreathView.configureShadow()
+//        backAffirmationsView.configureShadow()
+//        backBreathView.configureShadow()
+//        backAffirmationsView.aa()
+        backAffirmationsView.baseConfig(isRound: true)
+        backAffirmationsView.makeSmallShadowOnBottom(shadowColor: UIColor.black)
+        
+        backBreathView.baseConfig(isRound: true)
+        backBreathView.makeSmallShadowOnBottom(shadowColor: UIColor.black)
     }
 }
 

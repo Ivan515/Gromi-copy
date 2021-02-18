@@ -12,7 +12,7 @@
 "AfSuccess" = "Success";
 "AfRelieve" = "Relieve anxiety";
 "AfConfidence" = "Confidece";
-"AfFriends" = "Friends & family";
+"AfFamily" = "Family";
 "AfMoney" = "Money";
 "AfPotential" = "Potential";
 "AfCareer" = "Career";
@@ -52,3 +52,4 @@
 //
 "Affirmations" = "Affirmations";
 "Breath" = "Breath";
+"See_all" = "See all";

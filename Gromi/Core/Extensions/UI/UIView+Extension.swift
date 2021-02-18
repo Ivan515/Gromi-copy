@@ -63,6 +63,7 @@ extension UIView {
 
 extension UIView {
     func configureShadow() {
+//        let shadowPathBlack = UIBezierPath(arcCenter: CGPoint(x: frame.maxX / 2, y: frame.maxY), radius: frame.height/2, startAngle: CGFloat(0), endAngle:CGFloat(M_PI * 2), clockwise: true)
         let shadowPathBlack = UIBezierPath()
         shadowPathBlack.move(to: CGPoint(x: -2, y: frame.height + 2))
         shadowPathBlack.addLine(to: CGPoint(x: frame.width + 2, y: -2))
@@ -97,9 +98,55 @@ extension UIView {
         
         
         layer.insertSublayer(secLayer, at: 1)
-        
-//        layer.cornerRadius = 8
     }
+    
+    func gradientBorder() {
+//        let gradient = CAGradientLayer()
+//        gradient.frame = frame//CGRect(origin: CGPoint.zero, size: frame.size)
+//        gradient.colors = [UIColor.white.withAlphaComponent(0.3).cgColor, UIColor.white.withAlphaComponent(0).cgColor]
+//
+//        let shape = CAShapeLayer()
+//        shape.lineWidth = 10
+//        shape.path = UIBezierPath(rect: bounds).cgPath
+//        shape.strokeColor = UIColor.black.cgColor
+//        shape.fillColor = UIColor.clear.cgColor
+//        gradient.mask = shape
+//
+//        layer.addSublayer(gradient)
+        backgroundColor = .mainColor
+        layer.cornerRadius = frame.height/2
+        clipsToBounds = true
+
+        let gradient = CAGradientLayer()
+        gradient.frame =  CGRect(origin: CGPoint.zero, size: frame.size)
+        gradient.colors =  [UIColor.white.withAlphaComponent(1).cgColor, UIColor.white.withAlphaComponent(0.0).cgColor]
+
+        let shape = CAShapeLayer()
+        shape.lineWidth = 3
+
+        shape.path = UIBezierPath(roundedRect: bounds, cornerRadius: layer.cornerRadius).cgPath
+
+        shape.strokeColor = UIColor.black.cgColor
+        shape.fillColor = UIColor.clear.cgColor
+        gradient.mask = shape
+
+        layer.addSublayer(gradient)
+    }
+    
+    func aa() {
+        backgroundColor = .mainColor
+        let gradient: CAGradientLayer = CAGradientLayer()
+
+        gradient.colors = [UIColor.white.withAlphaComponent(0.3).cgColor, UIColor.mainColor.cgColor]
+        gradient.locations = [0.0 , 1.0]
+        gradient.startPoint = CGPoint(x: 0.0, y: 0.0)
+        gradient.endPoint = CGPoint(x: 1.0, y: 1.0)
+        gradient.frame = CGRect(x: 0.0, y: 0.0, width: frame.size.width, height: frame.size.height)
+
+        layer.insertSublayer(gradient, at: 0)
+    }
+    
+    
     
 }
 

@@ -54,7 +54,7 @@ enum AffiramtionsNames: String {
     case afSuccess = "AfSuccess"
     case afRelieve = "AfRelieve"
     case afConfidence = "AfConfidence"
-    case afFriends = "AfFriends"
+    case afFriends = "AfFamily"
     case afMoney = "AfMoney"
     case afPotential = "AfPotential"
     case afCareer = "AfCareer"

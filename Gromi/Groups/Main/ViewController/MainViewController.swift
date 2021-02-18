@@ -14,6 +14,7 @@ class MainViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         configure()
+//        tabBarController?.hidesBottomBarWhenPushed = true
     }
     
     override func viewDidLayoutSubviews() {
@@ -39,6 +40,8 @@ extension MainViewController {
     }
 }
 
+// MARK: -
+// MARK: - Collection
 
 extension MainViewController: UITableViewDataSource {
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
@@ -54,6 +57,7 @@ extension MainViewController: UITableViewDataSource {
         
         let cell = tableView.dequeueReusableCell(ofType: MainCollectionTableCell.self)
         cell.set(state: indexPath.row == 1 ? .affirmations : .breath)
+        cell.delegate = self
         return cell
         
     }
@@ -64,3 +68,15 @@ extension MainViewController: UITableViewDelegate {
         
     }
 }
+
+// MARK: -
+// MARK: - Delegate
+
+extension MainViewController: SeeAllDelegate {
+    func seeAllAction() {
+        let vc = AllAffirmationsViewController.loadFromNib()
+        navigationController?.pushViewController(vc, animated: true)
+    }
+}
+
+

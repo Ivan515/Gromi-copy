@@ -12,7 +12,7 @@
 "AfSuccess" = "Успех";
 "AfRelieve" = "От тревоги";
 "AfConfidence" = "Уверенность";
-"AfFriends" = "Друзья и семья";
+"AfFamily" = "Cемья";
 "AfMoney" = "Деньги";
 "AfPotential" = "Возможности";
 "AfCareer" = "Карьера";
@@ -52,3 +52,4 @@
 //
 "Affirmations" = "Аффирмации";
 "Breath" = "Дыхание";
+"See_all" = "Посмотреть все";

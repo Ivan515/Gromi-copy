@@ -13,6 +13,8 @@ class AffirmationCollectionCell: UICollectionViewCell {
     @IBOutlet weak var imageView: UIImageView!
     @IBOutlet weak var titleLbl: UILabel!
     
+    private var isFirst = true
+    
     override func awakeFromNib() {
         super.awakeFromNib()
 //        configure()
@@ -20,17 +22,14 @@ class AffirmationCollectionCell: UICollectionViewCell {
     
     override func draw(_ rect: CGRect) {
         super.draw(rect)
+        if isFirst == false { return }
         configure()
+        isFirst = false
     }
     
     func set(model: AffirmationModel) {
         imageView.image = model.image
         titleLbl.text = model.title.name.localized
-        
-//        let paragraphStyle = NSMutableParagraphStyle()
-//        paragraphStyle.lineHeightMultiple = 1.01
-//
-//        titleLbl.attributedText = NSMutableAttributedString(string: model.title.name.localized, attributes: [NSAttributedString.Key.paragraphStyle: paragraphStyle])
     }
 }
 

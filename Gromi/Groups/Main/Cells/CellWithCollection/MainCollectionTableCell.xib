@@ -14,7 +14,7 @@
         <tableViewCell contentMode="scaleToFill" selectionStyle="default" indentationWidth="10" rowHeight="191" id="KGk-i7-Jjw" customClass="MainCollectionTableCell" customModule="Gromi" customModuleProvider="target">
             <rect key="frame" x="0.0" y="0.0" width="375" height="191"/>
             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-            <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="KGk-i7-Jjw" id="H2p-sc-9uM">
+            <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" ambiguous="YES" tableViewCell="KGk-i7-Jjw" id="H2p-sc-9uM">
                 <rect key="frame" x="0.0" y="0.0" width="375" height="191"/>
                 <autoresizingMask key="autoresizingMask"/>
                 <subviews>
@@ -49,16 +49,26 @@
                                     </imageView>
                                 </subviews>
                             </stackView>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="arW-gq-uJ5">
+                                <rect key="frame" x="0.0" y="0.0" width="100" height="30"/>
+                                <connections>
+                                    <action selector="seaAllAction:" destination="KGk-i7-Jjw" eventType="touchUpInside" id="fc9-Ff-4N0"/>
+                                </connections>
+                            </button>
                         </subviews>
                         <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                         <constraints>
                             <constraint firstItem="aiK-fH-CsV" firstAttribute="leading" secondItem="ZzO-0I-4bQ" secondAttribute="leading" constant="12" id="Nvt-di-apd"/>
+                            <constraint firstAttribute="bottom" secondItem="arW-gq-uJ5" secondAttribute="bottom" id="S1o-Lw-mTn"/>
+                            <constraint firstItem="arW-gq-uJ5" firstAttribute="top" secondItem="ZzO-0I-4bQ" secondAttribute="top" id="Zzh-nu-ArW"/>
+                            <constraint firstAttribute="trailing" secondItem="arW-gq-uJ5" secondAttribute="trailing" id="jgC-kj-lbN"/>
                             <constraint firstAttribute="height" constant="30" id="occ-t5-Olu"/>
+                            <constraint firstItem="arW-gq-uJ5" firstAttribute="leading" secondItem="ZzO-0I-4bQ" secondAttribute="leading" id="oy5-al-gTV"/>
                             <constraint firstAttribute="trailing" secondItem="aiK-fH-CsV" secondAttribute="trailing" constant="22" id="qa7-CK-XL7"/>
                         </constraints>
                     </view>
                     <collectionView multipleTouchEnabled="YES" contentMode="scaleToFill" dataMode="none" translatesAutoresizingMaskIntoConstraints="NO" id="i3N-Ph-gko">
-                        <rect key="frame" x="0.0" y="40" width="375" height="135"/>
+                        <rect key="frame" x="0.0" y="47" width="375" height="135"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         <constraints>
                             <constraint firstAttribute="height" constant="135" id="Upg-nW-yhF"/>
@@ -75,8 +85,8 @@
                     <constraint firstItem="YPD-Iw-wba" firstAttribute="centerY" secondItem="AiQ-la-zJp" secondAttribute="centerY" id="29N-Fk-v1d"/>
                     <constraint firstItem="AiQ-la-zJp" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" constant="10" id="75C-Vb-dDn"/>
                     <constraint firstItem="aiK-fH-CsV" firstAttribute="centerY" secondItem="YPD-Iw-wba" secondAttribute="centerY" id="HSd-JD-wwX"/>
-                    <constraint firstItem="i3N-Ph-gko" firstAttribute="top" secondItem="ZzO-0I-4bQ" secondAttribute="bottom" constant="9" id="IBg-e6-oO7"/>
-                    <constraint firstAttribute="bottom" secondItem="i3N-Ph-gko" secondAttribute="bottom" constant="16" id="JrB-Ce-c0k"/>
+                    <constraint firstItem="i3N-Ph-gko" firstAttribute="top" secondItem="ZzO-0I-4bQ" secondAttribute="bottom" constant="16" id="IBg-e6-oO7"/>
+                    <constraint firstAttribute="bottom" secondItem="i3N-Ph-gko" secondAttribute="bottom" constant="18" id="JrB-Ce-c0k"/>
                     <constraint firstAttribute="trailing" secondItem="i3N-Ph-gko" secondAttribute="trailing" id="PuC-M7-Lvh"/>
                     <constraint firstItem="AiQ-la-zJp" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" constant="24" id="TCL-XI-ILY"/>
                     <constraint firstItem="YPD-Iw-wba" firstAttribute="leading" secondItem="AiQ-la-zJp" secondAttribute="trailing" constant="8" id="Vaa-w8-6Hg"/>

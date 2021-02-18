@@ -26,6 +26,10 @@ enum ContentState {
     }
 }
 
+protocol SeeAllDelegate: class {
+    func seeAllAction()
+}
+
 class MainCollectionTableCell: UITableViewCell {
 
     @IBOutlet weak var colorView: UIView!
@@ -35,9 +39,16 @@ class MainCollectionTableCell: UITableViewCell {
     
     let data = Affirmations_Array
     
+    weak var delegate: SeeAllDelegate?
+    
     override func awakeFromNib() {
         super.awakeFromNib()
         configure()
+    }
+    
+    @IBAction func seaAllAction(_ sender: Any) {
+        //проверочка breath или affirmations
+        delegate?.seeAllAction()
     }
     
     func set(state: ContentState) {
@@ -51,6 +62,8 @@ extension MainCollectionTableCell {
     func configure() {
         backgroundColor = .mainColor
         selectionStyle = .none
+        
+        seeAllLbl.text = "See_all".localized
         
         colorView.baseConfig(isRound: true)
         

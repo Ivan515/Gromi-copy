@@ -40,8 +40,10 @@ extension AppDelegate {
         let progressNavig = UINavigationController(rootViewController: allAffirmVC)
         allAffirmVC.tabBarItem = tabItemBuilder(icon: R.image.progressIc(), selectedIcon: R.image.progressIcFull())
         
-        let tabBarVC = MainTabBarController()
-        tabBarVC.setupTabBar(vcs: [mainVCNavig, progressNavig])
+        let tabBarVC = UITabBarController()
+//        let tabBarVC = MainTabBarController()
+//        tabBarVC.setupTabBar(vcs: [mainVCNavig, progressNavig])
+        tabBarVC.viewControllers = [mainVCNavig, progressNavig]
         tabBarVC.selectedIndex = 0
         tabBarVC.tabBar.tintColor = .selectedTabBarColor
         tabBarVC.tabBar.unselectedItemTintColor = .unSelectedTabColor
