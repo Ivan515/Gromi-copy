@@ -24,6 +24,8 @@ class MainActivityTableCell: UITableViewCell {
         super.awakeFromNib()
 
         mainBackView.makeSmallShadowOnBottom(shadowColor: UIColor().hex("8A9BBD").withAlphaComponent(0.38))
+        
+        
     }
     
     override func draw(_ rect: CGRect) {
@@ -41,7 +43,7 @@ extension MainActivityTableCell {
         selectionStyle = .none
         
         backViewWithAnimation.baseConfig(isRound: true)
-        backViewWithAnimation.makeSmallShadowOnBottom(shadowColor: UIColor.black)
+        backViewWithAnimation.makeSmallShadowOnBottom(shadowColor: UIColor.darkShadowColor)
 //        backViewWithAnimation.configureShadow()
 //        backViewWithAnimation.clipsToBounds = true
         
@@ -56,10 +58,10 @@ extension MainActivityTableCell {
 //        backBreathView.configureShadow()
 //        backAffirmationsView.aa()
         backAffirmationsView.baseConfig(isRound: true)
-        backAffirmationsView.makeSmallShadowOnBottom(shadowColor: UIColor.black)
+        backAffirmationsView.makeSmallShadowOnBottom(shadowColor: UIColor.darkShadowColor)
         
         backBreathView.baseConfig(isRound: true)
-        backBreathView.makeSmallShadowOnBottom(shadowColor: UIColor.black)
+        backBreathView.makeSmallShadowOnBottom(shadowColor: UIColor.darkShadowColor)
         
         affirmationsLbl.textColor = .textMainColor
         breathLbl.textColor = .textMainColor

@@ -1,0 +1,99 @@
+//
+//  ChangeAffirmationViewController.swift
+//  Gromi
+//
+//  Created by Ivan Apet on 19.02.21.
+//
+
+import UIKit
+
+class ChangeAffirmationViewController: UIViewController {
+    
+    @IBOutlet weak var closeBtn: UIButton!
+    @IBOutlet weak var titleLbl: UILabel!
+    @IBOutlet weak var descriptionLbl: UILabel!
+    @IBOutlet weak var tableView: UITableView!
+    @IBOutlet weak var tableBackView: UIView!
+    @IBOutlet weak var bottomView: UIView!
+    @IBOutlet weak var saveBtn: UIButton!
+    @IBOutlet weak var saveBackView: UIView!
+    
+    let data = Affirmations_Array
+    var selectedAffirmation: AffirmationModel?
+    
+    private var isFirst = true
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        configure()
+    }
+    
+    override func viewDidLayoutSubviews() {
+        if isFirst == false {return}
+        tableBackView.configureShadow()
+        saveBackView.configureShadow()
+        isFirst = false
+    }
+    
+    @IBAction func closeAction(_ sender: Any) {
+        dismiss(animated: true, completion: nil)
+    }
+    
+    @IBAction func saveAction(_ sender: Any) {
+        dismiss(animated: true, completion: nil)
+    }
+
+}
+
+extension ChangeAffirmationViewController {
+    func configure() {
+        configureUI()
+        titleLbl.text = "Change affirmation".localized
+        descriptionLbl.text = "Выбери и сохрани".localized
+        saveBtn.setTitle("Save".localized, for: .normal)
+        
+        tableView.register(cellClass: AffirmationTableCell.self)
+        
+        tableView.delegate = self
+        tableView.dataSource = self
+    }
+    
+    func configureUI() {
+        view.backgroundColor = .mainColor
+        tableView.baseConfig()
+        tableBackView.baseConfig()
+        bottomView.baseConfig()
+        bottomView.makeSmallShadowOnTop(shadowColor: UIColor.white.withAlphaComponent(0.9))
+        saveBtn.baseConfig()
+        saveBtn.backgroundColor = .buttonOrange
+        saveBtn.titleLabel?.textColor = .white
+        saveBackView.baseConfig()
+        saveBackView.clipsToBounds = true
+    }
+}
+
+extension ChangeAffirmationViewController: UITableViewDataSource {
+    func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
+        return data.count
+    }
+    
+    func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
+        let cell = tableView.dequeueReusableCell(ofType: AffirmationTableCell.self)
+        cell.set(title: data[indexPath.row].title.name)
+        cell.configureStyle(data[indexPath.row].title == selectedAffirmation?.title ? .selected : .unSelected)
+        return cell
+    }
+}
+
+extension ChangeAffirmationViewController: UITableViewDelegate {
+    func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+        tableView.deselectRow(at: indexPath, animated: true)
+        selectedAffirmation = data[indexPath.row]
+        for cellA in tableView.visibleCells {
+            let cell = cellA as! AffirmationTableCell
+            cell.configureStyle(.unSelected)
+        }
+        let cell = tableView.cellForRow(at: indexPath) as! AffirmationTableCell
+        cell.configureStyle(data[indexPath.row].title == selectedAffirmation?.title ? .selected : .unSelected)
+    }
+}

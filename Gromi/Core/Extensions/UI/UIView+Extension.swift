@@ -41,6 +41,14 @@ extension UIView {
         layer.shadowRadius = 3
     }
     
+    func makeSmallShadowOnTop(shadowColor: UIColor) {
+        layer.masksToBounds = false
+        layer.shadowColor = shadowColor.cgColor
+        layer.shadowOpacity = 1.0
+        layer.shadowOffset = CGSize(width: 0, height: -2)
+        layer.shadowRadius = 3
+    }
+    
     func animate() {
         UIView.animate(withDuration: 0.3) {
             self.layoutIfNeeded()
