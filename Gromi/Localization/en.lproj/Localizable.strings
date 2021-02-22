@@ -49,13 +49,19 @@
 "fCommon" = "af_%@_018_Common";
 
 
-//
+//Home
+"Mental_activity" = "Mental activity";
+"Choose_a_tree" = "Choose a tree\nto start";
+"No_tree" = "No tree yet";
 "Affirmations" = "Affirmations";
 "Breath" = "Breath";
 "See_all" = "See all";
+"Main" = "Main";
+"Progress" = "Progress";
+"Profile" = "Profile";
+
 
 //
-"Progress" = "Progress";
 "Total" = "Total";
 "Sessions" = "Sessions";
 "Day" = "Day";

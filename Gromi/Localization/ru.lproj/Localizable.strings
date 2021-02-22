@@ -48,14 +48,18 @@
 "fFood" = "af_%@_015_Правильное питание";
 "fCommon" = "af_%@_018_Общая";
 
-
-//
+//Home
+"Mental_activity" = "Ментальная активность";
+"Choose_a_tree" = "Выбери дерево ";
+"No_tree" = "Пока нет дерева";
 "Affirmations" = "Аффирмации";
 "Breath" = "Дыхание";
-"See_all" = "Посмотреть все";
+"See_all" = "Все";
+"Main" = "Дом";
+"Progress" = "Прогресс";
+"Profile" = "Профиль";
 
 //
-"Progress" = "Прогресс";
 //"Total" = "Total";
 "Sessions" = "Сессии";
 "Day" = "День";

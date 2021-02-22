@@ -40,15 +40,13 @@ extension AppDelegate {
         let progressNavig = UINavigationController(rootViewController: statisticsVC)
         statisticsVC.tabBarItem = tabItemBuilder(title: "Progress".localized, icon: R.image.progressIc(), selectedIcon: R.image.progressIcFull())
         
-        let tabBarVC = UITabBarController()
-//        let tabBarVC = MainTabBarController()
-//        tabBarVC.setupTabBar(vcs: [mainVCNavig, progressNavig])
+
+        let tabBarVC = MainTabBarController()
         tabBarVC.viewControllers = [mainVCNavig, progressNavig]
         tabBarVC.selectedIndex = 0
         tabBarVC.tabBar.tintColor = .selectedTabBarColor
         tabBarVC.tabBar.unselectedItemTintColor = .unSelectedTabColor
 
-        
         window?.makeKeyAndVisible()
         window?.rootViewController = tabBarVC
     }
@@ -76,6 +74,7 @@ extension AppDelegate {
                                                           NSAttributedString.Key.font: UIFont.systemFont(ofSize: 11, weight: .semibold)], for: .normal)
 
         UITabBarItem.appearance().setTitleTextAttributes([NSAttributedString.Key.foregroundColor:UIColor.selectedTabBarColor], for: .selected)
+        
     }
 
 }

@@ -25,9 +25,11 @@ class MainViewController: UIViewController {
 
 extension MainViewController {
     func configure() {
-        title = "Mental activity"
-        tabBarItem.title = "Main"
+        title = "Mental_activity".localized
+        tabBarItem.title = "Main".localized
         view.backgroundColor = .mainColor
+        
+        configureCounter()
         
         tableView.register(cellClass: MainActivityTableCell.self)
         tableView.register(cellClass: MainCollectionTableCell.self)
@@ -36,7 +38,25 @@ extension MainViewController {
         tableView.backgroundColor = .mainColor
         tableView.separatorStyle = .none
         tableView.delegate = self
+    }
+    
+    func configureCounter() {
+        let viewFN = UIView(frame: CGRect(x: 0, y: 0, width: 73,height: 35))
+        viewFN.backgroundColor = .clear
+        let button1 = UIButton(frame: viewFN.frame)
+        let img = UIImageView(image: R.image.counterView())
+//        button1.addTarget(self, action: #selector(self.didTapOnRightButton), forControlEvents: UIControlEvents.TouchUpInside)
+        let counterLbl = UILabel(frame: CGRect(x: 0, y: 0, width: viewFN.frame.width - 24, height: viewFN.frame.height ))
+        counterLbl.textColor = .textMainColor
+        counterLbl.font = UIFont.systemFont(ofSize: 15, weight: .bold)
+        counterLbl.textAlignment = .right
+        counterLbl.text = "5"
         
+        viewFN.addSubview(img)
+        viewFN.addSubview(counterLbl)
+        
+        let rightBarButton = UIBarButtonItem(customView: viewFN)
+        navigationItem.rightBarButtonItem = rightBarButton
     }
 }
 

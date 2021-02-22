@@ -27,5 +27,6 @@ extension DateSelectorView {
     func configure() {
         leftArrow.tintColor = activeColor
         rightArrow.tintColor = activeColor
+        titleLbl.textColor = activeColor
     }
 }

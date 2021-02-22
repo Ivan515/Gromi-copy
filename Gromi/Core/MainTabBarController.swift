@@ -7,7 +7,7 @@
 
 import UIKit
 
-class MainTabBarController: UITabBarController, UITabBarControllerDelegate {
+class MainTabBarController: UITabBarController { //UITabBarControllerDelegate
 
     let customTabBarView: UIView = {
 
@@ -23,16 +23,15 @@ class MainTabBarController: UITabBarController, UITabBarControllerDelegate {
         view.layer.shadowOffset = .zero//CGSize(width: 0, height: -8.0)
         view.layer.shadowOpacity = 1
         view.layer.shadowRadius = 10.0
-        
+
         view.layer.borderWidth = 1
         view.layer.borderColor = UIColor.white.cgColor
-        
+
         return view
     }()
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        self.delegate = self
 
         addCustomTabBarView()
         hideTabBarBorder()
@@ -67,4 +66,5 @@ class MainTabBarController: UITabBarController, UITabBarControllerDelegate {
         self.setViewControllers(vcs, animated: false)
         self.viewDidLayoutSubviews()
     }
+    
 }

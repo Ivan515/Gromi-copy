@@ -29,6 +29,9 @@ class MainActivityTableCell: UITableViewCell {
     @IBOutlet weak var viewForAnimation: UIView!
     @IBOutlet weak var taskNameLbl: UILabel!
     
+    @IBOutlet weak var currentTaskLbl: UILabel!
+    @IBOutlet weak var currentTaskDescrLbl: UILabel!
+    
     
     private var isFirst = true
     
@@ -53,7 +56,12 @@ class MainActivityTableCell: UITableViewCell {
     func set() {
         affirmationsValueLbl.text = "-"
         breathValueLbl.text = "-"
-        taskNameLbl.text = "No tree yet...".localized
+        taskNameLbl.text = "No_tree".localized
+        
+//        currentTaskLbl.text = "".localized
+//        currentTaskDescrLbl.text = "".localized
+        currentTaskLbl.isHidden = true
+        currentTaskDescrLbl.isHidden = true
     }
    
     
@@ -75,9 +83,12 @@ extension MainActivityTableCell {
         viewForAnimation.layer.borderWidth = 1
         viewForAnimation.layer.borderColor = UIColor.white.withAlphaComponent(0.2).cgColor
         
-        titleLbl.text = "Choose_title".localized
+        titleLbl.text = "Choose_a_tree".localized
         
         taskNameLbl.textColor = .textMainColor
+        
+        currentTaskLbl.textColor = .textMainColor
+        currentTaskDescrLbl.textColor = .textMainColor
     }
 }
 

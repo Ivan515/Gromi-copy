@@ -50,9 +50,14 @@ class StatisticView: BaseNibView {
 
 extension StatisticView {
     func configure() {
+        titleLbl.textColor = .titleTextColor
         titleView.makeRound()
-        totalLbl.text = "Total"
-        sessionLbl.text = "Sessions"
+        totalLbl.text = "Total".localized
+        totalLbl.textColor = .titleTextColor
+        sessionLbl.text = "Sessions".localized
+        sessionLbl.textColor = .titleTextColor
+        totalValueLbl.textColor = .titleTextColor
+        sessionsValueLbl.textColor = .titleTextColor
         
         mainView.baseConfig()
         
