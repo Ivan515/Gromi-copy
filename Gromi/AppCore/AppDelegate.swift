@@ -66,7 +66,7 @@ extension AppDelegate {
         
         let font = UIFont.systemFont(ofSize: 24, weight: .bold)
         UINavigationBar.appearance().titleTextAttributes = [NSAttributedString.Key.font : font,
-                                                            NSAttributedString.Key.foregroundColor : UIColor.black]
+                                                            NSAttributedString.Key.foregroundColor : UIColor.titleTextColor]
         UINavigationBar.appearance().shadowImage = UIImage()
         UINavigationBar.appearance().setBackgroundImage(UIImage(), for: .default)
     }

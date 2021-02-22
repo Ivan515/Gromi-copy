@@ -51,7 +51,8 @@ extension MainViewController: UITableViewDataSource {
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         if indexPath.row == 0 {
             let cell = tableView.dequeueReusableCell(ofType: MainActivityTableCell.self)
-//            cell.set()
+            cell.set()
+            cell.delegate = self
             return cell
         }
         
@@ -65,9 +66,7 @@ extension MainViewController: UITableViewDataSource {
 
 extension MainViewController: UITableViewDelegate {
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
-        let vc = ChangeAffirmationViewController.loadFromNib()
-        vc.modalPresentationStyle = .overFullScreen
-        present(vc, animated: true, completion: nil)
+        
     }
 }
 
@@ -81,4 +80,12 @@ extension MainViewController: SeeAllDelegate {
     }
 }
 
+
+extension MainViewController: MainActivityDelegate {
+    func openTasks() {
+        let vc = ChangeAffirmationViewController.loadFromNib()
+        vc.modalPresentationStyle = .overFullScreen
+        present(vc, animated: true, completion: nil)
+    }
+}
 

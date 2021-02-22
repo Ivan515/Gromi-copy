@@ -47,5 +47,7 @@ extension AffirmationTableCell {
         selectedView.isHidden = true
         selectedView.baseConfig(isRound: true)
         selectedView.backgroundColor = .buttonOrange
+        
+        titleLbl.textColor = .textMainColor
     }
 }

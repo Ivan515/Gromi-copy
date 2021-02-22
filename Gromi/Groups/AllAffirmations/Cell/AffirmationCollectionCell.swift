@@ -39,5 +39,6 @@ extension AffirmationCollectionCell {
         backView.configureShadow()
         backView.baseConfig()
         titleLbl.textAlignment = .center
+        titleLbl.textColor = .darkTextColor
     }
 }

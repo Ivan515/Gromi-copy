@@ -18,6 +18,9 @@ extension UIColor {
     
     static let textMainColor = #colorLiteral(red: 0.4650049806, green: 0.5415430069, blue: 0.6530135274, alpha: 1)
     static let buttonOrange = #colorLiteral(red: 1, green: 0.4198926687, blue: 0, alpha: 1)
+    static let titleTextColor = #colorLiteral(red: 0.1245335713, green: 0.1916998625, blue: 0.3026596904, alpha: 1)
+    
+    static let darkTextColor = #colorLiteral(red: 0.234580487, green: 0.282664597, blue: 0.3469008803, alpha: 1)
 }
 
 

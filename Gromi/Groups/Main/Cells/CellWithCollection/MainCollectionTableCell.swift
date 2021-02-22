@@ -63,6 +63,8 @@ extension MainCollectionTableCell {
         backgroundColor = .mainColor
         selectionStyle = .none
         
+        titleLbl.textColor = .darkTextColor
+        
         seeAllLbl.text = "See_all".localized
         
         colorView.baseConfig(isRound: true)
