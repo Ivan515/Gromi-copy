@@ -6,6 +6,7 @@
 //
 
 import UIKit
+import KDCircularProgress
 
 protocol MainActivityDelegate: class {
     func openTasks()
@@ -37,10 +38,19 @@ class MainActivityTableCell: UITableViewCell {
     
     var delegate: MainActivityDelegate?
     
+    private var progressAffirmation: KDCircularProgress!
+    private var progressBreath: KDCircularProgress!
+    
     override func awakeFromNib() {
         super.awakeFromNib()
-
+        
         mainBackView.makeSmallShadowOnBottom(shadowColor: UIColor().hex("8A9BBD").withAlphaComponent(0.38))
+        
+        progressAffirmation = KDCircularProgress(frame: CGRect(x: 0, y: 0, width: 100, height: 100))
+        addSubview(progressAffirmation)
+        
+        progressBreath = KDCircularProgress(frame: CGRect(x: 0, y: 0, width: 100, height: 100))
+        addSubview(progressBreath)
     }
     
     override func draw(_ rect: CGRect) {
@@ -63,12 +73,34 @@ class MainActivityTableCell: UITableViewCell {
         currentTaskLbl.isHidden = true
         currentTaskDescrLbl.isHidden = true
     }
+    
+    
+    func configureProgressView(progressView: KDCircularProgress, centerView: UIView, fillColor: UIColor) {
+        progressView.backgroundColor = .clear
+        progressView.startAngle = -90
+        progressView.progressThickness = 0.4
+        progressView.trackThickness = 0.9
+        progressView.clockwise = true
+        progressView.gradientRotateSpeed = 0
+        progressView.roundedCorners = true
+        progressView.glowMode = .forward
+        progressView.glowAmount = 0.0
+        progressView.set(colors: fillColor)
+        progressView.trackColor = .clear
+        progressView.center = centerView.center
+    }
    
     
 }
 
 extension MainActivityTableCell {
     func configure() {
+        configureProgressView(progressView: progressAffirmation, centerView: backAffirmationsView, fillColor: #colorLiteral(red: 1, green: 0.434017539, blue: 0, alpha: 1))
+        configureProgressView(progressView: progressBreath, centerView: backBreathView, fillColor: #colorLiteral(red: 0, green: 0.4710169435, blue: 1, alpha: 1))
+        
+        progressAffirmation.progress = 0.6
+        progressBreath.progress = 0.3
+        
         mainBackView.backgroundColor = .mainColor
         selectionStyle = .none
         

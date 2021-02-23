@@ -8,5 +8,6 @@ target 'Gromi' do
   # Pods for Gromi
 
 pod 'R.swift'
+pod 'KDCircularProgress'
 
 end

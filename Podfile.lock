@@ -1,20 +1,24 @@
 PODS:
+  - KDCircularProgress (1.5.4)
   - R.swift (5.3.1):
     - R.swift.Library (~> 5.3.0)
   - R.swift.Library (5.3.0)
 
 DEPENDENCIES:
+  - KDCircularProgress
   - R.swift
 
 SPEC REPOS:
   trunk:
+    - KDCircularProgress
     - R.swift
     - R.swift.Library
 
 SPEC CHECKSUMS:
+  KDCircularProgress: 98200c6b8e85d22bc04eb644721d3b1e12b0686b
   R.swift: 56ec7e3aef34b9eee47a659e42462db2c1cc5ac3
   R.swift.Library: 0fc583cb55a99e28901299cc451614cad1161962
 
-PODFILE CHECKSUM: 2df4507cf9ffec087e19b8036ffac70d2294c44b
+PODFILE CHECKSUM: d5bae926f58c051103a3dd232a7a22fdb3685046
 
 COCOAPODS: 1.9.3

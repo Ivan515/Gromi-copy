@@ -135,6 +135,8 @@
 		AB3A251625DFF28F00755EC7 /* AffirmationTableCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB3A251425DFF28F00755EC7 /* AffirmationTableCell.xib */; };
 		AB40144225D54CE50081D004 /* UIView+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB40144125D54CE50081D004 /* UIView+Extension.swift */; };
 		AB40145625D551700081D004 /* UIColor+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB40145525D551700081D004 /* UIColor+Extension.swift */; };
+		AB5FC00E25E3FFE60065FD27 /* ProfileViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB5FC00C25E3FFE60065FD27 /* ProfileViewController.swift */; };
+		AB5FC00F25E3FFE60065FD27 /* ProfileViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB5FC00D25E3FFE60065FD27 /* ProfileViewController.xib */; };
 		AB7004A525D571C40002D475 /* BaseNibView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB7004A425D571C40002D475 /* BaseNibView.swift */; };
 		AB72709725D5753A00C42871 /* UICollectionView+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB72709625D5753A00C42871 /* UICollectionView+Extension.swift */; };
 		ABC60A8C25D57886000A4323 /* MainViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABC60A8A25D57886000A4323 /* MainViewController.swift */; };
@@ -280,6 +282,8 @@
 		AB3A251425DFF28F00755EC7 /* AffirmationTableCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = AffirmationTableCell.xib; sourceTree = "<group>"; };
 		AB40144125D54CE50081D004 /* UIView+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIView+Extension.swift"; sourceTree = "<group>"; };
 		AB40145525D551700081D004 /* UIColor+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIColor+Extension.swift"; sourceTree = "<group>"; };
+		AB5FC00C25E3FFE60065FD27 /* ProfileViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileViewController.swift; sourceTree = "<group>"; };
+		AB5FC00D25E3FFE60065FD27 /* ProfileViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = ProfileViewController.xib; sourceTree = "<group>"; };
 		AB7004A425D571C40002D475 /* BaseNibView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BaseNibView.swift; sourceTree = "<group>"; };
 		AB72709625D5753A00C42871 /* UICollectionView+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UICollectionView+Extension.swift"; sourceTree = "<group>"; };
 		ABC60A8A25D57886000A4323 /* MainViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainViewController.swift; sourceTree = "<group>"; };
@@ -668,9 +672,27 @@
 			path = Core;
 			sourceTree = "<group>";
 		};
+		AB5FC00A25E3FFD10065FD27 /* Profile */ = {
+			isa = PBXGroup;
+			children = (
+				AB5FC00B25E3FFD60065FD27 /* ViewController */,
+			);
+			path = Profile;
+			sourceTree = "<group>";
+		};
+		AB5FC00B25E3FFD60065FD27 /* ViewController */ = {
+			isa = PBXGroup;
+			children = (
+				AB5FC00C25E3FFE60065FD27 /* ProfileViewController.swift */,
+				AB5FC00D25E3FFE60065FD27 /* ProfileViewController.xib */,
+			);
+			path = ViewController;
+			sourceTree = "<group>";
+		};
 		ABC60A8525D57681000A4323 /* Groups */ = {
 			isa = PBXGroup;
 			children = (
+				AB5FC00A25E3FFD10065FD27 /* Profile */,
 				AB3A250A25DFC69300755EC7 /* ChangeAffirmation */,
 				ABC60A8825D5786A000A4323 /* Statistic */,
 				ABC60A8725D57693000A4323 /* AllAffirmations */,
@@ -874,6 +896,7 @@
 				AB3A248625DAB32A00755EC7 /* af_en1_001_Success.mp3 in Resources */,
 				AB3A249B25DAB35200755EC7 /* af_en3_011_Love.mp3 in Resources */,
 				AB3A23F925DAAFFB00755EC7 /* af_ru1_017_Творец жизни.mp3 in Resources */,
+				AB5FC00F25E3FFE60065FD27 /* ProfileViewController.xib in Resources */,
 				AB3A24CD25DC0B0C00755EC7 /* af_ru2_009_Для отношений.mp3 in Resources */,
 				AB3A24F225DE784600755EC7 /* StatisticView.xib in Resources */,
 				AB3A247825DAB32A00755EC7 /* af_en1_010_Friends & family.mp3 in Resources */,
@@ -976,6 +999,7 @@
 				AB3A24B025DACD8E00755EC7 /* String+Extension.swift in Sources */,
 				AB3A237325D6848100755EC7 /* R.generated.swift in Sources */,
 				AB3A24FD25DEBAA100755EC7 /* TotalProgressView.swift in Sources */,
+				AB5FC00E25E3FFE60065FD27 /* ProfileViewController.swift in Sources */,
 				AB3A239425DA806C00755EC7 /* AffirmationModel.swift in Sources */,
 				AB3A237625D6881B00755EC7 /* MainTabBarController.swift in Sources */,
 				ABC745A125D585320099E848 /* UIViewController+Extension.swift in Sources */,

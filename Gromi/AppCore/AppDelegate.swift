@@ -40,9 +40,13 @@ extension AppDelegate {
         let progressNavig = UINavigationController(rootViewController: statisticsVC)
         statisticsVC.tabBarItem = tabItemBuilder(title: "Progress".localized, icon: R.image.progressIc(), selectedIcon: R.image.progressIcFull())
         
+        let profileVC = ProfileViewController.loadFromNib()
+        let profileNavig = UINavigationController(rootViewController: profileVC)
+        profileVC.tabBarItem = tabItemBuilder(title: "Profile".localized, icon: R.image.profileIc(), selectedIcon: R.image.profileIcFull())
+        
 
         let tabBarVC = MainTabBarController()
-        tabBarVC.viewControllers = [mainVCNavig, progressNavig]
+        tabBarVC.viewControllers = [mainVCNavig, progressNavig, profileNavig]
         tabBarVC.selectedIndex = 0
         tabBarVC.tabBar.tintColor = .selectedTabBarColor
         tabBarVC.tabBar.unselectedItemTintColor = .unSelectedTabColor
