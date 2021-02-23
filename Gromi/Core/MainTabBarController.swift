@@ -13,7 +13,7 @@ class MainTabBarController: UITabBarController { //UITabBarControllerDelegate
 
         let view = UIView(frame: .zero)
 
-        view.backgroundColor = .mainColor
+        view.backgroundColor = .mainTabBarColor
         view.layer.cornerRadius = 20
         view.layer.maskedCorners = [.layerMinXMinYCorner, .layerMaxXMinYCorner]
         view.clipsToBounds = true

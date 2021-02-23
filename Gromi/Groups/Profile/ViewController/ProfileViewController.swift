@@ -8,6 +8,9 @@
 import UIKit
 
 class ProfileViewController: UIViewController {
+    
+    @IBOutlet weak var tableView: UITableView!
+    @IBOutlet weak var seedsNameLbl: UILabel!
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -20,5 +23,36 @@ extension ProfileViewController {
     func configure() {
         view.backgroundColor = .mainColor
         tabBarItem.title = "Profile".localized
+        navigationController?.setNavigationBarHidden(true, animated: false)
+ 
+        seedsNameLbl.text = "Seeds".localized.lowercased()
+        
+        tableView.backgroundColor = .mainColor
+        tableView.separatorStyle = .none
+        tableView.register(cellClass: NewTreesTableCell.self)
+        tableView.register(cellClass: YourTableCell.self)
+        tableView.dataSource = self
+    }
+}
+
+
+extension ProfileViewController: UITableViewDataSource {
+    func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
+        return 2
+    }
+    
+    func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
+        switch indexPath.row {
+        case 0:
+            let cell = tableView.dequeueReusableCell(ofType: NewTreesTableCell.self)
+            cell.set()
+            return cell
+        case 1:
+            let cell = tableView.dequeueReusableCell(ofType: YourTableCell.self)
+            cell.set()
+            return cell
+        default: return UITableViewCell()
+        }
+        
     }
 }
