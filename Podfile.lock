@@ -3,22 +3,26 @@ PODS:
   - R.swift (5.3.1):
     - R.swift.Library (~> 5.3.0)
   - R.swift.Library (5.3.0)
+  - SwiftGifOrigin (1.7.0)
 
 DEPENDENCIES:
   - KDCircularProgress
   - R.swift
+  - SwiftGifOrigin
 
 SPEC REPOS:
   trunk:
     - KDCircularProgress
     - R.swift
     - R.swift.Library
+    - SwiftGifOrigin
 
 SPEC CHECKSUMS:
   KDCircularProgress: 98200c6b8e85d22bc04eb644721d3b1e12b0686b
   R.swift: 56ec7e3aef34b9eee47a659e42462db2c1cc5ac3
   R.swift.Library: 0fc583cb55a99e28901299cc451614cad1161962
+  SwiftGifOrigin: fbd6cf37afcfcf97a5c3db996ddc0492e5c5c145
 
-PODFILE CHECKSUM: d5bae926f58c051103a3dd232a7a22fdb3685046
+PODFILE CHECKSUM: 9121889018b0c8ac58750d5156a8b73e07317624
 
 COCOAPODS: 1.9.3

@@ -152,6 +152,7 @@
 		ABD8074625E535DF001989C6 /* NewTreesTableCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = ABD8074425E535DF001989C6 /* NewTreesTableCell.xib */; };
 		ABD8074C25E559E5001989C6 /* YourTableCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABD8074A25E559E5001989C6 /* YourTableCell.swift */; };
 		ABD8074D25E559E5001989C6 /* YourTableCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = ABD8074B25E559E5001989C6 /* YourTableCell.xib */; };
+		ABD8075F25E64A9F001989C6 /* Tree.gif in Resources */ = {isa = PBXBuildFile; fileRef = ABD8075E25E64A9F001989C6 /* Tree.gif */; };
 		ABD9405225D570D700834E83 /* NSObject+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABD9405125D570D700834E83 /* NSObject+Extension.swift */; };
 /* End PBXBuildFile section */
 
@@ -305,6 +306,7 @@
 		ABD8074425E535DF001989C6 /* NewTreesTableCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = NewTreesTableCell.xib; sourceTree = "<group>"; };
 		ABD8074A25E559E5001989C6 /* YourTableCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YourTableCell.swift; sourceTree = "<group>"; };
 		ABD8074B25E559E5001989C6 /* YourTableCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = YourTableCell.xib; sourceTree = "<group>"; };
+		ABD8075E25E64A9F001989C6 /* Tree.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = Tree.gif; sourceTree = "<group>"; };
 		ABD9405125D570D700834E83 /* NSObject+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "NSObject+Extension.swift"; sourceTree = "<group>"; };
 		C2B846B7075945774FE7C517 /* Pods-Gromi.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Gromi.debug.xcconfig"; path = "Target Support Files/Pods-Gromi/Pods-Gromi.debug.xcconfig"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -411,6 +413,7 @@
 		AB3A23DA25DAAE7400755EC7 /* SupportingFiles */ = {
 			isa = PBXGroup;
 			children = (
+				ABD8075D25E64A90001989C6 /* Gif */,
 				AB3A23DC25DAAF8E00755EC7 /* Affirmations */,
 			);
 			path = SupportingFiles;
@@ -796,6 +799,14 @@
 			path = YouTreesTableCell;
 			sourceTree = "<group>";
 		};
+		ABD8075D25E64A90001989C6 /* Gif */ = {
+			isa = PBXGroup;
+			children = (
+				ABD8075E25E64A9F001989C6 /* Tree.gif */,
+			);
+			path = Gif;
+			sourceTree = "<group>";
+		};
 		F70939416CA33E863A497D66 /* Pods */ = {
 			isa = PBXGroup;
 			children = (
@@ -868,6 +879,7 @@
 			files = (
 				AB3A247C25DAB32A00755EC7 /* af_en1_007_Money.mp3 in Resources */,
 				AB3A24D325DC0B0C00755EC7 /* af_ru2_014_Счастье.mp3 in Resources */,
+				ABD8075F25E64A9F001989C6 /* Tree.gif in Resources */,
 				AB3A24A025DAB35200755EC7 /* af_en3_006_Career.mp3 in Resources */,
 				AB3A24E925DE77AE00755EC7 /* StatisticsViewController.xib in Resources */,
 				AB3A24A825DAB35200755EC7 /* af_en3_017_Creator of life.mp3 in Resources */,

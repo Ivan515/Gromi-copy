@@ -92,10 +92,19 @@
                             </imageView>
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="vZA-gR-NZd">
                                 <rect key="frame" x="62.5" y="21" width="250" height="250"/>
+                                <subviews>
+                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="euO-k1-vBd">
+                                        <rect key="frame" x="0.0" y="0.0" width="250" height="250"/>
+                                    </imageView>
+                                </subviews>
                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                 <constraints>
+                                    <constraint firstItem="euO-k1-vBd" firstAttribute="top" secondItem="vZA-gR-NZd" secondAttribute="top" id="D5M-Kz-V9l"/>
                                     <constraint firstAttribute="width" secondItem="vZA-gR-NZd" secondAttribute="height" multiplier="1:1" id="Eld-Xt-S9b"/>
+                                    <constraint firstItem="euO-k1-vBd" firstAttribute="leading" secondItem="vZA-gR-NZd" secondAttribute="leading" id="FNx-da-yCs"/>
                                     <constraint firstAttribute="height" constant="250" id="Pnq-7k-LIz"/>
+                                    <constraint firstAttribute="trailing" secondItem="euO-k1-vBd" secondAttribute="trailing" id="eSq-is-yQ6"/>
+                                    <constraint firstAttribute="bottom" secondItem="euO-k1-vBd" secondAttribute="bottom" id="qcW-b3-1T0"/>
                                 </constraints>
                             </view>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="FKx-ob-wJH">
@@ -202,6 +211,7 @@
                 <outlet property="breathValueLbl" destination="Jvc-wR-qrS" id="mS8-7l-XxQ"/>
                 <outlet property="currentTaskDescrLbl" destination="hqO-IR-4BU" id="sp2-hM-j6n"/>
                 <outlet property="currentTaskLbl" destination="f24-x8-7ey" id="6mr-Qn-pFB"/>
+                <outlet property="gifImageView" destination="euO-k1-vBd" id="iPV-dM-XUK"/>
                 <outlet property="mainBackView" destination="Clf-nZ-v5A" id="j7T-Aa-MA5"/>
                 <outlet property="taskNameLbl" destination="B2y-nh-UzZ" id="SKI-ug-fXI"/>
                 <outlet property="titleLbl" destination="FKx-ob-wJH" id="HOF-ED-pF2"/>

@@ -7,6 +7,7 @@
 
 import UIKit
 import KDCircularProgress
+import SwiftGifOrigin
 
 protocol MainActivityDelegate: class {
     func openTasks()
@@ -33,6 +34,7 @@ class MainActivityTableCell: UITableViewCell {
     @IBOutlet weak var currentTaskLbl: UILabel!
     @IBOutlet weak var currentTaskDescrLbl: UILabel!
     
+    @IBOutlet weak var gifImageView: UIImageView!
     
     private var isFirst = true
     
@@ -51,6 +53,10 @@ class MainActivityTableCell: UITableViewCell {
         
         progressBreath = KDCircularProgress(frame: CGRect(x: 0, y: 0, width: 100, height: 100))
         addSubview(progressBreath)
+        
+        gifImageView.image = UIImage.gif(name: "Tree")
+        gifImageView.makeRound()
+        titleLbl.isHidden = true
     }
     
     override func draw(_ rect: CGRect) {
