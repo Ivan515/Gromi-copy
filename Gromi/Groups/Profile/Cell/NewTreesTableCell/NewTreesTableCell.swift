@@ -7,6 +7,10 @@
 
 import UIKit
 
+protocol NewTreesDelegate: class {
+    func seeAllAction()
+}
+
 class NewTreesTableCell: UITableViewCell {
     
     @IBOutlet weak var titleLbl: UILabel!
@@ -16,7 +20,9 @@ class NewTreesTableCell: UITableViewCell {
     @IBOutlet weak var mainColorView: UIView!
     
     private var isFirst = true
-
+    
+    weak var delegate: NewTreesDelegate?
+    
     override func awakeFromNib() {
         super.awakeFromNib()
         configure()
@@ -26,6 +32,10 @@ class NewTreesTableCell: UITableViewCell {
         if isFirst == false {return}
         mainView.configureShadow()
         isFirst = false
+    }
+    
+    @IBAction func seeAllAction(_ sender: Any) {
+        delegate?.seeAllAction()
     }
     
     func set() {
@@ -75,5 +85,7 @@ extension NewTreesTableCell: UICollectionViewDataSource {
 }
 
 extension NewTreesTableCell: UICollectionViewDelegate {
-    
+    func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
+        
+    }
 }

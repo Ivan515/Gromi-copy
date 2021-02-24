@@ -46,6 +46,7 @@ extension ProfileViewController: UITableViewDataSource {
         case 0:
             let cell = tableView.dequeueReusableCell(ofType: NewTreesTableCell.self)
             cell.set()
+            cell.delegate = self
             return cell
         case 1:
             let cell = tableView.dequeueReusableCell(ofType: YourTableCell.self)
@@ -54,5 +55,12 @@ extension ProfileViewController: UITableViewDataSource {
         default: return UITableViewCell()
         }
         
+    }
+}
+
+extension ProfileViewController: NewTreesDelegate {
+    func seeAllAction() {
+        let vc = NewTreesViewController.loadFromNib()
+        navigationController?.pushViewController(vc, animated: true)
     }
 }

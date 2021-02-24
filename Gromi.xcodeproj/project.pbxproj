@@ -153,6 +153,12 @@
 		ABD8074C25E559E5001989C6 /* YourTableCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABD8074A25E559E5001989C6 /* YourTableCell.swift */; };
 		ABD8074D25E559E5001989C6 /* YourTableCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = ABD8074B25E559E5001989C6 /* YourTableCell.xib */; };
 		ABD8075F25E64A9F001989C6 /* Tree.gif in Resources */ = {isa = PBXBuildFile; fileRef = ABD8075E25E64A9F001989C6 /* Tree.gif */; };
+		ABD8076625E66A3F001989C6 /* NewTreesViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABD8076425E66A3F001989C6 /* NewTreesViewController.swift */; };
+		ABD8076725E66A3F001989C6 /* NewTreesViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = ABD8076525E66A3F001989C6 /* NewTreesViewController.xib */; };
+		ABD8076D25E66A87001989C6 /* TreesInfoTableCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABD8076B25E66A87001989C6 /* TreesInfoTableCell.swift */; };
+		ABD8076E25E66A87001989C6 /* TreesInfoTableCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = ABD8076C25E66A87001989C6 /* TreesInfoTableCell.xib */; };
+		ABD8077525E66BBC001989C6 /* TreesCollectionTableCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABD8077325E66BBC001989C6 /* TreesCollectionTableCell.swift */; };
+		ABD8077625E66BBC001989C6 /* TreesCollectionTableCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = ABD8077425E66BBC001989C6 /* TreesCollectionTableCell.xib */; };
 		ABD9405225D570D700834E83 /* NSObject+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABD9405125D570D700834E83 /* NSObject+Extension.swift */; };
 /* End PBXBuildFile section */
 
@@ -307,6 +313,12 @@
 		ABD8074A25E559E5001989C6 /* YourTableCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YourTableCell.swift; sourceTree = "<group>"; };
 		ABD8074B25E559E5001989C6 /* YourTableCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = YourTableCell.xib; sourceTree = "<group>"; };
 		ABD8075E25E64A9F001989C6 /* Tree.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = Tree.gif; sourceTree = "<group>"; };
+		ABD8076425E66A3F001989C6 /* NewTreesViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewTreesViewController.swift; sourceTree = "<group>"; };
+		ABD8076525E66A3F001989C6 /* NewTreesViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = NewTreesViewController.xib; sourceTree = "<group>"; };
+		ABD8076B25E66A87001989C6 /* TreesInfoTableCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TreesInfoTableCell.swift; sourceTree = "<group>"; };
+		ABD8076C25E66A87001989C6 /* TreesInfoTableCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = TreesInfoTableCell.xib; sourceTree = "<group>"; };
+		ABD8077325E66BBC001989C6 /* TreesCollectionTableCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TreesCollectionTableCell.swift; sourceTree = "<group>"; };
+		ABD8077425E66BBC001989C6 /* TreesCollectionTableCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = TreesCollectionTableCell.xib; sourceTree = "<group>"; };
 		ABD9405125D570D700834E83 /* NSObject+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "NSObject+Extension.swift"; sourceTree = "<group>"; };
 		C2B846B7075945774FE7C517 /* Pods-Gromi.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Gromi.debug.xcconfig"; path = "Target Support Files/Pods-Gromi/Pods-Gromi.debug.xcconfig"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -708,6 +720,7 @@
 		ABC60A8525D57681000A4323 /* Groups */ = {
 			isa = PBXGroup;
 			children = (
+				ABD8076225E66A2B001989C6 /* NewTrees */,
 				AB5FC00A25E3FFD10065FD27 /* Profile */,
 				AB3A250A25DFC69300755EC7 /* ChangeAffirmation */,
 				ABC60A8825D5786A000A4323 /* Statistic */,
@@ -805,6 +818,43 @@
 				ABD8075E25E64A9F001989C6 /* Tree.gif */,
 			);
 			path = Gif;
+			sourceTree = "<group>";
+		};
+		ABD8076225E66A2B001989C6 /* NewTrees */ = {
+			isa = PBXGroup;
+			children = (
+				ABD8076A25E66A69001989C6 /* Cell */,
+				ABD8076325E66A30001989C6 /* ViewController */,
+			);
+			path = NewTrees;
+			sourceTree = "<group>";
+		};
+		ABD8076325E66A30001989C6 /* ViewController */ = {
+			isa = PBXGroup;
+			children = (
+				ABD8076425E66A3F001989C6 /* NewTreesViewController.swift */,
+				ABD8076525E66A3F001989C6 /* NewTreesViewController.xib */,
+			);
+			path = ViewController;
+			sourceTree = "<group>";
+		};
+		ABD8076A25E66A69001989C6 /* Cell */ = {
+			isa = PBXGroup;
+			children = (
+				ABD8077125E66BA0001989C6 /* TreesCell */,
+				ABD8076B25E66A87001989C6 /* TreesInfoTableCell.swift */,
+				ABD8076C25E66A87001989C6 /* TreesInfoTableCell.xib */,
+			);
+			path = Cell;
+			sourceTree = "<group>";
+		};
+		ABD8077125E66BA0001989C6 /* TreesCell */ = {
+			isa = PBXGroup;
+			children = (
+				ABD8077325E66BBC001989C6 /* TreesCollectionTableCell.swift */,
+				ABD8077425E66BBC001989C6 /* TreesCollectionTableCell.xib */,
+			);
+			path = TreesCell;
 			sourceTree = "<group>";
 		};
 		F70939416CA33E863A497D66 /* Pods */ = {
@@ -951,6 +1001,7 @@
 				AB3A24D125DC0B0C00755EC7 /* af_ru2_005_Возможности.mp3 in Resources */,
 				AB3A24A125DAB35200755EC7 /* af_en3_010_Friends & family.mp3 in Resources */,
 				AB3A245D25DAB2F800755EC7 /* af_en2_018_Common.mp3 in Resources */,
+				ABD8077625E66BBC001989C6 /* TreesCollectionTableCell.xib in Resources */,
 				AB3A245525DAB2F800755EC7 /* af_en2_014_Happiness.mp3 in Resources */,
 				AB3A247725DAB32A00755EC7 /* af_en1_011_Love.mp3 in Resources */,
 				AB3A245A25DAB2F800755EC7 /* af_en2_010_Friends & family.mp3 in Resources */,
@@ -981,11 +1032,13 @@
 				AB3A245625DAB2F800755EC7 /* af_en2_007_Money.mp3 in Resources */,
 				AB3A246025DAB2F800755EC7 /* af_en2_002_Self.mp3 in Resources */,
 				AB3A240025DAAFFB00755EC7 /* af_ru1_012_У меня есть всё необходимое.mp3 in Resources */,
+				ABD8076725E66A3F001989C6 /* NewTreesViewController.xib in Resources */,
 				AB3A24D525DC0B0C00755EC7 /* af_ru2_016_Ежедневная.mp3 in Resources */,
 				AB3A249E25DAB35200755EC7 /* af_en3_012_I have all that I need.mp3 in Resources */,
 				AB3A247625DAB32A00755EC7 /* af_en1_008_Mindfullness.mp3 in Resources */,
 				AB3A24AB25DAB35200755EC7 /* af_en3_007_Money.mp3 in Resources */,
 				AB3A247E25DAB32A00755EC7 /* af_en1_003_Relieve Anxiety.mp3 in Resources */,
+				ABD8076E25E66A87001989C6 /* TreesInfoTableCell.xib in Resources */,
 				AB3A245225DAB2F800755EC7 /* af_en2_017_Creator of life.mp3 in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -1061,6 +1114,7 @@
 				AB72709725D5753A00C42871 /* UICollectionView+Extension.swift in Sources */,
 				ABD8073E25E53278001989C6 /* TreeCollectionCell.swift in Sources */,
 				AB3A24F625DE78E600755EC7 /* DateSelectorView.swift in Sources */,
+				ABD8077525E66BBC001989C6 /* TreesCollectionTableCell.swift in Sources */,
 				AB3A24EE25DE783600755EC7 /* StatisticView.swift in Sources */,
 				AB3A24B025DACD8E00755EC7 /* String+Extension.swift in Sources */,
 				AB3A237325D6848100755EC7 /* R.generated.swift in Sources */,
@@ -1068,6 +1122,7 @@
 				AB5FC00E25E3FFE60065FD27 /* ProfileViewController.swift in Sources */,
 				AB3A239425DA806C00755EC7 /* AffirmationModel.swift in Sources */,
 				AB3A237625D6881B00755EC7 /* MainTabBarController.swift in Sources */,
+				ABD8076D25E66A87001989C6 /* TreesInfoTableCell.swift in Sources */,
 				ABC745A125D585320099E848 /* UIViewController+Extension.swift in Sources */,
 				AB40144225D54CE50081D004 /* UIView+Extension.swift in Sources */,
 				ABC7459925D581570099E848 /* AllAffirmationsViewController.swift in Sources */,
@@ -1082,6 +1137,7 @@
 				AB34280625D53E4900C30B61 /* AppDelegate.swift in Sources */,
 				AB3A24E825DE77AE00755EC7 /* StatisticsViewController.swift in Sources */,
 				AB3A24B325DAD0F400755EC7 /* UserDefaults+Extension.swift in Sources */,
+				ABD8076625E66A3F001989C6 /* NewTreesViewController.swift in Sources */,
 				AB3A238625D6A08200755EC7 /* MainActivityTableCell.swift in Sources */,
 				AB3A238025D69B4B00755EC7 /* UIImage+Extension.swift in Sources */,
 				AB40145625D551700081D004 /* UIColor+Extension.swift in Sources */,

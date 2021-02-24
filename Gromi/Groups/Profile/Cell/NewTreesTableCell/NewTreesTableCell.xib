@@ -60,6 +60,9 @@
                                             </stackView>
                                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="wYH-nT-OWY">
                                                 <rect key="frame" x="0.0" y="0.0" width="95" height="30"/>
+                                                <connections>
+                                                    <action selector="seeAllAction:" destination="KGk-i7-Jjw" eventType="touchUpInside" id="XYr-Vg-e5g"/>
+                                                </connections>
                                             </button>
                                         </subviews>
                                         <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
