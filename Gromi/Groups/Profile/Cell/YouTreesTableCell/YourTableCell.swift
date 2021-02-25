@@ -17,6 +17,8 @@ class YourTableCell: UITableViewCell {
     @IBOutlet weak var mainViewHeightConstraint: NSLayoutConstraint!
     
     private var isFirst = true
+    
+    weak var delegate: NewTreesDelegate?
 
     override func awakeFromNib() {
         super.awakeFromNib()
@@ -86,5 +88,7 @@ extension YourTableCell: UICollectionViewDataSource {
 }
 
 extension YourTableCell: UICollectionViewDelegate {
-    
+    func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
+        delegate?.openTreeDetails()
+    }
 }

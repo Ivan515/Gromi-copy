@@ -16,6 +16,11 @@ class ProfileViewController: UIViewController {
         super.viewDidLoad()
         configure()
     }
+    
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        tabBarController?.setTabBar(hidden: false)
+    }
 
 }
 
@@ -51,6 +56,7 @@ extension ProfileViewController: UITableViewDataSource {
         case 1:
             let cell = tableView.dequeueReusableCell(ofType: YourTableCell.self)
             cell.set()
+            cell.delegate = self
             return cell
         default: return UITableViewCell()
         }
@@ -61,6 +67,11 @@ extension ProfileViewController: UITableViewDataSource {
 extension ProfileViewController: NewTreesDelegate {
     func seeAllAction() {
         let vc = NewTreesViewController.loadFromNib()
+        navigationController?.pushViewController(vc, animated: true)
+    }
+    
+    func openTreeDetails() {
+        let vc = TaskDetailsViewController.loadFromNib()
         navigationController?.pushViewController(vc, animated: true)
     }
 }

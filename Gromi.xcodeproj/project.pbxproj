@@ -139,6 +139,7 @@
 		AB5FC00F25E3FFE60065FD27 /* ProfileViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB5FC00D25E3FFE60065FD27 /* ProfileViewController.xib */; };
 		AB7004A525D571C40002D475 /* BaseNibView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB7004A425D571C40002D475 /* BaseNibView.swift */; };
 		AB72709725D5753A00C42871 /* UICollectionView+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB72709625D5753A00C42871 /* UICollectionView+Extension.swift */; };
+		ABB325A325E7E66300314830 /* UITabbarController+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABB325A225E7E66300314830 /* UITabbarController+Extension.swift */; };
 		ABC60A8C25D57886000A4323 /* MainViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABC60A8A25D57886000A4323 /* MainViewController.swift */; };
 		ABC60A8D25D57886000A4323 /* MainViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = ABC60A8B25D57886000A4323 /* MainViewController.xib */; };
 		ABC7459925D581570099E848 /* AllAffirmationsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABC7459725D581570099E848 /* AllAffirmationsViewController.swift */; };
@@ -159,6 +160,8 @@
 		ABD8076E25E66A87001989C6 /* TreesInfoTableCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = ABD8076C25E66A87001989C6 /* TreesInfoTableCell.xib */; };
 		ABD8077525E66BBC001989C6 /* TreesCollectionTableCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABD8077325E66BBC001989C6 /* TreesCollectionTableCell.swift */; };
 		ABD8077625E66BBC001989C6 /* TreesCollectionTableCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = ABD8077425E66BBC001989C6 /* TreesCollectionTableCell.xib */; };
+		ABD8077D25E691A5001989C6 /* TaskDetailsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABD8077B25E691A5001989C6 /* TaskDetailsViewController.swift */; };
+		ABD8077E25E691A5001989C6 /* TaskDetailsViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = ABD8077C25E691A5001989C6 /* TaskDetailsViewController.xib */; };
 		ABD9405225D570D700834E83 /* NSObject+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABD9405125D570D700834E83 /* NSObject+Extension.swift */; };
 /* End PBXBuildFile section */
 
@@ -299,6 +302,7 @@
 		AB5FC00D25E3FFE60065FD27 /* ProfileViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = ProfileViewController.xib; sourceTree = "<group>"; };
 		AB7004A425D571C40002D475 /* BaseNibView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BaseNibView.swift; sourceTree = "<group>"; };
 		AB72709625D5753A00C42871 /* UICollectionView+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UICollectionView+Extension.swift"; sourceTree = "<group>"; };
+		ABB325A225E7E66300314830 /* UITabbarController+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UITabbarController+Extension.swift"; sourceTree = "<group>"; };
 		ABC60A8A25D57886000A4323 /* MainViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainViewController.swift; sourceTree = "<group>"; };
 		ABC60A8B25D57886000A4323 /* MainViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = MainViewController.xib; sourceTree = "<group>"; };
 		ABC7459725D581570099E848 /* AllAffirmationsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AllAffirmationsViewController.swift; sourceTree = "<group>"; };
@@ -319,6 +323,8 @@
 		ABD8076C25E66A87001989C6 /* TreesInfoTableCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = TreesInfoTableCell.xib; sourceTree = "<group>"; };
 		ABD8077325E66BBC001989C6 /* TreesCollectionTableCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TreesCollectionTableCell.swift; sourceTree = "<group>"; };
 		ABD8077425E66BBC001989C6 /* TreesCollectionTableCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = TreesCollectionTableCell.xib; sourceTree = "<group>"; };
+		ABD8077B25E691A5001989C6 /* TaskDetailsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskDetailsViewController.swift; sourceTree = "<group>"; };
+		ABD8077C25E691A5001989C6 /* TaskDetailsViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = TaskDetailsViewController.xib; sourceTree = "<group>"; };
 		ABD9405125D570D700834E83 /* NSObject+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "NSObject+Extension.swift"; sourceTree = "<group>"; };
 		C2B846B7075945774FE7C517 /* Pods-Gromi.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Gromi.debug.xcconfig"; path = "Target Support Files/Pods-Gromi/Pods-Gromi.debug.xcconfig"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -682,6 +688,7 @@
 				ABCD94AF25D5761000CDD383 /* UITableView+Extension.swift */,
 				ABC745A025D585320099E848 /* UIViewController+Extension.swift */,
 				AB3A237F25D69B4B00755EC7 /* UIImage+Extension.swift */,
+				ABB325A225E7E66300314830 /* UITabbarController+Extension.swift */,
 			);
 			path = UI;
 			sourceTree = "<group>";
@@ -720,6 +727,7 @@
 		ABC60A8525D57681000A4323 /* Groups */ = {
 			isa = PBXGroup;
 			children = (
+				ABD8077925E69184001989C6 /* TaskDetails */,
 				ABD8076225E66A2B001989C6 /* NewTrees */,
 				AB5FC00A25E3FFD10065FD27 /* Profile */,
 				AB3A250A25DFC69300755EC7 /* ChangeAffirmation */,
@@ -857,6 +865,23 @@
 			path = TreesCell;
 			sourceTree = "<group>";
 		};
+		ABD8077925E69184001989C6 /* TaskDetails */ = {
+			isa = PBXGroup;
+			children = (
+				ABD8077A25E69189001989C6 /* ViewController */,
+			);
+			path = TaskDetails;
+			sourceTree = "<group>";
+		};
+		ABD8077A25E69189001989C6 /* ViewController */ = {
+			isa = PBXGroup;
+			children = (
+				ABD8077B25E691A5001989C6 /* TaskDetailsViewController.swift */,
+				ABD8077C25E691A5001989C6 /* TaskDetailsViewController.xib */,
+			);
+			path = ViewController;
+			sourceTree = "<group>";
+		};
 		F70939416CA33E863A497D66 /* Pods */ = {
 			isa = PBXGroup;
 			children = (
@@ -985,6 +1010,7 @@
 				AB3A23FC25DAAFFB00755EC7 /* af_ru1_003_От тревоги.mp3 in Resources */,
 				AB3A240525DAAFFB00755EC7 /* af_ru1_011_Любовь.mp3 in Resources */,
 				AB3A247A25DAB32A00755EC7 /* af_en1_006_Career.mp3 in Resources */,
+				ABD8077E25E691A5001989C6 /* TaskDetailsViewController.xib in Resources */,
 				AB3A24A425DAB35200755EC7 /* af_en3_001_Success.mp3 in Resources */,
 				AB3A23F725DAAFFB00755EC7 /* af_ru1_004_Уверенность.mp3 in Resources */,
 				AB3A247D25DAB32A00755EC7 /* af_en1_017_Creator of life.mp3 in Resources */,
@@ -1121,6 +1147,7 @@
 				AB3A24FD25DEBAA100755EC7 /* TotalProgressView.swift in Sources */,
 				AB5FC00E25E3FFE60065FD27 /* ProfileViewController.swift in Sources */,
 				AB3A239425DA806C00755EC7 /* AffirmationModel.swift in Sources */,
+				ABD8077D25E691A5001989C6 /* TaskDetailsViewController.swift in Sources */,
 				AB3A237625D6881B00755EC7 /* MainTabBarController.swift in Sources */,
 				ABD8076D25E66A87001989C6 /* TreesInfoTableCell.swift in Sources */,
 				ABC745A125D585320099E848 /* UIViewController+Extension.swift in Sources */,
@@ -1136,6 +1163,7 @@
 				AB3A250125DEC1C100755EC7 /* BaseViewModel.swift in Sources */,
 				AB34280625D53E4900C30B61 /* AppDelegate.swift in Sources */,
 				AB3A24E825DE77AE00755EC7 /* StatisticsViewController.swift in Sources */,
+				ABB325A325E7E66300314830 /* UITabbarController+Extension.swift in Sources */,
 				AB3A24B325DAD0F400755EC7 /* UserDefaults+Extension.swift in Sources */,
 				ABD8076625E66A3F001989C6 /* NewTreesViewController.swift in Sources */,
 				AB3A238625D6A08200755EC7 /* MainActivityTableCell.swift in Sources */,

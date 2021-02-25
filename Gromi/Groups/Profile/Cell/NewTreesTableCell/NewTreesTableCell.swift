@@ -9,6 +9,11 @@ import UIKit
 
 protocol NewTreesDelegate: class {
     func seeAllAction()
+    func openTreeDetails()
+}
+
+extension NewTreesDelegate {
+    func seeAllAction() {}
 }
 
 class NewTreesTableCell: UITableViewCell {
@@ -86,6 +91,6 @@ extension NewTreesTableCell: UICollectionViewDataSource {
 
 extension NewTreesTableCell: UICollectionViewDelegate {
     func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
-        
+        delegate?.openTreeDetails()
     }
 }

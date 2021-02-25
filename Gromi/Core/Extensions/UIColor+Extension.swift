@@ -22,6 +22,8 @@ extension UIColor {
     static let titleTextColor = #colorLiteral(red: 0.1245335713, green: 0.1916998625, blue: 0.3026596904, alpha: 1)
     
     static let darkTextColor = #colorLiteral(red: 0.234580487, green: 0.282664597, blue: 0.3469008803, alpha: 1)
+    
+    static let activeBtnColor = #colorLiteral(red: 0, green: 0.7987864017, blue: 0.2793552876, alpha: 1)
 }
 
 

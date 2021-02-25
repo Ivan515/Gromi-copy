@@ -21,7 +21,9 @@ class NewTreesViewController: UIViewController {
     
     override func viewWillDisappear(_ animated: Bool) {
         super.viewWillDisappear(animated)
-        tabBarController?.setTabBar(hidden: false)
+        if isMovingFromParent {
+            tabBarController?.setTabBar(hidden: false)
+        }
     }
 }
 
@@ -38,6 +40,9 @@ extension NewTreesViewController {
     }
 }
 
+// MARK: -
+// MARK: - TableView
+
 extension NewTreesViewController: UITableViewDataSource {
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
         return 2
@@ -50,6 +55,7 @@ extension NewTreesViewController: UITableViewDataSource {
             return cell
         case 1:
             let cell = tableView.dequeueReusableCell(ofType: TreesCollectionTableCell.self)
+            cell.delegate = self
 //            cell.set()
             return cell
         default: return UITableViewCell()
@@ -58,3 +64,10 @@ extension NewTreesViewController: UITableViewDataSource {
 }
 
 
+
+extension NewTreesViewController: NewTreesDelegate {
+    func openTreeDetails() {
+        let vc = TaskDetailsViewController.loadFromNib()
+        navigationController?.pushViewController(vc, animated: true)
+    }
+}
