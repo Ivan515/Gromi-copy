@@ -21,6 +21,8 @@ class MainViewController: UIViewController {
         super.viewDidLayoutSubviews()
         tableView.dataSource = self
     }
+    
+    
 }
 
 extension MainViewController {
@@ -86,7 +88,8 @@ extension MainViewController: UITableViewDataSource {
 
 extension MainViewController: UITableViewDelegate {
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
-        
+        let vc = MotivationViewController.loadFromNib()
+        present(vc, animated: true, completion: nil)
     }
 }
 

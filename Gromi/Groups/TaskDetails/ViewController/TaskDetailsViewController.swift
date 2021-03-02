@@ -33,6 +33,9 @@ class TaskDetailsViewController: UIViewController {
     @IBOutlet weak var breathCountLbl: UILabel!
     @IBOutlet weak var breathDescrLbl: UILabel!
     
+    @IBOutlet weak var countLbl: UILabel!
+    @IBOutlet weak var gifImgView: UIImageView!
+    
     private var isFirst = true
     
     override func viewDidLoad() {
@@ -103,6 +106,12 @@ extension TaskDetailsViewController {
         
         breathDotView.baseConfig(isRound: true)
         breathDotView.backgroundColor = .breathColor
+        
+        countLbl.text = "80"
+        countLbl.textColor = .textMainColor
+        
+        gifImgView.makeRound()
+        gifImgView.backgroundColor = .white
     }
 }
 

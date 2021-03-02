@@ -27,6 +27,13 @@
 "AfFood" = "Питание";
 "AfCommon" = "Общая";
 
+"mReduceAnexity" = "Спокойствие";
+"mFeelHappy" = "Счастье";
+"mBuildSelf" = "Самооценку";
+"mBoostMotivation" = "Мотивацию";
+"mAttractMoney" = "Финансы";
+"mRelationships" = "Отношения";
+
 //Affirmations File Names
 
 "forSelf" = "af_%@_002_Для себя";
@@ -76,3 +83,8 @@
 "Seeds" = "Семена";
 "Choose_tree_description" = "Выберите дерево, чтобы расслабиться и сохранить чистый разум";
 "Times_a_day" = "Раз в день";
+"Growth" = "Вырастить дерево";
+
+//Motivation
+"Morivation_title" = "Что вы хотите улучшить с Gromi?";
+"Continue" = "Продолжить";

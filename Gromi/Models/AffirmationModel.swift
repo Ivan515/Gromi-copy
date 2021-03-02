@@ -68,6 +68,13 @@ enum AffiramtionsNames: String {
     case afHappiness = "AfHappiness"
     case afFood = "AfFood"
     case afCommon = "AfCommon"
+    
+    case mReduceAnexity = "mReduceAnexity"
+    case mFeelHappy = "mFeelHappy"
+    case mBuildSelf = "mBuildSelf"
+    case mBoostMotivation = "mBoostMotivation"
+    case mAttractMoney = "mAttractMoney"
+    case mRelationships = "mRelationships"
    
     var name: String {
         return rawValue
