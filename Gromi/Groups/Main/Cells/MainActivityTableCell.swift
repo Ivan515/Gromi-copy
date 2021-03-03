@@ -46,7 +46,7 @@ class MainActivityTableCell: UITableViewCell {
     override func awakeFromNib() {
         super.awakeFromNib()
         
-        mainBackView.makeSmallShadowOnBottom(shadowColor: UIColor().hex("8A9BBD").withAlphaComponent(0.38))
+         mainBackView.makeSmallShadowOnBottom(shadowColor: UIColor().hex("8A9BBD").withAlphaComponent(0.38))
         
         progressAffirmation = KDCircularProgress(frame: CGRect(x: 0, y: 0, width: 100, height: 100))
         addSubview(progressAffirmation)
@@ -54,7 +54,8 @@ class MainActivityTableCell: UITableViewCell {
         progressBreath = KDCircularProgress(frame: CGRect(x: 0, y: 0, width: 100, height: 100))
         addSubview(progressBreath)
         
-        gifImageView.image = UIImage.gif(name: "Tree")
+        gifImageView.image = UIImage.gif(name: "Birch_tree_06")
+//        gifImageView.image = UIImage.gif(url: "https://media3.giphy.com/media/VRhsYYBw8AE36/giphy.gif?cid=ecf05e47l36hfvqs91uiwjl8prykf8oyprnjwuh8oyhcjudc&rid=giphy.gif")
         gifImageView.makeRound()
         titleLbl.isHidden = true
     }

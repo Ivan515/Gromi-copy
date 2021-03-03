@@ -25,7 +25,7 @@
             <rect key="frame" x="0.0" y="0.0" width="414" height="896"/>
             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
             <subviews>
-                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="5jA-5k-gDp" customClass="CustomSegmentSelector" customModule="Hypnopedia" customModuleProvider="target">
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="5jA-5k-gDp" customClass="CustomSegmentSelector" customModule="Gromi" customModuleProvider="target">
                     <rect key="frame" x="16" y="60" width="382" height="33"/>
                     <subviews>
                         <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="SelectorRectangle" translatesAutoresizingMaskIntoConstraints="NO" id="ird-U8-6ba">
@@ -118,7 +118,7 @@
                         <outletCollection property="allLbls" destination="hth-p1-MSl" collectionClass="NSMutableArray" id="rVj-y3-huH"/>
                     </connections>
                 </view>
-                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="qnJ-A1-y9j" customClass="DateSelectorView" customModule="Hypnopedia" customModuleProvider="target">
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="qnJ-A1-y9j" customClass="DateSelectorView" customModule="Gromi" customModuleProvider="target">
                     <rect key="frame" x="0.0" y="108" width="414" height="30"/>
                     <subviews>
                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="28 Dec - 03 Jan " textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="vMM-BU-k2D">
@@ -158,14 +158,14 @@
                         <outlet property="titleLbl" destination="vMM-BU-k2D" id="Vap-Md-1d5"/>
                     </connections>
                 </view>
-                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="qPg-3g-PWk" customClass="StatisticView" customModule="Hypnopedia" customModuleProvider="target">
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="qPg-3g-PWk" customClass="StatisticView" customModule="Gromi" customModuleProvider="target">
                     <rect key="frame" x="18" y="163" width="378" height="145"/>
                     <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                     <constraints>
                         <constraint firstAttribute="height" constant="145" id="o25-uX-EHB"/>
                     </constraints>
                 </view>
-                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="7Pu-tX-cg5" customClass="StatisticView" customModule="Hypnopedia" customModuleProvider="target">
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="7Pu-tX-cg5" customClass="StatisticView" customModule="Gromi" customModuleProvider="target">
                     <rect key="frame" x="18" y="326" width="378" height="145"/>
                     <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                     <constraints>

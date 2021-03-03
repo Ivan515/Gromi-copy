@@ -6,6 +6,7 @@
 //
 
 import UIKit
+import KDCircularProgress
 
 class StatisticsViewController: UIViewController {
 
@@ -15,8 +16,6 @@ class StatisticsViewController: UIViewController {
     @IBOutlet weak var breathStatView: StatisticView!
     @IBOutlet weak var bottomView: TotalProgressView!
     @IBOutlet weak var bottBackView: UIView!
-    
-//    @IBOutlet weak var botStatView: UIView!
     
     var affirmationViewModel: AffirmationViewModel!
     var breathViewModel: BreathViewModel!
