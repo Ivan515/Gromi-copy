@@ -20,15 +20,24 @@ class ProfileViewController: UIViewController {
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         tabBarController?.setTabBar(hidden: false)
+        navigationController?.setNavigationBarHidden(true, animated: false)
     }
-
+    
+    
+    @IBAction func settingsAction(_ sender: Any) {
+        let vc = SettingsViewController.loadFromNib()
+        let navig = UINavigationController(rootViewController: vc)
+        navig.modalPresentationStyle = .overFullScreen
+        navig.modalTransitionStyle = .coverVertical
+        present(navig, animated: true, completion: nil)
+    }
+    
 }
 
 extension ProfileViewController {
     func configure() {
         view.backgroundColor = .mainColor
         tabBarItem.title = "Profile".localized
-        navigationController?.setNavigationBarHidden(true, animated: false)
  
         seedsNameLbl.text = "Seeds".localized.lowercased()
         

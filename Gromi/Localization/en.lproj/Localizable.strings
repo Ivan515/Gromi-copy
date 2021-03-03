@@ -90,3 +90,17 @@
 //Motivation
 "Morivation_title" = "What brings you to Gromi?";
 "Continue" = "Continue";
+
+//Settings
+"Settings" = "Settings";
+"Get_premium" = "Get premium";
+"Personal" = "Personal";
+"Account" = "Account";
+"Change_language" = "Change language";
+"Reminders" = "Reminders";
+"Tree_reminders" = "Tree reminders";
+"Seed_collection" = "Seeds collection";
+"General" = "General";
+"Terms" = "Terms of service";
+"Privacy" = "Privacy Policy";
+"Faq" = "FAQ";

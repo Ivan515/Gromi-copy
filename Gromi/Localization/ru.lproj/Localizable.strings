@@ -88,3 +88,17 @@
 //Motivation
 "Morivation_title" = "Что вы хотите улучшить с Gromi?";
 "Continue" = "Продолжить";
+
+//Settings
+"Settings" = "Настройки";
+"Get_premium" = "Перейти к Премиум";
+"Personal" = "Персональные";
+"Account" = "Аккаунт";
+"Change_language" = "Изменить язык";
+"Reminders" = "Уведомления";
+"Tree_reminders" = "Напоминание о дереве";
+"Seed_collection" = "Сбор семян";
+"General" = "Общие";
+"Terms" = "Условия обслуживания";
+"Privacy" = "Политика Конфиденциальности";
+"Faq" = "FAQ";

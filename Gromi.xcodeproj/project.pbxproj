@@ -8,6 +8,18 @@
 
 /* Begin PBXBuildFile section */
 		1B0A2AAC1E9CBCDC02834812 /* Pods_Gromi.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 74E4E8AE71A161197EB3C974 /* Pods_Gromi.framework */; };
+		AB20E5E225EF862100159F06 /* SettingsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB20E5E025EF862100159F06 /* SettingsViewController.swift */; };
+		AB20E5E325EF862100159F06 /* SettingsViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB20E5E125EF862100159F06 /* SettingsViewController.xib */; };
+		AB20E5EA25EF866100159F06 /* SettingsPersonalTableCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB20E5E825EF866100159F06 /* SettingsPersonalTableCell.swift */; };
+		AB20E5EB25EF866100159F06 /* SettingsPersonalTableCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB20E5E925EF866100159F06 /* SettingsPersonalTableCell.xib */; };
+		AB20E5F025EF8E0D00159F06 /* InfoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB20E5EF25EF8E0D00159F06 /* InfoView.swift */; };
+		AB20E5F425EF8E1600159F06 /* InfoView.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB20E5F325EF8E1600159F06 /* InfoView.xib */; };
+		AB20E60725EFB50F00159F06 /* RemindersTableCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB20E60525EFB50F00159F06 /* RemindersTableCell.swift */; };
+		AB20E60825EFB50F00159F06 /* RemindersTableCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB20E60625EFB50F00159F06 /* RemindersTableCell.xib */; };
+		AB20E60D25EFC15700159F06 /* SettingsGeneralTableCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB20E60B25EFC15700159F06 /* SettingsGeneralTableCell.swift */; };
+		AB20E60E25EFC15700159F06 /* SettingsGeneralTableCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB20E60C25EFC15700159F06 /* SettingsGeneralTableCell.xib */; };
+		AB20E61425EFCE9100159F06 /* ProfileInfoViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB20E61225EFCE9100159F06 /* ProfileInfoViewController.swift */; };
+		AB20E61525EFCE9100159F06 /* ProfileInfoViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB20E61325EFCE9100159F06 /* ProfileInfoViewController.xib */; };
 		AB29C4C425D56F9600E89FCD /* NibLoadableView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB29C4C325D56F9600E89FCD /* NibLoadableView.swift */; };
 		AB34280625D53E4900C30B61 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB34280525D53E4900C30B61 /* AppDelegate.swift */; };
 		AB34280A25D53E4900C30B61 /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB34280925D53E4900C30B61 /* ViewController.swift */; };
@@ -171,6 +183,18 @@
 /* Begin PBXFileReference section */
 		113EF9D191E05D3FB33E0975 /* Pods-Gromi.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Gromi.release.xcconfig"; path = "Target Support Files/Pods-Gromi/Pods-Gromi.release.xcconfig"; sourceTree = "<group>"; };
 		74E4E8AE71A161197EB3C974 /* Pods_Gromi.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_Gromi.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		AB20E5E025EF862100159F06 /* SettingsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsViewController.swift; sourceTree = "<group>"; };
+		AB20E5E125EF862100159F06 /* SettingsViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = SettingsViewController.xib; sourceTree = "<group>"; };
+		AB20E5E825EF866100159F06 /* SettingsPersonalTableCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsPersonalTableCell.swift; sourceTree = "<group>"; };
+		AB20E5E925EF866100159F06 /* SettingsPersonalTableCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = SettingsPersonalTableCell.xib; sourceTree = "<group>"; };
+		AB20E5EF25EF8E0D00159F06 /* InfoView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InfoView.swift; sourceTree = "<group>"; };
+		AB20E5F325EF8E1600159F06 /* InfoView.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = InfoView.xib; sourceTree = "<group>"; };
+		AB20E60525EFB50F00159F06 /* RemindersTableCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemindersTableCell.swift; sourceTree = "<group>"; };
+		AB20E60625EFB50F00159F06 /* RemindersTableCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = RemindersTableCell.xib; sourceTree = "<group>"; };
+		AB20E60B25EFC15700159F06 /* SettingsGeneralTableCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsGeneralTableCell.swift; sourceTree = "<group>"; };
+		AB20E60C25EFC15700159F06 /* SettingsGeneralTableCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = SettingsGeneralTableCell.xib; sourceTree = "<group>"; };
+		AB20E61225EFCE9100159F06 /* ProfileInfoViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileInfoViewController.swift; sourceTree = "<group>"; };
+		AB20E61325EFCE9100159F06 /* ProfileInfoViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = ProfileInfoViewController.xib; sourceTree = "<group>"; };
 		AB29C4C325D56F9600E89FCD /* NibLoadableView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NibLoadableView.swift; sourceTree = "<group>"; };
 		AB34280225D53E4900C30B61 /* Gromi.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Gromi.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		AB34280525D53E4900C30B61 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
@@ -353,6 +377,88 @@
 				74E4E8AE71A161197EB3C974 /* Pods_Gromi.framework */,
 			);
 			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		AB20E5DE25EF860E00159F06 /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				AB20E5EE25EF8DFC00159F06 /* View */,
+				AB20E5E525EF863100159F06 /* Cell */,
+				AB20E5DF25EF861200159F06 /* ViewController */,
+			);
+			path = Settings;
+			sourceTree = "<group>";
+		};
+		AB20E5DF25EF861200159F06 /* ViewController */ = {
+			isa = PBXGroup;
+			children = (
+				AB20E5E025EF862100159F06 /* SettingsViewController.swift */,
+				AB20E5E125EF862100159F06 /* SettingsViewController.xib */,
+			);
+			path = ViewController;
+			sourceTree = "<group>";
+		};
+		AB20E5E525EF863100159F06 /* Cell */ = {
+			isa = PBXGroup;
+			children = (
+				AB20E60A25EFC14400159F06 /* General */,
+				AB20E60425EFB4D700159F06 /* Reminders */,
+				AB20E5E725EF864500159F06 /* Personal */,
+			);
+			path = Cell;
+			sourceTree = "<group>";
+		};
+		AB20E5E725EF864500159F06 /* Personal */ = {
+			isa = PBXGroup;
+			children = (
+				AB20E5E825EF866100159F06 /* SettingsPersonalTableCell.swift */,
+				AB20E5E925EF866100159F06 /* SettingsPersonalTableCell.xib */,
+			);
+			path = Personal;
+			sourceTree = "<group>";
+		};
+		AB20E5EE25EF8DFC00159F06 /* View */ = {
+			isa = PBXGroup;
+			children = (
+				AB20E5EF25EF8E0D00159F06 /* InfoView.swift */,
+				AB20E5F325EF8E1600159F06 /* InfoView.xib */,
+			);
+			path = View;
+			sourceTree = "<group>";
+		};
+		AB20E60425EFB4D700159F06 /* Reminders */ = {
+			isa = PBXGroup;
+			children = (
+				AB20E60525EFB50F00159F06 /* RemindersTableCell.swift */,
+				AB20E60625EFB50F00159F06 /* RemindersTableCell.xib */,
+			);
+			path = Reminders;
+			sourceTree = "<group>";
+		};
+		AB20E60A25EFC14400159F06 /* General */ = {
+			isa = PBXGroup;
+			children = (
+				AB20E60B25EFC15700159F06 /* SettingsGeneralTableCell.swift */,
+				AB20E60C25EFC15700159F06 /* SettingsGeneralTableCell.xib */,
+			);
+			path = General;
+			sourceTree = "<group>";
+		};
+		AB20E61025EFCE7600159F06 /* ProfileInfo */ = {
+			isa = PBXGroup;
+			children = (
+				AB20E61125EFCE8100159F06 /* ViewController */,
+			);
+			path = ProfileInfo;
+			sourceTree = "<group>";
+		};
+		AB20E61125EFCE8100159F06 /* ViewController */ = {
+			isa = PBXGroup;
+			children = (
+				AB20E61225EFCE9100159F06 /* ProfileInfoViewController.swift */,
+				AB20E61325EFCE9100159F06 /* ProfileInfoViewController.xib */,
+			);
+			path = ViewController;
 			sourceTree = "<group>";
 		};
 		AB3427F925D53E4900C30B61 = {
@@ -751,6 +857,8 @@
 		ABC60A8525D57681000A4323 /* Groups */ = {
 			isa = PBXGroup;
 			children = (
+				AB20E61025EFCE7600159F06 /* ProfileInfo */,
+				AB20E5DE25EF860E00159F06 /* Settings */,
 				AB7EE6CB25E933D000DF26D6 /* Motivation */,
 				ABD8077925E69184001989C6 /* TaskDetails */,
 				ABD8076225E66A2B001989C6 /* NewTrees */,
@@ -977,6 +1085,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				AB20E5F425EF8E1600159F06 /* InfoView.xib in Resources */,
 				AB3A247C25DAB32A00755EC7 /* af_en1_007_Money.mp3 in Resources */,
 				AB3A24D325DC0B0C00755EC7 /* af_ru2_014_Счастье.mp3 in Resources */,
 				ABD8075F25E64A9F001989C6 /* Tree.gif in Resources */,
@@ -1022,6 +1131,7 @@
 				AB3A24CB25DC0B0C00755EC7 /* af_ru2_008_Осознанность.mp3 in Resources */,
 				AB3A249D25DAB35200755EC7 /* af_en3_002_Self.mp3 in Resources */,
 				AB3A24A225DAB35200755EC7 /* af_en3_005_Potential.mp3 in Resources */,
+				AB20E5EB25EF866100159F06 /* SettingsPersonalTableCell.xib in Resources */,
 				AB3A23F625DAAFFB00755EC7 /* af_ru1_001_Успех.mp3 in Resources */,
 				AB3A23F525DAAFFB00755EC7 /* af_ru1_005_Возможности.mp3 in Resources */,
 				AB3A245925DAB2F800755EC7 /* af_en2_011_Love.mp3 in Resources */,
@@ -1042,6 +1152,7 @@
 				AB3A24AC25DAB35200755EC7 /* af_en3_016_Daily.mp3 in Resources */,
 				AB3A250F25DFC6B200755EC7 /* ChangeAffirmationViewController.xib in Resources */,
 				AB3A24D225DC0B0C00755EC7 /* af_ru2_010_Друзья и семья.mp3 in Resources */,
+				AB20E61525EFCE9100159F06 /* ProfileInfoViewController.xib in Resources */,
 				AB3A23FE25DAAFFB00755EC7 /* af_ru1_008_Осознанность.mp3 in Resources */,
 				AB3A245E25DAB2F800755EC7 /* af_en2_004_Confidence.mp3 in Resources */,
 				AB3A249F25DAB35200755EC7 /* af_en3_008_Mindfullness.mp3 in Resources */,
@@ -1050,6 +1161,7 @@
 				AB3A245825DAB2F800755EC7 /* af_en2_012_I have all that I need.mp3 in Resources */,
 				AB3A249C25DAB35200755EC7 /* af_en3_018_Common.mp3 in Resources */,
 				AB3A24D125DC0B0C00755EC7 /* af_ru2_005_Возможности.mp3 in Resources */,
+				AB20E60825EFB50F00159F06 /* RemindersTableCell.xib in Resources */,
 				AB3A24A125DAB35200755EC7 /* af_en3_010_Friends & family.mp3 in Resources */,
 				AB3A245D25DAB2F800755EC7 /* af_en2_018_Common.mp3 in Resources */,
 				ABD8077625E66BBC001989C6 /* TreesCollectionTableCell.xib in Resources */,
@@ -1071,6 +1183,7 @@
 				AB3A238E25D6CD7200755EC7 /* MainCollectionTableCell.xib in Resources */,
 				AB7EE6D025E933E700DF26D6 /* MotivationViewController.xib in Resources */,
 				AB3A24DA25DC0B0C00755EC7 /* af_ru2_011_Любовь.mp3 in Resources */,
+				AB20E60E25EFC15700159F06 /* SettingsGeneralTableCell.xib in Resources */,
 				AB3A24D425DC0B0C00755EC7 /* af_ru2_015_Правильное питание.mp3 in Resources */,
 				AB3A247925DAB32A00755EC7 /* af_en1_004_Confidence.mp3 in Resources */,
 				ABC60A8D25D57886000A4323 /* MainViewController.xib in Resources */,
@@ -1092,6 +1205,7 @@
 				AB3A247E25DAB32A00755EC7 /* af_en1_003_Relieve Anxiety.mp3 in Resources */,
 				ABD8076E25E66A87001989C6 /* TreesInfoTableCell.xib in Resources */,
 				AB3A245225DAB2F800755EC7 /* af_en2_017_Creator of life.mp3 in Resources */,
+				AB20E5E325EF862100159F06 /* SettingsViewController.xib in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1179,6 +1293,7 @@
 				AB3A237625D6881B00755EC7 /* MainTabBarController.swift in Sources */,
 				ABD8076D25E66A87001989C6 /* TreesInfoTableCell.swift in Sources */,
 				ABC745A125D585320099E848 /* UIViewController+Extension.swift in Sources */,
+				AB20E60D25EFC15700159F06 /* SettingsGeneralTableCell.swift in Sources */,
 				AB40144225D54CE50081D004 /* UIView+Extension.swift in Sources */,
 				ABC7459925D581570099E848 /* AllAffirmationsViewController.swift in Sources */,
 				AB3A237B25D68CF700755EC7 /* AffirmationCollectionCell.swift in Sources */,
@@ -1198,10 +1313,15 @@
 				AB3A238025D69B4B00755EC7 /* UIImage+Extension.swift in Sources */,
 				AB40145625D551700081D004 /* UIColor+Extension.swift in Sources */,
 				ABD8074525E535DF001989C6 /* NewTreesTableCell.swift in Sources */,
+				AB20E5E225EF862100159F06 /* SettingsViewController.swift in Sources */,
 				AB3A250825DEC20000755EC7 /* BreathViewModel.swift in Sources */,
 				ABD8074C25E559E5001989C6 /* YourTableCell.swift in Sources */,
+				AB20E5F025EF8E0D00159F06 /* InfoView.swift in Sources */,
 				AB3A250525DEC1F600755EC7 /* AffirmationViewModel.swift in Sources */,
+				AB20E61425EFCE9100159F06 /* ProfileInfoViewController.swift in Sources */,
+				AB20E60725EFB50F00159F06 /* RemindersTableCell.swift in Sources */,
 				ABD9405225D570D700834E83 /* NSObject+Extension.swift in Sources */,
+				AB20E5EA25EF866100159F06 /* SettingsPersonalTableCell.swift in Sources */,
 				AB3A250E25DFC6B200755EC7 /* ChangeAffirmationViewController.swift in Sources */,
 				ABC60A8C25D57886000A4323 /* MainViewController.swift in Sources */,
 				ABC7459E25D5835D0099E848 /* Constants.swift in Sources */,
