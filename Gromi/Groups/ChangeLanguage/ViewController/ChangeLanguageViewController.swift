@@ -1,0 +1,91 @@
+//
+//  ChangeLanguageViewController.swift
+//  Gromi
+//
+//  Created by Ivan Apet on 4.03.21.
+//
+
+import UIKit
+
+class ChangeLanguageViewController: UIViewController {
+
+    @IBOutlet weak var titleLbl: UILabel!
+    
+    @IBOutlet weak var interfaceTitleLbl: UILabel!
+    @IBOutlet weak var mainInterfaceLangView: UIView!
+    @IBOutlet weak var intefaceTopView: ViewWithDot!
+    @IBOutlet weak var interfaceBotView: ViewWithDot!
+    
+    @IBOutlet weak var affirmLangTitleLbl: UILabel!
+    @IBOutlet weak var mainAffirmView: UIView!
+    @IBOutlet weak var affirmLangTopView: ViewWithDot!
+    @IBOutlet weak var affirmLangBotView: ViewWithDot!
+    
+    private var isFirst = true
+    
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        configure()
+    }
+    
+    override func viewDidLayoutSubviews() {
+        super.viewDidLayoutSubviews()
+        if isFirst == false {return}
+        mainInterfaceLangView.configureShadow()
+        mainAffirmView.configureShadow()
+        isFirst = false
+    }
+
+}
+
+
+extension ChangeLanguageViewController {
+    func configure() {
+        view.backgroundColor = .mainColor
+        mainInterfaceLangView.baseConfig()
+        mainAffirmView.baseConfig()
+        
+        titleLbl.configure(config: .viewControllerTitle)
+        titleLbl.text = "Change_language".localized
+        
+        interfaceTitleLbl.configure(config: .descr)
+        interfaceTitleLbl.text = "Interface_language".localized
+        
+        affirmLangTitleLbl.configure(config: .descr)
+        affirmLangTitleLbl.text = "Affirmations_language".localized
+        
+        
+        intefaceTopView.set(title: "English", isEnabled: true) {
+            //set en app lang
+            self.intefaceTopView.changeDot(isEnabled: true)
+            self.interfaceBotView.changeDot(isEnabled: false)
+        }
+        
+        interfaceBotView.set(title: "Russian", isEnabled: false) {
+            //set en app lang
+            self.intefaceTopView.changeDot(isEnabled: false)
+            self.interfaceBotView.changeDot(isEnabled: true)
+        }
+        
+        intefaceTopView.customCorners(corners: [.layerMinXMinYCorner, .layerMaxXMinYCorner])
+        interfaceBotView.customCorners(corners: [.layerMinXMaxYCorner, .layerMaxXMaxYCorner])
+        
+        
+        
+        affirmLangTopView.set(title: "English", isEnabled: true) {
+            //set en affirm lang
+            self.affirmLangTopView.changeDot(isEnabled: true)
+            self.affirmLangBotView.changeDot(isEnabled: false)
+        }
+        
+        affirmLangBotView.set(title: "Russian", isEnabled: false) {
+            //set ru affirm lang
+            self.affirmLangTopView.changeDot(isEnabled: false)
+            self.affirmLangBotView.changeDot(isEnabled: true)
+        }
+        
+        affirmLangTopView.customCorners(corners: [.layerMinXMinYCorner, .layerMaxXMinYCorner])
+        affirmLangBotView.customCorners(corners: [.layerMinXMaxYCorner, .layerMaxXMaxYCorner])
+        
+    }
+}

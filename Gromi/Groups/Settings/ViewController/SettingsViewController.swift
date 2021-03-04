@@ -77,4 +77,9 @@ extension SettingsViewController: SettingsPersonalDelegate {
         let vc = ProfileInfoViewController.loadFromNib()
         navigationController?.pushViewController(vc, animated: true)
     }
+    
+    func openChangeLanguage() {
+        let vc = ChangeLanguageViewController.loadFromNib()
+        navigationController?.pushViewController(vc, animated: true)
+    }
 }

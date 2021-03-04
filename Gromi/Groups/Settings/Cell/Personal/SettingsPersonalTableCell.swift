@@ -9,6 +9,7 @@ import UIKit
 
 protocol SettingsPersonalDelegate: class {
     func openProfile()
+    func openChangeLanguage()
 }
 
 class SettingsPersonalTableCell: UITableViewCell {
@@ -48,7 +49,7 @@ extension SettingsPersonalTableCell {
         }
         
         botInfoView.set(title: "Change_language".localized, state: .action) {
-            print("botview tap")
+            self.delegate?.openChangeLanguage()
         }
         
         topInfoView.customCorners(corners: [.layerMinXMinYCorner, .layerMaxXMinYCorner])

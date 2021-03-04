@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="17701" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_1" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="17703"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="ViewWithDot" customModule="Gromi" customModuleProvider="target">
+            <connections>
+                <outlet property="dotImgIc" destination="mb9-OF-6oa" id="OK6-nq-HLf"/>
+                <outlet property="titleLbl" destination="T3V-Bm-ee2" id="aeY-Hs-7qI"/>
+            </connections>
+        </placeholder>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <view contentMode="scaleToFill" id="iN0-l3-epB">
+            <rect key="frame" x="0.0" y="0.0" width="414" height="69"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="T3V-Bm-ee2">
+                    <rect key="frame" x="16" y="46" width="42" height="21"/>
+                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                    <nil key="textColor"/>
+                    <nil key="highlightedColor"/>
+                </label>
+                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="GreenDot" translatesAutoresizingMaskIntoConstraints="NO" id="mb9-OF-6oa">
+                    <rect key="frame" x="376" y="40.5" width="32" height="32"/>
+                    <constraints>
+                        <constraint firstAttribute="width" constant="32" id="1fr-r2-6R4"/>
+                        <constraint firstAttribute="height" constant="32" id="7mb-Ai-OVq"/>
+                    </constraints>
+                </imageView>
+                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="eYQ-e6-YG3">
+                    <rect key="frame" x="0.0" y="0.0" width="414" height="69"/>
+                    <connections>
+                        <action selector="makeAction:" destination="-1" eventType="touchUpInside" id="WnS-46-zdt"/>
+                    </connections>
+                </button>
+            </subviews>
+            <viewLayoutGuide key="safeArea" id="vUN-kp-3ea"/>
+            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+            <constraints>
+                <constraint firstItem="vUN-kp-3ea" firstAttribute="bottom" secondItem="eYQ-e6-YG3" secondAttribute="bottom" id="JNc-7x-PCT"/>
+                <constraint firstItem="eYQ-e6-YG3" firstAttribute="leading" secondItem="vUN-kp-3ea" secondAttribute="leading" id="Ju2-Xt-kBm"/>
+                <constraint firstAttribute="trailing" secondItem="mb9-OF-6oa" secondAttribute="trailing" constant="6" id="L8G-Nj-O3n"/>
+                <constraint firstItem="mb9-OF-6oa" firstAttribute="centerY" secondItem="vUN-kp-3ea" secondAttribute="centerY" id="Zez-JJ-xza"/>
+                <constraint firstItem="vUN-kp-3ea" firstAttribute="trailing" secondItem="eYQ-e6-YG3" secondAttribute="trailing" id="gqt-W1-MdA"/>
+                <constraint firstItem="T3V-Bm-ee2" firstAttribute="centerY" secondItem="vUN-kp-3ea" secondAttribute="centerY" id="krP-pQ-gfG"/>
+                <constraint firstItem="eYQ-e6-YG3" firstAttribute="top" secondItem="iN0-l3-epB" secondAttribute="top" id="pdW-fJ-jGW"/>
+                <constraint firstItem="T3V-Bm-ee2" firstAttribute="leading" secondItem="iN0-l3-epB" secondAttribute="leading" constant="16" id="xSe-xV-b5F"/>
+            </constraints>
+            <freeformSimulatedSizeMetrics key="simulatedDestinationMetrics"/>
+            <point key="canvasLocation" x="-165.21739130434784" y="357.25446428571428"/>
+        </view>
+    </objects>
+    <resources>
+        <image name="GreenDot" width="36" height="36"/>
+    </resources>
+</document>
