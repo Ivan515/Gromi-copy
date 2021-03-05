@@ -52,19 +52,28 @@ extension ChangeLanguageViewController {
         interfaceTitleLbl.text = "Interface_language".localized
         
         affirmLangTitleLbl.configure(config: .descr)
-        affirmLangTitleLbl.text = "Affirmations_language".localized
+        affirmLangTitleLbl.text = "Affirmation_language".localized
         
+        let currentLang = UserDefaults.standard.get(key: .appLanguage) as? String
         
-        intefaceTopView.set(title: "English", isEnabled: true) {
+        intefaceTopView.set(title: "English", isEnabled: currentLang == "en") {
             //set en app lang
+            UserDefaults.standard.save(value: "en", key: .appLanguage)// get(key: .appLanguage)
+            UserDefaults.standard.synchronize()
             self.intefaceTopView.changeDot(isEnabled: true)
             self.interfaceBotView.changeDot(isEnabled: false)
+            NotificationCenter.default.post(name: .languageChanged, object: nil)
+            self.configure()
         }
         
-        interfaceBotView.set(title: "Russian", isEnabled: false) {
+        interfaceBotView.set(title: "Russian", isEnabled: currentLang == "ru") {
             //set en app lang
+            UserDefaults.standard.save(value: "ru", key: .appLanguage)
+            UserDefaults.standard.synchronize()
             self.intefaceTopView.changeDot(isEnabled: false)
             self.interfaceBotView.changeDot(isEnabled: true)
+            NotificationCenter.default.post(name: .languageChanged, object: nil)
+            self.configure()
         }
         
         intefaceTopView.customCorners(corners: [.layerMinXMinYCorner, .layerMaxXMinYCorner])

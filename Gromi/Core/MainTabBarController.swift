@@ -37,6 +37,7 @@ class MainTabBarController: UITabBarController { //UITabBarControllerDelegate
         hideTabBarBorder()
     }
 
+
     override func viewDidLayoutSubviews() {
         super.viewDidLayoutSubviews()
         customTabBarView.frame = tabBar.frame
@@ -66,5 +67,7 @@ class MainTabBarController: UITabBarController { //UITabBarControllerDelegate
         self.setViewControllers(vcs, animated: false)
         self.viewDidLayoutSubviews()
     }
+    
+    
     
 }

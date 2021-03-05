@@ -18,12 +18,11 @@ class RemindersTableCell: UITableViewCell {
     
     override func awakeFromNib() {
         super.awakeFromNib()
-        configure()
     }
     
     override func draw(_ rect: CGRect) {
         if isFirst == false {return}
-        mainView.configureShadow()
+        mainView.configureSmallShadow()
         isFirst = false
     }
     

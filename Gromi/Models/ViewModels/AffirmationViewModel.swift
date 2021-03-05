@@ -9,7 +9,7 @@ import UIKit
 
 class AffirmationViewModel: BaseViewModel {
     init() {
-        super.init(title: "Affirmations".localized, color: .affirmationsColor)
+        super.init(title: "Affirmations", color: .affirmationsColor)
     }
 
 }

@@ -24,6 +24,10 @@
 		AB20E62B25F0D5EB00159F06 /* ChangeLanguageViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB20E62925F0D5EB00159F06 /* ChangeLanguageViewController.xib */; };
 		AB20E63125F0D78A00159F06 /* ViewWithDot.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB20E63025F0D78A00159F06 /* ViewWithDot.swift */; };
 		AB20E63525F0D79000159F06 /* ViewWithDot.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB20E63425F0D79000159F06 /* ViewWithDot.xib */; };
+		AB20E63925F0F81B00159F06 /* ViewWithTextField.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB20E63825F0F81B00159F06 /* ViewWithTextField.swift */; };
+		AB20E63D25F0F83300159F06 /* ViewWithTextField.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB20E63C25F0F83300159F06 /* ViewWithTextField.xib */; };
+		AB20E64225F10CA600159F06 /* SyncTableCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB20E64025F10CA600159F06 /* SyncTableCell.swift */; };
+		AB20E64325F10CA600159F06 /* SyncTableCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB20E64125F10CA600159F06 /* SyncTableCell.xib */; };
 		AB29C4C425D56F9600E89FCD /* NibLoadableView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB29C4C325D56F9600E89FCD /* NibLoadableView.swift */; };
 		AB34280625D53E4900C30B61 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB34280525D53E4900C30B61 /* AppDelegate.swift */; };
 		AB34280A25D53E4900C30B61 /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB34280925D53E4900C30B61 /* ViewController.swift */; };
@@ -203,6 +207,10 @@
 		AB20E62925F0D5EB00159F06 /* ChangeLanguageViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = ChangeLanguageViewController.xib; sourceTree = "<group>"; };
 		AB20E63025F0D78A00159F06 /* ViewWithDot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewWithDot.swift; sourceTree = "<group>"; };
 		AB20E63425F0D79000159F06 /* ViewWithDot.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = ViewWithDot.xib; sourceTree = "<group>"; };
+		AB20E63825F0F81B00159F06 /* ViewWithTextField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewWithTextField.swift; sourceTree = "<group>"; };
+		AB20E63C25F0F83300159F06 /* ViewWithTextField.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = ViewWithTextField.xib; sourceTree = "<group>"; };
+		AB20E64025F10CA600159F06 /* SyncTableCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncTableCell.swift; sourceTree = "<group>"; };
+		AB20E64125F10CA600159F06 /* SyncTableCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = SyncTableCell.xib; sourceTree = "<group>"; };
 		AB29C4C325D56F9600E89FCD /* NibLoadableView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NibLoadableView.swift; sourceTree = "<group>"; };
 		AB34280225D53E4900C30B61 /* Gromi.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Gromi.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		AB34280525D53E4900C30B61 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
@@ -409,6 +417,7 @@
 		AB20E5E525EF863100159F06 /* Cell */ = {
 			isa = PBXGroup;
 			children = (
+				AB20E63F25F10BCD00159F06 /* Sync */,
 				AB20E60A25EFC14400159F06 /* General */,
 				AB20E60425EFB4D700159F06 /* Reminders */,
 				AB20E5E725EF864500159F06 /* Personal */,
@@ -455,6 +464,7 @@
 		AB20E61025EFCE7600159F06 /* ProfileInfo */ = {
 			isa = PBXGroup;
 			children = (
+				AB20E63725F0F7FA00159F06 /* View */,
 				AB20E61125EFCE8100159F06 /* ViewController */,
 			);
 			path = ProfileInfo;
@@ -473,7 +483,6 @@
 			isa = PBXGroup;
 			children = (
 				AB20E62E25F0D76600159F06 /* View */,
-				AB20E62F25F0D76C00159F06 /* Cell */,
 				AB20E62725F0D5DB00159F06 /* ViewController */,
 			);
 			path = ChangeLanguage;
@@ -497,11 +506,22 @@
 			path = View;
 			sourceTree = "<group>";
 		};
-		AB20E62F25F0D76C00159F06 /* Cell */ = {
+		AB20E63725F0F7FA00159F06 /* View */ = {
 			isa = PBXGroup;
 			children = (
+				AB20E63825F0F81B00159F06 /* ViewWithTextField.swift */,
+				AB20E63C25F0F83300159F06 /* ViewWithTextField.xib */,
 			);
-			path = Cell;
+			path = View;
+			sourceTree = "<group>";
+		};
+		AB20E63F25F10BCD00159F06 /* Sync */ = {
+			isa = PBXGroup;
+			children = (
+				AB20E64025F10CA600159F06 /* SyncTableCell.swift */,
+				AB20E64125F10CA600159F06 /* SyncTableCell.xib */,
+			);
+			path = Sync;
 			sourceTree = "<group>";
 		};
 		AB3427F925D53E4900C30B61 = {
@@ -1157,6 +1177,7 @@
 				AB3A244F25DAB2F800755EC7 /* af_en2_016_Daily.mp3 in Resources */,
 				AB3A237C25D68CF700755EC7 /* AffirmationCollectionCell.xib in Resources */,
 				AB3A24DC25DC0B0C00755EC7 /* af_ru2_013_Здоровье.mp3 in Resources */,
+				AB20E64325F10CA600159F06 /* SyncTableCell.xib in Resources */,
 				AB3A23FD25DAAFFB00755EC7 /* af_ru1_002_Для себя.mp3 in Resources */,
 				AB3A245B25DAB2F800755EC7 /* af_en2_008_Mindfullness.mp3 in Resources */,
 				AB3A23FF25DAAFFB00755EC7 /* af_ru1_014_Счастье.mp3 in Resources */,
@@ -1207,6 +1228,7 @@
 				AB3A245825DAB2F800755EC7 /* af_en2_012_I have all that I need.mp3 in Resources */,
 				AB3A249C25DAB35200755EC7 /* af_en3_018_Common.mp3 in Resources */,
 				AB3A24D125DC0B0C00755EC7 /* af_ru2_005_Возможности.mp3 in Resources */,
+				AB20E63D25F0F83300159F06 /* ViewWithTextField.xib in Resources */,
 				AB20E60825EFB50F00159F06 /* RemindersTableCell.xib in Resources */,
 				AB3A24A125DAB35200755EC7 /* af_en3_010_Friends & family.mp3 in Resources */,
 				AB3A245D25DAB2F800755EC7 /* af_en2_018_Common.mp3 in Resources */,
@@ -1345,6 +1367,7 @@
 				AB3A237B25D68CF700755EC7 /* AffirmationCollectionCell.swift in Sources */,
 				ABCD94B025D5761000CDD383 /* UITableView+Extension.swift in Sources */,
 				AB3A251525DFF28F00755EC7 /* AffirmationTableCell.swift in Sources */,
+				AB20E63925F0F81B00159F06 /* ViewWithTextField.swift in Sources */,
 				AB7004A525D571C40002D475 /* BaseNibView.swift in Sources */,
 				AB29C4C425D56F9600E89FCD /* NibLoadableView.swift in Sources */,
 				AB34280A25D53E4900C30B61 /* ViewController.swift in Sources */,
@@ -1362,6 +1385,7 @@
 				AB40145625D551700081D004 /* UIColor+Extension.swift in Sources */,
 				ABD8074525E535DF001989C6 /* NewTreesTableCell.swift in Sources */,
 				AB20E5E225EF862100159F06 /* SettingsViewController.swift in Sources */,
+				AB20E64225F10CA600159F06 /* SyncTableCell.swift in Sources */,
 				AB3A250825DEC20000755EC7 /* BreathViewModel.swift in Sources */,
 				ABD8074C25E559E5001989C6 /* YourTableCell.swift in Sources */,
 				AB20E5F025EF8E0D00159F06 /* InfoView.swift in Sources */,

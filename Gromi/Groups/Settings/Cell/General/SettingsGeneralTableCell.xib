@@ -19,7 +19,7 @@
                 <autoresizingMask key="autoresizingMask"/>
                 <subviews>
                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="tbs-c4-asT">
-                        <rect key="frame" x="16" y="139" width="343" height="146"/>
+                        <rect key="frame" x="16" y="127" width="343" height="146"/>
                         <subviews>
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="t3D-Ll-WKm" customClass="InfoView" customModule="Gromi" customModuleProvider="target">
                                 <rect key="frame" x="0.0" y="0.0" width="343" height="48"/>
@@ -79,19 +79,27 @@
                         </constraints>
                     </view>
                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Tic-HR-Rbx">
-                        <rect key="frame" x="34" y="10" width="35.5" height="123"/>
+                        <rect key="frame" x="34" y="10" width="35.5" height="111"/>
+                        <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                        <color key="textColor" red="0.47580802439999997" green="0.5273324251" blue="0.63530862330000004" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+                        <nil key="highlightedColor"/>
+                    </label>
+                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="252" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="GLN-Qi-XwH">
+                        <rect key="frame" x="319" y="283" width="36" height="17"/>
                         <fontDescription key="fontDescription" type="system" pointSize="14"/>
                         <color key="textColor" red="0.47580802439999997" green="0.5273324251" blue="0.63530862330000004" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
                         <nil key="highlightedColor"/>
                     </label>
                 </subviews>
                 <constraints>
+                    <constraint firstAttribute="bottom" secondItem="GLN-Qi-XwH" secondAttribute="bottom" constant="5" id="2XH-gz-1Un"/>
                     <constraint firstAttribute="trailing" secondItem="tbs-c4-asT" secondAttribute="trailing" constant="16" id="3Gt-57-Hnw"/>
                     <constraint firstItem="tbs-c4-asT" firstAttribute="top" secondItem="Tic-HR-Rbx" secondAttribute="bottom" constant="6" id="9BU-66-OPp"/>
+                    <constraint firstItem="GLN-Qi-XwH" firstAttribute="top" secondItem="tbs-c4-asT" secondAttribute="bottom" constant="10" id="9UB-Hn-SY2"/>
                     <constraint firstItem="Tic-HR-Rbx" firstAttribute="leading" secondItem="8BX-Cg-iit" secondAttribute="leading" constant="34" id="EeT-b3-Wku"/>
                     <constraint firstItem="Tic-HR-Rbx" firstAttribute="top" secondItem="8BX-Cg-iit" secondAttribute="top" constant="10" id="G45-qw-BIo"/>
+                    <constraint firstAttribute="trailing" secondItem="GLN-Qi-XwH" secondAttribute="trailing" constant="20" id="Hd9-9R-o6h"/>
                     <constraint firstItem="tbs-c4-asT" firstAttribute="leading" secondItem="8BX-Cg-iit" secondAttribute="leading" constant="16" id="e1x-82-YYh"/>
-                    <constraint firstAttribute="bottom" secondItem="tbs-c4-asT" secondAttribute="bottom" constant="20" id="u9m-Nh-mIH"/>
                 </constraints>
             </tableViewCellContentView>
             <viewLayoutGuide key="safeArea" id="fze-sA-Fdf"/>
@@ -101,6 +109,7 @@
                 <outlet property="midleView" destination="AfH-Sl-pc4" id="gWa-6b-UKW"/>
                 <outlet property="titleLbl" destination="Tic-HR-Rbx" id="4yT-ax-4fY"/>
                 <outlet property="topView" destination="t3D-Ll-WKm" id="Bye-vc-2am"/>
+                <outlet property="versionLbl" destination="GLN-Qi-XwH" id="j1w-aI-YIF"/>
             </connections>
             <point key="canvasLocation" x="138.40579710144928" y="167.07589285714286"/>
         </tableViewCell>

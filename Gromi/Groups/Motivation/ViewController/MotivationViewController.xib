@@ -300,8 +300,8 @@
                         <constraint firstItem="PkK-9Q-oUk" firstAttribute="top" secondItem="AyW-al-0r0" secondAttribute="top" id="yfK-WK-06F"/>
                     </constraints>
                 </view>
-                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ZjP-AB-5Hx">
-                    <rect key="frame" x="176.5" y="75" width="61.5" height="29"/>
+                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ZjP-AB-5Hx">
+                    <rect key="frame" x="16" y="75" width="382" height="29"/>
                     <fontDescription key="fontDescription" type="boldSystem" pointSize="24"/>
                     <nil key="textColor"/>
                     <nil key="highlightedColor"/>
@@ -337,7 +337,9 @@
                 <constraint firstItem="AyW-al-0r0" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="20" id="Z21-Vk-o1q"/>
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="AyW-al-0r0" secondAttribute="trailing" constant="20" id="dJA-Qp-diV"/>
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="OjB-qQ-Ivf" secondAttribute="trailing" constant="42" id="eNY-c9-pJ0"/>
+                <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="ZjP-AB-5Hx" secondAttribute="trailing" constant="16" id="l0F-el-e8U"/>
                 <constraint firstItem="AyW-al-0r0" firstAttribute="top" secondItem="ZjP-AB-5Hx" secondAttribute="bottom" constant="53" id="xjg-WN-ewM"/>
+                <constraint firstItem="ZjP-AB-5Hx" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="16" id="xzK-2m-yrI"/>
             </constraints>
             <point key="canvasLocation" x="137.68115942028987" y="132.58928571428572"/>
         </view>

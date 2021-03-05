@@ -15,12 +15,19 @@ class ProfileViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         configure()
+        NotificationCenter.default.addObserver(self,selector: #selector(changeLanguage), name: .languageChanged, object: nil)
     }
     
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         tabBarController?.setTabBar(hidden: false)
         navigationController?.setNavigationBarHidden(true, animated: false)
+    }
+    
+    @objc func changeLanguage() {
+        seedsNameLbl.text = "Seeds".localized.lowercased()
+        tableView.reloadData()
+        tabBarController?.localizeTabBar()
     }
     
     
@@ -59,11 +66,13 @@ extension ProfileViewController: UITableViewDataSource {
         switch indexPath.row {
         case 0:
             let cell = tableView.dequeueReusableCell(ofType: NewTreesTableCell.self)
+            cell.configure()
             cell.set()
             cell.delegate = self
             return cell
         case 1:
             let cell = tableView.dequeueReusableCell(ofType: YourTableCell.self)
+            cell.configure()
             cell.set()
             cell.delegate = self
             return cell

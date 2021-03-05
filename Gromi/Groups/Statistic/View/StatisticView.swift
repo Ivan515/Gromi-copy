@@ -24,6 +24,7 @@ class StatisticView: BaseNibView {
     @IBOutlet weak var separatorView: UIView!
     
     
+    private var model: BaseViewModel!
     private var isFirst: Bool = true
     
     override func awakeFromNib() {
@@ -44,24 +45,28 @@ class StatisticView: BaseNibView {
     
     func set(model: BaseViewModel) {
         titleView.backgroundColor = model.color
-        titleLbl.text = model.title
+        self.model = model
+        configureTexts()
     }
 }
 
 extension StatisticView {
     func configure() {
+        
         titleLbl.textColor = .titleTextColor
         titleView.makeRound()
-        totalLbl.text = "Total".localized
         totalLbl.textColor = .titleTextColor
-        sessionLbl.text = "Sessions".localized
         sessionLbl.textColor = .titleTextColor
         totalValueLbl.textColor = .titleTextColor
         sessionsValueLbl.textColor = .titleTextColor
         
         mainView.baseConfig()
-        
-//        backgroundColor = .mainColor
+    }
+    
+    func configureTexts() {
+        totalLbl.text = "Total".localized
+        sessionLbl.text = "Sessions".localized
+        titleLbl.text = model.title.localized
     }
 }
 

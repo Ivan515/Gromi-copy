@@ -9,6 +9,14 @@ import UIKit
 
 let SCREEN_SIZE = UIScreen.main.bounds
 
+func BUILD_INFO() -> String {
+    let dictionary = Bundle.main.infoDictionary!
+    let version = dictionary["CFBundleShortVersionString"] as! String
+    let build = dictionary["CFBundleVersion"] as! String
+    return "v.\(version) (\(build))"
+}
+
+
 let Affirmations_Array: [AffirmationModel] = [
     .init(title: .afSelf, image: R.image.`self`()!, fileName: .forSelf),
     .init(title: .afSuccess, image: R.image.success()!, fileName: .success),

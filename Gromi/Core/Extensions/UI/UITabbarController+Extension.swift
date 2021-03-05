@@ -45,6 +45,12 @@ extension UITabBarController {
             }
         })
     }
+    
+    func localizeTabBar() {
+        tabBar.items![0].title = "Main".localized
+        tabBar.items![1].title = "Progress".localized
+        tabBar.items![2].title = "Profile".localized
+    }
 }
 
 

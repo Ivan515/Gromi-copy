@@ -11,6 +11,8 @@ class SettingsViewController: UIViewController {
 
     @IBOutlet weak var tableView: UITableView!
     
+    private let titleLBl = UILabel(frame: CGRect(x: 0, y: 0, width: SCREEN_SIZE.width, height: 60))
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         configure()
@@ -18,10 +20,17 @@ class SettingsViewController: UIViewController {
         
         let rightBarButtonItem = UIBarButtonItem.init(image: R.image.ic_close(), style: .done, target: self, action: #selector(closeAction))
         navigationItem.rightBarButtonItem = rightBarButtonItem
+        
+        NotificationCenter.default.addObserver(self,selector: #selector(changeLanguage), name: .languageChanged, object: nil)
     }
     
     @objc func closeAction() {
         dismiss(animated: true, completion: nil)
+    }
+    
+    @objc func changeLanguage() {
+        tableView.reloadData()
+        titleLBl.text = "Settings".localized
     }
 
 }
@@ -29,40 +38,52 @@ class SettingsViewController: UIViewController {
 extension SettingsViewController {
     func configure() {
         view.backgroundColor = .mainColor
+        
+        configureTitle()
+        
         tableView.backgroundColor = .mainColor
         tableView.separatorStyle = .none
         
         tableView.register(cellClass: SettingsPersonalTableCell.self)
         tableView.register(cellClass: RemindersTableCell.self)
+        tableView.register(cellClass: SyncTableCell.self)
         tableView.register(cellClass: SettingsGeneralTableCell.self)
         
-        let lbl = UILabel(frame: CGRect(x: 0, y: 0, width: SCREEN_SIZE.width, height: 100))
-        lbl.center = view.center
-        lbl.text = "Settings".localized
-        lbl.textAlignment = .center
-        lbl.font = UIFont.systemFont(ofSize: 24, weight: .bold)
-        tableView.tableHeaderView = lbl
-        
         tableView.dataSource = self
+    }
+    
+    func configureTitle() {
+        titleLBl.center = view.center
+        titleLBl.text = "Settings".localized
+        titleLBl.textAlignment = .center
+        titleLBl.font = UIFont.systemFont(ofSize: 24, weight: .bold)
+        tableView.tableHeaderView = titleLBl
     }
 }
 
 extension SettingsViewController: UITableViewDataSource {
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        return 3
+        return 4
     }
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         switch indexPath.row {
         case 0:
             let cell = tableView.dequeueReusableCell(ofType: SettingsPersonalTableCell.self)
+            cell.configure()
             cell.delegate = self
             return cell
         case 1:
             let cell = tableView.dequeueReusableCell(ofType: RemindersTableCell.self)
+            cell.configure()
             return cell
         case 2:
+            let cell = tableView.dequeueReusableCell(ofType: SyncTableCell.self)
+            cell.configure()
+            return cell
+        case 3:
             let cell = tableView.dequeueReusableCell(ofType: SettingsGeneralTableCell.self)
+            cell.configure()
             return cell
         default: return UITableViewCell()
         }

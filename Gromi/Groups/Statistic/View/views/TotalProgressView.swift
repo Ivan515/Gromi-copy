@@ -28,10 +28,12 @@ class TotalProgressView: UIView {
     }
     
     override func draw(_ rect: CGRect) {
+        if isfirst == false { return }
         progressAffirmation = KDCircularProgress(frame: CGRect(x: -5, y: -5, width: 155, height: 155))
         configureProgressView(progressView: progressAffirmation, centerView: circleView, fillColor: .affirmationsColor)
         progressAffirmation.progress = 0.6
         circleView.addSubview(progressAffirmation)
+        isfirst = false
     }
 
 }
@@ -45,11 +47,13 @@ extension TotalProgressView {
         affirmationCircleView.backgroundColor = .affirmationsColor
         breathCircleView.makeRound()
         breathCircleView.backgroundColor = .breathColor
-        
-//        progressBreath = KDCircularProgress(frame: totalCircleView.frame)
-//        configureProgressView(progressView: progressBreath, centerView: totalCircleView, fillColor: .breathColor)
-//        progressBreath.progress = 1
-//        totalCircleView.addSubview(progressBreath)
+        configureText()
+
+    }
+    
+    func configureText() {
+        affirmationValueLbl.text = "Affirmations".localized
+        breathValueLbl.text = "Breathing".localized
     }
     
     func configureProgressView(progressView: KDCircularProgress, centerView: UIView, fillColor: UIColor) {

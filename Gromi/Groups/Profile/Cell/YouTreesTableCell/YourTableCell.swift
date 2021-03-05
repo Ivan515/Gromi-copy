@@ -22,7 +22,7 @@ class YourTableCell: UITableViewCell {
 
     override func awakeFromNib() {
         super.awakeFromNib()
-        configure()
+//        configure()
     }
     
     override func draw(_ rect: CGRect) {

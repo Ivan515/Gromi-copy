@@ -74,6 +74,8 @@
 "Day" = "Day";
 "Week" = "Week";
 "Month" = "Month";
+//"Affirmations" = "Affirmations";
+"Breathing" = "Breathing";
 
 //
 "Save" = "Save";
@@ -104,3 +106,12 @@
 "Terms" = "Terms of service";
 "Privacy" = "Privacy Policy";
 "Faq" = "FAQ";
+"Sync" = "Sync";
+"Name" = "Name";
+
+"Update_profile" = "Update your profile info";
+"Update" = "Update";
+
+"Interface_language" = "Interface language";
+"Affirmation_language" = "Affirmations language";
+

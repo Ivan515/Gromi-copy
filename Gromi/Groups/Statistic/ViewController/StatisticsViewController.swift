@@ -25,6 +25,15 @@ class StatisticsViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         configure()
+        NotificationCenter.default.addObserver(self,selector: #selector(changeLanguage), name: .languageChanged, object: nil)
+    }
+    
+    @objc func changeLanguage() {
+        title = "Progress".localized
+        segmentView.configure()
+        topStatisticView.configureTexts()
+        breathStatView.configureTexts()
+        bottomView.configureText()
     }
     
     override func viewDidLayoutSubviews() {
@@ -40,7 +49,7 @@ class StatisticsViewController: UIViewController {
 
 extension StatisticsViewController {
     func configure() {
-        title = "Progress"
+        title = "Progress".localized
         view.backgroundColor = .mainColor
         
         affirmationViewModel = AffirmationViewModel()

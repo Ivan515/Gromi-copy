@@ -114,20 +114,25 @@ extension MainActivityTableCell {
         
         affirmationsLbl.textColor = .textMainColor
         breathLbl.textColor = .textMainColor
-        affirmationsLbl.text = "Affirmations".localized
-        breathLbl.text = "Breath".localized
+       
         
         viewForAnimation.backgroundColor = UIColor.white.withAlphaComponent(0.6)
         viewForAnimation.makeRound()
         viewForAnimation.layer.borderWidth = 1
         viewForAnimation.layer.borderColor = UIColor.white.withAlphaComponent(0.2).cgColor
         
-        titleLbl.text = "Choose_a_tree".localized
+        
         
         taskNameLbl.textColor = .textMainColor
         
         currentTaskLbl.textColor = .textMainColor
         currentTaskDescrLbl.textColor = .textMainColor
+    }
+    
+    func configureTexts() {
+        affirmationsLbl.text = "Affirmations".localized
+        breathLbl.text = "Breath".localized
+        titleLbl.text = "Choose_a_tree".localized
     }
 }
 

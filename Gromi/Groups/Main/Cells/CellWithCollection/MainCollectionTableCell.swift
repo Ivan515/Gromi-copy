@@ -43,7 +43,7 @@ class MainCollectionTableCell: UITableViewCell {
     
     override func awakeFromNib() {
         super.awakeFromNib()
-        configure()
+//        configure()
     }
     
     @IBAction func seaAllAction(_ sender: Any) {
@@ -54,6 +54,7 @@ class MainCollectionTableCell: UITableViewCell {
     func set(state: ContentState) {
         titleLbl.text = state.title()
         colorView.backgroundColor = state.color()
+        collectionView.reloadData()
     }
     
 }

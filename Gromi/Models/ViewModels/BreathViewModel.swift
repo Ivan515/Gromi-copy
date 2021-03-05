@@ -9,6 +9,6 @@ import UIKit
 
 class BreathViewModel: BaseViewModel {
     init() {
-        super.init(title: "Breath".localized, color: .breathColor)
+        super.init(title: "Breath", color: .breathColor)
     }
 }

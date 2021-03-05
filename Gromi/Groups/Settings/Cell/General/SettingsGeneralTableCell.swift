@@ -14,17 +14,17 @@ class SettingsGeneralTableCell: UITableViewCell {
     @IBOutlet weak var topView: InfoView!
     @IBOutlet weak var midleView: InfoView!
     @IBOutlet weak var botView: InfoView!
+    @IBOutlet weak var versionLbl: UILabel!
 
     private var isFirst = true
     
     override func awakeFromNib() {
         super.awakeFromNib()
-        configure()
     }
     
     override func draw(_ rect: CGRect) {
         if isFirst == false {return}
-        mainView.configureShadow()
+        mainView.configureSmallShadow()
         isFirst = false
     }
     
@@ -42,7 +42,7 @@ extension SettingsGeneralTableCell {
             print("topview tap")
         }
         
-        midleView.set(title: "Privacy", state: .action) {
+        midleView.set(title: "Privacy".localized, state: .action) {
             
         }
         
@@ -52,5 +52,8 @@ extension SettingsGeneralTableCell {
         
         topView.customCorners(corners: [.layerMinXMinYCorner, .layerMaxXMinYCorner])
         botView.customCorners(corners: [.layerMinXMaxYCorner, .layerMaxXMaxYCorner])
+        
+//        let buildInfo =
+        versionLbl.text = BUILD_INFO()
     }
 }

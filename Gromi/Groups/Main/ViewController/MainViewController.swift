@@ -14,7 +14,7 @@ class MainViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         configure()
-//        tabBarController?.hidesBottomBarWhenPushed = true
+        NotificationCenter.default.addObserver(self,selector: #selector(changeLanguage), name: .languageChanged, object: nil)
     }
     
     override func viewDidLayoutSubviews() {
@@ -22,6 +22,10 @@ class MainViewController: UIViewController {
         tableView.dataSource = self
     }
     
+    @objc func changeLanguage() {
+        title = "Mental_activity".localized
+        tableView.reloadData()
+    }
     
 }
 
@@ -75,12 +79,14 @@ extension MainViewController: UITableViewDataSource {
             let cell = tableView.dequeueReusableCell(ofType: MainActivityTableCell.self)
             cell.set()
             cell.delegate = self
+            cell.configureTexts()
             return cell
         }
         
         let cell = tableView.dequeueReusableCell(ofType: MainCollectionTableCell.self)
         cell.set(state: indexPath.row == 1 ? .affirmations : .breath)
         cell.delegate = self
+        cell.configure()
         return cell
         
     }
@@ -112,3 +118,8 @@ extension MainViewController: MainActivityDelegate {
     }
 }
 
+
+
+extension Notification.Name {
+    static let languageChanged = Notification.Name("languageChanged")
+}
