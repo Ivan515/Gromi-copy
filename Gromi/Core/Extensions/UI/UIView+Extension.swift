@@ -8,6 +8,25 @@
 import UIKit
 
 extension UIView {
+    func makeDasshedBorder() {
+        let color = UIColor(red: 0.243, green: 0.282, blue: 0.341, alpha: 0.5).cgColor
+        
+        let shapeLayer:CAShapeLayer = CAShapeLayer()
+        let frameSize = self.frame.size
+        let shapeRect = CGRect(x: 0, y: 0, width: frameSize.width, height: frameSize.height)
+        
+        shapeLayer.bounds = shapeRect
+        shapeLayer.position = CGPoint(x: frameSize.width/2, y: frameSize.height/2)
+        shapeLayer.fillColor = UIColor.clear.cgColor
+        shapeLayer.strokeColor = color
+        shapeLayer.lineWidth = 2
+        shapeLayer.lineJoin = CAShapeLayerLineJoin.round
+        shapeLayer.lineDashPattern = [6,3]
+        shapeLayer.path = UIBezierPath(roundedRect: shapeRect, cornerRadius: frame.height/2).cgPath
+        
+        layer.addSublayer(shapeLayer)
+    }
+    
     func makeCorners(radius: CGFloat = 8) {
         layer.cornerRadius = radius
         clipsToBounds = true

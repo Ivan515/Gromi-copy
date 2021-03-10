@@ -115,3 +115,9 @@
 "Interface_language" = "Interface language";
 "Affirmation_language" = "Affirmations language";
 
+
+"Inhale" = "Inhale";
+"Exhale" = "Exhale";
+"Hold" = "Hold";
+"Time" = "Time";
+"Set" = "Set";

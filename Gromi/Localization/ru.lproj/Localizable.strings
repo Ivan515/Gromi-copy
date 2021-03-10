@@ -112,3 +112,9 @@
 
 "Interface_language" = "Язык приложения";
 "Affirmation_language" = "Язык аффирмаций";
+
+"Inhale" = "Вдох";
+"Exhale" = "Выдох";
+"Hold" = "Задержка";
+"Time" = "Время";
+"Set" = "Цикл";

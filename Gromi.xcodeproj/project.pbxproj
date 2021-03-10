@@ -28,6 +28,16 @@
 		AB20E63D25F0F83300159F06 /* ViewWithTextField.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB20E63C25F0F83300159F06 /* ViewWithTextField.xib */; };
 		AB20E64225F10CA600159F06 /* SyncTableCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB20E64025F10CA600159F06 /* SyncTableCell.swift */; };
 		AB20E64325F10CA600159F06 /* SyncTableCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB20E64125F10CA600159F06 /* SyncTableCell.xib */; };
+		AB20E69325F7755900159F06 /* BreathViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB20E69125F7755900159F06 /* BreathViewController.swift */; };
+		AB20E69425F7755900159F06 /* BreathViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB20E69225F7755900159F06 /* BreathViewController.xib */; };
+		AB20E69925F775B300159F06 /* BreathInfoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB20E69825F775B300159F06 /* BreathInfoView.swift */; };
+		AB20E69D25F775BA00159F06 /* BreathInfoView.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB20E69C25F775BA00159F06 /* BreathInfoView.xib */; };
+		AB20E6A225F77D6200159F06 /* BreathInfoCollectionCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB20E6A025F77D6200159F06 /* BreathInfoCollectionCell.swift */; };
+		AB20E6A325F77D6200159F06 /* BreathInfoCollectionCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB20E6A125F77D6200159F06 /* BreathInfoCollectionCell.xib */; };
+		AB20E6A825F7AC6D00159F06 /* BreathDescriptionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB20E6A725F7AC6D00159F06 /* BreathDescriptionView.swift */; };
+		AB20E6AC25F7AC8E00159F06 /* BreathDescriptionView.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB20E6AB25F7AC8E00159F06 /* BreathDescriptionView.xib */; };
+		AB20E6B625F8C9E100159F06 /* BreathAnimationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB20E6B525F8C9E100159F06 /* BreathAnimationView.swift */; };
+		AB20E6BA25F8C9F100159F06 /* BreathAnimationView.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB20E6B925F8C9F100159F06 /* BreathAnimationView.xib */; };
 		AB29C4C425D56F9600E89FCD /* NibLoadableView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB29C4C325D56F9600E89FCD /* NibLoadableView.swift */; };
 		AB34280625D53E4900C30B61 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB34280525D53E4900C30B61 /* AppDelegate.swift */; };
 		AB34280A25D53E4900C30B61 /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB34280925D53E4900C30B61 /* ViewController.swift */; };
@@ -211,6 +221,16 @@
 		AB20E63C25F0F83300159F06 /* ViewWithTextField.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = ViewWithTextField.xib; sourceTree = "<group>"; };
 		AB20E64025F10CA600159F06 /* SyncTableCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncTableCell.swift; sourceTree = "<group>"; };
 		AB20E64125F10CA600159F06 /* SyncTableCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = SyncTableCell.xib; sourceTree = "<group>"; };
+		AB20E69125F7755900159F06 /* BreathViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BreathViewController.swift; sourceTree = "<group>"; };
+		AB20E69225F7755900159F06 /* BreathViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = BreathViewController.xib; sourceTree = "<group>"; };
+		AB20E69825F775B300159F06 /* BreathInfoView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BreathInfoView.swift; sourceTree = "<group>"; };
+		AB20E69C25F775BA00159F06 /* BreathInfoView.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = BreathInfoView.xib; sourceTree = "<group>"; };
+		AB20E6A025F77D6200159F06 /* BreathInfoCollectionCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BreathInfoCollectionCell.swift; sourceTree = "<group>"; };
+		AB20E6A125F77D6200159F06 /* BreathInfoCollectionCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = BreathInfoCollectionCell.xib; sourceTree = "<group>"; };
+		AB20E6A725F7AC6D00159F06 /* BreathDescriptionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BreathDescriptionView.swift; sourceTree = "<group>"; };
+		AB20E6AB25F7AC8E00159F06 /* BreathDescriptionView.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = BreathDescriptionView.xib; sourceTree = "<group>"; };
+		AB20E6B525F8C9E100159F06 /* BreathAnimationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BreathAnimationView.swift; sourceTree = "<group>"; };
+		AB20E6B925F8C9F100159F06 /* BreathAnimationView.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = BreathAnimationView.xib; sourceTree = "<group>"; };
 		AB29C4C325D56F9600E89FCD /* NibLoadableView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NibLoadableView.swift; sourceTree = "<group>"; };
 		AB34280225D53E4900C30B61 /* Gromi.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Gromi.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		AB34280525D53E4900C30B61 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
@@ -522,6 +542,71 @@
 				AB20E64125F10CA600159F06 /* SyncTableCell.xib */,
 			);
 			path = Sync;
+			sourceTree = "<group>";
+		};
+		AB20E68E25F7753F00159F06 /* BreathPlayer */ = {
+			isa = PBXGroup;
+			children = (
+				AB20E69F25F77CDD00159F06 /* Cell */,
+				AB20E69025F7754C00159F06 /* View */,
+				AB20E68F25F7754800159F06 /* ViewController */,
+			);
+			path = BreathPlayer;
+			sourceTree = "<group>";
+		};
+		AB20E68F25F7754800159F06 /* ViewController */ = {
+			isa = PBXGroup;
+			children = (
+				AB20E69125F7755900159F06 /* BreathViewController.swift */,
+				AB20E69225F7755900159F06 /* BreathViewController.xib */,
+			);
+			path = ViewController;
+			sourceTree = "<group>";
+		};
+		AB20E69025F7754C00159F06 /* View */ = {
+			isa = PBXGroup;
+			children = (
+				AB20E6B425F8C9C100159F06 /* BrathAnimation */,
+				AB20E6A625F7AC5600159F06 /* BreathDescriptionView */,
+				AB20E69725F775A300159F06 /* Info */,
+			);
+			path = View;
+			sourceTree = "<group>";
+		};
+		AB20E69725F775A300159F06 /* Info */ = {
+			isa = PBXGroup;
+			children = (
+				AB20E69825F775B300159F06 /* BreathInfoView.swift */,
+				AB20E69C25F775BA00159F06 /* BreathInfoView.xib */,
+			);
+			path = Info;
+			sourceTree = "<group>";
+		};
+		AB20E69F25F77CDD00159F06 /* Cell */ = {
+			isa = PBXGroup;
+			children = (
+				AB20E6A025F77D6200159F06 /* BreathInfoCollectionCell.swift */,
+				AB20E6A125F77D6200159F06 /* BreathInfoCollectionCell.xib */,
+			);
+			path = Cell;
+			sourceTree = "<group>";
+		};
+		AB20E6A625F7AC5600159F06 /* BreathDescriptionView */ = {
+			isa = PBXGroup;
+			children = (
+				AB20E6A725F7AC6D00159F06 /* BreathDescriptionView.swift */,
+				AB20E6AB25F7AC8E00159F06 /* BreathDescriptionView.xib */,
+			);
+			path = BreathDescriptionView;
+			sourceTree = "<group>";
+		};
+		AB20E6B425F8C9C100159F06 /* BrathAnimation */ = {
+			isa = PBXGroup;
+			children = (
+				AB20E6B525F8C9E100159F06 /* BreathAnimationView.swift */,
+				AB20E6B925F8C9F100159F06 /* BreathAnimationView.xib */,
+			);
+			path = BrathAnimation;
 			sourceTree = "<group>";
 		};
 		AB3427F925D53E4900C30B61 = {
@@ -920,6 +1005,7 @@
 		ABC60A8525D57681000A4323 /* Groups */ = {
 			isa = PBXGroup;
 			children = (
+				AB20E68E25F7753F00159F06 /* BreathPlayer */,
 				AB20E62625F0D5D400159F06 /* ChangeLanguage */,
 				AB20E61025EFCE7600159F06 /* ProfileInfo */,
 				AB20E5DE25EF860E00159F06 /* Settings */,
@@ -1178,6 +1264,7 @@
 				AB3A237C25D68CF700755EC7 /* AffirmationCollectionCell.xib in Resources */,
 				AB3A24DC25DC0B0C00755EC7 /* af_ru2_013_Здоровье.mp3 in Resources */,
 				AB20E64325F10CA600159F06 /* SyncTableCell.xib in Resources */,
+				AB20E69425F7755900159F06 /* BreathViewController.xib in Resources */,
 				AB3A23FD25DAAFFB00755EC7 /* af_ru1_002_Для себя.mp3 in Resources */,
 				AB3A245B25DAB2F800755EC7 /* af_en2_008_Mindfullness.mp3 in Resources */,
 				AB3A23FF25DAAFFB00755EC7 /* af_ru1_014_Счастье.mp3 in Resources */,
@@ -1242,13 +1329,16 @@
 				AB3A23F425DAAFFB00755EC7 /* af_ru1_010_Друзья и семья.mp3 in Resources */,
 				AB3A248625DAB32A00755EC7 /* af_en1_001_Success.mp3 in Resources */,
 				AB3A249B25DAB35200755EC7 /* af_en3_011_Love.mp3 in Resources */,
+				AB20E6A325F77D6200159F06 /* BreathInfoCollectionCell.xib in Resources */,
 				AB3A23F925DAAFFB00755EC7 /* af_ru1_017_Творец жизни.mp3 in Resources */,
 				AB5FC00F25E3FFE60065FD27 /* ProfileViewController.xib in Resources */,
 				AB3A24CD25DC0B0C00755EC7 /* af_ru2_009_Для отношений.mp3 in Resources */,
 				AB3A24F225DE784600755EC7 /* StatisticView.xib in Resources */,
 				AB3A247825DAB32A00755EC7 /* af_en1_010_Friends & family.mp3 in Resources */,
+				AB20E6BA25F8C9F100159F06 /* BreathAnimationView.xib in Resources */,
 				AB3A248025DAB32A00755EC7 /* af_en1_016_Daily.mp3 in Resources */,
 				AB3A238E25D6CD7200755EC7 /* MainCollectionTableCell.xib in Resources */,
+				AB20E69D25F775BA00159F06 /* BreathInfoView.xib in Resources */,
 				AB7EE6D025E933E700DF26D6 /* MotivationViewController.xib in Resources */,
 				AB3A24DA25DC0B0C00755EC7 /* af_ru2_011_Любовь.mp3 in Resources */,
 				AB20E60E25EFC15700159F06 /* SettingsGeneralTableCell.xib in Resources */,
@@ -1274,6 +1364,7 @@
 				ABD8076E25E66A87001989C6 /* TreesInfoTableCell.xib in Resources */,
 				AB3A245225DAB2F800755EC7 /* af_en2_017_Creator of life.mp3 in Resources */,
 				AB20E5E325EF862100159F06 /* SettingsViewController.xib in Resources */,
+				AB20E6AC25F7AC8E00159F06 /* BreathDescriptionView.xib in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1349,10 +1440,13 @@
 				ABD8073E25E53278001989C6 /* TreeCollectionCell.swift in Sources */,
 				AB3A24F625DE78E600755EC7 /* DateSelectorView.swift in Sources */,
 				ABD8077525E66BBC001989C6 /* TreesCollectionTableCell.swift in Sources */,
+				AB20E6A825F7AC6D00159F06 /* BreathDescriptionView.swift in Sources */,
 				AB7EE6CF25E933E700DF26D6 /* MotivationViewController.swift in Sources */,
 				AB3A24EE25DE783600755EC7 /* StatisticView.swift in Sources */,
 				AB3A24B025DACD8E00755EC7 /* String+Extension.swift in Sources */,
+				AB20E69925F775B300159F06 /* BreathInfoView.swift in Sources */,
 				AB3A237325D6848100755EC7 /* R.generated.swift in Sources */,
+				AB20E69325F7755900159F06 /* BreathViewController.swift in Sources */,
 				AB3A24FD25DEBAA100755EC7 /* TotalProgressView.swift in Sources */,
 				AB5FC00E25E3FFE60065FD27 /* ProfileViewController.swift in Sources */,
 				AB3A239425DA806C00755EC7 /* AffirmationModel.swift in Sources */,
@@ -1379,6 +1473,7 @@
 				AB20E62A25F0D5EB00159F06 /* ChangeLanguageViewController.swift in Sources */,
 				AB3A24B325DAD0F400755EC7 /* UserDefaults+Extension.swift in Sources */,
 				ABD8076625E66A3F001989C6 /* NewTreesViewController.swift in Sources */,
+				AB20E6B625F8C9E100159F06 /* BreathAnimationView.swift in Sources */,
 				AB3A238625D6A08200755EC7 /* MainActivityTableCell.swift in Sources */,
 				AB3A238025D69B4B00755EC7 /* UIImage+Extension.swift in Sources */,
 				AB20E63125F0D78A00159F06 /* ViewWithDot.swift in Sources */,
@@ -1390,6 +1485,7 @@
 				ABD8074C25E559E5001989C6 /* YourTableCell.swift in Sources */,
 				AB20E5F025EF8E0D00159F06 /* InfoView.swift in Sources */,
 				AB3A250525DEC1F600755EC7 /* AffirmationViewModel.swift in Sources */,
+				AB20E6A225F77D6200159F06 /* BreathInfoCollectionCell.swift in Sources */,
 				AB20E61425EFCE9100159F06 /* ProfileInfoViewController.swift in Sources */,
 				AB20E60725EFB50F00159F06 /* RemindersTableCell.swift in Sources */,
 				ABD9405225D570D700834E83 /* NSObject+Extension.swift in Sources */,
