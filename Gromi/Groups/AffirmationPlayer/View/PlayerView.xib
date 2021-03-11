@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="17701" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_1" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="17703"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="PlayerView" customModule="Gromi" customModuleProvider="target">
+            <connections>
+                <outlet property="actionBtn" destination="EWo-Rj-e6g" id="uIW-FL-UbA"/>
+                <outlet property="currentTimeLbl" destination="bMx-7h-i9a" id="cUx-uB-e7N"/>
+                <outlet property="progressView" destination="bcd-8i-Pxw" id="dih-Ea-vBc"/>
+                <outlet property="titleLbl" destination="Qkg-uS-Nv9" id="TvX-ED-omI"/>
+                <outlet property="totalTimeLbl" destination="Jm0-q1-Ejm" id="Yfd-QZ-YDe"/>
+            </connections>
+        </placeholder>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <view contentMode="scaleToFill" id="iN0-l3-epB">
+            <rect key="frame" x="0.0" y="0.0" width="414" height="234"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Qkg-uS-Nv9">
+                    <rect key="frame" x="25" y="0.0" width="42" height="21"/>
+                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                    <nil key="textColor"/>
+                    <nil key="highlightedColor"/>
+                </label>
+                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="EWo-Rj-e6g">
+                    <rect key="frame" x="172" y="103" width="70" height="70"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="70" id="1uB-iq-9nr"/>
+                        <constraint firstAttribute="width" constant="70" id="kjL-7r-7Nm"/>
+                    </constraints>
+                    <state key="normal" image="PlayBtn"/>
+                    <connections>
+                        <action selector="btnAction:" destination="-1" eventType="touchUpInside" id="GEe-02-sj5"/>
+                    </connections>
+                </button>
+                <progressView opaque="NO" contentMode="scaleToFill" verticalHuggingPriority="750" progress="0.5" translatesAutoresizingMaskIntoConstraints="NO" id="bcd-8i-Pxw">
+                    <rect key="frame" x="25" y="56" width="364" height="4"/>
+                </progressView>
+                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="bMx-7h-i9a">
+                    <rect key="frame" x="25" y="67" width="34.5" height="16"/>
+                    <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="13"/>
+                    <color key="textColor" red="0.47580802439999997" green="0.5273324251" blue="0.63530862330000004" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+                    <nil key="highlightedColor"/>
+                </label>
+                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Jm0-q1-Ejm">
+                    <rect key="frame" x="354.5" y="67" width="34.5" height="16"/>
+                    <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="13"/>
+                    <color key="textColor" red="0.47580802439999997" green="0.5273324251" blue="0.63530862330000004" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+                    <nil key="highlightedColor"/>
+                </label>
+            </subviews>
+            <viewLayoutGuide key="safeArea" id="vUN-kp-3ea"/>
+            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+            <constraints>
+                <constraint firstItem="Qkg-uS-Nv9" firstAttribute="top" secondItem="iN0-l3-epB" secondAttribute="top" id="0F0-cB-h5A"/>
+                <constraint firstItem="bMx-7h-i9a" firstAttribute="leading" secondItem="vUN-kp-3ea" secondAttribute="leading" constant="25" id="3tC-uj-qEd"/>
+                <constraint firstItem="bcd-8i-Pxw" firstAttribute="leading" secondItem="vUN-kp-3ea" secondAttribute="leading" constant="25" id="6F6-1e-wJH"/>
+                <constraint firstItem="vUN-kp-3ea" firstAttribute="trailing" secondItem="bcd-8i-Pxw" secondAttribute="trailing" constant="25" id="8TS-ST-cIt"/>
+                <constraint firstItem="Jm0-q1-Ejm" firstAttribute="top" secondItem="bcd-8i-Pxw" secondAttribute="bottom" constant="7" id="HCT-DV-M2z"/>
+                <constraint firstItem="bMx-7h-i9a" firstAttribute="top" secondItem="bcd-8i-Pxw" secondAttribute="bottom" constant="7" id="IB1-Sf-gS3"/>
+                <constraint firstItem="EWo-Rj-e6g" firstAttribute="centerX" secondItem="vUN-kp-3ea" secondAttribute="centerX" id="WRe-s2-FoS"/>
+                <constraint firstItem="EWo-Rj-e6g" firstAttribute="top" secondItem="bcd-8i-Pxw" secondAttribute="bottom" constant="43" id="iQK-dT-61g"/>
+                <constraint firstItem="Qkg-uS-Nv9" firstAttribute="leading" secondItem="vUN-kp-3ea" secondAttribute="leading" constant="25" id="kxI-ax-oWP"/>
+                <constraint firstItem="vUN-kp-3ea" firstAttribute="trailing" secondItem="Jm0-q1-Ejm" secondAttribute="trailing" constant="25" id="lvN-GQ-7ge"/>
+                <constraint firstItem="bcd-8i-Pxw" firstAttribute="top" secondItem="Qkg-uS-Nv9" secondAttribute="bottom" constant="35" id="vrQ-c8-5Sk"/>
+            </constraints>
+            <freeformSimulatedSizeMetrics key="simulatedDestinationMetrics"/>
+            <point key="canvasLocation" x="137.68115942028987" y="278.57142857142856"/>
+        </view>
+    </objects>
+    <resources>
+        <image name="PlayBtn" width="74" height="74"/>
+    </resources>
+</document>

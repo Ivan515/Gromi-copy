@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="17701" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_1" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="17703"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="AffirmationPlayerViewController" customModule="Gromi" customModuleProvider="target">
+            <connections>
+                <outlet property="affirmationImg" destination="5jj-yQ-Sf6" id="Hq2-Yc-Un7"/>
+                <outlet property="affirmationView" destination="xnX-SP-7lc" id="8nP-86-8ia"/>
+                <outlet property="playerView" destination="yLE-fa-ViK" id="iht-c3-63N"/>
+                <outlet property="view" destination="i5M-Pr-FkT" id="sfx-zR-JGt"/>
+            </connections>
+        </placeholder>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <view clearsContextBeforeDrawing="NO" contentMode="scaleToFill" id="i5M-Pr-FkT">
+            <rect key="frame" x="0.0" y="0.0" width="414" height="896"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="xnX-SP-7lc">
+                    <rect key="frame" x="60" y="186" width="294" height="294"/>
+                    <subviews>
+                        <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="BigCircle" translatesAutoresizingMaskIntoConstraints="NO" id="qr9-33-Sqg">
+                            <rect key="frame" x="0.0" y="0.0" width="294" height="294"/>
+                        </imageView>
+                        <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="5jj-yQ-Sf6">
+                            <rect key="frame" x="0.0" y="0.0" width="294" height="294"/>
+                        </imageView>
+                    </subviews>
+                    <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                    <constraints>
+                        <constraint firstAttribute="trailing" secondItem="qr9-33-Sqg" secondAttribute="trailing" id="2zF-Ju-iEi"/>
+                        <constraint firstItem="qr9-33-Sqg" firstAttribute="top" secondItem="xnX-SP-7lc" secondAttribute="top" id="E2G-8T-LkJ"/>
+                        <constraint firstAttribute="width" secondItem="xnX-SP-7lc" secondAttribute="height" id="KYX-G2-qgZ"/>
+                        <constraint firstAttribute="bottom" secondItem="qr9-33-Sqg" secondAttribute="bottom" id="Ttr-vW-gRe"/>
+                        <constraint firstAttribute="trailing" secondItem="5jj-yQ-Sf6" secondAttribute="trailing" id="hhq-C9-X1c"/>
+                        <constraint firstAttribute="bottom" secondItem="5jj-yQ-Sf6" secondAttribute="bottom" id="lop-rf-dSb"/>
+                        <constraint firstItem="qr9-33-Sqg" firstAttribute="leading" secondItem="xnX-SP-7lc" secondAttribute="leading" id="wjc-BG-psX"/>
+                        <constraint firstItem="5jj-yQ-Sf6" firstAttribute="top" secondItem="xnX-SP-7lc" secondAttribute="top" id="wkl-81-pSn"/>
+                        <constraint firstItem="5jj-yQ-Sf6" firstAttribute="leading" secondItem="xnX-SP-7lc" secondAttribute="leading" id="wlj-4N-Iso"/>
+                    </constraints>
+                </view>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="yLE-fa-ViK" customClass="PlayerView" customModule="Gromi" customModuleProvider="target">
+                    <rect key="frame" x="0.0" y="662" width="414" height="234"/>
+                    <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="234" id="V9b-3L-iJv"/>
+                    </constraints>
+                </view>
+            </subviews>
+            <viewLayoutGuide key="safeArea" id="fnl-2z-Ty3"/>
+            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+            <constraints>
+                <constraint firstItem="xnX-SP-7lc" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="60" id="1Ku-3s-afM"/>
+                <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="xnX-SP-7lc" secondAttribute="trailing" constant="60" id="3YE-vd-qkr"/>
+                <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="yLE-fa-ViK" secondAttribute="trailing" id="KRs-cg-bOQ"/>
+                <constraint firstItem="xnX-SP-7lc" firstAttribute="centerY" secondItem="fnl-2z-Ty3" secondAttribute="centerY" constant="-120" id="Wet-lJ-8JH"/>
+                <constraint firstItem="yLE-fa-ViK" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" id="hXq-eH-fd2"/>
+                <constraint firstAttribute="bottom" secondItem="yLE-fa-ViK" secondAttribute="bottom" id="ruL-Ba-gPr"/>
+            </constraints>
+            <point key="canvasLocation" x="32" y="81"/>
+        </view>
+    </objects>
+    <resources>
+        <image name="BigCircle" width="300" height="304"/>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+    </resources>
+</document>

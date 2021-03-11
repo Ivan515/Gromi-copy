@@ -26,8 +26,9 @@ enum ContentState {
     }
 }
 
-protocol SeeAllDelegate: class {
+protocol CollectionDelegate: class {
     func seeAllAction()
+    func playAffirmation(model: AffirmationModel)
 }
 
 class MainCollectionTableCell: UITableViewCell {
@@ -39,7 +40,7 @@ class MainCollectionTableCell: UITableViewCell {
     
     let data = Affirmations_Array
     
-    weak var delegate: SeeAllDelegate?
+    weak var delegate: CollectionDelegate?
     
     override func awakeFromNib() {
         super.awakeFromNib()
@@ -109,6 +110,7 @@ extension MainCollectionTableCell: UICollectionViewDataSource {
 extension MainCollectionTableCell: UICollectionViewDelegate {
     func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
         print(data[indexPath.row].makeFilePath())
+        delegate?.playAffirmation(model: data[indexPath.row])
 //        guard let url = Bundle.main.url(forResource: fileName, withExtension: "mp3") else { return }
     }
 }

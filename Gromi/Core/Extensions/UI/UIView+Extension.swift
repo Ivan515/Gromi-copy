@@ -8,6 +8,22 @@
 import UIKit
 
 extension UIView {
+    func pulse(scale: CGFloat) {
+        UIView.animate(withDuration: 2, animations:{
+            self.transform = CGAffineTransform(scaleX: scale, y: scale)
+            self.alpha = 0
+        }, completion: { _ in
+//            UIView.animate(withDuration: 2, animations: {
+//                self.transform = CGAffineTransform(scaleX: scale, y: scale)
+//                self.transform = .identity
+//                self.removeFromSuperview()
+//            })
+            self.removeFromSuperview()
+//            self.alpha = 1
+//            self.transform = CGAffineTransform(scaleX: 1, y: 1)
+        })
+    }
+    
     func makeDasshedBorder() {
         let color = UIColor(red: 0.243, green: 0.282, blue: 0.341, alpha: 0.5).cgColor
         

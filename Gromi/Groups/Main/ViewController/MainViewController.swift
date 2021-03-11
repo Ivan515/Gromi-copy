@@ -102,10 +102,19 @@ extension MainViewController: UITableViewDelegate {
 // MARK: -
 // MARK: - Delegate
 
-extension MainViewController: SeeAllDelegate {
+extension MainViewController: CollectionDelegate {
     func seeAllAction() {
         let vc = AllAffirmationsViewController.loadFromNib()
         navigationController?.pushViewController(vc, animated: true)
+    }
+    
+    func playAffirmation(model: AffirmationModel) {
+        let vc = AffirmationPlayerViewController.loadFromNib()
+        vc.set(model: model)
+        let navig = UINavigationController(rootViewController: vc)
+        navig.modalPresentationStyle = .overFullScreen
+        navig.modalTransitionStyle = .coverVertical
+        present(navig, animated: true, completion: nil)
     }
 }
 
