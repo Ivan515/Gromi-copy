@@ -16,8 +16,10 @@ class SettingsViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         configure()
+        navigationController?.setNavigationBarHidden(false, animated: false)
         
-        
+        let rightBarButtonItem = UIBarButtonItem.init(image: R.image.ic_close(), style: .done, target: self, action: #selector(closeAction))
+        navigationItem.rightBarButtonItem = rightBarButtonItem
         NotificationCenter.default.addObserver(self,selector: #selector(changeLanguage), name: .languageChanged, object: nil)
     }
     

@@ -80,17 +80,21 @@ extension ChangeLanguageViewController {
         interfaceBotView.customCorners(corners: [.layerMinXMaxYCorner, .layerMaxXMaxYCorner])
         
         
-        
-        affirmLangTopView.set(title: "English", isEnabled: true) {
+        let selectedId = UserDefaults.standard.get(key: .selectedVoiceId) as! String
+        affirmLangTopView.set(title: "English", isEnabled: selectedId.contains("en")) {
             //set en affirm lang
             self.affirmLangTopView.changeDot(isEnabled: true)
             self.affirmLangBotView.changeDot(isEnabled: false)
+            UserDefaults.standard.save(value: "en1", key: .selectedVoiceId)
+            UserDefaults.standard.synchronize()
         }
         
-        affirmLangBotView.set(title: "Russian", isEnabled: false) {
+        affirmLangBotView.set(title: "Russian", isEnabled: selectedId.contains("ru")) {
             //set ru affirm lang
             self.affirmLangTopView.changeDot(isEnabled: false)
             self.affirmLangBotView.changeDot(isEnabled: true)
+            UserDefaults.standard.save(value: "ru1", key: .selectedVoiceId)
+            UserDefaults.standard.synchronize()
         }
         
         affirmLangTopView.customCorners(corners: [.layerMinXMinYCorner, .layerMaxXMinYCorner])

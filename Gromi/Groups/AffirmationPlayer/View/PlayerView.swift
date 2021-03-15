@@ -63,4 +63,8 @@ extension PlayerView {
         currentTimeLbl.text = currentTime
         progressView.setProgress(progress, animated: true)
     }
+    
+    func updateTotalTime(value: String) {
+        totalTimeLbl.text = value
+    }
 }

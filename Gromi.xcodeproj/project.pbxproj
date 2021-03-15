@@ -43,6 +43,12 @@
 		AB20E70125F90CCF00159F06 /* PlayerManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB20E70025F90CCF00159F06 /* PlayerManager.swift */; };
 		AB20E70525FA210300159F06 /* PlayerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB20E70425FA210300159F06 /* PlayerView.swift */; };
 		AB20E70925FA211200159F06 /* PlayerView.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB20E70825FA211200159F06 /* PlayerView.xib */; };
+		AB20E70F25FA670600159F06 /* AffirmationsSettingsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB20E70D25FA670600159F06 /* AffirmationsSettingsViewController.swift */; };
+		AB20E71025FA670600159F06 /* AffirmationsSettingsViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB20E70E25FA670600159F06 /* AffirmationsSettingsViewController.xib */; };
+		AB20E71625FB67C300159F06 /* AffirmationVoiceCollectionCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB20E71425FB67C300159F06 /* AffirmationVoiceCollectionCell.swift */; };
+		AB20E71725FB67C300159F06 /* AffirmationVoiceCollectionCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB20E71525FB67C300159F06 /* AffirmationVoiceCollectionCell.xib */; };
+		AB20E71B25FB708000159F06 /* ReaderModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB20E71A25FB708000159F06 /* ReaderModel.swift */; };
+		AB20E71F25FB9CDB00159F06 /* Int+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB20E71E25FB9CDB00159F06 /* Int+Extension.swift */; };
 		AB29C4C425D56F9600E89FCD /* NibLoadableView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB29C4C325D56F9600E89FCD /* NibLoadableView.swift */; };
 		AB34280625D53E4900C30B61 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB34280525D53E4900C30B61 /* AppDelegate.swift */; };
 		AB34280A25D53E4900C30B61 /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB34280925D53E4900C30B61 /* ViewController.swift */; };
@@ -241,6 +247,12 @@
 		AB20E70025F90CCF00159F06 /* PlayerManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerManager.swift; sourceTree = "<group>"; };
 		AB20E70425FA210300159F06 /* PlayerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerView.swift; sourceTree = "<group>"; };
 		AB20E70825FA211200159F06 /* PlayerView.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = PlayerView.xib; sourceTree = "<group>"; };
+		AB20E70D25FA670600159F06 /* AffirmationsSettingsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AffirmationsSettingsViewController.swift; sourceTree = "<group>"; };
+		AB20E70E25FA670600159F06 /* AffirmationsSettingsViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = AffirmationsSettingsViewController.xib; sourceTree = "<group>"; };
+		AB20E71425FB67C300159F06 /* AffirmationVoiceCollectionCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AffirmationVoiceCollectionCell.swift; sourceTree = "<group>"; };
+		AB20E71525FB67C300159F06 /* AffirmationVoiceCollectionCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = AffirmationVoiceCollectionCell.xib; sourceTree = "<group>"; };
+		AB20E71A25FB708000159F06 /* ReaderModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReaderModel.swift; sourceTree = "<group>"; };
+		AB20E71E25FB9CDB00159F06 /* Int+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Int+Extension.swift"; sourceTree = "<group>"; };
 		AB29C4C325D56F9600E89FCD /* NibLoadableView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NibLoadableView.swift; sourceTree = "<group>"; };
 		AB34280225D53E4900C30B61 /* Gromi.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Gromi.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		AB34280525D53E4900C30B61 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
@@ -655,6 +667,33 @@
 			path = View;
 			sourceTree = "<group>";
 		};
+		AB20E70B25FA66E600159F06 /* AffirmationSettings */ = {
+			isa = PBXGroup;
+			children = (
+				AB20E71325FB67A100159F06 /* Cell */,
+				AB20E70C25FA66F200159F06 /* ViewController */,
+			);
+			path = AffirmationSettings;
+			sourceTree = "<group>";
+		};
+		AB20E70C25FA66F200159F06 /* ViewController */ = {
+			isa = PBXGroup;
+			children = (
+				AB20E70D25FA670600159F06 /* AffirmationsSettingsViewController.swift */,
+				AB20E70E25FA670600159F06 /* AffirmationsSettingsViewController.xib */,
+			);
+			path = ViewController;
+			sourceTree = "<group>";
+		};
+		AB20E71325FB67A100159F06 /* Cell */ = {
+			isa = PBXGroup;
+			children = (
+				AB20E71425FB67C300159F06 /* AffirmationVoiceCollectionCell.swift */,
+				AB20E71525FB67C300159F06 /* AffirmationVoiceCollectionCell.xib */,
+			);
+			path = Cell;
+			sourceTree = "<group>";
+		};
 		AB3427F925D53E4900C30B61 = {
 			isa = PBXGroup;
 			children = (
@@ -722,6 +761,7 @@
 			children = (
 				AB3A24FF25DEC1AC00755EC7 /* ViewModels */,
 				AB3A239325DA806C00755EC7 /* AffirmationModel.swift */,
+				AB20E71A25FB708000159F06 /* ReaderModel.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -982,6 +1022,7 @@
 				AB40143F25D54CCC0081D004 /* UI */,
 				ABD9405125D570D700834E83 /* NSObject+Extension.swift */,
 				AB3A24AF25DACD8E00755EC7 /* String+Extension.swift */,
+				AB20E71E25FB9CDB00159F06 /* Int+Extension.swift */,
 			);
 			path = Extensions;
 			sourceTree = "<group>";
@@ -1051,6 +1092,7 @@
 		ABC60A8525D57681000A4323 /* Groups */ = {
 			isa = PBXGroup;
 			children = (
+				AB20E70B25FA66E600159F06 /* AffirmationSettings */,
 				AB20E6F425F901CF00159F06 /* AffirmationPlayer */,
 				AB20E68E25F7753F00159F06 /* BreathPlayer */,
 				AB20E62625F0D5D400159F06 /* ChangeLanguage */,
@@ -1381,11 +1423,13 @@
 				AB3A23F925DAAFFB00755EC7 /* af_ru1_017_Творец жизни.mp3 in Resources */,
 				AB5FC00F25E3FFE60065FD27 /* ProfileViewController.xib in Resources */,
 				AB3A24CD25DC0B0C00755EC7 /* af_ru2_009_Для отношений.mp3 in Resources */,
+				AB20E71725FB67C300159F06 /* AffirmationVoiceCollectionCell.xib in Resources */,
 				AB3A24F225DE784600755EC7 /* StatisticView.xib in Resources */,
 				AB3A247825DAB32A00755EC7 /* af_en1_010_Friends & family.mp3 in Resources */,
 				AB20E6BA25F8C9F100159F06 /* BreathAnimationView.xib in Resources */,
 				AB3A248025DAB32A00755EC7 /* af_en1_016_Daily.mp3 in Resources */,
 				AB3A238E25D6CD7200755EC7 /* MainCollectionTableCell.xib in Resources */,
+				AB20E71025FA670600159F06 /* AffirmationsSettingsViewController.xib in Resources */,
 				AB20E69D25F775BA00159F06 /* BreathInfoView.xib in Resources */,
 				AB7EE6D025E933E700DF26D6 /* MotivationViewController.xib in Resources */,
 				AB3A24DA25DC0B0C00755EC7 /* af_ru2_011_Любовь.mp3 in Resources */,
@@ -1485,6 +1529,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				AB20E70F25FA670600159F06 /* AffirmationsSettingsViewController.swift in Sources */,
 				AB72709725D5753A00C42871 /* UICollectionView+Extension.swift in Sources */,
 				ABD8073E25E53278001989C6 /* TreeCollectionCell.swift in Sources */,
 				AB3A24F625DE78E600755EC7 /* DateSelectorView.swift in Sources */,
@@ -1497,6 +1542,7 @@
 				AB3A237325D6848100755EC7 /* R.generated.swift in Sources */,
 				AB20E69325F7755900159F06 /* BreathViewController.swift in Sources */,
 				AB3A24FD25DEBAA100755EC7 /* TotalProgressView.swift in Sources */,
+				AB20E71625FB67C300159F06 /* AffirmationVoiceCollectionCell.swift in Sources */,
 				AB5FC00E25E3FFE60065FD27 /* ProfileViewController.swift in Sources */,
 				AB3A239425DA806C00755EC7 /* AffirmationModel.swift in Sources */,
 				AB7EE6D425ED1C3400DF26D6 /* UILabel+Extension.swift in Sources */,
@@ -1531,6 +1577,7 @@
 				AB40145625D551700081D004 /* UIColor+Extension.swift in Sources */,
 				ABD8074525E535DF001989C6 /* NewTreesTableCell.swift in Sources */,
 				AB20E5E225EF862100159F06 /* SettingsViewController.swift in Sources */,
+				AB20E71B25FB708000159F06 /* ReaderModel.swift in Sources */,
 				AB20E64225F10CA600159F06 /* SyncTableCell.swift in Sources */,
 				AB3A250825DEC20000755EC7 /* BreathViewModel.swift in Sources */,
 				ABD8074C25E559E5001989C6 /* YourTableCell.swift in Sources */,
@@ -1542,6 +1589,7 @@
 				AB20E60725EFB50F00159F06 /* RemindersTableCell.swift in Sources */,
 				ABD9405225D570D700834E83 /* NSObject+Extension.swift in Sources */,
 				AB20E5EA25EF866100159F06 /* SettingsPersonalTableCell.swift in Sources */,
+				AB20E71F25FB9CDB00159F06 /* Int+Extension.swift in Sources */,
 				AB3A250E25DFC6B200755EC7 /* ChangeAffirmationViewController.swift in Sources */,
 				ABC60A8C25D57886000A4323 /* MainViewController.swift in Sources */,
 				ABC7459E25D5835D0099E848 /* Constants.swift in Sources */,

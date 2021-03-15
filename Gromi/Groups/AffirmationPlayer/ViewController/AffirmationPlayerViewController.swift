@@ -62,6 +62,7 @@ extension AffirmationPlayerViewController {
         player = PlayerManager()
         player?.delegate = self
         affirmationImg.image = model.image
+        
         player?.playSound(fileName: model.makeFilePath())
         
         playerView.delegate = self
@@ -78,13 +79,23 @@ extension AffirmationPlayerViewController {
         rightBarButtonItem.tintColor = #colorLiteral(red: 0.4631550312, green: 0.5294024944, blue: 0.6453489661, alpha: 1)
         navigationItem.rightBarButtonItem = rightBarButtonItem
         
-        let leftBarButtonItem = UIBarButtonItem.init(image: R.image.configure(), style: .done, target: self, action: #selector(closeAction))
+        let leftBarButtonItem = UIBarButtonItem.init(image: R.image.configure(), style: .done, target: self, action: #selector(playerConfiguration))
         leftBarButtonItem.tintColor = #colorLiteral(red: 0.4631550312, green: 0.5294024944, blue: 0.6453489661, alpha: 1)
         navigationItem.leftBarButtonItem = leftBarButtonItem
     }
     
     @objc func closeAction() {
         dismiss(animated: true, completion: nil)
+    }
+    
+    @objc func playerConfiguration() {
+        navigationController?.setNavigationBarHidden(true, animated: true)
+        player?.pause()
+        let vc = AffirmationsSettingsViewController.loadFromNib()
+        vc.delegate = self
+        vc.modalTransitionStyle = .crossDissolve
+        vc.modalPresentationStyle = .overCurrentContext
+        present(vc, animated: true, completion: nil)
     }
     
     
@@ -130,14 +141,16 @@ extension AffirmationPlayerViewController: PlayerViewDelegate {
     }
 }
 
-extension Int {
-    func secondsToMinutesSeconds() -> (String, String) {
-        let mins = ((self % 3600) / 60)
-        let sMins = mins > 10 ? "\(mins)" : "0\(mins)"
+extension AffirmationPlayerViewController: AffirmationsSettingsDelegate {
+    func readerSelected(model: ReaderModel) {
+        navigationController?.setNavigationBarHidden(false, animated: true)
+        UserDefaults.standard.save(value: model.id.rawValue, key: .selectedVoiceId)
+        progressChanged(value: 0, currentTime: 0)
+        player?.playSound(fileName: self.model.makeFilePath())
         
-        let sec = (self % 3600) % 60
-        let sSec = sec > 10 ? "\(sec)" : "0\(sec)"
-        
-        return (sMins, sSec)
+        let time = player?.getTimeDuration(fileName: self.model.makeFilePath())
+        let aa = Int(time ?? 0).secondsToMinutesSeconds()
+        let timeString = "\(aa.0):\(aa.1)"
+        playerView.updateTotalTime(value: timeString)
     }
 }

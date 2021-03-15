@@ -38,14 +38,19 @@ let Affirmations_Array: [AffirmationModel] = [
     .init(title: .afCommon, image: R.image.common()!, fileName: .common),
 ]
 
-fileprivate func makeFileName(_ afName: AffiramtionsNames) -> String {
-    if let voiceId = UserDefaults.standard.get(key: .selectedVoiceId) as? String {
-        let code = voiceId.letters
-        let afHardLocalizationName = afName.name.hardLocalize(code: code)
-        return "af_\(voiceId)_\(afHardLocalizationName)"
-    }
-    
-    guard let appLang = UserDefaults.standard.get(key: .appLanguage) as? String else {return ""}
-    let voiceId = "\(appLang)1"
-    return "af_\(appLang)1_\(voiceId)"
+let RU_Readers: [ReaderModel] = [
+    .init(id: .Nikosho, name: "Nikosho", photo: R.image.nikosho()!),
+    .init(id: .Sati, name: "Sati Ethnica", photo: R.image.sati()!)
+]
+
+let EN_Readers: [ReaderModel] = [
+    .init(id: .Zenprollc, name: "Zenprollc", photo: R.image.zenproic()!),
+    .init(id: .Glattamama, name: "Glattamama", photo: R.image.glattamama()!),
+    .init(id: .RusiaShuma, name: "Rusia Shuma", photo: R.image.rusiaShuma()!)
+]
+
+//let ReadersArr: [ReaderModel] = (UserDefaults.standard.get(key: .selectedVoiceId) as! String).contains("en") ? EN_Readers: RU_Readers
+func GetReaders(id: String) -> [ReaderModel] {
+    if id.contains("ru") {return RU_Readers}
+    return EN_Readers
 }

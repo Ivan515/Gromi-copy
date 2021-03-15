@@ -20,19 +20,6 @@ struct AffirmationModel {
         
         return ""
     }
-    
-//    fileprivate func makeFileName(_ afName: AffiramtionsNames) -> String {
-//        if let voiceId = UserDefaults.standard.get(key: .selectedVoiceId) as? String {
-//            let code = voiceId.letters
-//            let afHardLocalizationName = afName.name.hardLocalize(code: code)
-//            return "af_\(voiceId)_\(afHardLocalizationName)"
-//        }
-//        
-//        guard let appLang = UserDefaults.standard.get(key: .appLanguage) as? String else {return ""}
-//        let voiceId = "\(appLang)1"
-//        return "af_\(appLang)1_\(voiceId)"
-//    }
-
 }
 
 

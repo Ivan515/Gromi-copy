@@ -25,8 +25,13 @@ extension AppDelegate {
         configureNavigation()
         configureTab()
         configureViewControllers()
-        
-        UserDefaults.standard.save(value: "ru1", key: .selectedVoiceId)
+        configureReader()
+    }
+    
+    func configureReader() {
+        if UserDefaults.standard.get(key: .selectedVoiceId) == nil {
+            UserDefaults.standard.save(value: "ru1", key: .selectedVoiceId)
+        }
     }
     
     func configureViewControllers() {
