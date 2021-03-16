@@ -14,8 +14,14 @@ class AffirmationPlayerViewController: UIViewController {
     @IBOutlet weak var affirmationImg: UIImageView!
     @IBOutlet weak var playerView: PlayerView!
     
+    @IBOutlet weak var viewWithImg: UIView!
+    @IBOutlet weak var readerPhotoImg: UIImageView!
+    @IBOutlet weak var topViewConstraint: NSLayoutConstraint!
+    
     private var model: AffirmationModel!
     private var player: PlayerManager?
+    
+    private var reader: ReaderModel!
     
     private var timer: Timer?
     
@@ -23,6 +29,7 @@ class AffirmationPlayerViewController: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
+        navigationController?.setNavigationBarHidden(true, animated: false)
         configure()
         timer = Timer.scheduledTimer(timeInterval: 2, target: self, selector: #selector(timerAction), userInfo: nil, repeats: true)
     }
@@ -49,12 +56,30 @@ class AffirmationPlayerViewController: UIViewController {
     func set(model: AffirmationModel) {
         self.model = model
     }
+    
+    @IBAction func settingsAction(_ sender: Any) {
+        topViewConstraint.constant = -200
+        view.animate()
+        player?.pause()
+        let vc = AffirmationsSettingsViewController.loadFromNib()
+        vc.delegate = self
+        vc.modalTransitionStyle = .crossDissolve
+        vc.modalPresentationStyle = .overCurrentContext
+        vc.currentVol = player?.getCurrentVolLvl() ?? 0
+        present(vc, animated: true, completion: nil)
+    }
+    
+    @IBAction func closeAction(_ sender: Any) {
+        dismiss(animated: true, completion: nil)
+    }
 
 }
 
 extension AffirmationPlayerViewController {
     func configure() {
-        configureNavig()
+        viewWithImg.baseConfig(isRound: true)
+        readerPhotoImg.makeRound()
+        configureReaderPhoto()
         view.backgroundColor = .mainColor
         
         affirmationView.baseConfig(isRound: true)
@@ -70,32 +95,15 @@ extension AffirmationPlayerViewController {
         let aa = Int(time ?? 0).secondsToMinutesSeconds()
         let timeString = "\(aa.0):\(aa.1)"
         playerView.configure(title: model.title.name.localized, totalTime: timeString, progressColor: .affirmationsColor)
-    }
-    
-    func configureNavig() {
-        navigationController?.setNavigationBarHidden(false, animated: false)
         
-        let rightBarButtonItem = UIBarButtonItem.init(image: R.image.ic_close(), style: .done, target: self, action: #selector(closeAction))
-        rightBarButtonItem.tintColor = #colorLiteral(red: 0.4631550312, green: 0.5294024944, blue: 0.6453489661, alpha: 1)
-        navigationItem.rightBarButtonItem = rightBarButtonItem
         
-        let leftBarButtonItem = UIBarButtonItem.init(image: R.image.configure(), style: .done, target: self, action: #selector(playerConfiguration))
-        leftBarButtonItem.tintColor = #colorLiteral(red: 0.4631550312, green: 0.5294024944, blue: 0.6453489661, alpha: 1)
-        navigationItem.leftBarButtonItem = leftBarButtonItem
     }
     
-    @objc func closeAction() {
-        dismiss(animated: true, completion: nil)
-    }
-    
-    @objc func playerConfiguration() {
-        navigationController?.setNavigationBarHidden(true, animated: true)
-        player?.pause()
-        let vc = AffirmationsSettingsViewController.loadFromNib()
-        vc.delegate = self
-        vc.modalTransitionStyle = .crossDissolve
-        vc.modalPresentationStyle = .overCurrentContext
-        present(vc, animated: true, completion: nil)
+    func configureReaderPhoto() {
+        let readerId = UserDefaults.standard.get(key: .selectedVoiceId) as! String
+        reader = GetReaders(id: readerId).first(where: {$0.id.rawValue == readerId})
+        
+        readerPhotoImg.image = reader.photo
     }
     
     
@@ -120,6 +128,10 @@ extension AffirmationPlayerViewController {
         view.addSubview(secCircle)
         secCircle.pulse(scale: 1.7)
     }
+    
+    func topViewVisibility(isShow: Bool) {
+        
+    }
 }
 
 extension AffirmationPlayerViewController: PlayerDelegate {
@@ -139,12 +151,31 @@ extension AffirmationPlayerViewController: PlayerViewDelegate {
     func chnageState(isPlaing: Bool) {
         isPlaing ? player?.play() : player?.pause()
     }
+    
+    func pause() {
+        timer?.invalidate()
+        timer = nil
+    }
+    
+    func play() {
+        addCircless()
+        timer = Timer.scheduledTimer(timeInterval: 2, target: self, selector: #selector(timerAction), userInfo: nil, repeats: true)
+    }
 }
 
 extension AffirmationPlayerViewController: AffirmationsSettingsDelegate {
-    func readerSelected(model: ReaderModel) {
-        navigationController?.setNavigationBarHidden(false, animated: true)
+    func readerSelected(model: ReaderModel, volume: Float) {
+        topViewConstraint.constant = 0
+        view.animate()
+        
+        player?.setVolume(value: volume)
+        let readerId = UserDefaults.standard.get(key: .selectedVoiceId) as! String
+        if readerId == model.id.rawValue {
+            player?.play()
+            return
+        }
         UserDefaults.standard.save(value: model.id.rawValue, key: .selectedVoiceId)
+        configureReaderPhoto()
         progressChanged(value: 0, currentTime: 0)
         player?.playSound(fileName: self.model.makeFilePath())
         

@@ -11,6 +11,8 @@ import AVFoundation
 protocol PlayerDelegate: class {
     func finishPlay(fileName: String)
     func progressChanged(value: Float, currentTime: Double)
+    func pause()
+    func play()
 }
 
 class PlayerManager: NSObject {
@@ -50,7 +52,14 @@ class PlayerManager: NSObject {
         } catch let error {
             print(error.localizedDescription)
         }
-        
+    }
+    
+    func setVolume(value: Float) {
+        player?.setVolume(value, fadeDuration: 0)
+    }
+    
+    func getCurrentVolLvl() -> Float {
+        return player?.volume ?? 0
     }
     
     @objc func timerAction() {
@@ -86,10 +95,12 @@ class PlayerManager: NSObject {
     }
     
     func pause() {
+        delegate?.pause()
         player?.pause()
     }
     
     func play() {
+        delegate?.play()
         player?.play()
     }
     

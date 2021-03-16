@@ -14,7 +14,10 @@
                 <outlet property="affirmationImg" destination="5jj-yQ-Sf6" id="Hq2-Yc-Un7"/>
                 <outlet property="affirmationView" destination="xnX-SP-7lc" id="8nP-86-8ia"/>
                 <outlet property="playerView" destination="yLE-fa-ViK" id="iht-c3-63N"/>
+                <outlet property="readerPhotoImg" destination="87u-7l-jZa" id="SxX-Qi-Jvo"/>
+                <outlet property="topViewConstraint" destination="5Le-g7-Uha" id="MA3-65-gXE"/>
                 <outlet property="view" destination="i5M-Pr-FkT" id="sfx-zR-JGt"/>
+                <outlet property="viewWithImg" destination="WaV-sg-0lJ" id="cd1-XR-l8P"/>
             </connections>
         </placeholder>
         <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
@@ -52,13 +55,74 @@
                         <constraint firstAttribute="height" constant="234" id="V9b-3L-iJv"/>
                     </constraints>
                 </view>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="HhS-B0-M9Z">
+                    <rect key="frame" x="0.0" y="44" width="414" height="65"/>
+                    <subviews>
+                        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="WaV-sg-0lJ">
+                            <rect key="frame" x="24" y="0.0" width="65" height="65"/>
+                            <subviews>
+                                <imageView userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="Circle" translatesAutoresizingMaskIntoConstraints="NO" id="MM4-U3-z39">
+                                    <rect key="frame" x="0.0" y="0.0" width="65" height="65"/>
+                                </imageView>
+                                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="87u-7l-jZa">
+                                    <rect key="frame" x="5" y="5" width="55" height="55"/>
+                                </imageView>
+                                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="qL1-l0-r2y">
+                                    <rect key="frame" x="0.0" y="0.0" width="65" height="65"/>
+                                    <connections>
+                                        <action selector="settingsAction:" destination="-1" eventType="touchUpInside" id="9kw-tn-krJ"/>
+                                    </connections>
+                                </button>
+                            </subviews>
+                            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                            <constraints>
+                                <constraint firstAttribute="width" constant="65" id="35s-7p-ylb"/>
+                                <constraint firstAttribute="trailing" secondItem="87u-7l-jZa" secondAttribute="trailing" constant="5" id="DQv-3S-qpq"/>
+                                <constraint firstAttribute="bottom" secondItem="87u-7l-jZa" secondAttribute="bottom" constant="5" id="DwJ-Va-sef"/>
+                                <constraint firstAttribute="trailing" secondItem="MM4-U3-z39" secondAttribute="trailing" id="SEg-74-Mp2"/>
+                                <constraint firstItem="MM4-U3-z39" firstAttribute="leading" secondItem="WaV-sg-0lJ" secondAttribute="leading" id="W3m-ff-ybb"/>
+                                <constraint firstItem="qL1-l0-r2y" firstAttribute="leading" secondItem="WaV-sg-0lJ" secondAttribute="leading" id="Wug-Gc-8Z5"/>
+                                <constraint firstItem="87u-7l-jZa" firstAttribute="top" secondItem="WaV-sg-0lJ" secondAttribute="top" constant="5" id="ZRB-bL-MSi"/>
+                                <constraint firstAttribute="trailing" secondItem="qL1-l0-r2y" secondAttribute="trailing" id="eK4-P9-7Pa"/>
+                                <constraint firstAttribute="bottom" secondItem="qL1-l0-r2y" secondAttribute="bottom" id="eho-eE-qkw"/>
+                                <constraint firstItem="MM4-U3-z39" firstAttribute="top" secondItem="WaV-sg-0lJ" secondAttribute="top" id="kv4-sz-42Z"/>
+                                <constraint firstItem="qL1-l0-r2y" firstAttribute="top" secondItem="WaV-sg-0lJ" secondAttribute="top" id="mpR-6U-bIh"/>
+                                <constraint firstItem="87u-7l-jZa" firstAttribute="leading" secondItem="WaV-sg-0lJ" secondAttribute="leading" constant="5" id="nc2-s1-TS5"/>
+                                <constraint firstAttribute="bottom" secondItem="MM4-U3-z39" secondAttribute="bottom" id="ySF-B6-TEV"/>
+                            </constraints>
+                        </view>
+                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="61F-od-k6b">
+                            <rect key="frame" x="349" y="0.0" width="65" height="65"/>
+                            <constraints>
+                                <constraint firstAttribute="width" constant="65" id="4W0-38-F27"/>
+                            </constraints>
+                            <state key="normal" image="ic_close"/>
+                            <connections>
+                                <action selector="closeAction:" destination="-1" eventType="touchUpInside" id="TzM-qY-RJK"/>
+                            </connections>
+                        </button>
+                    </subviews>
+                    <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    <constraints>
+                        <constraint firstAttribute="trailing" secondItem="61F-od-k6b" secondAttribute="trailing" id="584-Ok-WKy"/>
+                        <constraint firstAttribute="bottom" secondItem="61F-od-k6b" secondAttribute="bottom" id="7fk-vR-zaF"/>
+                        <constraint firstItem="61F-od-k6b" firstAttribute="top" secondItem="HhS-B0-M9Z" secondAttribute="top" id="AOd-em-AIe"/>
+                        <constraint firstAttribute="bottom" secondItem="WaV-sg-0lJ" secondAttribute="bottom" id="SBm-TZ-bw9"/>
+                        <constraint firstAttribute="height" constant="65" id="UVc-Z4-rMA"/>
+                        <constraint firstItem="WaV-sg-0lJ" firstAttribute="top" secondItem="HhS-B0-M9Z" secondAttribute="top" id="iE4-hh-zKi"/>
+                        <constraint firstItem="WaV-sg-0lJ" firstAttribute="leading" secondItem="HhS-B0-M9Z" secondAttribute="leading" constant="24" id="rSe-i9-Un2"/>
+                    </constraints>
+                </view>
             </subviews>
             <viewLayoutGuide key="safeArea" id="fnl-2z-Ty3"/>
             <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
             <constraints>
                 <constraint firstItem="xnX-SP-7lc" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="60" id="1Ku-3s-afM"/>
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="xnX-SP-7lc" secondAttribute="trailing" constant="60" id="3YE-vd-qkr"/>
+                <constraint firstItem="HhS-B0-M9Z" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" id="5Le-g7-Uha"/>
+                <constraint firstItem="HhS-B0-M9Z" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" id="ClR-2d-qgk"/>
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="yLE-fa-ViK" secondAttribute="trailing" id="KRs-cg-bOQ"/>
+                <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="HhS-B0-M9Z" secondAttribute="trailing" id="Pvg-XJ-uOD"/>
                 <constraint firstItem="xnX-SP-7lc" firstAttribute="centerY" secondItem="fnl-2z-Ty3" secondAttribute="centerY" constant="-120" id="Wet-lJ-8JH"/>
                 <constraint firstItem="yLE-fa-ViK" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" id="hXq-eH-fd2"/>
                 <constraint firstAttribute="bottom" secondItem="yLE-fa-ViK" secondAttribute="bottom" id="ruL-Ba-gPr"/>
@@ -68,6 +132,8 @@
     </objects>
     <resources>
         <image name="BigCircle" width="300" height="304"/>
+        <image name="Circle" width="151" height="150"/>
+        <image name="ic_close" width="19" height="19"/>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>

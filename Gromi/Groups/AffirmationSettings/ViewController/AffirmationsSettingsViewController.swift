@@ -6,9 +6,10 @@
 //
 
 import UIKit
+import MediaPlayer
 
 protocol AffirmationsSettingsDelegate: class {
-    func readerSelected(model: ReaderModel)
+    func readerSelected(model: ReaderModel, volume: Float)
 }
 
 class AffirmationsSettingsViewController: UIViewController {
@@ -18,7 +19,15 @@ class AffirmationsSettingsViewController: UIViewController {
     @IBOutlet weak var actionView: UIView!
     @IBOutlet weak var actionBtn: UIButton!
     
+    @IBOutlet weak var voiceLbl: UILabel!
+    @IBOutlet weak var volumeSlider: UISlider!
+    
+    
+    @IBOutlet weak var slideUpBigView: UIView!
+    @IBOutlet weak var slideUpSmallView: UIView!
+    
     private var isFirst = true
+    var currentVol: Float = 0
     
     private var data: [ReaderModel] = GetReaders(id: UserDefaults.standard.get(key: .selectedVoiceId) as! String)
     
@@ -30,6 +39,13 @@ class AffirmationsSettingsViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         configure()
+        
+        let volumeView = MPVolumeView(frame: CGRect(x: 100, y: 100, width: 100, height: 100))
+        
+        volumeView.isHidden = false
+        volumeView.alpha = 0.01
+        
+        view.addSubview(volumeView)
     }
     
     override func viewDidLayoutSubviews() {
@@ -40,12 +56,8 @@ class AffirmationsSettingsViewController: UIViewController {
     }
     
     @IBAction func saveAction(_ sender: Any) {
-        delegate?.readerSelected(model: selectedModel!)
+        delegate?.readerSelected(model: selectedModel!, volume: volumeSlider.value)
         dismiss(animated: true, completion: nil)
-        
-//        dismiss(animated: true) {
-//
-//        }
     }
 }
 
@@ -59,6 +71,45 @@ extension AffirmationsSettingsViewController {
         actionBtn.setTitleColor(.textMainColor, for: .normal)
         actionBtn.setTitle("Save".localized, for: .normal)
         configureCollection()
+        
+        slideUpSmallView.makeCorners(radius: 3)
+        slideUpSmallView.backgroundColor = UIColor().hex("7A8AA4").withAlphaComponent(0.4)
+        slideUpBigView.backgroundColor = .clear
+        mainView.clipsToBounds = true
+        
+        slideUpBigView.addGestureRecognizer(swipeDown())
+        
+        volumeSlider.thumbTintColor = #colorLiteral(red: 0.1222427413, green: 0.1917497516, blue: 0.3026735485, alpha: 1)
+        volumeSlider.minimumTrackTintColor = #colorLiteral(red: 0.1222427413, green: 0.1917497516, blue: 0.3026735485, alpha: 1)
+        
+        volumeSlider.value = currentVol
+        voiceLbl.text = "Voice".localized
+    }
+    
+    func swipeDown() -> UIPanGestureRecognizer {
+        let swipe = UIPanGestureRecognizer(target: self, action: #selector(close))
+        return swipe
+    }
+    
+    @objc func close(recognizer: UIPanGestureRecognizer) {
+        let translation = recognizer.translation(in: self.view)
+        if translation.y < 0, mainView.frame.minY < mainView.frame.height {return}
+        let y = mainView.frame.minY
+        mainView.frame = CGRect(x: 0, y: y + translation.y, width: self.view.frame.width, height: mainView.frame.height)
+        recognizer.setTranslation(.zero, in: self.view)
+        if recognizer.state == .ended {
+            if mainView.frame.minY > 550 {
+                UIView.animate(withDuration: 0.3) {
+                    self.mainView.frame = CGRect(x: 0, y: SCREEN_SIZE.height, width: self.view.frame.width, height: self.mainView.frame.height)
+                    self.delegate?.readerSelected(model: self.selectedModel!, volume: self.volumeSlider.value)
+                    self.dismiss(animated: true, completion: nil)
+                }
+            } else {
+                UIView.animate(withDuration: 0.3) {
+                    self.mainView.frame = CGRect(x: 0, y: self.mainView.frame.height, width: self.view.frame.width, height: self.mainView.frame.height)
+                }
+            }
+        }
     }
     
     func configureCollection() {
