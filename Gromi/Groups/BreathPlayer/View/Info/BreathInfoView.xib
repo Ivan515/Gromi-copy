@@ -38,22 +38,17 @@
                                 <inset key="sectionInset" minX="0.0" minY="0.0" maxX="0.0" maxY="0.0"/>
                             </collectionViewFlowLayout>
                         </collectionView>
+                        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Mlt-x1-oYh">
+                            <rect key="frame" x="20" y="133" width="374" height="1"/>
+                            <color key="backgroundColor" red="0.78053379060000005" green="0.78003406519999996" blue="0.80000370740000004" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+                            <constraints>
+                                <constraint firstAttribute="height" constant="1" id="Iqj-4P-fql"/>
+                            </constraints>
+                        </view>
                         <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="5jX-7n-1uT">
                             <rect key="frame" x="20" y="96" width="374" height="75"/>
-                            <subviews>
-                                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Mlt-x1-oYh">
-                                    <rect key="frame" x="0.0" y="37" width="374" height="1"/>
-                                    <color key="backgroundColor" red="0.78053379060000005" green="0.78003406519999996" blue="0.80000370740000004" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
-                                    <constraints>
-                                        <constraint firstAttribute="height" constant="1" id="Iqj-4P-fql"/>
-                                    </constraints>
-                                </view>
-                            </subviews>
                             <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                             <constraints>
-                                <constraint firstAttribute="trailing" secondItem="Mlt-x1-oYh" secondAttribute="trailing" id="3ka-lV-hq4"/>
-                                <constraint firstItem="Mlt-x1-oYh" firstAttribute="leading" secondItem="5jX-7n-1uT" secondAttribute="leading" id="KMU-aT-5rQ"/>
-                                <constraint firstItem="Mlt-x1-oYh" firstAttribute="centerY" secondItem="5jX-7n-1uT" secondAttribute="centerY" id="VWN-e2-mvS"/>
                                 <constraint firstAttribute="height" constant="75" id="hBg-8N-I4L"/>
                             </constraints>
                         </view>
@@ -83,12 +78,16 @@
                     <constraints>
                         <constraint firstItem="j79-O9-YTU" firstAttribute="top" secondItem="1TA-gs-oDI" secondAttribute="top" id="0gj-Bl-s7I"/>
                         <constraint firstItem="5jX-7n-1uT" firstAttribute="top" secondItem="j79-O9-YTU" secondAttribute="bottom" id="2Vx-A3-E1C"/>
+                        <constraint firstAttribute="trailing" secondItem="Mlt-x1-oYh" secondAttribute="trailing" constant="20" symbolic="YES" id="452-Go-QbN"/>
+                        <constraint firstItem="Mlt-x1-oYh" firstAttribute="centerY" secondItem="5jX-7n-1uT" secondAttribute="centerY" id="4Gv-MD-SJI"/>
                         <constraint firstItem="ich-5S-LmM" firstAttribute="top" secondItem="5jX-7n-1uT" secondAttribute="bottom" constant="22" id="8OZ-M1-Ut2"/>
                         <constraint firstAttribute="height" constant="314" id="Fki-NM-cUu"/>
                         <constraint firstAttribute="trailing" secondItem="j79-O9-YTU" secondAttribute="trailing" id="Jpt-pg-9Kw"/>
                         <constraint firstItem="j79-O9-YTU" firstAttribute="leading" secondItem="1TA-gs-oDI" secondAttribute="leading" id="g5X-3u-fag"/>
                         <constraint firstItem="5jX-7n-1uT" firstAttribute="leading" secondItem="1TA-gs-oDI" secondAttribute="leading" constant="20" id="gyE-05-zQK"/>
+                        <constraint firstItem="Mlt-x1-oYh" firstAttribute="leading" secondItem="1TA-gs-oDI" secondAttribute="leading" constant="20" symbolic="YES" id="m4s-AD-e8x"/>
                         <constraint firstAttribute="trailing" secondItem="5jX-7n-1uT" secondAttribute="trailing" constant="20" id="pDM-2Q-P75"/>
+                        <constraint firstItem="Mlt-x1-oYh" firstAttribute="centerX" secondItem="5jX-7n-1uT" secondAttribute="centerX" id="q2z-er-fqD"/>
                         <constraint firstItem="ich-5S-LmM" firstAttribute="centerX" secondItem="1TA-gs-oDI" secondAttribute="centerX" id="sNQ-VB-DuH"/>
                     </constraints>
                 </view>

@@ -31,6 +31,11 @@ class AffirmationCollectionCell: UICollectionViewCell {
         imageView.image = model.image
         titleLbl.text = model.title.name.localized
     }
+    
+    func setBreathModel(model: BreathBaseModel) {
+        imageView.image = model.image
+        titleLbl.text = model.name.localized
+    }
 }
 
 extension AffirmationCollectionCell {

@@ -43,12 +43,21 @@ class BreathDescriptionView: BaseNibView {
 //        configure()
     }
     
-    func set(state: State) {
+    func set(state: State, duration: Int) {
         widthConstraint.constant = state.width
         circleView.layoutIfNeeded()
         configure()
         
         titleLbl.text = state.title
+        durationLbl.text = "\(duration) \("Sec".localized.lowercased())"
+        
+        if state == .hold {
+            circleView.makeDasshedBorder(isSmall: true)
+            circleView.layer.borderWidth = 0
+            return
+        }
+        circleView.layer.borderWidth = 1
+        circleView.layer.borderColor = UIColor.breathColor.cgColor
     }
 }
 

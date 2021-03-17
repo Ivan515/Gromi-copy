@@ -94,8 +94,7 @@ extension MainViewController: UITableViewDataSource {
 
 extension MainViewController: UITableViewDelegate {
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
-        let vc = BreathViewController.loadFromNib()
-        present(vc, animated: true, completion: nil)
+        
     }
 }
 
@@ -115,6 +114,12 @@ extension MainViewController: CollectionDelegate {
         navig.modalPresentationStyle = .overFullScreen
         navig.modalTransitionStyle = .coverVertical
         present(navig, animated: true, completion: nil)
+    }
+    
+    func openBreathing(model: BreathBaseModel) {
+        let vc = BreathViewController.loadFromNib()
+        vc.modalPresentationStyle = .overFullScreen
+        present(vc, animated: true, completion: nil)
     }
 }
 

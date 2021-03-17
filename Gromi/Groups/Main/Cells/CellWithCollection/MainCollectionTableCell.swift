@@ -29,6 +29,7 @@ enum ContentState {
 protocol CollectionDelegate: class {
     func seeAllAction()
     func playAffirmation(model: AffirmationModel)
+    func openBreathing(model: BreathBaseModel)
 }
 
 class MainCollectionTableCell: UITableViewCell {
@@ -38,9 +39,12 @@ class MainCollectionTableCell: UITableViewCell {
     @IBOutlet weak var seeAllLbl: UILabel!
     @IBOutlet weak var collectionView: UICollectionView!
     
-    let data = Affirmations_Array
+    var affirmData = Affirmations_Array
+    var breathData = GetBreathModels()
     
     weak var delegate: CollectionDelegate?
+    
+    private var state: ContentState!
     
     override func awakeFromNib() {
         super.awakeFromNib()
@@ -53,6 +57,8 @@ class MainCollectionTableCell: UITableViewCell {
     }
     
     func set(state: ContentState) {
+        self.state = state
+        
         titleLbl.text = state.title()
         colorView.backgroundColor = state.color()
         collectionView.reloadData()
@@ -96,21 +102,22 @@ extension MainCollectionTableCell {
 
 extension MainCollectionTableCell: UICollectionViewDataSource {
     func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
-//        return 3
-        return data.count
+        return state == .affirmations ? affirmData.count : breathData.count
     }
 
     func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
         let cell = collectionView.dequeueReusableCell(ofType: AffirmationCollectionCell.self, indexPath: indexPath)
-        cell.set(model: data[indexPath.row])
+        state == .affirmations ? cell.set(model: affirmData[indexPath.row]) : cell.setBreathModel(model: breathData[indexPath.row])
         return cell
     }
 }
 
 extension MainCollectionTableCell: UICollectionViewDelegate {
     func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
-        print(data[indexPath.row].makeFilePath())
-        delegate?.playAffirmation(model: data[indexPath.row])
-//        guard let url = Bundle.main.url(forResource: fileName, withExtension: "mp3") else { return }
+        if state == .affirmations {
+            delegate?.playAffirmation(model: affirmData[indexPath.row])
+        } else {
+            delegate?.openBreathing(model: breathData[indexPath.row])
+        }
     }
 }

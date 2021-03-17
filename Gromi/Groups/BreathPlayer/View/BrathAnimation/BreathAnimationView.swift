@@ -50,8 +50,8 @@ extension BreathAnimationView {
     
     func zoomIn() {
         UIView.animate(withDuration: 3) {
-            self.blueView.transform = CGAffineTransform(scaleX: 4.5, y: 4.5)
-            self.grayView.transform = CGAffineTransform(scaleX: 2.2, y: 2.2)
+            self.blueView.transform = CGAffineTransform(scaleX: 2.5, y: 2.5)
+            self.grayView.transform = CGAffineTransform(scaleX: 1.2, y: 1.2)
         } completion: { (_) in
             self.zoomOut()
         }

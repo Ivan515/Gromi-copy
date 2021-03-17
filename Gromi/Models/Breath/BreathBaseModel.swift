@@ -1,0 +1,23 @@
+//
+//  BreathBaseModel.swift
+//  Gromi
+//
+//  Created by Ivan Apet on 16.03.21.
+//
+
+import UIKit
+
+struct BreathBaseModel {
+    var name: String
+    var oneSetRepeats: Int //seconds
+    var oneSetDuration: Int //seconds
+    var image: UIImage
+    var actionsArr = [BreathActionBaseModel]()
+}
+
+extension BreathBaseModel {
+    func makeDurationString(setCount: Int) -> String {
+        let newDuration = oneSetDuration * setCount
+        return "\(newDuration.secondsToMinutesSeconds().0):\(newDuration.secondsToMinutesSeconds().1)"
+    }
+}

@@ -7,6 +7,10 @@
 
 import UIKit
 
+protocol ChangeBreathModelDelegate: class {
+    func changedBreath(model: BreathBaseModel)
+}
+
 class BreathInfoView: BaseNibView {
 
     @IBOutlet weak var collectionView: UICollectionView!
@@ -16,17 +20,26 @@ class BreathInfoView: BaseNibView {
     
     private var selectedIndex = 0
     
+    private var model: BreathBaseModel!
+    private var data = GetBreathModels()
+    
+    weak var delegate: ChangeBreathModelDelegate?
+    
     override func awakeFromNib() {
         super.awakeFromNib()
         configure()
     }
     
     override func draw(_ rect: CGRect) {
-        configureDescription()
+        makeDescriptionView()
     }
     
     @IBAction func playAction(_ sender: Any) {
         print("play")
+    }
+    
+    func set(model: BreathBaseModel) {
+        self.model = model
     }
 
 }
@@ -40,6 +53,8 @@ extension BreathInfoView {
         collectionView.register(cellClass: BreathInfoCollectionCell.self)
         collectionView.delegate = self
         collectionView.dataSource = self
+        
+        descriptionView.backgroundColor = .clear
     }
     
     func configureCollection() {
@@ -55,29 +70,32 @@ extension BreathInfoView {
     }
     
     func configureDescription() {
-        descriptionView.backgroundColor = .mainColor
-        descriptionView.addSubview(createDesrView(state: .inhale, x: descriptionView.center.x / 2))
-        descriptionView.addSubview(createDesrView(state: .exhale, x: descriptionView.center.x + descriptionView.center.x / 2))
+//        descriptionView.addSubview(createDesrView(state: .inhale, x: descriptionView.center.x / 2))
+//        descriptionView.addSubview(createDesrView(state: .exhale, x: descriptionView.center.x + descriptionView.center.x / 2))
     }
     
-    func createDesrView(state: BreathDescriptionView.State, x: CGFloat) -> UIView {
+    func createDesrView(state: BreathDescriptionView.State, duration: Int, x: CGFloat) -> UIView {
         let view = BreathDescriptionView(frame: CGRect(x: x, y: 0, width: 36, height: 75))
-        view.set(state: state)
-        let xPoint = x == 0 ? -2 : x - view.frame.width
-        view.frame.origin = CGPoint(x: xPoint, y: 0)
-
+        view.set(state: state, duration: duration)
         return view
+    }
+    
+    func makeDescriptionView() {
+        descriptionView.subviews.forEach({$0.removeFromSuperview()})
+        for obj in model.actionsArr {
+            descriptionView.addSubview(createDesrView(state: obj.state, duration: obj.duration, x: descriptionView.frame.width * obj.xPositionOnDescription))
+        }
     }
 }
 
 extension BreathInfoView: UICollectionViewDataSource {
     func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
-        return 5
+        return data.count
     }
     
     func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
         let cell = collectionView.dequeueReusableCell(ofType: BreathInfoCollectionCell.self, indexPath: indexPath)
-        cell.set(title: "Баланс", state: selectedIndex == indexPath.row ? .selected : .unSelected)
+        cell.set(title: data[indexPath.row].name, state: selectedIndex == indexPath.row ? .selected : .unSelected)
         return cell
     }
 }
@@ -87,5 +105,8 @@ extension BreathInfoView: UICollectionViewDelegate {
         if selectedIndex == indexPath.row {return}
         selectedIndex = indexPath.row
         collectionView.reloadData()
+        model = data[indexPath.row]
+        makeDescriptionView()
+        delegate?.changedBreath(model: model)
     }
 }

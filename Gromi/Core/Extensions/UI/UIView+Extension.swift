@@ -24,7 +24,7 @@ extension UIView {
         })
     }
     
-    func makeDasshedBorder() {
+    func makeDasshedBorder(isSmall: Bool = false) {
         let color = UIColor(red: 0.243, green: 0.282, blue: 0.341, alpha: 0.5).cgColor
         
         let shapeLayer:CAShapeLayer = CAShapeLayer()
@@ -37,7 +37,7 @@ extension UIView {
         shapeLayer.strokeColor = color
         shapeLayer.lineWidth = 2
         shapeLayer.lineJoin = CAShapeLayerLineJoin.round
-        shapeLayer.lineDashPattern = [6,3]
+        shapeLayer.lineDashPattern = isSmall ? [2,2] : [6,3]
         shapeLayer.path = UIBezierPath(roundedRect: shapeRect, cornerRadius: frame.height/2).cgPath
         
         layer.addSublayer(shapeLayer)
