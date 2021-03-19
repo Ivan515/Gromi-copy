@@ -27,6 +27,9 @@ extension AllAffirmationsViewController {
         collectionView.backgroundColor = .clear
         
         collectionView.register(cellClass: AffirmationCollectionCell.self)
+        collectionView.register(cellClass: AffirmationCollectionCell.self)
+        collectionView.register(TitleInfoCollectionCell.self, forSupplementaryViewOfKind: UICollectionView.elementKindSectionHeader, withReuseIdentifier: "TitleView")
+        
         configureLayout()
         collectionView.delegate = self
         collectionView.dataSource = self
@@ -47,19 +50,41 @@ extension AllAffirmationsViewController {
     }
 }
 
-extension AllAffirmationsViewController: UICollectionViewDataSource {
+extension AllAffirmationsViewController: UICollectionViewDataSource , UICollectionViewDelegateFlowLayout {
+    func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, referenceSizeForHeaderInSection section: Int) -> CGSize {
+        return CGSize(width: SCREEN_SIZE.width, height: 100)
+    }
+    
     func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
         return data.count
     }
     
     func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
         let cell = collectionView.dequeueReusableCell(ofType: AffirmationCollectionCell.self, indexPath: indexPath)
-//        cell.set()
         cell.set(model: data[indexPath.row])
         return cell
+    }
+    
+    func collectionView(_ collectionView: UICollectionView, viewForSupplementaryElementOfKind kind: String, at indexPath: IndexPath) -> UICollectionReusableView {
+        switch kind {
+        case UICollectionView.elementKindSectionHeader:
+            let headerView = collectionView.dequeueReusableSupplementaryView(ofKind: kind, withReuseIdentifier: "TitleView", for: indexPath) as! TitleInfoCollectionCell
+            headerView.set(text: "Affirm_descr".localized)
+            return headerView
+        default:
+            assert(false, "Unexpected element kind")
+            return UICollectionReusableView()
+        }
     }
 }
 
 extension AllAffirmationsViewController: UICollectionViewDelegate {
-    
+    func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
+        let vc = AffirmationPlayerViewController.loadFromNib()
+        vc.set(model: data[indexPath.row])
+        let navig = UINavigationController(rootViewController: vc)
+        navig.modalPresentationStyle = .overFullScreen
+        navig.modalTransitionStyle = .coverVertical
+        present(navig, animated: true, completion: nil)
+    }
 }

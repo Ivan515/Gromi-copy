@@ -9,6 +9,7 @@ import UIKit
 
 protocol ChangeBreathModelDelegate: class {
     func changedBreath(model: BreathBaseModel)
+    func startBreath()
 }
 
 class BreathInfoView: BaseNibView {
@@ -35,7 +36,7 @@ class BreathInfoView: BaseNibView {
     }
     
     @IBAction func playAction(_ sender: Any) {
-        print("play")
+        delegate?.startBreath()
     }
     
     func set(model: BreathBaseModel) {

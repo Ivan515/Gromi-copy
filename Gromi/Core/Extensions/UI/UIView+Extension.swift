@@ -35,9 +35,10 @@ extension UIView {
         shapeLayer.position = CGPoint(x: frameSize.width/2, y: frameSize.height/2)
         shapeLayer.fillColor = UIColor.clear.cgColor
         shapeLayer.strokeColor = color
-        shapeLayer.lineWidth = 2
+        shapeLayer.lineWidth = 1
         shapeLayer.lineJoin = CAShapeLayerLineJoin.round
-        shapeLayer.lineDashPattern = isSmall ? [2,2] : [6,3]
+        shapeLayer.lineDashPattern = isSmall ? [2,2] : [1,3]
+        shapeLayer.lineCap = .round
         shapeLayer.path = UIBezierPath(roundedRect: shapeRect, cornerRadius: frame.height/2).cgPath
         
         layer.addSublayer(shapeLayer)
@@ -84,8 +85,8 @@ extension UIView {
         layer.shadowRadius = 3
     }
     
-    func animate() {
-        UIView.animate(withDuration: 0.3) {
+    func animate(duration: TimeInterval = 0.3) {
+        UIView.animate(withDuration: duration) {
             self.layoutIfNeeded()
         }
     }

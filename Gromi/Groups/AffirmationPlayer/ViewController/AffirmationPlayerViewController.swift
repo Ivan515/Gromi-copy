@@ -92,9 +92,8 @@ extension AffirmationPlayerViewController {
         
         playerView.delegate = self
         let time = player?.getTimeDuration(fileName: model.makeFilePath())
-        let aa = Int(time ?? 0).secondsToMinutesSeconds()
-        let timeString = "\(aa.0):\(aa.1)"
-        playerView.configure(title: model.title.name.localized, totalTime: timeString, progressColor: .affirmationsColor)
+        let seconds = Int(time ?? 0)
+        playerView.configure(title: model.title.name.localized, totalSeconds: seconds, progressColor: .affirmationsColor)
         
         
     }
@@ -141,9 +140,8 @@ extension AffirmationPlayerViewController: PlayerDelegate {
     }
     
     func progressChanged(value: Float, currentTime: Double) {
-        let time = Int(currentTime).secondsToMinutesSeconds()
-        let ss = "\(time.0):\(time.1)"
-        playerView.update(currentTime: ss, progress: value)
+        let time = Int(currentTime)
+        playerView.update(currentSecond: time, progress: value)
     }
 }
 
@@ -180,8 +178,7 @@ extension AffirmationPlayerViewController: AffirmationsSettingsDelegate {
         player?.playSound(fileName: self.model.makeFilePath())
         
         let time = player?.getTimeDuration(fileName: self.model.makeFilePath())
-        let aa = Int(time ?? 0).secondsToMinutesSeconds()
-        let timeString = "\(aa.0):\(aa.1)"
-        playerView.updateTotalTime(value: timeString)
+        let timeInt = Int(time ?? 0)
+        playerView.updateTotalTime(seconds: timeInt)
     }
 }

@@ -11,9 +11,13 @@
     <objects>
         <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="BreathViewController" customModule="Gromi" customModuleProvider="target">
             <connections>
+                <outlet property="actionNameLbl" destination="0as-x7-Oqg" id="Wgl-me-KdQ"/>
                 <outlet property="animationView" destination="L4n-Iq-VPS" id="qaf-KO-rIs"/>
+                <outlet property="breathPlayerView" destination="Kea-YH-oo8" id="eo5-oW-at6"/>
                 <outlet property="durationLbl" destination="VYU-tB-FhN" id="30E-ds-XZf"/>
+                <outlet property="infoBotConstraint" destination="fmR-0E-097" id="xsO-hx-ofd"/>
                 <outlet property="infoView" destination="sB8-53-Ox1" id="uNv-0e-i34"/>
+                <outlet property="playerBotConstraint" destination="RjW-7t-1er" id="Cop-oD-pTI"/>
                 <outlet property="setCountView" destination="rXS-FT-N5w" id="y8e-gz-6VX"/>
                 <outlet property="timeLbl" destination="AEK-4b-g3g" id="L18-yR-1mZ"/>
                 <outlet property="view" destination="i5M-Pr-FkT" id="sfx-zR-JGt"/>
@@ -27,6 +31,9 @@
                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="L4n-Iq-VPS" customClass="BreathAnimationView" customModule="Gromi" customModuleProvider="target">
                     <rect key="frame" x="0.0" y="44" width="414" height="538"/>
                     <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="538" id="PYH-11-l7Z"/>
+                    </constraints>
                 </view>
                 <stackView opaque="NO" contentMode="scaleToFill" spacing="4" translatesAutoresizingMaskIntoConstraints="NO" id="77Y-Ls-1l6">
                     <rect key="frame" x="167.5" y="100" width="79.5" height="18"/>
@@ -70,24 +77,41 @@
                         <action selector="closeAction:" destination="-1" eventType="touchUpInside" id="26y-Gp-GW7"/>
                     </connections>
                 </button>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Kea-YH-oo8" customClass="PlayerView" customModule="Gromi" customModuleProvider="target">
+                    <rect key="frame" x="0.0" y="612" width="414" height="250"/>
+                    <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="250" id="CfL-j7-mJo"/>
+                    </constraints>
+                </view>
+                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="0as-x7-Oqg">
+                    <rect key="frame" x="186.5" y="98" width="41.5" height="20.5"/>
+                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                    <nil key="textColor"/>
+                    <nil key="highlightedColor"/>
+                </label>
             </subviews>
             <viewLayoutGuide key="safeArea" id="fnl-2z-Ty3"/>
             <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
             <constraints>
+                <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="Kea-YH-oo8" secondAttribute="trailing" id="1GW-v2-d6l"/>
                 <constraint firstItem="RIM-bC-kpb" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" id="8BH-4B-reS"/>
                 <constraint firstItem="L4n-Iq-VPS" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" id="AOB-yI-IT2"/>
                 <constraint firstItem="L4n-Iq-VPS" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" id="Dcz-jh-zIJ"/>
+                <constraint firstItem="Kea-YH-oo8" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" id="Ng4-kF-XaZ"/>
                 <constraint firstItem="rXS-FT-N5w" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="20" id="RVR-Vc-POx"/>
+                <constraint firstItem="fnl-2z-Ty3" firstAttribute="bottom" secondItem="Kea-YH-oo8" secondAttribute="bottom" id="RjW-7t-1er"/>
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="sB8-53-Ox1" secondAttribute="trailing" id="RqY-9K-gDg"/>
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="RIM-bC-kpb" secondAttribute="trailing" id="ThS-hV-rp9"/>
                 <constraint firstItem="rXS-FT-N5w" firstAttribute="centerX" secondItem="fnl-2z-Ty3" secondAttribute="centerX" id="UMY-wU-zHB"/>
                 <constraint firstItem="77Y-Ls-1l6" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" constant="56" id="XFt-E8-qcI"/>
                 <constraint firstItem="sB8-53-Ox1" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" id="bXb-9q-mPG"/>
                 <constraint firstAttribute="bottom" secondItem="sB8-53-Ox1" secondAttribute="bottom" id="fmR-0E-097"/>
-                <constraint firstItem="sB8-53-Ox1" firstAttribute="top" secondItem="L4n-Iq-VPS" secondAttribute="bottom" id="gLm-NH-lXr"/>
                 <constraint firstItem="77Y-Ls-1l6" firstAttribute="centerX" secondItem="fnl-2z-Ty3" secondAttribute="centerX" id="kY8-3O-R60"/>
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="rXS-FT-N5w" secondAttribute="trailing" constant="20" id="pg8-b6-9Kb"/>
+                <constraint firstItem="0as-x7-Oqg" firstAttribute="centerX" secondItem="fnl-2z-Ty3" secondAttribute="centerX" id="tXf-Sd-YZb"/>
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="L4n-Iq-VPS" secondAttribute="trailing" id="tde-AF-l41"/>
+                <constraint firstItem="0as-x7-Oqg" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" constant="54" id="u7c-v4-08V"/>
                 <constraint firstItem="sB8-53-Ox1" firstAttribute="top" secondItem="rXS-FT-N5w" secondAttribute="bottom" constant="50" id="ve2-Hm-pc7"/>
             </constraints>
             <point key="canvasLocation" x="-165" y="81"/>

@@ -49,22 +49,28 @@ class PlayerView: BaseNibView {
 }
 
 extension PlayerView {
-    func configure(title: String, totalTime: String, progressColor: UIColor) {
+    func configure(title: String, totalSeconds: Int, progressColor: UIColor) {
+        let time = totalSeconds.secondsToMinutesSeconds()
         titleLbl.configure(config: .viewControllerTitle)
         progressView.progressTintColor = progressColor
         titleLbl.text = title
-        totalTimeLbl.text = totalTime
+        totalTimeLbl.text = "\(time.0):\(time.1)"
         progressView.progress = 0
-        currentTimeLbl.text = "0:00"
+        currentTimeLbl.text = "00:00"
         actionBtn.setImage(state.img, for: .normal)
     }
     
-    func update(currentTime: String, progress: Float) {
-        currentTimeLbl.text = currentTime
-        progressView.setProgress(progress, animated: true)
+    func update(currentSecond: Int, progress: Float) {
+        let time = currentSecond.secondsToMinutesSeconds()
+        currentTimeLbl.text = "\(time.0):\(time.1)"
+        
+        UIView.animate(withDuration: 1.4) {
+            self.progressView.setProgress(progress, animated: true)
+        }
     }
     
-    func updateTotalTime(value: String) {
-        totalTimeLbl.text = value
+    func updateTotalTime(seconds: Int) {
+        let time = seconds.secondsToMinutesSeconds()
+        totalTimeLbl.text = "\(time.0):\(time.1)"
     }
 }

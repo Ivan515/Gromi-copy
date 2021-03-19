@@ -27,7 +27,7 @@ enum ContentState {
 }
 
 protocol CollectionDelegate: class {
-    func seeAllAction()
+    func seeAllAction(state: ContentState)
     func playAffirmation(model: AffirmationModel)
     func openBreathing(model: BreathBaseModel)
 }
@@ -52,8 +52,7 @@ class MainCollectionTableCell: UITableViewCell {
     }
     
     @IBAction func seaAllAction(_ sender: Any) {
-        //проверочка breath или affirmations
-        delegate?.seeAllAction()
+        delegate?.seeAllAction(state: state)
     }
     
     func set(state: ContentState) {

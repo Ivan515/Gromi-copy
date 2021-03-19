@@ -12,16 +12,30 @@ class BreathViewController: UIViewController {
     @IBOutlet weak var animationView: BreathAnimationView!
     @IBOutlet weak var infoView: BreathInfoView!
     @IBOutlet weak var setCountView: BreathSetView!
+    @IBOutlet weak var breathPlayerView: PlayerView!
     
     @IBOutlet weak var timeLbl: UILabel!
     @IBOutlet weak var durationLbl: UILabel!
+    @IBOutlet weak var actionNameLbl: UILabel!
+    
+    @IBOutlet weak var playerBotConstraint: NSLayoutConstraint!
+    @IBOutlet weak var infoBotConstraint: NSLayoutConstraint!
 
     var model = BreathBalanceModel
-    private var currentSets = 1
+    private var currentNumberOfSets = 1
+    private var totalSecondsDuration = 0
+    
+    private var timer: Timer?
+    
+    private var currentTime = 0
+    
+    private var step = 0
+    private var allActionsArr = [BreathActionBaseModel]()
     
     override func viewDidLoad() {
         super.viewDidLoad()
         configure()
+        playerBotConstraint.constant = -SCREEN_SIZE.height
     }
     
     @IBAction func closeAction(_ sender: Any) {
@@ -35,23 +49,75 @@ extension BreathViewController {
         view.backgroundColor = .mainColor
         animationView.set(startWidth: 68)
         
+        actionNameLbl.font = UIFont.systemFont(ofSize: 24, weight: .bold)
+        actionNameLbl.textColor = #colorLiteral(red: 0.4631550312, green: 0.5294024944, blue: 0.6453489661, alpha: 1)
+        actionNameLbl.isHidden = true
+        actionNameLbl.text = ""
+        
+        totalSecondsDuration = model.oneSetDuration
+        
         infoView.set(model: model)
         infoView.delegate = self
-        durationLbl.text = model.makeDurationString(setCount: currentSets)
+        durationLbl.text = model.makeDurationString(setCount: currentNumberOfSets)
         setCountView.delegate = self
+        
+        breathPlayerView.configure(title: model.name.localized, totalSeconds: totalSecondsDuration, progressColor: .breathColor)
+        
+        allActionsArr.append(contentsOf: model.allActionsArray(numberOfSets: 1))
     }
 }
+
+// MARK: -
+// MARK: - Change model Delegate
 
 extension BreathViewController: ChangeBreathModelDelegate {
     func changedBreath(model: BreathBaseModel) {
         self.model = model
-        durationLbl.text = model.makeDurationString(setCount: currentSets)
+        allActionsArr.removeAll()
+        allActionsArr.append(contentsOf: model.allActionsArray(numberOfSets: currentNumberOfSets))
+        durationLbl.text = model.makeDurationString(setCount: currentNumberOfSets)
+    }
+    
+    func startBreath() {
+        infoBotConstraint.constant = -SCREEN_SIZE.height
+        playerBotConstraint.constant = 0
+        view.animate(duration: 1)
+        
+        actionNameLbl.isHidden = false
+        timeLbl.isHidden = true
+        durationLbl.isHidden = true
+        
+        timer = Timer.scheduledTimer(timeInterval: 1, target: self, selector:#selector(timerAction), userInfo: nil, repeats: true)
+    }
+    
+    @objc func timerAction() {
+        currentTime += 1
+        actionNameLbl.text = aa()
+        if currentTime > totalSecondsDuration {
+            timer?.invalidate()
+            timer = nil
+            return
+        }
+        let progress: Float = Float(Double(currentTime) / (Double(totalSecondsDuration)))
+        breathPlayerView.update(currentSecond: currentTime, progress: progress)
+    }
+    
+    func aa() -> String {
+        if currentTime % allActionsArr[step].duration == 0, step < allActionsArr.count - 1 {
+            step += 1
+        }
+        return allActionsArr[step].name.localized
     }
 }
 
+// MARK: -
+// MARK: - Breath Delegate
+
 extension BreathViewController: BreathSetDelegate {
     func setCountChanged(newCount: Int) {
-        currentSets = newCount
-        durationLbl.text = model.makeDurationString(setCount: currentSets)
+        currentNumberOfSets = newCount
+        totalSecondsDuration = model.oneSetDuration * currentNumberOfSets
+        durationLbl.text = model.makeDurationString(setCount: currentNumberOfSets)
+        breathPlayerView.updateTotalTime(seconds: totalSecondsDuration)
     }
 }

@@ -102,8 +102,8 @@ extension MainViewController: UITableViewDelegate {
 // MARK: - Delegate
 
 extension MainViewController: CollectionDelegate {
-    func seeAllAction() {
-        let vc = AllAffirmationsViewController.loadFromNib()
+    func seeAllAction(state: ContentState) {
+        let vc = state == .affirmations ? AllAffirmationsViewController() : AllBreathViewController()
         navigationController?.pushViewController(vc, animated: true)
     }
     

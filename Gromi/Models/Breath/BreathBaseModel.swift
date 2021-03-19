@@ -20,4 +20,12 @@ extension BreathBaseModel {
         let newDuration = oneSetDuration * setCount
         return "\(newDuration.secondsToMinutesSeconds().0):\(newDuration.secondsToMinutesSeconds().1)"
     }
+    
+    func allActionsArray(numberOfSets: Int) -> [BreathActionBaseModel] {
+        var newArr = [BreathActionBaseModel]()
+        for _ in 1...(numberOfSets * oneSetRepeats) {
+            newArr.append(contentsOf: actionsArr)
+        }
+        return newArr
+    }
 }

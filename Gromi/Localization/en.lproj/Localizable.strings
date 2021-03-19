@@ -123,3 +123,14 @@
 "Set" = "Set";
 
 "Sec" = "Sec";
+
+"Affirm_descr" = "Choose a positive statement that can help you ";
+"Breath_descr" = "Powerful breathing exercises to help you relax and keep a clean state of mind";
+
+//Breath
+"Balance" = "Balance";
+"Stimulus" = "Stimulus";
+"Focus" = "Focus";
+"Deep" = "Deep";
+"Energy" = "Energy";
+"Relax" = "Relax";
