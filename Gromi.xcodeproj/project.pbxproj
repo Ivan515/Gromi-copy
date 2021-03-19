@@ -174,6 +174,10 @@
 		AB3A250F25DFC6B200755EC7 /* ChangeAffirmationViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB3A250D25DFC6B200755EC7 /* ChangeAffirmationViewController.xib */; };
 		AB3A251525DFF28F00755EC7 /* AffirmationTableCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB3A251325DFF28F00755EC7 /* AffirmationTableCell.swift */; };
 		AB3A251625DFF28F00755EC7 /* AffirmationTableCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB3A251425DFF28F00755EC7 /* AffirmationTableCell.xib */; };
+		AB3FC8A32604A18A00F0A36B /* OnboardingViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB3FC8A12604A18A00F0A36B /* OnboardingViewController.swift */; };
+		AB3FC8A42604A18A00F0A36B /* OnboardingViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB3FC8A22604A18A00F0A36B /* OnboardingViewController.xib */; };
+		AB3FC8AA2604A97100F0A36B /* OnboardingCollectionCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB3FC8A82604A97100F0A36B /* OnboardingCollectionCell.swift */; };
+		AB3FC8AB2604A97100F0A36B /* OnboardingCollectionCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB3FC8A92604A97100F0A36B /* OnboardingCollectionCell.xib */; };
 		AB40144225D54CE50081D004 /* UIView+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB40144125D54CE50081D004 /* UIView+Extension.swift */; };
 		AB40145625D551700081D004 /* UIColor+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB40145525D551700081D004 /* UIColor+Extension.swift */; };
 		AB5FC00E25E3FFE60065FD27 /* ProfileViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB5FC00C25E3FFE60065FD27 /* ProfileViewController.swift */; };
@@ -389,6 +393,10 @@
 		AB3A250D25DFC6B200755EC7 /* ChangeAffirmationViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = ChangeAffirmationViewController.xib; sourceTree = "<group>"; };
 		AB3A251325DFF28F00755EC7 /* AffirmationTableCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AffirmationTableCell.swift; sourceTree = "<group>"; };
 		AB3A251425DFF28F00755EC7 /* AffirmationTableCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = AffirmationTableCell.xib; sourceTree = "<group>"; };
+		AB3FC8A12604A18A00F0A36B /* OnboardingViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingViewController.swift; sourceTree = "<group>"; };
+		AB3FC8A22604A18A00F0A36B /* OnboardingViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = OnboardingViewController.xib; sourceTree = "<group>"; };
+		AB3FC8A82604A97100F0A36B /* OnboardingCollectionCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingCollectionCell.swift; sourceTree = "<group>"; };
+		AB3FC8A92604A97100F0A36B /* OnboardingCollectionCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = OnboardingCollectionCell.xib; sourceTree = "<group>"; };
 		AB40144125D54CE50081D004 /* UIView+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIView+Extension.swift"; sourceTree = "<group>"; };
 		AB40145525D551700081D004 /* UIColor+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIColor+Extension.swift"; sourceTree = "<group>"; };
 		AB5FC00C25E3FFE60065FD27 /* ProfileViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileViewController.swift; sourceTree = "<group>"; };
@@ -1022,6 +1030,33 @@
 			path = Cell;
 			sourceTree = "<group>";
 		};
+		AB3FC89F2604A17600F0A36B /* Onboarding */ = {
+			isa = PBXGroup;
+			children = (
+				AB3FC8A72604A95A00F0A36B /* Cell */,
+				AB3FC8A02604A17B00F0A36B /* ViewController */,
+			);
+			path = Onboarding;
+			sourceTree = "<group>";
+		};
+		AB3FC8A02604A17B00F0A36B /* ViewController */ = {
+			isa = PBXGroup;
+			children = (
+				AB3FC8A12604A18A00F0A36B /* OnboardingViewController.swift */,
+				AB3FC8A22604A18A00F0A36B /* OnboardingViewController.xib */,
+			);
+			path = ViewController;
+			sourceTree = "<group>";
+		};
+		AB3FC8A72604A95A00F0A36B /* Cell */ = {
+			isa = PBXGroup;
+			children = (
+				AB3FC8A82604A97100F0A36B /* OnboardingCollectionCell.swift */,
+				AB3FC8A92604A97100F0A36B /* OnboardingCollectionCell.xib */,
+			);
+			path = Cell;
+			sourceTree = "<group>";
+		};
 		AB40143D25D541BE0081D004 /* AppCore */ = {
 			isa = PBXGroup;
 			children = (
@@ -1170,6 +1205,7 @@
 		ABC60A8525D57681000A4323 /* Groups */ = {
 			isa = PBXGroup;
 			children = (
+				AB3FC89F2604A17600F0A36B /* Onboarding */,
 				AB8D014926035C17006D6686 /* Cells */,
 				AB8D013F2603546A006D6686 /* AllBreath */,
 				AB20E70B25FA66E600159F06 /* AffirmationSettings */,
@@ -1409,6 +1445,7 @@
 				AB3A24D325DC0B0C00755EC7 /* af_ru2_014_Счастье.mp3 in Resources */,
 				ABD8075F25E64A9F001989C6 /* Tree.gif in Resources */,
 				AB3A24A025DAB35200755EC7 /* af_en3_006_Career.mp3 in Resources */,
+				AB3FC8A42604A18A00F0A36B /* OnboardingViewController.xib in Resources */,
 				AB3A24E925DE77AE00755EC7 /* StatisticsViewController.xib in Resources */,
 				AB3A24A825DAB35200755EC7 /* af_en3_017_Creator of life.mp3 in Resources */,
 				AB3A245725DAB2F800755EC7 /* af_en2_015_Food.mp3 in Resources */,
@@ -1474,6 +1511,7 @@
 				AB3A23F725DAAFFB00755EC7 /* af_ru1_004_Уверенность.mp3 in Resources */,
 				AB3A247D25DAB32A00755EC7 /* af_en1_017_Creator of life.mp3 in Resources */,
 				AB3A24AC25DAB35200755EC7 /* af_en3_016_Daily.mp3 in Resources */,
+				AB3FC8AB2604A97100F0A36B /* OnboardingCollectionCell.xib in Resources */,
 				AB3A250F25DFC6B200755EC7 /* ChangeAffirmationViewController.xib in Resources */,
 				AB3A24D225DC0B0C00755EC7 /* af_ru2_010_Друзья и семья.mp3 in Resources */,
 				AB20E61525EFCE9100159F06 /* ProfileInfoViewController.xib in Resources */,
@@ -1644,6 +1682,7 @@
 				AB20E63925F0F81B00159F06 /* ViewWithTextField.swift in Sources */,
 				AB7004A525D571C40002D475 /* BaseNibView.swift in Sources */,
 				AB29C4C425D56F9600E89FCD /* NibLoadableView.swift in Sources */,
+				AB3FC8AA2604A97100F0A36B /* OnboardingCollectionCell.swift in Sources */,
 				AB34280A25D53E4900C30B61 /* ViewController.swift in Sources */,
 				AB3A24FA25DE78FC00755EC7 /* CustomSegmentSelector.swift in Sources */,
 				AB3A250125DEC1C100755EC7 /* BaseViewModel.swift in Sources */,
@@ -1661,6 +1700,7 @@
 				AB3A238625D6A08200755EC7 /* MainActivityTableCell.swift in Sources */,
 				AB3A238025D69B4B00755EC7 /* UIImage+Extension.swift in Sources */,
 				AB20E63125F0D78A00159F06 /* ViewWithDot.swift in Sources */,
+				AB3FC8A32604A18A00F0A36B /* OnboardingViewController.swift in Sources */,
 				AB40145625D551700081D004 /* UIColor+Extension.swift in Sources */,
 				ABD8074525E535DF001989C6 /* NewTreesTableCell.swift in Sources */,
 				AB20E5E225EF862100159F06 /* SettingsViewController.swift in Sources */,
