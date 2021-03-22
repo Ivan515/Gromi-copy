@@ -30,10 +30,18 @@ class MainViewController: UIViewController {
 }
 
 extension MainViewController {
+    func openOnboard() {
+        let vc = OnboardingViewController.loadFromNib()
+        vc.modalPresentationStyle = .overFullScreen
+        present(vc, animated: false, completion: nil)
+    }
+    
     func configure() {
         title = "Mental_activity".localized
         tabBarItem.title = "Main".localized
         view.backgroundColor = .mainColor
+        
+//        openOnboard()
         
         configureCounter()
         
@@ -137,3 +145,4 @@ extension MainViewController: MainActivityDelegate {
 extension Notification.Name {
     static let languageChanged = Notification.Name("languageChanged")
 }
+ 

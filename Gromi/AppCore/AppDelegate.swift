@@ -57,11 +57,10 @@ extension AppDelegate {
         tabBarVC.selectedIndex = 0
         tabBarVC.tabBar.tintColor = .selectedTabBarColor
         tabBarVC.tabBar.unselectedItemTintColor = .unSelectedTabColor
-        
-        let onboardVc = OnboardingViewController.loadFromNib()
+                
 
         window?.makeKeyAndVisible()
-        window?.rootViewController = onboardVc//tabBarVC
+        window?.rootViewController = tabBarVC
     }
     
     func tabItemBuilder(title: String? = nil, icon: UIImage?, selectedIcon: UIImage?) -> UITabBarItem {
