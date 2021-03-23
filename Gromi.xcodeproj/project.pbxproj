@@ -184,6 +184,8 @@
 		AB3FC8C72604DB0C00F0A36B /* TaskDescriptionView.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB3FC8C62604DB0C00F0A36B /* TaskDescriptionView.xib */; };
 		AB3FC8CC260899E800F0A36B /* TaskTreeView.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB3FC8CB260899E800F0A36B /* TaskTreeView.xib */; };
 		AB3FC8CF260899F300F0A36B /* TaskTreeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB3FC8CE260899F300F0A36B /* TaskTreeView.swift */; };
+		AB3FC8DF2608CEB700F0A36B /* ToolTipViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB3FC8DD2608CEB700F0A36B /* ToolTipViewController.swift */; };
+		AB3FC8E02608CEB700F0A36B /* ToolTipViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB3FC8DE2608CEB700F0A36B /* ToolTipViewController.xib */; };
 		AB40144225D54CE50081D004 /* UIView+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB40144125D54CE50081D004 /* UIView+Extension.swift */; };
 		AB40145625D551700081D004 /* UIColor+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB40145525D551700081D004 /* UIColor+Extension.swift */; };
 		AB5FC00E25E3FFE60065FD27 /* ProfileViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB5FC00C25E3FFE60065FD27 /* ProfileViewController.swift */; };
@@ -409,6 +411,8 @@
 		AB3FC8C62604DB0C00F0A36B /* TaskDescriptionView.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = TaskDescriptionView.xib; sourceTree = "<group>"; };
 		AB3FC8CB260899E800F0A36B /* TaskTreeView.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = TaskTreeView.xib; sourceTree = "<group>"; };
 		AB3FC8CE260899F300F0A36B /* TaskTreeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskTreeView.swift; sourceTree = "<group>"; };
+		AB3FC8DD2608CEB700F0A36B /* ToolTipViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToolTipViewController.swift; sourceTree = "<group>"; };
+		AB3FC8DE2608CEB700F0A36B /* ToolTipViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = ToolTipViewController.xib; sourceTree = "<group>"; };
 		AB40144125D54CE50081D004 /* UIView+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIView+Extension.swift"; sourceTree = "<group>"; };
 		AB40145525D551700081D004 /* UIColor+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIColor+Extension.swift"; sourceTree = "<group>"; };
 		AB5FC00C25E3FFE60065FD27 /* ProfileViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileViewController.swift; sourceTree = "<group>"; };
@@ -1114,6 +1118,23 @@
 			path = Tree;
 			sourceTree = "<group>";
 		};
+		AB3FC8DB2608CE9B00F0A36B /* ToolTip */ = {
+			isa = PBXGroup;
+			children = (
+				AB3FC8DC2608CEA600F0A36B /* ViewController */,
+			);
+			path = ToolTip;
+			sourceTree = "<group>";
+		};
+		AB3FC8DC2608CEA600F0A36B /* ViewController */ = {
+			isa = PBXGroup;
+			children = (
+				AB3FC8DD2608CEB700F0A36B /* ToolTipViewController.swift */,
+				AB3FC8DE2608CEB700F0A36B /* ToolTipViewController.xib */,
+			);
+			path = ViewController;
+			sourceTree = "<group>";
+		};
 		AB40143D25D541BE0081D004 /* AppCore */ = {
 			isa = PBXGroup;
 			children = (
@@ -1262,6 +1283,7 @@
 		ABC60A8525D57681000A4323 /* Groups */ = {
 			isa = PBXGroup;
 			children = (
+				AB3FC8DB2608CE9B00F0A36B /* ToolTip */,
 				AB3FC8BA2604D86700F0A36B /* Task */,
 				AB3FC89F2604A17600F0A36B /* Onboarding */,
 				AB8D014926035C17006D6686 /* Cells */,
@@ -1511,6 +1533,7 @@
 				AB3A24D625DC0B0C00755EC7 /* af_ru2_006_Карьера.mp3 in Resources */,
 				AB3A24CC25DC0B0C00755EC7 /* af_ru2_017_Творец жизни.mp3 in Resources */,
 				AB34281225D53E4B00C30B61 /* LaunchScreen.storyboard in Resources */,
+				AB3FC8E02608CEB700F0A36B /* ToolTipViewController.xib in Resources */,
 				ABD8074D25E559E5001989C6 /* YourTableCell.xib in Resources */,
 				AB3A248125DAB32A00755EC7 /* af_en1_013_Health.mp3 in Resources */,
 				AB3A24DD25DC0B0C00755EC7 /* af_ru2_001_Успех.mp3 in Resources */,
@@ -1727,6 +1750,7 @@
 				AB3A24FD25DEBAA100755EC7 /* TotalProgressView.swift in Sources */,
 				AB20E71625FB67C300159F06 /* AffirmationVoiceCollectionCell.swift in Sources */,
 				AB5FC00E25E3FFE60065FD27 /* ProfileViewController.swift in Sources */,
+				AB3FC8DF2608CEB700F0A36B /* ToolTipViewController.swift in Sources */,
 				AB3A239425DA806C00755EC7 /* AffirmationModel.swift in Sources */,
 				AB7EE6D425ED1C3400DF26D6 /* UILabel+Extension.swift in Sources */,
 				ABD8077D25E691A5001989C6 /* TaskDetailsViewController.swift in Sources */,

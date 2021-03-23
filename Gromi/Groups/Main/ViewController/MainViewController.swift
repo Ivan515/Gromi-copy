@@ -36,12 +36,21 @@ extension MainViewController {
         present(vc, animated: false, completion: nil)
     }
     
+    func openToolTips() {
+        let vc = ToolTipViewController.loadFromNib()
+        vc.modalPresentationStyle = .overFullScreen
+        vc.modalTransitionStyle = .crossDissolve
+        present(vc, animated: true, completion: nil)
+    }
+    
     func configure() {
         title = "Mental_activity".localized
         tabBarItem.title = "Main".localized
         view.backgroundColor = .mainColor
         
 //        openOnboard()
+        openToolTips()
+        
         
         configureCounter()
         
@@ -136,6 +145,12 @@ extension MainViewController: MainActivityDelegate {
     func openTasks() {
         let vc = ChangeAffirmationViewController.loadFromNib()
         vc.modalPresentationStyle = .overFullScreen
+        present(vc, animated: true, completion: nil)
+    }
+    
+    func openTaskDetails() {
+        let vc = TaskViewController.loadFromNib()
+//        vc.modalPresentationStyle = .overFullScreen
         present(vc, animated: true, completion: nil)
     }
 }

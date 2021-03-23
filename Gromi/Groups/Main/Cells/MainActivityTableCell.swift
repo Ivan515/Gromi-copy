@@ -11,6 +11,7 @@ import SwiftGifOrigin
 
 protocol MainActivityDelegate: class {
     func openTasks()
+    func openTaskDetails()
 }
 
 class MainActivityTableCell: UITableViewCell {
@@ -70,6 +71,10 @@ class MainActivityTableCell: UITableViewCell {
         delegate?.openTasks()
     }
     
+    @IBAction func imageTapAction(_ sender: Any) {
+        delegate?.openTaskDetails()
+    }
+    
     func set() {
         affirmationsValueLbl.text = "-"
         breathValueLbl.text = "-"
@@ -127,6 +132,9 @@ extension MainActivityTableCell {
         
         currentTaskLbl.textColor = .textMainColor
         currentTaskDescrLbl.textColor = .textMainColor
+        
+//        let tip = EasyTipView(text: "Текст здесь")
+//        tip.show(forView: backAffirmationsView)
     }
     
     func configureTexts() {

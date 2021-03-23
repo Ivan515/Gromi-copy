@@ -86,7 +86,6 @@ extension AppDelegate {
                                                           NSAttributedString.Key.font: UIFont.systemFont(ofSize: 11, weight: .semibold)], for: .normal)
 
         UITabBarItem.appearance().setTitleTextAttributes([NSAttributedString.Key.foregroundColor:UIColor.selectedTabBarColor], for: .selected)
-        
     }
 
 }

@@ -148,3 +148,7 @@
 
 "First_tree_title" = "Grow your first tree";
 "First_tree_descr" = "Magic tree will bring you\n80 seeds daily";
+
+"Tooltip_title" = "Click here";
+"Tooltip_affirmation" = "to listen to the affirmation\nand start growing a tree";
+"Tooltip_breath" = "to complete the breath task\nand continue growing the tree";
