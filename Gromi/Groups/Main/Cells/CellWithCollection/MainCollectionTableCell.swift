@@ -38,6 +38,7 @@ class MainCollectionTableCell: UITableViewCell {
     @IBOutlet weak var titleLbl: UILabel!
     @IBOutlet weak var seeAllLbl: UILabel!
     @IBOutlet weak var collectionView: UICollectionView!
+    @IBOutlet weak var colorImage: UIImageView!
     
     var affirmData = Affirmations_Array
     var breathData = GetBreathModels()
@@ -61,8 +62,10 @@ class MainCollectionTableCell: UITableViewCell {
         titleLbl.text = state.title()
         colorView.backgroundColor = state.color()
         collectionView.reloadData()
+        
+        colorImage.image = state == .affirmations ? R.image.orangeDot()! : R.image.blueDot()!
     }
-    
+
 }
 
 extension MainCollectionTableCell {

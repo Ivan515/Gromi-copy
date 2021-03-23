@@ -30,18 +30,7 @@ class MainViewController: UIViewController {
 }
 
 extension MainViewController {
-    func openOnboard() {
-        let vc = OnboardingViewController.loadFromNib()
-        vc.modalPresentationStyle = .overFullScreen
-        present(vc, animated: false, completion: nil)
-    }
     
-    func openToolTips() {
-        let vc = ToolTipViewController.loadFromNib()
-        vc.modalPresentationStyle = .overFullScreen
-        vc.modalTransitionStyle = .crossDissolve
-        present(vc, animated: true, completion: nil)
-    }
     
     func configure() {
         title = "Mental_activity".localized
@@ -49,8 +38,8 @@ extension MainViewController {
         view.backgroundColor = .mainColor
         
 //        openOnboard()
-        openToolTips()
-        
+//        openToolTips()
+        openCongratulations()
         
         configureCounter()
         
@@ -151,6 +140,31 @@ extension MainViewController: MainActivityDelegate {
     func openTaskDetails() {
         let vc = TaskViewController.loadFromNib()
 //        vc.modalPresentationStyle = .overFullScreen
+        present(vc, animated: true, completion: nil)
+    }
+}
+
+// MARK: -
+// MARK: - Router
+
+extension MainViewController {
+    func openOnboard() {
+        let vc = OnboardingViewController.loadFromNib()
+        vc.modalPresentationStyle = .overFullScreen
+        present(vc, animated: false, completion: nil)
+    }
+    
+    func openToolTips() {
+        let vc = ToolTipViewController.loadFromNib()
+        vc.modalPresentationStyle = .overFullScreen
+        vc.modalTransitionStyle = .crossDissolve
+        present(vc, animated: true, completion: nil)
+    }
+    
+    func openCongratulations() {
+        let vc = CongratulationsViewController.loadFromNib()
+        vc.modalPresentationStyle = .overFullScreen
+        vc.modalTransitionStyle = .crossDissolve
         present(vc, animated: true, completion: nil)
     }
 }

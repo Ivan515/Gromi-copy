@@ -152,3 +152,9 @@
 "Tooltip_title" = "Click here";
 "Tooltip_affirmation" = "to listen to the affirmation\nand start growing a tree";
 "Tooltip_breath" = "to complete the breath task\nand continue growing the tree";
+
+"Congratulations" = "Congratulations";
+"You_grew_a_tree" = "You grew a tree";
+"Days" = "Days";
+"Min" = "Min";
+"Go_to_profile" = "Go to Profile";
