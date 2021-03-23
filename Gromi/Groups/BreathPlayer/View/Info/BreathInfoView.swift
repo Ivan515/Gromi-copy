@@ -26,13 +26,18 @@ class BreathInfoView: BaseNibView {
     
     weak var delegate: ChangeBreathModelDelegate?
     
+    private var isFirst = true
+    
     override func awakeFromNib() {
         super.awakeFromNib()
-        configure()
+        
     }
     
     override func draw(_ rect: CGRect) {
+        if isFirst == false {return}
         makeDescriptionView()
+        configure()
+        isFirst = false
     }
     
     @IBAction func playAction(_ sender: Any) {
@@ -50,6 +55,8 @@ extension BreathInfoView {
         mainView.backgroundColor = .mainColor
         mainView.makeSmallShadowOnTop(shadowColor: UIColor.white.withAlphaComponent(0.66))
         
+        
+        selectedIndex = data.firstIndex(where: {$0.name == model.name}) ?? 0
         configureCollection()
         collectionView.register(cellClass: BreathInfoCollectionCell.self)
         collectionView.delegate = self

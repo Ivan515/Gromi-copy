@@ -69,8 +69,11 @@ extension PlayerView {
         }
     }
     
-    func updateTotalTime(seconds: Int) {
+    func updateTotalTime(seconds: Int, newName: String? = nil) {
         let time = seconds.secondsToMinutesSeconds()
         totalTimeLbl.text = "\(time.0):\(time.1)"
+        if let name = newName {
+            titleLbl.text = name
+        }
     }
 }

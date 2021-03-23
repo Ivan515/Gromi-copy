@@ -124,6 +124,7 @@ extension MainViewController: CollectionDelegate {
     
     func openBreathing(model: BreathBaseModel) {
         let vc = BreathViewController.loadFromNib()
+        vc.model = model
         vc.modalPresentationStyle = .overFullScreen
         present(vc, animated: true, completion: nil)
     }

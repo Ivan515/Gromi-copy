@@ -6,6 +6,7 @@
 //
 
 import UIKit
+import AVKit
 
 class BreathViewController: UIViewController {
     
@@ -28,14 +29,23 @@ class BreathViewController: UIViewController {
     private var timer: Timer?
     
     private var currentTime = 0
+    private var currentStepTime = 0
     
     private var step = 0
     private var allActionsArr = [BreathActionBaseModel]()
+    
+    private var player: PlayerManager?
     
     override func viewDidLoad() {
         super.viewDidLoad()
         configure()
         playerBotConstraint.constant = -SCREEN_SIZE.height
+    }
+    
+    override func viewWillDisappear(_ animated: Bool) {
+        super.viewWillDisappear(animated)
+        player?.stopAction()
+        player = nil
     }
     
     @IBAction func closeAction(_ sender: Any) {
@@ -64,6 +74,27 @@ extension BreathViewController {
         breathPlayerView.configure(title: model.name.localized, totalSeconds: totalSecondsDuration, progressColor: .breathColor)
         
         allActionsArr.append(contentsOf: model.allActionsArray(numberOfSets: 1))
+        
+        player = PlayerManager()
+        player?.delegate = self
+    }
+}
+
+extension BreathViewController: PlayerDelegate {
+    func finishPlay(fileName: String) {
+        
+    }
+    
+    func progressChanged(value: Float, currentTime: Double) {
+        
+    }
+    
+    func pause() {
+        
+    }
+    
+    func play() {
+        
     }
 }
 
@@ -76,6 +107,8 @@ extension BreathViewController: ChangeBreathModelDelegate {
         allActionsArr.removeAll()
         allActionsArr.append(contentsOf: model.allActionsArray(numberOfSets: currentNumberOfSets))
         durationLbl.text = model.makeDurationString(setCount: currentNumberOfSets)
+        totalSecondsDuration = model.oneSetDuration * currentNumberOfSets
+        breathPlayerView.updateTotalTime(seconds: totalSecondsDuration, newName: model.name)
     }
     
     func startBreath() {
@@ -88,10 +121,15 @@ extension BreathViewController: ChangeBreathModelDelegate {
         durationLbl.isHidden = true
         
         timer = Timer.scheduledTimer(timeInterval: 1, target: self, selector:#selector(timerAction), userInfo: nil, repeats: true)
+        
+//        DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
+            self.player?.playSound(fileName: "Concentration", ext: "wav")
+//        }
     }
     
     @objc func timerAction() {
         currentTime += 1
+        currentStepTime += 1
         actionNameLbl.text = aa()
         if currentTime > totalSecondsDuration {
             timer?.invalidate()
@@ -103,8 +141,11 @@ extension BreathViewController: ChangeBreathModelDelegate {
     }
     
     func aa() -> String {
-        if currentTime % allActionsArr[step].duration == 0, step < allActionsArr.count - 1 {
+        var col = [UIColor.red, UIColor.gray, UIColor.blue]
+        if currentStepTime % allActionsArr[step].duration == 0, step < allActionsArr.count - 1 {
             step += 1
+            actionNameLbl.backgroundColor = col[step % 3]
+            currentStepTime = 0
         }
         return allActionsArr[step].name.localized
     }
