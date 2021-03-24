@@ -196,6 +196,12 @@
 		AB3FC910260A3ABC00F0A36B /* NotificationInfoView.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB3FC90F260A3ABC00F0A36B /* NotificationInfoView.xib */; };
 		AB3FC914260B40DD00F0A36B /* MainVcRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB3FC913260B40DD00F0A36B /* MainVcRouter.swift */; };
 		AB3FC918260B431E00F0A36B /* NotificationName+Extesnion.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB3FC917260B431E00F0A36B /* NotificationName+Extesnion.swift */; };
+		AB3FC922260B483200F0A36B /* Awaking.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = AB3FC91C260B483200F0A36B /* Awaking.mp3 */; };
+		AB3FC923260B483200F0A36B /* Relax.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = AB3FC91D260B483200F0A36B /* Relax.mp3 */; };
+		AB3FC924260B483200F0A36B /* Activation.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = AB3FC91E260B483200F0A36B /* Activation.mp3 */; };
+		AB3FC925260B483200F0A36B /* Concentration.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = AB3FC91F260B483200F0A36B /* Concentration.mp3 */; };
+		AB3FC926260B483200F0A36B /* Creation.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = AB3FC920260B483200F0A36B /* Creation.mp3 */; };
+		AB3FC927260B483200F0A36B /* Balance.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = AB3FC921260B483200F0A36B /* Balance.mp3 */; };
 		AB40144225D54CE50081D004 /* UIView+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB40144125D54CE50081D004 /* UIView+Extension.swift */; };
 		AB40145625D551700081D004 /* UIColor+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB40145525D551700081D004 /* UIColor+Extension.swift */; };
 		AB5FC00E25E3FFE60065FD27 /* ProfileViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB5FC00C25E3FFE60065FD27 /* ProfileViewController.swift */; };
@@ -433,6 +439,12 @@
 		AB3FC90F260A3ABC00F0A36B /* NotificationInfoView.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = NotificationInfoView.xib; sourceTree = "<group>"; };
 		AB3FC913260B40DD00F0A36B /* MainVcRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainVcRouter.swift; sourceTree = "<group>"; };
 		AB3FC917260B431E00F0A36B /* NotificationName+Extesnion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "NotificationName+Extesnion.swift"; sourceTree = "<group>"; };
+		AB3FC91C260B483200F0A36B /* Awaking.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = Awaking.mp3; sourceTree = "<group>"; };
+		AB3FC91D260B483200F0A36B /* Relax.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = Relax.mp3; sourceTree = "<group>"; };
+		AB3FC91E260B483200F0A36B /* Activation.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = Activation.mp3; sourceTree = "<group>"; };
+		AB3FC91F260B483200F0A36B /* Concentration.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = Concentration.mp3; sourceTree = "<group>"; };
+		AB3FC920260B483200F0A36B /* Creation.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = Creation.mp3; sourceTree = "<group>"; };
+		AB3FC921260B483200F0A36B /* Balance.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = Balance.mp3; sourceTree = "<group>"; };
 		AB40144125D54CE50081D004 /* UIView+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIView+Extension.swift"; sourceTree = "<group>"; };
 		AB40145525D551700081D004 /* UIColor+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIColor+Extension.swift"; sourceTree = "<group>"; };
 		AB5FC00C25E3FFE60065FD27 /* ProfileViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileViewController.swift; sourceTree = "<group>"; };
@@ -839,6 +851,7 @@
 		AB3A23DA25DAAE7400755EC7 /* SupportingFiles */ = {
 			isa = PBXGroup;
 			children = (
+				AB3FC91B260B482200F0A36B /* BreathSounds */,
 				ABD8075D25E64A90001989C6 /* Gif */,
 				AB3A23DC25DAAF8E00755EC7 /* Affirmations */,
 			);
@@ -1215,6 +1228,19 @@
 				AB3FC913260B40DD00F0A36B /* MainVcRouter.swift */,
 			);
 			path = Managers;
+			sourceTree = "<group>";
+		};
+		AB3FC91B260B482200F0A36B /* BreathSounds */ = {
+			isa = PBXGroup;
+			children = (
+				AB3FC91E260B483200F0A36B /* Activation.mp3 */,
+				AB3FC91C260B483200F0A36B /* Awaking.mp3 */,
+				AB3FC921260B483200F0A36B /* Balance.mp3 */,
+				AB3FC91F260B483200F0A36B /* Concentration.mp3 */,
+				AB3FC920260B483200F0A36B /* Creation.mp3 */,
+				AB3FC91D260B483200F0A36B /* Relax.mp3 */,
+			);
+			path = BreathSounds;
 			sourceTree = "<group>";
 		};
 		AB40143D25D541BE0081D004 /* AppCore */ = {
@@ -1676,6 +1702,7 @@
 				AB3A240525DAAFFB00755EC7 /* af_ru1_011_Любовь.mp3 in Resources */,
 				AB3FC8BF2604DAB700F0A36B /* TaskViewController.xib in Resources */,
 				AB3A247A25DAB32A00755EC7 /* af_en1_006_Career.mp3 in Resources */,
+				AB3FC925260B483200F0A36B /* Concentration.mp3 in Resources */,
 				ABD8077E25E691A5001989C6 /* TaskDetailsViewController.xib in Resources */,
 				AB3A24A425DAB35200755EC7 /* af_en3_001_Success.mp3 in Resources */,
 				AB3A23F725DAAFFB00755EC7 /* af_ru1_004_Уверенность.mp3 in Resources */,
@@ -1692,8 +1719,10 @@
 				AB3A245E25DAB2F800755EC7 /* af_en2_004_Confidence.mp3 in Resources */,
 				AB3A249F25DAB35200755EC7 /* af_en3_008_Mindfullness.mp3 in Resources */,
 				AB3A245F25DAB2F800755EC7 /* af_en2_013_Health.mp3 in Resources */,
+				AB3FC926260B483200F0A36B /* Creation.mp3 in Resources */,
 				AB3A24D725DC0B0C00755EC7 /* af_ru2_019_Ум.mp3 in Resources */,
 				AB3A245825DAB2F800755EC7 /* af_en2_012_I have all that I need.mp3 in Resources */,
+				AB3FC924260B483200F0A36B /* Activation.mp3 in Resources */,
 				AB3A249C25DAB35200755EC7 /* af_en3_018_Common.mp3 in Resources */,
 				AB3A24D125DC0B0C00755EC7 /* af_ru2_005_Возможности.mp3 in Resources */,
 				AB20E63D25F0F83300159F06 /* ViewWithTextField.xib in Resources */,
@@ -1721,6 +1750,7 @@
 				AB3A247825DAB32A00755EC7 /* af_en1_010_Friends & family.mp3 in Resources */,
 				AB20E6BA25F8C9F100159F06 /* BreathAnimationView.xib in Resources */,
 				AB3A248025DAB32A00755EC7 /* af_en1_016_Daily.mp3 in Resources */,
+				AB3FC922260B483200F0A36B /* Awaking.mp3 in Resources */,
 				AB3A238E25D6CD7200755EC7 /* MainCollectionTableCell.xib in Resources */,
 				AB20E71025FA670600159F06 /* AffirmationsSettingsViewController.xib in Resources */,
 				AB20E69D25F775BA00159F06 /* BreathInfoView.xib in Resources */,
@@ -1740,6 +1770,7 @@
 				AB3A247B25DAB32A00755EC7 /* af_en1_009_Relationships.mp3 in Resources */,
 				AB3A24D025DC0B0C00755EC7 /* af_ru2_004_Уверенность.mp3 in Resources */,
 				AB3A245625DAB2F800755EC7 /* af_en2_007_Money.mp3 in Resources */,
+				AB3FC923260B483200F0A36B /* Relax.mp3 in Resources */,
 				AB3FC910260A3ABC00F0A36B /* NotificationInfoView.xib in Resources */,
 				AB3A246025DAB2F800755EC7 /* af_en2_002_Self.mp3 in Resources */,
 				AB3A240025DAAFFB00755EC7 /* af_ru1_012_У меня есть всё необходимое.mp3 in Resources */,
@@ -1749,6 +1780,7 @@
 				AB3A247625DAB32A00755EC7 /* af_en1_008_Mindfullness.mp3 in Resources */,
 				AB3A24AB25DAB35200755EC7 /* af_en3_007_Money.mp3 in Resources */,
 				AB3A247E25DAB32A00755EC7 /* af_en1_003_Relieve Anxiety.mp3 in Resources */,
+				AB3FC927260B483200F0A36B /* Balance.mp3 in Resources */,
 				ABD8076E25E66A87001989C6 /* TreesInfoTableCell.xib in Resources */,
 				AB3A245225DAB2F800755EC7 /* af_en2_017_Creator of life.mp3 in Resources */,
 				AB20E5E325EF862100159F06 /* SettingsViewController.xib in Resources */,

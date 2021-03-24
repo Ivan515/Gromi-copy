@@ -24,7 +24,7 @@ extension MainVcRouter {
     func openOnboard() {
         let vc = OnboardingViewController.loadFromNib()
         vc.modalPresentationStyle = .overFullScreen
-        present(vc: vc)
+        present(vc: vc, animated: false)
     }
     
     func openToolTips() {
@@ -70,7 +70,7 @@ extension MainVcRouter {
         let navig = UINavigationController(rootViewController: vc)
         navig.modalPresentationStyle = .overFullScreen
         navig.modalTransitionStyle = .coverVertical
-        present(vc: vc)
+        present(vc: navig)
     }
     
     func openBreathing(model: BreathBaseModel) {

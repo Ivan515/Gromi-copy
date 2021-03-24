@@ -75,14 +75,14 @@ extension BreathViewController {
         
         allActionsArr.append(contentsOf: model.allActionsArray(numberOfSets: 1))
         
-        player = PlayerManager()
+        player = PlayerManager(mode: .breath)
         player?.delegate = self
     }
 }
 
 extension BreathViewController: PlayerDelegate {
     func finishPlay(fileName: String) {
-        
+       
     }
     
     func progressChanged(value: Float, currentTime: Double) {
@@ -122,9 +122,7 @@ extension BreathViewController: ChangeBreathModelDelegate {
         
         timer = Timer.scheduledTimer(timeInterval: 1, target: self, selector:#selector(timerAction), userInfo: nil, repeats: true)
         
-//        DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
-            self.player?.playSound(fileName: "Concentration", ext: "wav")
-//        }
+        player?.playSound(fileName: model.soundFileName, breathSetsCount: currentNumberOfSets)
     }
     
     @objc func timerAction() {
@@ -134,6 +132,7 @@ extension BreathViewController: ChangeBreathModelDelegate {
         if currentTime > totalSecondsDuration {
             timer?.invalidate()
             timer = nil
+            player?.stopAction()
             return
         }
         let progress: Float = Float(Double(currentTime) / (Double(totalSecondsDuration)))
@@ -141,10 +140,10 @@ extension BreathViewController: ChangeBreathModelDelegate {
     }
     
     func aa() -> String {
-        var col = [UIColor.red, UIColor.gray, UIColor.blue]
+//        var col = [UIColor.red, UIColor.gray, UIColor.blue]
         if currentStepTime % allActionsArr[step].duration == 0, step < allActionsArr.count - 1 {
             step += 1
-            actionNameLbl.backgroundColor = col[step % 3]
+//            actionNameLbl.backgroundColor = col[step % 3]
             currentStepTime = 0
         }
         return allActionsArr[step].name.localized
@@ -160,5 +159,7 @@ extension BreathViewController: BreathSetDelegate {
         totalSecondsDuration = model.oneSetDuration * currentNumberOfSets
         durationLbl.text = model.makeDurationString(setCount: currentNumberOfSets)
         breathPlayerView.updateTotalTime(seconds: totalSecondsDuration)
+        allActionsArr.removeAll()
+        allActionsArr.append(contentsOf: model.allActionsArray(numberOfSets: currentNumberOfSets))
     }
 }

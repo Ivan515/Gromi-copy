@@ -84,7 +84,7 @@ extension AffirmationPlayerViewController {
         
         affirmationView.baseConfig(isRound: true)
         
-        player = PlayerManager()
+        player = PlayerManager(mode: .affirmation)
         player?.delegate = self
         affirmationImg.image = model.image
         

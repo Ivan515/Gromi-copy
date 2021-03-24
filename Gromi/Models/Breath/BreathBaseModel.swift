@@ -12,6 +12,7 @@ struct BreathBaseModel {
     var oneSetRepeats: Int //seconds
     var oneSetDuration: Int //seconds
     var image: UIImage
+    var soundFileName: String
     var actionsArr = [BreathActionBaseModel]()
 }
 

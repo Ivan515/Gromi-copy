@@ -35,9 +35,6 @@ class MotivationViewController: UIViewController {
         .init(title: .mRelationships, image: R.image.mRelationships()!, fileName: .relation),
     ]
     
-   
-       
-    
     override func viewDidLoad() {
         super.viewDidLoad()
         configure()
@@ -50,7 +47,6 @@ class MotivationViewController: UIViewController {
         isFirst = false
     }
 
-    
     
     @IBAction func btnAction(_ sender: UIButton) {
         if selectedId == sender.tag {return}
@@ -66,7 +62,8 @@ class MotivationViewController: UIViewController {
     }
     
     @IBAction func continueAction(_ sender: Any) {
-        dismiss(animated: true, completion: nil)
+        view.window!.rootViewController?.dismiss(animated: true, completion: nil)
+//        dismiss(animated: true, completion: nil)
     }
 }
 
