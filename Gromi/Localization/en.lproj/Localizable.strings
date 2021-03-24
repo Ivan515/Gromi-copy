@@ -158,3 +158,8 @@
 "Days" = "Days";
 "Min" = "Min";
 "Go_to_profile" = "Go to Profile";
+
+"Notifications" = "Notifications";
+"Notif_descr" = "Only important reminders\nfor growing your tree";
+"Allow_reminders" = "Allow reminders";
+"Not_now" = "Not now";

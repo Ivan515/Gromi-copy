@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="17701" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" colorMatched="YES">
+    <device id="retina6_1" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="17703"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="NotificationInfoView" customModule="Gromi" customModuleProvider="target">
+            <connections>
+                <outlet property="switchView" destination="xJn-BB-Xpm" id="GEP-2A-rtu"/>
+                <outlet property="titleLbl" destination="hOv-Dn-Cd3" id="wwW-rB-sWV"/>
+            </connections>
+        </placeholder>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <view contentMode="scaleToFill" id="Pny-Xm-yl1">
+            <rect key="frame" x="0.0" y="0.0" width="414" height="97"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="hOv-Dn-Cd3">
+                    <rect key="frame" x="16" y="10" width="326" height="77"/>
+                    <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                    <nil key="textColor"/>
+                    <nil key="highlightedColor"/>
+                </label>
+                <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" on="YES" translatesAutoresizingMaskIntoConstraints="NO" id="xJn-BB-Xpm">
+                    <rect key="frame" x="352" y="8" width="51" height="81"/>
+                    <connections>
+                        <action selector="switchAction:" destination="-1" eventType="valueChanged" id="e6U-qo-kOC"/>
+                    </connections>
+                </switch>
+            </subviews>
+            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+            <constraints>
+                <constraint firstAttribute="bottom" secondItem="hOv-Dn-Cd3" secondAttribute="bottom" constant="10" id="H7u-Eb-8Fc"/>
+                <constraint firstItem="hOv-Dn-Cd3" firstAttribute="top" secondItem="Pny-Xm-yl1" secondAttribute="top" constant="10" id="WAL-aV-E2x"/>
+                <constraint firstAttribute="trailing" secondItem="xJn-BB-Xpm" secondAttribute="trailing" constant="13" id="WC9-XE-JT7"/>
+                <constraint firstItem="hOv-Dn-Cd3" firstAttribute="leading" secondItem="Pny-Xm-yl1" secondAttribute="leading" constant="16" id="kA2-eO-zlf"/>
+                <constraint firstAttribute="bottom" secondItem="xJn-BB-Xpm" secondAttribute="bottom" constant="8" id="wKz-B8-dLn"/>
+                <constraint firstItem="xJn-BB-Xpm" firstAttribute="leading" secondItem="hOv-Dn-Cd3" secondAttribute="trailing" constant="10" id="ye8-Um-gHJ"/>
+                <constraint firstItem="xJn-BB-Xpm" firstAttribute="top" secondItem="Pny-Xm-yl1" secondAttribute="top" constant="8" id="zU7-cy-29j"/>
+            </constraints>
+            <freeformSimulatedSizeMetrics key="simulatedDestinationMetrics"/>
+            <point key="canvasLocation" x="-286.95652173913044" y="223.99553571428569"/>
+        </view>
+    </objects>
+</document>

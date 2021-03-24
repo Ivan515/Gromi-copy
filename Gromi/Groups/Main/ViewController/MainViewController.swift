@@ -39,7 +39,8 @@ extension MainViewController {
         
 //        openOnboard()
 //        openToolTips()
-        openCongratulations()
+//        openCongratulations()
+        openPermissions()
         
         configureCounter()
         
@@ -164,6 +165,13 @@ extension MainViewController {
     
     func openCongratulations() {
         let vc = CongratulationsViewController.loadFromNib()
+        vc.modalPresentationStyle = .overFullScreen
+        vc.modalTransitionStyle = .crossDissolve
+        present(vc, animated: true, completion: nil)
+    }
+    
+    func openPermissions() {
+        let vc = NotificationsPermissionViewController.loadFromNib()
         vc.modalPresentationStyle = .overFullScreen
         vc.modalTransitionStyle = .crossDissolve
         present(vc, animated: true, completion: nil)
