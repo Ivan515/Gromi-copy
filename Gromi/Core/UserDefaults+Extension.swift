@@ -10,6 +10,7 @@ import Foundation
 enum UserDefaultKeys: String {
     case appLanguage = "appLanguage"
     case selectedVoiceId = "selectedVoiceId"
+    case isOnboardingDone = "isOnboardingDone"
     
     var key: String {
         return rawValue

@@ -194,6 +194,8 @@
 		AB3FC907260A34B700F0A36B /* NotificationsPermissionViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB3FC905260A34B700F0A36B /* NotificationsPermissionViewController.xib */; };
 		AB3FC90C260A3AA100F0A36B /* NotificationInfoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB3FC90B260A3AA100F0A36B /* NotificationInfoView.swift */; };
 		AB3FC910260A3ABC00F0A36B /* NotificationInfoView.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB3FC90F260A3ABC00F0A36B /* NotificationInfoView.xib */; };
+		AB3FC914260B40DD00F0A36B /* MainVcRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB3FC913260B40DD00F0A36B /* MainVcRouter.swift */; };
+		AB3FC918260B431E00F0A36B /* NotificationName+Extesnion.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB3FC917260B431E00F0A36B /* NotificationName+Extesnion.swift */; };
 		AB40144225D54CE50081D004 /* UIView+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB40144125D54CE50081D004 /* UIView+Extension.swift */; };
 		AB40145625D551700081D004 /* UIColor+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB40145525D551700081D004 /* UIColor+Extension.swift */; };
 		AB5FC00E25E3FFE60065FD27 /* ProfileViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB5FC00C25E3FFE60065FD27 /* ProfileViewController.swift */; };
@@ -429,6 +431,8 @@
 		AB3FC905260A34B700F0A36B /* NotificationsPermissionViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = NotificationsPermissionViewController.xib; sourceTree = "<group>"; };
 		AB3FC90B260A3AA100F0A36B /* NotificationInfoView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationInfoView.swift; sourceTree = "<group>"; };
 		AB3FC90F260A3ABC00F0A36B /* NotificationInfoView.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = NotificationInfoView.xib; sourceTree = "<group>"; };
+		AB3FC913260B40DD00F0A36B /* MainVcRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainVcRouter.swift; sourceTree = "<group>"; };
+		AB3FC917260B431E00F0A36B /* NotificationName+Extesnion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "NotificationName+Extesnion.swift"; sourceTree = "<group>"; };
 		AB40144125D54CE50081D004 /* UIView+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIView+Extension.swift"; sourceTree = "<group>"; };
 		AB40145525D551700081D004 /* UIColor+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIColor+Extension.swift"; sourceTree = "<group>"; };
 		AB5FC00C25E3FFE60065FD27 /* ProfileViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileViewController.swift; sourceTree = "<group>"; };
@@ -1205,6 +1209,14 @@
 			path = NotificacationInfoView;
 			sourceTree = "<group>";
 		};
+		AB3FC912260B40CD00F0A36B /* Managers */ = {
+			isa = PBXGroup;
+			children = (
+				AB3FC913260B40DD00F0A36B /* MainVcRouter.swift */,
+			);
+			path = Managers;
+			sourceTree = "<group>";
+		};
 		AB40143D25D541BE0081D004 /* AppCore */ = {
 			isa = PBXGroup;
 			children = (
@@ -1224,6 +1236,7 @@
 				ABD9405125D570D700834E83 /* NSObject+Extension.swift */,
 				AB3A24AF25DACD8E00755EC7 /* String+Extension.swift */,
 				AB20E71E25FB9CDB00159F06 /* Int+Extension.swift */,
+				AB3FC917260B431E00F0A36B /* NotificationName+Extesnion.swift */,
 			);
 			path = Extensions;
 			sourceTree = "<group>";
@@ -1381,6 +1394,7 @@
 		ABC60A8625D5768B000A4323 /* Main */ = {
 			isa = PBXGroup;
 			children = (
+				AB3FC912260B40CD00F0A36B /* Managers */,
 				AB3A238225D6A05A00755EC7 /* Cells */,
 				ABC60A8925D57878000A4323 /* ViewController */,
 			);
@@ -1834,6 +1848,7 @@
 				AB3FC906260A34B700F0A36B /* NotificationsPermissionViewController.swift in Sources */,
 				AB3A237625D6881B00755EC7 /* MainTabBarController.swift in Sources */,
 				ABD8076D25E66A87001989C6 /* TreesInfoTableCell.swift in Sources */,
+				AB3FC918260B431E00F0A36B /* NotificationName+Extesnion.swift in Sources */,
 				ABC745A125D585320099E848 /* UIViewController+Extension.swift in Sources */,
 				AB20E70525FA210300159F06 /* PlayerView.swift in Sources */,
 				AB20E60D25EFC15700159F06 /* SettingsGeneralTableCell.swift in Sources */,
@@ -1858,6 +1873,7 @@
 				AB8D013926023950006D6686 /* BreathSetView.swift in Sources */,
 				ABB325A325E7E66300314830 /* UITabbarController+Extension.swift in Sources */,
 				AB20E62A25F0D5EB00159F06 /* ChangeLanguageViewController.swift in Sources */,
+				AB3FC914260B40DD00F0A36B /* MainVcRouter.swift in Sources */,
 				AB3A24B325DAD0F400755EC7 /* UserDefaults+Extension.swift in Sources */,
 				ABD8076625E66A3F001989C6 /* NewTreesViewController.swift in Sources */,
 				AB20E6B625F8C9E100159F06 /* BreathAnimationView.swift in Sources */,

@@ -1,0 +1,12 @@
+//
+//  NotificationName+Extesnion.swift
+//  Gromi
+//
+//  Created by Ivan Apet on 24.03.21.
+//
+
+import Foundation
+
+extension Notification.Name {
+    static let languageChanged = Notification.Name("languageChanged")
+}

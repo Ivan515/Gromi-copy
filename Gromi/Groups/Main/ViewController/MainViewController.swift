@@ -11,6 +11,8 @@ class MainViewController: UIViewController {
 
     @IBOutlet weak var tableView: UITableView!
     
+    private var router: MainVcRouter!
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         configure()
@@ -30,27 +32,23 @@ class MainViewController: UIViewController {
 }
 
 extension MainViewController {
-    
-    
     func configure() {
+        router = MainVcRouter(vc: self)
         title = "Mental_activity".localized
         tabBarItem.title = "Main".localized
         view.backgroundColor = .mainColor
-        
-//        openOnboard()
-//        openToolTips()
-//        openCongratulations()
-        openPermissions()
-        
         configureCounter()
-        
+        configureTable()
+        checkForOnboarding()
+    }
+    
+    func configureTable() {
         tableView.register(cellClass: MainActivityTableCell.self)
         tableView.register(cellClass: MainCollectionTableCell.self)
         tableView.tableFooterView = UIView()
         
         tableView.backgroundColor = .mainColor
         tableView.separatorStyle = .none
-        tableView.delegate = self
     }
     
     func configureCounter() {
@@ -71,10 +69,17 @@ extension MainViewController {
         let rightBarButton = UIBarButtonItem(customView: viewFN)
         navigationItem.rightBarButtonItem = rightBarButton
     }
+    
+    func checkForOnboarding() {
+        if let _ = UserDefaults.standard.get(key: .isOnboardingDone) as? Bool {
+            return
+        }
+        router.openOnboard()
+    }
 }
 
 // MARK: -
-// MARK: - Collection
+// MARK: - Table
 
 extension MainViewController: UITableViewDataSource {
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
@@ -99,88 +104,32 @@ extension MainViewController: UITableViewDataSource {
     }
 }
 
-extension MainViewController: UITableViewDelegate {
-    func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
-        
-    }
-}
-
 // MARK: -
 // MARK: - Delegate
 
 extension MainViewController: CollectionDelegate {
     func seeAllAction(state: ContentState) {
-        let vc = state == .affirmations ? AllAffirmationsViewController() : AllBreathViewController()
-        navigationController?.pushViewController(vc, animated: true)
+        router.seeAll(state: state)
     }
     
     func playAffirmation(model: AffirmationModel) {
-        let vc = AffirmationPlayerViewController.loadFromNib()
-        vc.set(model: model)
-        let navig = UINavigationController(rootViewController: vc)
-        navig.modalPresentationStyle = .overFullScreen
-        navig.modalTransitionStyle = .coverVertical
-        present(navig, animated: true, completion: nil)
+        router.openPlayAffirmation(model: model)
     }
     
     func openBreathing(model: BreathBaseModel) {
-        let vc = BreathViewController.loadFromNib()
-        vc.model = model
-        vc.modalPresentationStyle = .overFullScreen
-        present(vc, animated: true, completion: nil)
+        router.openBreathing(model: model)
     }
 }
 
 
 extension MainViewController: MainActivityDelegate {
     func openTasks() {
-        let vc = ChangeAffirmationViewController.loadFromNib()
-        vc.modalPresentationStyle = .overFullScreen
-        present(vc, animated: true, completion: nil)
+        router.openTasks()
     }
     
     func openTaskDetails() {
-        let vc = TaskViewController.loadFromNib()
-//        vc.modalPresentationStyle = .overFullScreen
-        present(vc, animated: true, completion: nil)
+        router.openTaskDetails()
     }
 }
 
-// MARK: -
-// MARK: - Router
-
-extension MainViewController {
-    func openOnboard() {
-        let vc = OnboardingViewController.loadFromNib()
-        vc.modalPresentationStyle = .overFullScreen
-        present(vc, animated: false, completion: nil)
-    }
-    
-    func openToolTips() {
-        let vc = ToolTipViewController.loadFromNib()
-        vc.modalPresentationStyle = .overFullScreen
-        vc.modalTransitionStyle = .crossDissolve
-        present(vc, animated: true, completion: nil)
-    }
-    
-    func openCongratulations() {
-        let vc = CongratulationsViewController.loadFromNib()
-        vc.modalPresentationStyle = .overFullScreen
-        vc.modalTransitionStyle = .crossDissolve
-        present(vc, animated: true, completion: nil)
-    }
-    
-    func openPermissions() {
-        let vc = NotificationsPermissionViewController.loadFromNib()
-        vc.modalPresentationStyle = .overFullScreen
-        vc.modalTransitionStyle = .crossDissolve
-        present(vc, animated: true, completion: nil)
-    }
-}
-
-
-
-extension Notification.Name {
-    static let languageChanged = Notification.Name("languageChanged")
-}
  
