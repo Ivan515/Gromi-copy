@@ -57,7 +57,8 @@ extension BreathViewController {
     func configure() {
         timeLbl.text = "Time".localized
         view.backgroundColor = .mainColor
-        animationView.set(startWidth: 68)
+//        animationView.set(startWidth: 68)
+        
         
         actionNameLbl.font = UIFont.systemFont(ofSize: 24, weight: .bold)
         actionNameLbl.textColor = #colorLiteral(red: 0.4631550312, green: 0.5294024944, blue: 0.6453489661, alpha: 1)
@@ -123,6 +124,8 @@ extension BreathViewController: ChangeBreathModelDelegate {
         timer = Timer.scheduledTimer(timeInterval: 1, target: self, selector:#selector(timerAction), userInfo: nil, repeats: true)
         
         player?.playSound(fileName: model.soundFileName, breathSetsCount: currentNumberOfSets)
+//        animationView.startAnimate(inhaleDuration: model.actionsArr.first?.duration ?? 1, exhaleDuration: model.actionsArr.last?.duration ?? 1)
+        animationView.startAnimate(model: model)
     }
     
     @objc func timerAction() {

@@ -29,4 +29,10 @@ extension BreathBaseModel {
         }
         return newArr
     }
+    
+    func getOneSetActionsDuration() -> Int {
+        var value = 0
+        actionsArr.forEach({value += $0.duration})
+        return value
+    }
 }
