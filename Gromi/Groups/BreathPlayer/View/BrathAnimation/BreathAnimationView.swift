@@ -29,7 +29,6 @@ class BreathAnimationView: BaseNibView {
     func set(startWidth: CGFloat) {
         widthConstraint.constant = startWidth
         blueView.layoutIfNeeded()
-//        zoomInOutAnimation()
     }
 
     func startAnimate(model: BreathBaseModel) {
@@ -40,9 +39,6 @@ class BreathAnimationView: BaseNibView {
             case .hold: holdDuration = m.duration
             }
         }
-//        self.inhaleDuration = inhaleDuration
-//        self.exhaleDuration = exhaleDuration
-
         
         switch model.actionsArr.count {
         case 2:
@@ -56,8 +52,11 @@ class BreathAnimationView: BaseNibView {
             repeatTimer = Timer.scheduledTimer(timeInterval: TimeInterval(model.getOneSetActionsDuration()), target: self, selector: #selector(ihehAnimation), userInfo: nil, repeats: true)
         default: break
         }
-        
-        
+    }
+    
+    func stopAnimate() {
+        repeatTimer?.invalidate()
+        repeatTimer = nil
     }
 }
 
@@ -136,7 +135,6 @@ extension BreathAnimationView {
             self.blueView.transform = CGAffineTransform(scaleX: 2.5, y: 2.5)
             self.grayView.transform = CGAffineTransform(scaleX: 1.2, y: 1.2)
         } completion: { (_) in
-//            self.exhale()
             completion()
         }
     }
@@ -149,12 +147,10 @@ extension BreathAnimationView {
             self.blueView.transform = CGAffineTransform(scaleX: 1, y: 1)
             self.grayView.transform = t//CGAffineTransform(scaleX: 1, y: 1)
         } completion: { (_) in
-//            self.inhale()
             completion()
         }
     }
     
-//    func hold(completion: @escaping(((Bool)) -> Void?)) {
     func hold(isInhale: Bool, completion: @escaping(() -> ())) {
         var t = CGAffineTransform.identity
         t = t.rotated(by: 360)

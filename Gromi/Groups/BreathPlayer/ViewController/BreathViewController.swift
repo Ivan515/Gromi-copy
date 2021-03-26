@@ -136,6 +136,7 @@ extension BreathViewController: ChangeBreathModelDelegate {
             timer?.invalidate()
             timer = nil
             player?.stopAction()
+            animationView.stopAnimate()
             return
         }
         let progress: Float = Float(Double(currentTime) / (Double(totalSecondsDuration)))
