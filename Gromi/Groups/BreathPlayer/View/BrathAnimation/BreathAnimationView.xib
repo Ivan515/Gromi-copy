@@ -11,8 +11,13 @@
     <objects>
         <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="BreathAnimationView" customModule="Gromi" customModuleProvider="target">
             <connections>
+                <outlet property="bigGrayView" destination="Pxm-LH-GUf" id="uwU-ti-I69"/>
+                <outlet property="blueInsideView" destination="pDj-sH-uo1" id="hGY-1H-g5d"/>
                 <outlet property="blueView" destination="52Y-A1-fIC" id="QqQ-1u-cAP"/>
                 <outlet property="grayView" destination="5Kq-Yz-dVa" id="C1u-Nh-OOc"/>
+                <outlet property="leadingInsideConstraint" destination="oiA-7N-Frk" id="vi8-ZE-mc2"/>
+                <outlet property="smallGrayView" destination="mGv-cM-qkl" id="ew2-cy-1gy"/>
+                <outlet property="topInsideConstraint" destination="ugK-8T-D8t" id="mVR-GW-FS4"/>
                 <outlet property="widthConstraint" destination="i2p-xz-LH7" id="JiZ-xV-On4"/>
             </connections>
         </placeholder>
@@ -21,12 +26,12 @@
             <rect key="frame" x="0.0" y="0.0" width="414" height="896"/>
             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
             <subviews>
-                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="52Y-A1-fIC">
-                    <rect key="frame" x="173" y="419" width="68" height="68"/>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Pxm-LH-GUf">
+                    <rect key="frame" x="106.5" y="352.5" width="201" height="201"/>
                     <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                     <constraints>
-                        <constraint firstAttribute="width" secondItem="52Y-A1-fIC" secondAttribute="height" id="cHr-BP-EVG"/>
-                        <constraint firstAttribute="width" constant="68" id="i2p-xz-LH7"/>
+                        <constraint firstAttribute="width" constant="201" id="9KY-tp-Ui0"/>
+                        <constraint firstAttribute="height" constant="201" id="IeA-RM-k3T"/>
                     </constraints>
                 </view>
                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="5Kq-Yz-dVa">
@@ -37,13 +42,46 @@
                         <constraint firstAttribute="width" constant="168" id="qo6-VN-Zwe"/>
                     </constraints>
                 </view>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="52Y-A1-fIC">
+                    <rect key="frame" x="173" y="419" width="68" height="68"/>
+                    <subviews>
+                        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="pDj-sH-uo1">
+                            <rect key="frame" x="2" y="2" width="64" height="64"/>
+                            <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                            <constraints>
+                                <constraint firstAttribute="width" secondItem="pDj-sH-uo1" secondAttribute="height" multiplier="1:1" id="Jpi-AA-Cr4"/>
+                            </constraints>
+                        </view>
+                    </subviews>
+                    <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                    <constraints>
+                        <constraint firstItem="pDj-sH-uo1" firstAttribute="centerX" secondItem="52Y-A1-fIC" secondAttribute="centerX" id="XPC-C1-vfn"/>
+                        <constraint firstAttribute="width" secondItem="52Y-A1-fIC" secondAttribute="height" id="cHr-BP-EVG"/>
+                        <constraint firstItem="pDj-sH-uo1" firstAttribute="centerY" secondItem="52Y-A1-fIC" secondAttribute="centerY" id="g4F-kw-B0M"/>
+                        <constraint firstAttribute="width" constant="68" id="i2p-xz-LH7"/>
+                        <constraint firstItem="pDj-sH-uo1" firstAttribute="leading" secondItem="52Y-A1-fIC" secondAttribute="leading" constant="2" id="oiA-7N-Frk"/>
+                        <constraint firstItem="pDj-sH-uo1" firstAttribute="top" secondItem="52Y-A1-fIC" secondAttribute="top" constant="2" id="ugK-8T-D8t"/>
+                    </constraints>
+                </view>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="mGv-cM-qkl">
+                    <rect key="frame" x="123" y="369" width="168" height="168"/>
+                    <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                    <constraints>
+                        <constraint firstAttribute="width" constant="168" id="CKX-JO-Edv"/>
+                        <constraint firstAttribute="height" constant="168" id="dyF-fo-grd"/>
+                    </constraints>
+                </view>
             </subviews>
             <viewLayoutGuide key="safeArea" id="vUN-kp-3ea"/>
             <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
             <constraints>
                 <constraint firstItem="5Kq-Yz-dVa" firstAttribute="centerX" secondItem="vUN-kp-3ea" secondAttribute="centerX" id="UEw-2Q-Ejg"/>
                 <constraint firstItem="52Y-A1-fIC" firstAttribute="centerY" secondItem="vUN-kp-3ea" secondAttribute="centerY" id="WoL-5r-eME"/>
+                <constraint firstItem="Pxm-LH-GUf" firstAttribute="centerX" secondItem="vUN-kp-3ea" secondAttribute="centerX" id="baV-G6-YrW"/>
                 <constraint firstItem="52Y-A1-fIC" firstAttribute="centerX" secondItem="vUN-kp-3ea" secondAttribute="centerX" id="chd-gz-yr5"/>
+                <constraint firstItem="Pxm-LH-GUf" firstAttribute="centerY" secondItem="vUN-kp-3ea" secondAttribute="centerY" id="flU-TL-GkV"/>
+                <constraint firstItem="mGv-cM-qkl" firstAttribute="centerX" secondItem="vUN-kp-3ea" secondAttribute="centerX" id="lIn-NC-CKT"/>
+                <constraint firstItem="mGv-cM-qkl" firstAttribute="centerY" secondItem="vUN-kp-3ea" secondAttribute="centerY" id="mnm-In-p3U"/>
                 <constraint firstItem="5Kq-Yz-dVa" firstAttribute="centerY" secondItem="vUN-kp-3ea" secondAttribute="centerY" id="tNP-i4-8nX"/>
             </constraints>
             <point key="canvasLocation" x="139" y="81"/>

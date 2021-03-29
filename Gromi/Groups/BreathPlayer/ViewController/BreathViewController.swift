@@ -72,7 +72,7 @@ extension BreathViewController {
         durationLbl.text = model.makeDurationString(setCount: currentNumberOfSets)
         setCountView.delegate = self
         
-        breathPlayerView.configure(title: model.name.localized, totalSeconds: totalSecondsDuration, progressColor: .breathColor)
+        breathPlayerView.configure(title: model.name.localized, totalSeconds: totalSecondsDuration, mode: .breath)
         
         allActionsArr.append(contentsOf: model.allActionsArray(numberOfSets: 1))
         
@@ -131,7 +131,7 @@ extension BreathViewController: ChangeBreathModelDelegate {
     @objc func timerAction() {
         currentTime += 1
         currentStepTime += 1
-        actionNameLbl.text = aa()
+        actionNameLbl.text = chkeckSetpName()
         if currentTime > totalSecondsDuration {
             timer?.invalidate()
             timer = nil
@@ -143,11 +143,9 @@ extension BreathViewController: ChangeBreathModelDelegate {
         breathPlayerView.update(currentSecond: currentTime, progress: progress)
     }
     
-    func aa() -> String {
-//        var col = [UIColor.red, UIColor.gray, UIColor.blue]
+    func chkeckSetpName() -> String {
         if currentStepTime % allActionsArr[step].duration == 0, step < allActionsArr.count - 1 {
             step += 1
-//            actionNameLbl.backgroundColor = col[step % 3]
             currentStepTime = 0
         }
         return allActionsArr[step].name.localized

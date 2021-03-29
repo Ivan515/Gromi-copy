@@ -24,6 +24,18 @@ class PlayerView: BaseNibView {
             }
         }
     }
+    
+    enum Mode {
+        case affirmation
+        case breath
+        
+        var color: UIColor {
+            switch self {
+            case .affirmation: return .affirmationsColor
+            case .breath: return .breathColor
+            }
+        }
+    }
 
     @IBOutlet weak var titleLbl: UILabel!
     @IBOutlet weak var progressView: UIProgressView!
@@ -49,15 +61,16 @@ class PlayerView: BaseNibView {
 }
 
 extension PlayerView {
-    func configure(title: String, totalSeconds: Int, progressColor: UIColor) {
+    func configure(title: String, totalSeconds: Int, mode: Mode = .affirmation) {
         let time = totalSeconds.secondsToMinutesSeconds()
         titleLbl.configure(config: .viewControllerTitle)
-        progressView.progressTintColor = progressColor
+        progressView.progressTintColor = mode.color
         titleLbl.text = title
         totalTimeLbl.text = "\(time.0):\(time.1)"
         progressView.progress = 0
         currentTimeLbl.text = "00:00"
         actionBtn.setImage(state.img, for: .normal)
+        actionBtn.isHidden = mode == .breath
     }
     
     func update(currentSecond: Int, progress: Float) {

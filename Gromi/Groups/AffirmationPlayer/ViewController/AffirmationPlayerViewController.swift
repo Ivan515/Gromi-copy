@@ -93,7 +93,7 @@ extension AffirmationPlayerViewController {
         playerView.delegate = self
         let time = player?.getTimeDuration(fileName: model.makeFilePath())
         let seconds = Int(time ?? 0)
-        playerView.configure(title: model.title.name.localized, totalSeconds: seconds, progressColor: .affirmationsColor)
+        playerView.configure(title: model.title.name.localized, totalSeconds: seconds, mode: .affirmation)
         
         
     }

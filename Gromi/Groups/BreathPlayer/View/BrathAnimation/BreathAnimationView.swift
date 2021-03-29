@@ -14,6 +14,13 @@ class BreathAnimationView: BaseNibView {
     
     @IBOutlet weak var grayView: UIView!
     
+    @IBOutlet weak var smallGrayView: UIView!
+    @IBOutlet weak var bigGrayView: UIView!
+    
+    @IBOutlet weak var blueInsideView: UIView!
+    
+    @IBOutlet weak var topInsideConstraint: NSLayoutConstraint!
+    @IBOutlet weak var leadingInsideConstraint: NSLayoutConstraint!
     
     var inhaleDuration = 1
     var exhaleDuration = 1
@@ -65,13 +72,28 @@ extension BreathAnimationView {
         backgroundColor = .mainColor
         
         blueView.makeRound()
-        blueView.backgroundColor = .clear
-        blueView.layer.borderWidth = 1
-        blueView.layer.borderColor = UIColor.breathColor.cgColor
+//        blueView.backgroundColor = .clear
+//        blueView.layer.borderWidth = 1
+//        blueView.layer.borderColor = UIColor.breathColor.cgColor
+        blueView.backgroundColor = .breathColor
+        blueView.clipsToBounds = true
+        
+        blueInsideView.makeRound()
+        blueInsideView.backgroundColor = .mainColor
         
         grayView.makeRound()
         grayView.backgroundColor = .clear
         grayView.makeDasshedBorder()
+        
+        bigGrayView.makeRound()
+        bigGrayView.backgroundColor = .clear
+        bigGrayView.makeDasshedBorder()
+        bigGrayView.isHidden = true
+        
+        smallGrayView.makeRound()
+        smallGrayView.backgroundColor = .clear
+        smallGrayView.makeDasshedBorder()
+        smallGrayView.isHidden = true
     }
 }
 
@@ -134,33 +156,91 @@ extension BreathAnimationView {
         UIView.animate(withDuration: TimeInterval(self.inhaleDuration)) {
             self.blueView.transform = CGAffineTransform(scaleX: 2.5, y: 2.5)
             self.grayView.transform = CGAffineTransform(scaleX: 1.2, y: 1.2)
+            self.topInsideConstraint.constant = 1.2
+            self.leadingInsideConstraint.constant = 1.2
+            self.blueInsideView.makeRound()
+            self.blueView.layoutIfNeeded()
         } completion: { (_) in
             completion()
         }
     }
     
-    func exhale(completion: @escaping(() -> ())) {
+    func exhale(completion: @escaping(() -> ()) ) {
         var t = CGAffineTransform.identity
         t = t.scaledBy(x: 1, y: 1)
-        
         UIView.animate(withDuration: TimeInterval(exhaleDuration)) {
-            self.blueView.transform = CGAffineTransform(scaleX: 1, y: 1)
+            self.blueView.transform = CGAffineTransform(scaleX: 0.4, y: 0.4)
             self.grayView.transform = t//CGAffineTransform(scaleX: 1, y: 1)
+            self.topInsideConstraint.constant = 2
+            self.leadingInsideConstraint.constant = 2
+            self.blueInsideView.makeRound()
+            self.blueView.layoutIfNeeded()
         } completion: { (_) in
             completion()
         }
     }
     
     func hold(isInhale: Bool, completion: @escaping(() -> ())) {
-        var t = CGAffineTransform.identity
-        t = t.rotated(by: 360)
-        t = t.scaledBy(x: 1.2, y: 1.2)
-        UIView.animate(withDuration: TimeInterval(holdDuration)) {
-            self.grayView.transform = t//CGAffineTransform(rotationAngle: 360)//CGFloat((180.0 * Double.pi) / 180.0))
-        } completion: { (_) in
-            self.grayView.frame = self.grayView.frame
-            completion()
+        
+        grayView.isHidden = true
+        let pulse = CASpringAnimation(keyPath: "transform.scale")
+        pulse.duration = 2
+        pulse.fromValue = 1
+        pulse.toValue = 1.01
+        pulse.autoreverses = true
+        pulse.repeatCount = .infinity
+        pulse.initialVelocity = 1
+        pulse.damping = 0.5
+        
+        if isInhale {
+            bigGrayView.isHidden = false
+            bigGrayView.layer.add(pulse, forKey: "pulse")
+        } else {
+            smallGrayView.isHidden = false
+            smallGrayView.layer.add(pulse, forKey: "pulse")
         }
+        
+        DispatchQueue.main.asyncAfter(deadline: .now() + TimeInterval(holdDuration) - 0.3) {
+            UIView.animate(withDuration: 0.3) {
+                if isInhale {
+                    self.bigGrayView.layer.removeAnimation(forKey: "pulse")
+                    self.bigGrayView.transform = CGAffineTransform(scaleX: 1, y: 1)
+                } else {
+                    self.smallGrayView.layer.removeAnimation(forKey: "pulse")
+                    self.smallGrayView.transform = CGAffineTransform(scaleX: 1, y: 1)
+                }
+            } completion: { (_) in
+                self.smallGrayView.isHidden = true
+                self.bigGrayView.isHidden = true
+                self.grayView.isHidden = false
+                completion()
+            }
+        }
+        
+        
     }
 }
 
+
+
+extension NSLayoutConstraint {
+    func setMultiplier(multiplier:CGFloat) -> NSLayoutConstraint {
+        NSLayoutConstraint.deactivate([self])
+
+        let newConstraint = NSLayoutConstraint(
+            item: firstItem,
+            attribute: firstAttribute,
+            relatedBy: relation,
+            toItem: secondItem,
+            attribute: secondAttribute,
+            multiplier: multiplier,
+            constant: constant)
+
+        newConstraint.priority = priority
+        newConstraint.shouldBeArchived = self.shouldBeArchived
+        newConstraint.identifier = self.identifier
+
+        NSLayoutConstraint.activate([newConstraint])
+        return newConstraint
+    }
+}
