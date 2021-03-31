@@ -29,7 +29,7 @@
                     </constraints>
                 </view>
                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Noq-0k-hnb" customClass="TaskTreeView" customModule="Gromi" customModuleProvider="target">
-                    <rect key="frame" x="0.0" y="0.0" width="414" height="582"/>
+                    <rect key="frame" x="0.0" y="44" width="414" height="538"/>
                     <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                 </view>
             </subviews>
@@ -40,7 +40,7 @@
                 <constraint firstAttribute="bottom" secondItem="1fV-Tf-a3C" secondAttribute="bottom" id="CMF-WE-gK2"/>
                 <constraint firstItem="1fV-Tf-a3C" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" id="CQU-gK-bcC"/>
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="1fV-Tf-a3C" secondAttribute="trailing" id="OrI-p0-fZk"/>
-                <constraint firstItem="Noq-0k-hnb" firstAttribute="top" secondItem="i5M-Pr-FkT" secondAttribute="top" id="SAh-YL-QN9"/>
+                <constraint firstItem="Noq-0k-hnb" firstAttribute="top" secondItem="i5M-Pr-FkT" secondAttribute="top" constant="44" id="SAh-YL-QN9"/>
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="Noq-0k-hnb" secondAttribute="trailing" id="m8o-6n-Lfq"/>
                 <constraint firstItem="Noq-0k-hnb" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" id="nah-Du-D9G"/>
             </constraints>

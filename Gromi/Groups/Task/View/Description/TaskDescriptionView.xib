@@ -109,6 +109,9 @@
                             <rect key="frame" x="0.0" y="0.0" width="330" height="64"/>
                             <fontDescription key="fontDescription" type="system" pointSize="18"/>
                             <state key="normal" title="Button"/>
+                            <connections>
+                                <action selector="growAction:" destination="-1" eventType="touchUpInside" id="K9o-PN-HbF"/>
+                            </connections>
                         </button>
                     </subviews>
                     <color key="backgroundColor" systemColor="systemBackgroundColor"/>

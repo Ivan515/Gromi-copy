@@ -33,8 +33,18 @@ class TaskDescriptionView: BaseNibView {
         isFirst = false
     }
     
-    func set() { // needModel
+    @IBAction func growAction(_ sender: Any) {
+        window!.rootViewController?.dismiss(animated: true, completion: {
+            NotificationCenter.default.post(name: .onboardEnded, object: nil)
+        })
+        
+    }
     
+    func set(model: TaskModel) { // needModel
+        titleLbl.text = model.treeModel.name
+        descrLbl.text = "\(model.minimalDaysCount) day"
+        affirmCountLbl.text = "\(model.affiramtionsRepeatCount)"
+        breathCountLbl.text = "\(model.breathRepeatCount )"
     }
 }
 

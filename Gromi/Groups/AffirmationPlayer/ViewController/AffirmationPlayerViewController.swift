@@ -26,6 +26,10 @@ class AffirmationPlayerViewController: UIViewController {
     private var timer: Timer?
     
     private var isFirst = true
+    
+    var isTask: Bool!
+    
+    private var isNeedUpdateWithTaskComplete = false
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -44,6 +48,12 @@ class AffirmationPlayerViewController: UIViewController {
         player = nil
         timer?.invalidate()
         timer = nil
+        
+        if isNeedUpdateWithTaskComplete {
+            let value = UserDefaults.standard.get(key: .taskCountAffirmations) as? Int ?? 0
+            UserDefaults.standard.save(value: value + 1 , key: .taskCountAffirmations)
+            NotificationCenter.default.post(name: .progressChanged, object: nil)
+        }
     }
     
     override func viewDidLayoutSubviews() {
@@ -133,10 +143,16 @@ extension AffirmationPlayerViewController {
     }
 }
 
+// MARK: -
+// MARK: - Delegates
+
 extension AffirmationPlayerViewController: PlayerDelegate {
     func finishPlay(fileName: String) {
         timer?.invalidate()
         playerView.setNeedsLayout()
+        if isTask {
+            isNeedUpdateWithTaskComplete = true
+        }
     }
     
     func progressChanged(value: Float, currentTime: Double) {

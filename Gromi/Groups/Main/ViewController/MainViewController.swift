@@ -16,7 +16,9 @@ class MainViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         configure()
-        NotificationCenter.default.addObserver(self,selector: #selector(changeLanguage), name: .languageChanged, object: nil)
+        NotificationCenter.default.addObserver(self, selector: #selector(changeLanguage), name: .languageChanged, object: nil)
+        NotificationCenter.default.addObserver(self, selector: #selector(onboardEndedAction), name: .onboardEnded, object: nil)
+//        NotificationCenter.default.addObserver(self, selector: #selector(progressChangedAction), name: .progressChanged, object: nil)
     }
     
     override func viewDidLayoutSubviews() {
@@ -27,6 +29,14 @@ class MainViewController: UIViewController {
     @objc func changeLanguage() {
         title = "Mental_activity".localized
         tableView.reloadData()
+    }
+    
+    @objc func onboardEndedAction() {
+        router.openToolTips()
+    }
+    
+    @objc func progressChangedAction() {
+//        tableView.reloadRows(at: [[0,0]], with: .automatic)
     }
     
 }
@@ -89,7 +99,7 @@ extension MainViewController: UITableViewDataSource {
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         if indexPath.row == 0 {
             let cell = tableView.dequeueReusableCell(ofType: MainActivityTableCell.self)
-            cell.set()
+            cell.set(model: AllTasksArray.first!)
             cell.delegate = self
             cell.configureTexts()
             return cell
@@ -123,12 +133,22 @@ extension MainViewController: CollectionDelegate {
 
 
 extension MainViewController: MainActivityDelegate {
+    func openAffirmationTask() {
+        guard let currentAffirmationFileName = UserDefaults.standard.get(key: .selectedAffirmationFileName) as? String,
+              let afModel = Affirmations_Array.first(where: {$0.fileName.rawValue == currentAffirmationFileName}) else {return}
+        router.openPlayAffirmation(model: afModel, isTask: true)
+    }
+    
+    func openBreathTask() {
+        router.seeAll(state: .breath, isTask: true)
+    }
+    
     func openTasks() {
         router.openTasks()
     }
     
     func openTaskDetails() {
-        router.openTaskDetails()
+//        router.openTaskDetails(task: <#TaskModel#>)
     }
 }
 

@@ -46,7 +46,7 @@ class PlayerManager: NSObject {
         stopAction()
     }
     
-    func playSound(fileName: String, ext: String = "mp3", breathSetsCount: Int = 1) {
+    func playSound(fileName: String, ext: String = "mp3", breathSetsCount: Int = 0) {
         guard let url = Bundle.main.url(forResource: fileName, withExtension: ext) else { return }
         currentFileName = fileName
         timer = Timer.scheduledTimer(timeInterval: 0.05, target: self, selector:

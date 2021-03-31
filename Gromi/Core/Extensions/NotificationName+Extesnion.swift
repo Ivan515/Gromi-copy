@@ -9,4 +9,6 @@ import Foundation
 
 extension Notification.Name {
     static let languageChanged = Notification.Name("languageChanged")
+    static let onboardEnded = Notification.Name("onboardEnded")
+    static let progressChanged = Notification.Name("progressChanged")
 }

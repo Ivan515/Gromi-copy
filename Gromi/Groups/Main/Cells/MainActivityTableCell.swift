@@ -12,6 +12,8 @@ import SwiftGifOrigin
 protocol MainActivityDelegate: class {
     func openTasks()
     func openTaskDetails()
+    func openAffirmationTask()
+    func openBreathTask()
 }
 
 class MainActivityTableCell: UITableViewCell {
@@ -29,6 +31,9 @@ class MainActivityTableCell: UITableViewCell {
     @IBOutlet weak var affirmationsValueLbl: UILabel!
     @IBOutlet weak var breathValueLbl: UILabel!
     
+    @IBOutlet weak var affirmCheckIcon: UIImageView!
+    @IBOutlet weak var breathCheckIcon: UIImageView!
+    
     @IBOutlet weak var viewForAnimation: UIView!
     @IBOutlet weak var taskNameLbl: UILabel!
     
@@ -44,26 +49,42 @@ class MainActivityTableCell: UITableViewCell {
     private var progressAffirmation: KDCircularProgress!
     private var progressBreath: KDCircularProgress!
     
+    private var taskModel: TaskModel!
+    
+    private var currentAffirmationCount = 0
+    private var currentBreathCount = 0
+    
+    private let taskManager = TaskManager.shared
+    
     override func awakeFromNib() {
         super.awakeFromNib()
+        configure()
         
-         mainBackView.makeSmallShadowOnBottom(shadowColor: UIColor().hex("8A9BBD").withAlphaComponent(0.38))
+        NotificationCenter.default.addObserver(self, selector: #selector(progressChangedAction), name: .progressChanged, object: nil)
         
+        mainBackView.makeSmallShadowOnBottom(shadowColor: UIColor().hex("8A9BBD").withAlphaComponent(0.38))
+    
+        let affirmTap = UITapGestureRecognizer(target: self, action: #selector(affirmTapAction))
         progressAffirmation = KDCircularProgress(frame: CGRect(x: 0, y: 0, width: 100, height: 100))
+        progressAffirmation.addGestureRecognizer(affirmTap)
         addSubview(progressAffirmation)
         
+        let breathTap = UITapGestureRecognizer(target: self, action: #selector(breathTapAction))
         progressBreath = KDCircularProgress(frame: CGRect(x: 0, y: 0, width: 100, height: 100))
+        progressBreath.addGestureRecognizer(breathTap)
         addSubview(progressBreath)
-        
-        gifImageView.image = UIImage.gif(name: "xmas-tree_idle_03")
-//        gifImageView.image = UIImage.gif(url: "https://media3.giphy.com/media/VRhsYYBw8AE36/giphy.gif?cid=ecf05e47l36hfvqs91uiwjl8prykf8oyprnjwuh8oyhcjudc&rid=giphy.gif")
+                
         gifImageView.makeRound()
         titleLbl.isHidden = true
     }
     
     override func draw(_ rect: CGRect) {
         if isFirst == false {return}
-        configure()
+        configureProgressView(progressView: progressAffirmation, centerView: backAffirmationsView, fillColor: #colorLiteral(red: 1, green: 0.434017539, blue: 0, alpha: 1))
+        configureProgressView(progressView: progressBreath, centerView: backBreathView, fillColor: #colorLiteral(red: 0, green: 0.4710169435, blue: 1, alpha: 1))
+        
+//        progressAffirmation.progress = 0.0
+//        progressBreath.progress = 0.0
         isFirst = false
     }
     
@@ -75,18 +96,33 @@ class MainActivityTableCell: UITableViewCell {
         delegate?.openTaskDetails()
     }
     
-    func set() {
-        affirmationsValueLbl.text = "-"
-        breathValueLbl.text = "-"
-        taskNameLbl.text = "No_tree".localized
+    func set(model: TaskModel) {
+        taskModel = model
+        affirmationsValueLbl.text = "\(model.affiramtionsRepeatCount)"
+        breathValueLbl.text = "\(model.breathRepeatCount)"
         
-//        currentTaskLbl.text = "".localized
-//        currentTaskDescrLbl.text = "".localized
-        currentTaskLbl.isHidden = true
+//        gifImageView.image = UIImage.gif(url: model.getCurrentTreeGifUrl()!.absoluteString)
+        
+        currentTaskLbl.isHidden = false
         currentTaskDescrLbl.isHidden = true
+        
+        currentTaskLbl.text = model.treeModel.name
+        
+        checkAffirmationProgress()
+        checkBreathProgress()
+        
+        checkTaskStatus()
+        
+        checkTaskName()
     }
     
+    func checkTaskName() {
+        let affirmFileName = UserDefaults.standard.get(key: .selectedAffirmationFileName) as? String
+        let afModel = Affirmations_Array.first(where: {$0.fileName.rawValue == affirmFileName})
+        taskNameLbl.text = afModel?.title.name.localized // model.treeModel.name //affirm name
+    }
     
+
     func configureProgressView(progressView: KDCircularProgress, centerView: UIView, fillColor: UIColor) {
         progressView.backgroundColor = .clear
         progressView.startAngle = -90
@@ -102,16 +138,29 @@ class MainActivityTableCell: UITableViewCell {
         progressView.center = centerView.center
     }
    
+    @objc func affirmTapAction() {
+        delegate?.openAffirmationTask()
+    }
     
+    @objc func breathTapAction() {
+        delegate?.openBreathTask()
+    }
+    
+    @objc func progressChangedAction() {
+        checkTaskName()
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
+            self.checkAffirmationProgress()
+            self.checkBreathProgress()
+            self.checkTaskStatus()
+        }
+    }
 }
 
 extension MainActivityTableCell {
     func configure() {
-        configureProgressView(progressView: progressAffirmation, centerView: backAffirmationsView, fillColor: #colorLiteral(red: 1, green: 0.434017539, blue: 0, alpha: 1))
-        configureProgressView(progressView: progressBreath, centerView: backBreathView, fillColor: #colorLiteral(red: 0, green: 0.4710169435, blue: 1, alpha: 1))
-        
-        progressAffirmation.progress = 0.6
-        progressBreath.progress = 0.3
+        taskNameLbl.text = "No_tree".localized
+        affirmationsValueLbl.text = "-"
+        breathValueLbl.text = "-"
         
         mainBackView.backgroundColor = .mainColor
         selectionStyle = .none
@@ -126,21 +175,100 @@ extension MainActivityTableCell {
         viewForAnimation.layer.borderWidth = 1
         viewForAnimation.layer.borderColor = UIColor.white.withAlphaComponent(0.2).cgColor
         
-        
-        
         taskNameLbl.textColor = .textMainColor
         
         currentTaskLbl.textColor = .textMainColor
         currentTaskDescrLbl.textColor = .textMainColor
         
-//        let tip = EasyTipView(text: "Текст здесь")
-//        tip.show(forView: backAffirmationsView)
+        affirmCheckIcon.isHidden = true
+        breathCheckIcon.isHidden = true
     }
     
     func configureTexts() {
         affirmationsLbl.text = "Affirmations".localized
         breathLbl.text = "Breath".localized
         titleLbl.text = "Choose_a_tree".localized
+    }
+}
+
+
+extension MainActivityTableCell {
+    func checkAffirmationProgress() {
+        if let affirmValue = UserDefaults.standard.get(key: .taskCountAffirmations) as? Int {
+            currentAffirmationCount = affirmValue
+            if affirmValue >= taskModel.affiramtionsRepeatCount {
+                progressAffirmation.animate(toAngle: 360, duration: 1) { (_) in
+                    self.affirmationsValueLbl.text = ""
+                    self.affirmCheckIcon.isHidden = false
+                }
+                return
+            }
+            let progress: Double = Double(affirmValue / taskModel.affiramtionsRepeatCount)
+            let value = 360 * progress
+            progressAffirmation.animate(toAngle: value, duration: 1) { (_) in
+                //count of left tasks
+            }
+//            progressAffirmation.progress = progress
+            return
+        }
+        
+        progressAffirmation.progress = 0
+    }
+    
+    func checkBreathProgress() {
+        if let breathValue = UserDefaults.standard.get(key: .taskCountBreath) as? Int {
+            currentBreathCount = breathValue
+            if breathValue >= taskModel.breathRepeatCount {
+                progressBreath.animate(toAngle: 360, duration: 1) { (_) in
+                    self.breathValueLbl.text = ""
+                    self.breathCheckIcon.isHidden = false
+                }
+                return
+            }
+            let progress: Double = Double(breathValue / taskModel.breathRepeatCount)
+            let value = 360 * progress
+            progressBreath.animate(toAngle: value, duration: 1) { (_) in
+                //count of left tasks
+            }
+            progressBreath.progress = progress
+            return
+        }
+         
+        progressBreath.progress = 0
+    }
+    
+    func checkTaskStatus() {
+//        if currentAffirmationCount >= taskModel.affiramtionsRepeatCount,
+//           currentBreathCount >= taskModel.breathRepeatCount {
+//            gifImageView.image = UIImage.gif(url: taskModel.getCurrentTreeGifUrl(isTaskComplete: true)!.absoluteString)
+            
+        
+        let gifsArr = taskManager.getGifs(model: taskModel)
+        for (index, m) in gifsArr.enumerated() {
+            if index == 0 {
+                self.gifImageView.image = UIImage.gif(url: m!.absoluteString)
+            }
+            if index == 1 {
+                let ping =  1.2
+                DispatchQueue.main.asyncAfter(deadline: .now() + ping) {
+                    self.gifImageView.image = UIImage.gif(url: m!.absoluteString)
+                }
+            }
+            if index == 2 {
+                let ping = 3.2
+                DispatchQueue.main.asyncAfter(deadline: .now() + ping) {
+                    self.gifImageView.image = UIImage.gif(url: m!.absoluteString)
+                }
+            }
+        }
+//            gifImageView.image = UIImage.gif(url: taskModel.aa()!.absoluteString)
+//            DispatchQueue.main.asyncAfter(deadline: .now() + 1.2) {
+//                self.gifImageView.image = UIImage.gif(url: self.taskModel.bb()!.absoluteString)
+//                DispatchQueue.main.asyncAfter(deadline: .now() + 1.8) {
+//                    self.gifImageView.image = UIImage.gif(url: self.taskModel.getCurrentTreeGifUrl(isTaskComplete: true)!.absoluteString)
+//                }
+//            }
+//        }
     }
 }
 

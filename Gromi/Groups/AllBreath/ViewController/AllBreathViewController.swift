@@ -12,6 +12,8 @@ class AllBreathViewController: UIViewController {
     @IBOutlet weak var collectionView: UICollectionView!
     
     let data = GetBreathModels()
+    
+    var isTask = false
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -82,5 +84,10 @@ extension AllBreathViewController: UICollectionViewDataSource, UICollectionViewD
 }
 
 extension AllBreathViewController: UICollectionViewDelegate {
-    
+    func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
+        let vc = BreathViewController.loadFromNib()
+        vc.model = data[indexPath.row]
+        vc.isTask = isTask
+        present(vc, animated: true, completion: nil)
+    }
 }

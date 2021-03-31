@@ -12,6 +12,8 @@ class TaskViewController: UIViewController {
     @IBOutlet weak var treeTaskView: TaskTreeView!
     @IBOutlet weak var taskDecriptionView: TaskDescriptionView!
 
+    var task: TaskModel!
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         configure()
@@ -22,7 +24,12 @@ class TaskViewController: UIViewController {
 extension TaskViewController {
     func configure() {
         view.backgroundColor = .mainColor
-        treeTaskView.set(title: "First_tree_title".localized, descr: "First_tree_descr".localized, treeImg: R.image.onboardTree3()!, seedCount: 80)
-        
+        treeTaskView.set(title: "First_tree_title".localized, descr: "First_tree_descr".localized)
+        set(model: task)
+    }
+    
+    func set(model: TaskModel) {
+        treeTaskView.configureWith(model: model)
+        taskDecriptionView.set(model: model)
     }
 }

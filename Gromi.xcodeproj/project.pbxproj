@@ -206,6 +206,16 @@
 		AB40145625D551700081D004 /* UIColor+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB40145525D551700081D004 /* UIColor+Extension.swift */; };
 		AB5FC00E25E3FFE60065FD27 /* ProfileViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB5FC00C25E3FFE60065FD27 /* ProfileViewController.swift */; };
 		AB5FC00F25E3FFE60065FD27 /* ProfileViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB5FC00D25E3FFE60065FD27 /* ProfileViewController.xib */; };
+		AB6D92092611DA7B00C9DDB3 /* TreeModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB6D92082611DA7B00C9DDB3 /* TreeModel.swift */; };
+		AB6D920E2611E80300C9DDB3 /* TaskModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB6D920D2611E80300C9DDB3 /* TaskModel.swift */; };
+		AB6D9219261200BD00C9DDB3 /* Tindoel_idle_01.gif in Resources */ = {isa = PBXBuildFile; fileRef = AB6D9212261200BD00C9DDB3 /* Tindoel_idle_01.gif */; };
+		AB6D921A261200BD00C9DDB3 /* Tindoel_idle_02.gif in Resources */ = {isa = PBXBuildFile; fileRef = AB6D9213261200BD00C9DDB3 /* Tindoel_idle_02.gif */; };
+		AB6D921B261200BD00C9DDB3 /* Tindoel_idle_03.gif in Resources */ = {isa = PBXBuildFile; fileRef = AB6D9214261200BD00C9DDB3 /* Tindoel_idle_03.gif */; };
+		AB6D921C261200BD00C9DDB3 /* Tindoel_01.gif in Resources */ = {isa = PBXBuildFile; fileRef = AB6D9215261200BD00C9DDB3 /* Tindoel_01.gif */; };
+		AB6D921D261200BD00C9DDB3 /* Tindoel_02.gif in Resources */ = {isa = PBXBuildFile; fileRef = AB6D9216261200BD00C9DDB3 /* Tindoel_02.gif */; };
+		AB6D921E261200BD00C9DDB3 /* Tindoel_03.gif in Resources */ = {isa = PBXBuildFile; fileRef = AB6D9217261200BD00C9DDB3 /* Tindoel_03.gif */; };
+		AB6D921F261200BD00C9DDB3 /* Tindoel_fin.gif in Resources */ = {isa = PBXBuildFile; fileRef = AB6D9218261200BD00C9DDB3 /* Tindoel_fin.gif */; };
+		AB6D9225261373B200C9DDB3 /* TaskManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB6D9224261373B200C9DDB3 /* TaskManager.swift */; };
 		AB7004A525D571C40002D475 /* BaseNibView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB7004A425D571C40002D475 /* BaseNibView.swift */; };
 		AB72709725D5753A00C42871 /* UICollectionView+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB72709625D5753A00C42871 /* UICollectionView+Extension.swift */; };
 		AB7EE6CF25E933E700DF26D6 /* MotivationViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB7EE6CD25E933E700DF26D6 /* MotivationViewController.swift */; };
@@ -449,6 +459,16 @@
 		AB40145525D551700081D004 /* UIColor+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIColor+Extension.swift"; sourceTree = "<group>"; };
 		AB5FC00C25E3FFE60065FD27 /* ProfileViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileViewController.swift; sourceTree = "<group>"; };
 		AB5FC00D25E3FFE60065FD27 /* ProfileViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = ProfileViewController.xib; sourceTree = "<group>"; };
+		AB6D92082611DA7B00C9DDB3 /* TreeModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TreeModel.swift; sourceTree = "<group>"; };
+		AB6D920D2611E80300C9DDB3 /* TaskModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskModel.swift; sourceTree = "<group>"; };
+		AB6D9212261200BD00C9DDB3 /* Tindoel_idle_01.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = Tindoel_idle_01.gif; sourceTree = "<group>"; };
+		AB6D9213261200BD00C9DDB3 /* Tindoel_idle_02.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = Tindoel_idle_02.gif; sourceTree = "<group>"; };
+		AB6D9214261200BD00C9DDB3 /* Tindoel_idle_03.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = Tindoel_idle_03.gif; sourceTree = "<group>"; };
+		AB6D9215261200BD00C9DDB3 /* Tindoel_01.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = Tindoel_01.gif; sourceTree = "<group>"; };
+		AB6D9216261200BD00C9DDB3 /* Tindoel_02.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = Tindoel_02.gif; sourceTree = "<group>"; };
+		AB6D9217261200BD00C9DDB3 /* Tindoel_03.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = Tindoel_03.gif; sourceTree = "<group>"; };
+		AB6D9218261200BD00C9DDB3 /* Tindoel_fin.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = Tindoel_fin.gif; sourceTree = "<group>"; };
+		AB6D9224261373B200C9DDB3 /* TaskManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskManager.swift; sourceTree = "<group>"; };
 		AB7004A425D571C40002D475 /* BaseNibView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BaseNibView.swift; sourceTree = "<group>"; };
 		AB72709625D5753A00C42871 /* UICollectionView+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UICollectionView+Extension.swift"; sourceTree = "<group>"; };
 		AB7EE6CD25E933E700DF26D6 /* MotivationViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MotivationViewController.swift; sourceTree = "<group>"; };
@@ -832,6 +852,8 @@
 		AB3A239225DA805000755EC7 /* Models */ = {
 			isa = PBXGroup;
 			children = (
+				AB6D920C2611E7F900C9DDB3 /* Task */,
+				AB6D92072611DA6C00C9DDB3 /* Tree */,
 				AB8D01292600BAD7006D6686 /* Breath */,
 				AB3A24FF25DEC1AC00755EC7 /* ViewModels */,
 				AB3A239325DA806C00755EC7 /* AffirmationModel.swift */,
@@ -1284,6 +1306,7 @@
 		AB40144525D54D530081D004 /* Core */ = {
 			isa = PBXGroup;
 			children = (
+				AB6D9223261373A900C9DDB3 /* TaskManager */,
 				ABC7459D25D5835D0099E848 /* Constants.swift */,
 				AB40143E25D54CC40081D004 /* Extensions */,
 				AB7004A425D571C40002D475 /* BaseNibView.swift */,
@@ -1310,6 +1333,44 @@
 				AB5FC00D25E3FFE60065FD27 /* ProfileViewController.xib */,
 			);
 			path = ViewController;
+			sourceTree = "<group>";
+		};
+		AB6D92072611DA6C00C9DDB3 /* Tree */ = {
+			isa = PBXGroup;
+			children = (
+				AB6D92082611DA7B00C9DDB3 /* TreeModel.swift */,
+			);
+			path = Tree;
+			sourceTree = "<group>";
+		};
+		AB6D920C2611E7F900C9DDB3 /* Task */ = {
+			isa = PBXGroup;
+			children = (
+				AB6D920D2611E80300C9DDB3 /* TaskModel.swift */,
+			);
+			path = Task;
+			sourceTree = "<group>";
+		};
+		AB6D9211261200BD00C9DDB3 /* Tindoel */ = {
+			isa = PBXGroup;
+			children = (
+				AB6D9212261200BD00C9DDB3 /* Tindoel_idle_01.gif */,
+				AB6D9213261200BD00C9DDB3 /* Tindoel_idle_02.gif */,
+				AB6D9214261200BD00C9DDB3 /* Tindoel_idle_03.gif */,
+				AB6D9215261200BD00C9DDB3 /* Tindoel_01.gif */,
+				AB6D9216261200BD00C9DDB3 /* Tindoel_02.gif */,
+				AB6D9217261200BD00C9DDB3 /* Tindoel_03.gif */,
+				AB6D9218261200BD00C9DDB3 /* Tindoel_fin.gif */,
+			);
+			path = Tindoel;
+			sourceTree = "<group>";
+		};
+		AB6D9223261373A900C9DDB3 /* TaskManager */ = {
+			isa = PBXGroup;
+			children = (
+				AB6D9224261373B200C9DDB3 /* TaskManager.swift */,
+			);
+			path = TaskManager;
 			sourceTree = "<group>";
 		};
 		AB7EE6CB25E933D000DF26D6 /* Motivation */ = {
@@ -1503,6 +1564,7 @@
 		ABD8075D25E64A90001989C6 /* Gif */ = {
 			isa = PBXGroup;
 			children = (
+				AB6D9211261200BD00C9DDB3 /* Tindoel */,
 				ABD8075E25E64A9F001989C6 /* Tree.gif */,
 			);
 			path = Gif;
@@ -1641,6 +1703,7 @@
 				AB3A24E925DE77AE00755EC7 /* StatisticsViewController.xib in Resources */,
 				AB3A24A825DAB35200755EC7 /* af_en3_017_Creator of life.mp3 in Resources */,
 				AB3A245725DAB2F800755EC7 /* af_en2_015_Food.mp3 in Resources */,
+				AB6D921B261200BD00C9DDB3 /* Tindoel_idle_03.gif in Resources */,
 				AB3A248225DAB32A00755EC7 /* af_en1_015_Food.mp3 in Resources */,
 				AB3A24D625DC0B0C00755EC7 /* af_ru2_006_Карьера.mp3 in Resources */,
 				AB3A24CC25DC0B0C00755EC7 /* af_ru2_017_Творец жизни.mp3 in Resources */,
@@ -1719,6 +1782,7 @@
 				AB3A245E25DAB2F800755EC7 /* af_en2_004_Confidence.mp3 in Resources */,
 				AB3A249F25DAB35200755EC7 /* af_en3_008_Mindfullness.mp3 in Resources */,
 				AB3A245F25DAB2F800755EC7 /* af_en2_013_Health.mp3 in Resources */,
+				AB6D921C261200BD00C9DDB3 /* Tindoel_01.gif in Resources */,
 				AB3FC926260B483200F0A36B /* Creation.mp3 in Resources */,
 				AB3A24D725DC0B0C00755EC7 /* af_ru2_019_Ум.mp3 in Resources */,
 				AB3A245825DAB2F800755EC7 /* af_en2_012_I have all that I need.mp3 in Resources */,
@@ -1727,16 +1791,19 @@
 				AB3A24D125DC0B0C00755EC7 /* af_ru2_005_Возможности.mp3 in Resources */,
 				AB20E63D25F0F83300159F06 /* ViewWithTextField.xib in Resources */,
 				AB20E60825EFB50F00159F06 /* RemindersTableCell.xib in Resources */,
+				AB6D921E261200BD00C9DDB3 /* Tindoel_03.gif in Resources */,
 				AB3A24A125DAB35200755EC7 /* af_en3_010_Friends & family.mp3 in Resources */,
 				AB3A245D25DAB2F800755EC7 /* af_en2_018_Common.mp3 in Resources */,
 				ABD8077625E66BBC001989C6 /* TreesCollectionTableCell.xib in Resources */,
 				AB3A245525DAB2F800755EC7 /* af_en2_014_Happiness.mp3 in Resources */,
+				AB6D9219261200BD00C9DDB3 /* Tindoel_idle_01.gif in Resources */,
 				AB3A247725DAB32A00755EC7 /* af_en1_011_Love.mp3 in Resources */,
 				AB3A245A25DAB2F800755EC7 /* af_en2_010_Friends & family.mp3 in Resources */,
 				AB3A24A925DAB35200755EC7 /* af_en3_003_Relieve Anxiety.mp3 in Resources */,
 				AB3A24D825DC0B0C00755EC7 /* af_ru2_007_Деньги.mp3 in Resources */,
 				AB8D013D26023963006D6686 /* BreathSetView.xib in Resources */,
 				AB3A245125DAB2F800755EC7 /* af_en2_001_Success.mp3 in Resources */,
+				AB6D921D261200BD00C9DDB3 /* Tindoel_02.gif in Resources */,
 				AB3A23F425DAAFFB00755EC7 /* af_ru1_010_Друзья и семья.mp3 in Resources */,
 				AB3A248625DAB32A00755EC7 /* af_en1_001_Success.mp3 in Resources */,
 				AB3A249B25DAB35200755EC7 /* af_en3_011_Love.mp3 in Resources */,
@@ -1753,12 +1820,14 @@
 				AB3FC922260B483200F0A36B /* Awaking.mp3 in Resources */,
 				AB3A238E25D6CD7200755EC7 /* MainCollectionTableCell.xib in Resources */,
 				AB20E71025FA670600159F06 /* AffirmationsSettingsViewController.xib in Resources */,
+				AB6D921F261200BD00C9DDB3 /* Tindoel_fin.gif in Resources */,
 				AB20E69D25F775BA00159F06 /* BreathInfoView.xib in Resources */,
 				AB7EE6D025E933E700DF26D6 /* MotivationViewController.xib in Resources */,
 				AB3A24DA25DC0B0C00755EC7 /* af_ru2_011_Любовь.mp3 in Resources */,
 				AB20E60E25EFC15700159F06 /* SettingsGeneralTableCell.xib in Resources */,
 				AB3A24D425DC0B0C00755EC7 /* af_ru2_015_Правильное питание.mp3 in Resources */,
 				AB3A247925DAB32A00755EC7 /* af_en1_004_Confidence.mp3 in Resources */,
+				AB6D921A261200BD00C9DDB3 /* Tindoel_idle_02.gif in Resources */,
 				ABC60A8D25D57886000A4323 /* MainViewController.xib in Resources */,
 				AB3A23FA25DAAFFB00755EC7 /* af_ru1_018_Общая.mp3 in Resources */,
 				AB20E6F925F901FA00159F06 /* AffirmationPlayerViewController.xib in Resources */,
@@ -1862,6 +1931,7 @@
 				AB3A24F625DE78E600755EC7 /* DateSelectorView.swift in Sources */,
 				ABD8077525E66BBC001989C6 /* TreesCollectionTableCell.swift in Sources */,
 				AB20E6A825F7AC6D00159F06 /* BreathDescriptionView.swift in Sources */,
+				AB6D920E2611E80300C9DDB3 /* TaskModel.swift in Sources */,
 				AB7EE6CF25E933E700DF26D6 /* MotivationViewController.swift in Sources */,
 				AB3A24EE25DE783600755EC7 /* StatisticView.swift in Sources */,
 				AB3A24B025DACD8E00755EC7 /* String+Extension.swift in Sources */,
@@ -1877,6 +1947,7 @@
 				AB7EE6D425ED1C3400DF26D6 /* UILabel+Extension.swift in Sources */,
 				AB3FC90C260A3AA100F0A36B /* NotificationInfoView.swift in Sources */,
 				ABD8077D25E691A5001989C6 /* TaskDetailsViewController.swift in Sources */,
+				AB6D9225261373B200C9DDB3 /* TaskManager.swift in Sources */,
 				AB3FC906260A34B700F0A36B /* NotificationsPermissionViewController.swift in Sources */,
 				AB3A237625D6881B00755EC7 /* MainTabBarController.swift in Sources */,
 				ABD8076D25E66A87001989C6 /* TreesInfoTableCell.swift in Sources */,
@@ -1928,6 +1999,7 @@
 				AB20E6A225F77D6200159F06 /* BreathInfoCollectionCell.swift in Sources */,
 				AB20E61425EFCE9100159F06 /* ProfileInfoViewController.swift in Sources */,
 				AB20E60725EFB50F00159F06 /* RemindersTableCell.swift in Sources */,
+				AB6D92092611DA7B00C9DDB3 /* TreeModel.swift in Sources */,
 				ABD9405225D570D700834E83 /* NSObject+Extension.swift in Sources */,
 				AB20E5EA25EF866100159F06 /* SettingsPersonalTableCell.swift in Sources */,
 				AB20E71F25FB9CDB00159F06 /* Int+Extension.swift in Sources */,

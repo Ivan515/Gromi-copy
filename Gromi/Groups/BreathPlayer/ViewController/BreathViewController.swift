@@ -36,6 +36,8 @@ class BreathViewController: UIViewController {
     
     private var player: PlayerManager?
     
+    var isTask = false
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         configure()
@@ -137,6 +139,7 @@ extension BreathViewController: ChangeBreathModelDelegate {
             timer = nil
             player?.stopAction()
             animationView.stopAnimate()
+            updateTask()
             return
         }
         let progress: Float = Float(Double(currentTime) / (Double(totalSecondsDuration)))
@@ -149,6 +152,13 @@ extension BreathViewController: ChangeBreathModelDelegate {
             currentStepTime = 0
         }
         return allActionsArr[step].name.localized
+    }
+    
+    func updateTask() {
+        if isTask == false { return }
+        let value = UserDefaults.standard.get(key: .taskCountBreath) as? Int ?? 0
+        UserDefaults.standard.save(value: value + 1, key: .taskCountBreath)
+        NotificationCenter.default.post(name: .progressChanged, object: nil)
     }
 }
 

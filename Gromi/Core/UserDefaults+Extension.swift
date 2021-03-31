@@ -11,6 +11,10 @@ enum UserDefaultKeys: String {
     case appLanguage = "appLanguage"
     case selectedVoiceId = "selectedVoiceId"
     case isOnboardingDone = "isOnboardingDone"
+    case selectedAffirmationFileName = "selectedAffirmationFileName"
+    case taskCountAffirmations = "taskCountAffirmations"
+    case taskCountBreath = "taskCountBreath"
+    case seedsCount = "seedsCount"
     
     var key: String {
         return rawValue

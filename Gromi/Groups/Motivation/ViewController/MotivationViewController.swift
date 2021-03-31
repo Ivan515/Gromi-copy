@@ -62,8 +62,23 @@ class MotivationViewController: UIViewController {
     }
     
     @IBAction func continueAction(_ sender: Any) {
-        view.window!.rootViewController?.dismiss(animated: true, completion: nil)
+        saveSelectedAffirmationName()
+        openTaskDetails()
+//        view.window!.rootViewController?.dismiss(animated: true, completion: nil)
 //        dismiss(animated: true, completion: nil)
+    }
+    
+    func openTaskDetails() {
+        let vc = TaskViewController.loadFromNib()
+        vc.task = AllTasksArray.first
+        vc.modalPresentationStyle = .overFullScreen
+        present(vc, animated: true, completion: nil)
+    }
+    
+    func saveSelectedAffirmationName() {
+        let fileName = data[selectedId!].fileName.rawValue
+        UserDefaults.standard.save(value: fileName, key: .selectedAffirmationFileName)
+        NotificationCenter.default.post(name: .progressChanged, object: nil)
     }
 }
 

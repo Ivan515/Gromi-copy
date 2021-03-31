@@ -102,3 +102,15 @@ let BreathCreationModel = BreathBaseModel(name: "Creation", oneSetRepeats: 4, on
 func GetBreathModels() -> [BreathBaseModel] {
     return [BreathBalanceModel, BreathConcentrationModel, BreathAwakingModel, BreathRelaxModel, BreathActivationModel, BreathCreationModel]
 }
+
+
+let AllTasksArray: [TaskModel] = [
+    .init(affiramtionsRepeatCount: 1, breathRepeatCount: 1, seedsRewardCount: 30, minimalDaysCount: 1,
+          treeModel: .init(name: "Tindoel", mainImg: R.image.onboardTree3()!, stageCount: 3,
+                           arrOfFiles: [R.file.tindoel_01Gif()!, R.file.tindoel_idle_01Gif()!,
+                                        R.file.tindoel_02Gif()!, R.file.tindoel_idle_02Gif()!,
+                                        R.file.tindoel_03Gif()!, R.file.tindoel_idle_03Gif()!,
+                                        R.file.tindoel_finGif()!]))
+]
+
+

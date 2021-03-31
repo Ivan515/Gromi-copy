@@ -54,19 +54,24 @@ extension MainVcRouter {
         present(vc: vc)
     }
     
-    func openTaskDetails() {
+    func openTaskDetails(task: TaskModel) {
         let vc = TaskViewController.loadFromNib()
+        vc.set(model: task)
         present(vc: vc)
     }
     
-    func seeAll(state: ContentState) {
+    func seeAll(state: ContentState, isTask: Bool = false) {
         let vc = state == .affirmations ? AllAffirmationsViewController() : AllBreathViewController()
+        if vc is AllBreathViewController {
+            (vc as! AllBreathViewController).isTask = isTask
+        }
         push(vc: vc)
     }
     
-    func openPlayAffirmation(model: AffirmationModel) {
+    func openPlayAffirmation(model: AffirmationModel, isTask: Bool = false) {
         let vc = AffirmationPlayerViewController.loadFromNib()
         vc.set(model: model)
+        vc.isTask = isTask
         let navig = UINavigationController(rootViewController: vc)
         navig.modalPresentationStyle = .overFullScreen
         navig.modalTransitionStyle = .coverVertical

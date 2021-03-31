@@ -29,7 +29,6 @@
                         <constraints>
                             <constraint firstAttribute="height" constant="116" id="0YB-zu-G9c"/>
                             <constraint firstAttribute="trailing" secondItem="xRm-ih-lOE" secondAttribute="trailing" id="Pim-Au-0Ry"/>
-                            <constraint firstAttribute="width" constant="100" id="Y4b-7A-hUa"/>
                             <constraint firstItem="xRm-ih-lOE" firstAttribute="leading" secondItem="35x-cc-GZD" secondAttribute="leading" id="eVD-eE-SfQ"/>
                             <constraint firstAttribute="bottom" secondItem="xRm-ih-lOE" secondAttribute="bottom" id="tbi-M4-eIp"/>
                             <constraint firstItem="xRm-ih-lOE" firstAttribute="top" secondItem="35x-cc-GZD" secondAttribute="top" id="y52-LR-fsi"/>
