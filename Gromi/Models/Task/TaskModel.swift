@@ -16,6 +16,16 @@ struct TaskModel {
 }
 
 extension TaskModel {
+    func getDaysString() -> String {
+        let d = "Days".localized.lowercased()
+        return "\(minimalDaysCount) \(d)"
+    }
+}
+
+// MARK: -
+// MARK: - gifs
+
+extension TaskModel {
     func getGrowGifFor(stage: Int) -> URL? {
         return treeModel.arrOfFiles.first(where: {$0.absoluteString.contains("0\(stage)")})
     }
@@ -36,3 +46,4 @@ extension TaskModel {
         return treeModel.arrOfFiles.first(where: {$0.absoluteString.hasSuffix("fin.gif")})
     }
 }
+

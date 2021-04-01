@@ -158,7 +158,7 @@ extension BreathViewController: ChangeBreathModelDelegate {
         if isTask == false { return }
         let value = UserDefaults.standard.get(key: .taskCountBreath) as? Int ?? 0
         UserDefaults.standard.save(value: value + 1, key: .taskCountBreath)
-        NotificationCenter.default.post(name: .progressChanged, object: nil)
+        NotificationCenter.default.post(name: .progressBreathChanged, object: nil)
     }
 }
 

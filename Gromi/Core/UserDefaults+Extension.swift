@@ -15,6 +15,8 @@ enum UserDefaultKeys: String {
     case taskCountAffirmations = "taskCountAffirmations"
     case taskCountBreath = "taskCountBreath"
     case seedsCount = "seedsCount"
+    case affirmationsTaskSeconds = "affirmationsTaskSeconds"
+    case breathTaskSeconds = "breathTaskSeconds"
     
     var key: String {
         return rawValue

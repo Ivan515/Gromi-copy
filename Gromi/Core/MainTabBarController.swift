@@ -7,7 +7,7 @@
 
 import UIKit
 
-class MainTabBarController: UITabBarController { //UITabBarControllerDelegate
+class MainTabBarController: UITabBarController, UITabBarControllerDelegate {
 
     let customTabBarView: UIView = {
 
@@ -32,7 +32,6 @@ class MainTabBarController: UITabBarController { //UITabBarControllerDelegate
 
     override func viewDidLoad() {
         super.viewDidLoad()
-
         addCustomTabBarView()
         hideTabBarBorder()
     }
@@ -44,6 +43,7 @@ class MainTabBarController: UITabBarController { //UITabBarControllerDelegate
     }
 
     override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
         var newSafeArea = UIEdgeInsets()
 
         newSafeArea.bottom += customTabBarView.bounds.size.height
@@ -67,7 +67,20 @@ class MainTabBarController: UITabBarController { //UITabBarControllerDelegate
         self.setViewControllers(vcs, animated: false)
         self.viewDidLayoutSubviews()
     }
-    
-    
-    
+}
+
+
+extension MainTabBarController {
+    func tabBarController(_ tabBarController: UITabBarController, shouldSelect viewController: UIViewController) -> Bool {
+        
+        guard let fromView = selectedViewController?.view, let toView = viewController.view else {
+            return false // Make sure you want this as false
+        }
+        
+        if fromView != toView {
+            UIView.transition(from: fromView, to: toView, duration: 0.3, options: [.transitionFlipFromLeft], completion: nil)
+        }
+        
+        return true
+    }
 }

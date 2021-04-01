@@ -60,7 +60,7 @@ class MainActivityTableCell: UITableViewCell {
         super.awakeFromNib()
         configure()
         
-        NotificationCenter.default.addObserver(self, selector: #selector(progressChangedAction), name: .progressChanged, object: nil)
+//        NotificationCenter.default.addObserver(self, selector: #selector(progressChangedAction), name: .progressChanged, object: nil)
         
         mainBackView.makeSmallShadowOnBottom(shadowColor: UIColor().hex("8A9BBD").withAlphaComponent(0.38))
     
@@ -255,9 +255,19 @@ extension MainActivityTableCell {
                 }
             }
             if index == 2 {
-                let ping = 3.2
+                let ping = taskModel.treeModel.stageCount == 3 ? 3.6 : 1.2
                 DispatchQueue.main.asyncAfter(deadline: .now() + ping) {
                     self.gifImageView.image = UIImage.gif(url: m!.absoluteString)
+                }
+            }
+            
+            if index == taskModel.treeModel.stageCount - 1 {
+                let ping = 3.6
+                DispatchQueue.main.asyncAfter(deadline: .now() + ping) {
+                    self.gifImageView.image = UIImage.gif(url: m!.absoluteString)
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
+                        NotificationCenter.default.post(name: .showTaskComplete, object: nil)
+                    }
                 }
             }
         }

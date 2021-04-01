@@ -152,6 +152,9 @@ extension AffirmationPlayerViewController: PlayerDelegate {
         playerView.setNeedsLayout()
         if isTask {
             isNeedUpdateWithTaskComplete = true
+            let savedTaskSeconds = UserDefaults.standard.get(key: .affirmationsTaskSeconds) as? Int ?? 0
+            let seconsDuration = Int(player?.getTimeDuration(fileName: fileName) ?? 0)
+            UserDefaults.standard.save(value: savedTaskSeconds + seconsDuration, key: .affirmationsTaskSeconds)
         }
     }
     

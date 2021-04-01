@@ -16,17 +16,15 @@ class CongratulationsViewController: UIViewController {
     @IBOutlet weak var treeImgView: UIImageView!
     @IBOutlet weak var botSeparator: UIView!
     
-    
     @IBOutlet weak var topSeparator: UIView!
-    
     
     @IBOutlet weak var affirmView: CongratsStatView!
     @IBOutlet weak var breathView: CongratsStatView!
     @IBOutlet weak var seedsView: CongratsStatView!
     
-    
-    
     @IBOutlet weak var actionBtn: UIButton!
+    
+    private var model: TaskModel!
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -41,6 +39,10 @@ class CongratulationsViewController: UIViewController {
         dismiss(animated: true) {
             UIApplication.topViewController()?.tabBarController?.selectedIndex = 2
         }
+    }
+    
+    func set(model: TaskModel) {
+        self.model = model
     }
 
 }
@@ -71,9 +73,37 @@ extension CongratulationsViewController {
         seedsView.set(mode: .seeds, minsCount: 14)
         
         titleLbl.text = "Congratulations".localized
-        descrLbl.text = "You_grew_a_tree".localized
-        let d = "Days".localized.lowercased()
-        daysCountLbl.text = "\(9) \(d)"
+
         actionBtn.setTitle("Go_to_profile".localized, for: .normal)
+        
+        setWithModel()
+    }
+    
+    func setWithModel() {
+        daysCountLbl.text = model.getDaysString()
+        
+        let affirmSeconds = UserDefaults.standard.get(key: .affirmationsTaskSeconds) as? Int ?? 0
+        var mins = affirmSeconds.secondsToINTMinutesSeconds().0
+        mins = mins > 0 ? mins : 1
+        affirmView.set(mode: .affirm, minsCount: mins)
+            
+        let breathSeconds = UserDefaults.standard.get(key: .breathTaskSeconds) as? Int ?? 0
+        var bMins = breathSeconds.secondsToINTMinutesSeconds().0
+        bMins = bMins > 0 ? bMins : 1
+        breathView.set(mode: .breath, minsCount: bMins)
+        
+        seedsView.set(mode: .seeds, minsCount: model.seedsRewardCount)
+        
+        descrLbl.text = ""
+        
+        let attrs1 = [NSAttributedString.Key.foregroundColor : UIColor.textMainColor]
+        let attrs2 = [NSAttributedString.Key.foregroundColor : UIColor.breathColor]
+        
+        let attributedString1 = NSMutableAttributedString(string: "You_grew_a_tree".localized, attributes:attrs1)
+        let attributedString2 = NSMutableAttributedString(string: " \(model.treeModel.name)", attributes:attrs2)
+        
+        attributedString1.append(attributedString2)
+        
+        descrLbl.attributedText = attributedString1
     }
 }

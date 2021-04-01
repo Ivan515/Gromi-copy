@@ -17,5 +17,12 @@ extension Int {
         
         return (sMins, sSec)
     }
+    
+    func secondsToINTMinutesSeconds() -> (Int, Int) {
+        let mins = ((self % 3600) / 60)        
+        let sec = (self % 3600) % 60
+        return (mins, sec)
+    }
+    
 }
 

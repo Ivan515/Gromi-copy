@@ -13,17 +13,28 @@ class MainViewController: UIViewController {
     
     private var router: MainVcRouter!
     
+    private var isNeedToCheckProgress = false
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         configure()
         NotificationCenter.default.addObserver(self, selector: #selector(changeLanguage), name: .languageChanged, object: nil)
         NotificationCenter.default.addObserver(self, selector: #selector(onboardEndedAction), name: .onboardEnded, object: nil)
-//        NotificationCenter.default.addObserver(self, selector: #selector(progressChangedAction), name: .progressChanged, object: nil)
+        NotificationCenter.default.addObserver(self, selector: #selector(progressChangedAction), name: .progressChanged, object: nil)
+        NotificationCenter.default.addObserver(self, selector: #selector(progressBreathChanged), name: .progressBreathChanged, object: nil)
+        NotificationCenter.default.addObserver(self, selector: #selector(showTaskComplete), name: .showTaskComplete, object: nil)
     }
     
     override func viewDidLayoutSubviews() {
         super.viewDidLayoutSubviews()
         tableView.dataSource = self
+    }
+    
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        if isNeedToCheckProgress == false { return }
+        isNeedToCheckProgress = false
+        progressChangedAction()
     }
     
     @objc func changeLanguage() {
@@ -36,7 +47,16 @@ class MainViewController: UIViewController {
     }
     
     @objc func progressChangedAction() {
-//        tableView.reloadRows(at: [[0,0]], with: .automatic)
+        let cell = tableView.cellForRow(at: [0,0]) as! MainActivityTableCell
+        cell.progressChangedAction()
+    }
+    
+    @objc func progressBreathChanged() {
+        isNeedToCheckProgress = true
+    }
+    
+    @objc func showTaskComplete() {
+        router.openCongratulations(model: AllTasksArray.first!)
     }
     
 }
