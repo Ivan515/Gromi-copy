@@ -67,7 +67,7 @@ extension TreesCollectionTableCell: UICollectionViewDataSource {
     
     func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
         let cell = collectionView.dequeueReusableCell(ofType: TreeCollectionCell.self, indexPath: indexPath)
-        cell.set()
+//        cell.set(model: data[indexPath.row])
         return cell
     }
 }

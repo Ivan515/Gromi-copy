@@ -114,3 +114,5 @@ let AllTasksArray: [TaskModel] = [
 ]
 
 
+var CompleteTasks = Set<TaskModel>()
+

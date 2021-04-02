@@ -6,10 +6,13 @@
 //
 
 import UIKit
+import SwiftGifOrigin
 
 class TreeCollectionCell: UICollectionViewCell {
 
     @IBOutlet weak var imageView: UIImageView!
+    
+    @IBOutlet weak var treeImgView: UIImageView!
     @IBOutlet weak var nameLbl: UILabel!
     @IBOutlet weak var counterView: UIView!
     @IBOutlet weak var counterLbl: UILabel!
@@ -19,15 +22,18 @@ class TreeCollectionCell: UICollectionViewCell {
         configure()
     }
     
-    func set() {
+    func set(model: TaskModel) {
         imageView.image = R.image.circle()
-        counterLbl.text = "50"
+        counterLbl.text = "\(model.seedsRewardCount)"
+        treeImgView.image = UIImage.gif(url: model.getLastIdleGif()!.absoluteString)
+        nameLbl.text = model.treeModel.name
     }
 
 }
 
 extension TreeCollectionCell {
     func configure() {
+        treeImgView.makeRound()
         imageView.makeRound()
         backgroundColor = .mainColor
         counterView.baseConfig(isRound: true)

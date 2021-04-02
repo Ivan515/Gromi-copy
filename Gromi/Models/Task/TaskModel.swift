@@ -22,6 +22,16 @@ extension TaskModel {
     }
 }
 
+extension TaskModel: Hashable, Equatable {
+    static func == (lhs: TaskModel, rhs: TaskModel) -> Bool {
+        return lhs.treeModel.name == rhs.treeModel.name
+    }
+    
+    func hash(into hasher: inout Hasher) {
+        hasher.combine(treeModel.name)
+    }
+}
+
 // MARK: -
 // MARK: - gifs
 

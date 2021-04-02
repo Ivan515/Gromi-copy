@@ -15,13 +15,13 @@ class ProfileViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         configure()
-        NotificationCenter.default.addObserver(self,selector: #selector(changeLanguage), name: .languageChanged, object: nil)
     }
     
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         tabBarController?.setTabBar(hidden: false)
         navigationController?.setNavigationBarHidden(true, animated: false)
+        tableView.reloadData()
     }
     
     @objc func changeLanguage() {
@@ -72,8 +72,8 @@ extension ProfileViewController: UITableViewDataSource {
             return cell
         case 1:
             let cell = tableView.dequeueReusableCell(ofType: YourTableCell.self)
+            cell.set(data: CompleteTasks)
             cell.configure()
-            cell.set()
             cell.delegate = self
             return cell
         default: return UITableViewCell()

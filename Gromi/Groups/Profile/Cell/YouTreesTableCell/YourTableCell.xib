@@ -40,14 +40,22 @@
                                         <nil key="textColor"/>
                                         <nil key="highlightedColor"/>
                                     </label>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="l7T-9g-yLn">
+                                        <rect key="frame" x="150.5" y="81.5" width="42" height="21"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                        <nil key="textColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
                                 </subviews>
                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                 <constraints>
                                     <constraint firstItem="9uQ-eO-6Gy" firstAttribute="top" secondItem="6fy-LW-eFB" secondAttribute="top" constant="17" id="4N1-qc-D1g"/>
                                     <constraint firstItem="9uQ-eO-6Gy" firstAttribute="centerX" secondItem="6fy-LW-eFB" secondAttribute="centerX" id="ArB-59-31L"/>
+                                    <constraint firstItem="l7T-9g-yLn" firstAttribute="centerX" secondItem="6fy-LW-eFB" secondAttribute="centerX" id="EYU-KE-cGe"/>
                                     <constraint firstItem="rjv-Q4-nBb" firstAttribute="leading" secondItem="6fy-LW-eFB" secondAttribute="leading" id="Fu4-60-HKM"/>
                                     <constraint firstItem="rjv-Q4-nBb" firstAttribute="top" secondItem="6fy-LW-eFB" secondAttribute="top" constant="53" id="IVe-Kx-LSE"/>
                                     <constraint firstAttribute="bottom" secondItem="rjv-Q4-nBb" secondAttribute="bottom" id="RoC-DL-m99"/>
+                                    <constraint firstItem="l7T-9g-yLn" firstAttribute="centerY" secondItem="6fy-LW-eFB" secondAttribute="centerY" id="ac0-r6-qCa"/>
                                     <constraint firstAttribute="trailing" secondItem="rjv-Q4-nBb" secondAttribute="trailing" id="kMY-FC-Mef"/>
                                 </constraints>
                             </view>
@@ -72,6 +80,7 @@
             <viewLayoutGuide key="safeArea" id="Y56-wF-ODc"/>
             <connections>
                 <outlet property="collectionView" destination="rjv-Q4-nBb" id="sKm-NK-8FI"/>
+                <outlet property="emptyLbl" destination="l7T-9g-yLn" id="KGm-GF-Hl6"/>
                 <outlet property="mainColorView" destination="6fy-LW-eFB" id="ePB-l3-CWl"/>
                 <outlet property="mainView" destination="IIx-c8-U89" id="RwF-R1-P8F"/>
                 <outlet property="mainViewHeightConstraint" destination="VIZ-2E-hu4" id="3wc-fw-5Xa"/>

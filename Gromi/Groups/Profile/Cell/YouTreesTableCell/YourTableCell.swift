@@ -13,12 +13,15 @@ class YourTableCell: UITableViewCell {
     @IBOutlet weak var collectionView: UICollectionView!
     @IBOutlet weak var mainView: UIView!
     @IBOutlet weak var mainColorView: UIView!
+    @IBOutlet weak var emptyLbl: UILabel!
     
     @IBOutlet weak var mainViewHeightConstraint: NSLayoutConstraint!
     
     private var isFirst = true
     
     weak var delegate: NewTreesDelegate?
+    
+    var data: Set<TaskModel>!
 
     override func awakeFromNib() {
         super.awakeFromNib()
@@ -31,8 +34,8 @@ class YourTableCell: UITableViewCell {
         isFirst = false
     }
     
-    func set() {
-        
+    func set(data: Set<TaskModel>) {
+        self.data = data
     }
     
 }
@@ -60,6 +63,12 @@ extension YourTableCell {
 
 //        mainViewHeightConstraint.constant = collectionView.collectionViewLayout.collectionViewContentSize.height + 53
         mainViewHeightConstraint.constant = height
+        
+        emptyLbl.configure(config: .viewControllerTitle)
+        emptyLbl.textColor = #colorLiteral(red: 0.4650049806, green: 0.5415430069, blue: 0.6530135274, alpha: 1)
+        
+        emptyLbl.text = "No_grown_tree".localized
+        emptyLbl.isHidden = !data.isEmpty
     }
 
     private func configureLayout() {
@@ -77,12 +86,13 @@ extension YourTableCell {
 
 extension YourTableCell: UICollectionViewDataSource {
     func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
-        return 1
+        return data.count
     }
  
     func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
         let cell = collectionView.dequeueReusableCell(ofType: TreeCollectionCell.self, indexPath: indexPath)
-        cell.set()
+        let mySetIndex = data.index(data.startIndex, offsetBy: indexPath.row)
+        cell.set(model: data[mySetIndex])
         return cell
     }
 }

@@ -105,5 +105,7 @@ extension CongratulationsViewController {
         attributedString1.append(attributedString2)
         
         descrLbl.attributedText = attributedString1
+        
+        CompleteTasks.insert(model)
     }
 }
