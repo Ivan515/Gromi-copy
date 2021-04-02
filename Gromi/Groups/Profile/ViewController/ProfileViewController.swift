@@ -12,8 +12,8 @@ class ProfileViewController: UIViewController {
     @IBOutlet weak var tableView: UITableView!
     @IBOutlet weak var seedsNameLbl: UILabel!
     
-    let data = DatabaseManager.shared.getAllCompletedTasks()
-
+    var data = [TaskModel]()
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         configure()
@@ -23,6 +23,7 @@ class ProfileViewController: UIViewController {
         super.viewWillAppear(animated)
         tabBarController?.setTabBar(hidden: false)
         navigationController?.setNavigationBarHidden(true, animated: false)
+        data = DatabaseManager.shared.getAllCompletedTasks()
         tableView.reloadData()
     }
     

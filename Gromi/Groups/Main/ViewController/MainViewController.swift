@@ -56,6 +56,7 @@ class MainViewController: UIViewController {
     }
     
     @objc func showTaskComplete() {
+        
         router.openCongratulations(model: AllTasksArray.first!)
     }
     
@@ -91,7 +92,7 @@ extension MainViewController {
         counterLbl.textColor = .textMainColor
         counterLbl.font = UIFont.systemFont(ofSize: 15, weight: .bold)
         counterLbl.textAlignment = .right
-        counterLbl.text = "5"
+        counterLbl.text = "0"
         
         viewFN.addSubview(img)
         viewFN.addSubview(counterLbl)

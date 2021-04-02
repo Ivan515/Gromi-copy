@@ -23,7 +23,6 @@ class TreeCollectionCell: UICollectionViewCell {
     }
     
     func set(model: TaskModel) {
-        imageView.image = R.image.circle()
         counterLbl.text = "\(model.seedsRewardCount)"
 //        treeImgView.image = UIImage.gif(url: model.getLastIdleGif()!.absoluteString)
         treeImgView.image = UIImage(named: model.treeModel?.completedImgName ?? "")
@@ -36,6 +35,7 @@ class TreeCollectionCell: UICollectionViewCell {
 
 extension TreeCollectionCell {
     func configure() {
+        imageView.image = R.image.circle()
         treeImgView.makeRound()
         imageView.makeRound()
         backgroundColor = .mainColor

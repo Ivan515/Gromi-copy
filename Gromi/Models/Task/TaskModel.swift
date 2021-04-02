@@ -14,6 +14,8 @@ class TaskModel: Object {
     @objc dynamic var breathRepeatCount: Int = 0
     @objc dynamic var seedsRewardCount: Int = 0
     @objc dynamic var minimalDaysCount: Int = 0
+    @objc dynamic var isInProgress: Bool = false
+    @objc dynamic var isComplete: Bool = false
     @objc dynamic var treeModel: TreeModel? = nil
     
     override class func primaryKey() -> String? {
@@ -30,6 +32,8 @@ class TaskModel: Object {
         self.breathRepeatCount = breathRepeatCount
         self.seedsRewardCount = seedsRewardCount
         self.minimalDaysCount = minimalDaysCount
+        self.isInProgress = false
+        self.isComplete = false
         self.treeModel = treeModel
         
         super.init()

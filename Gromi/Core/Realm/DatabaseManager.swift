@@ -19,7 +19,6 @@ class DatabaseManager {
     
     private let realm = try! Realm()
 }
-
 extension DatabaseManager: NSCopying {
 
     func copy(with zone: NSZone? = nil) -> Any {
@@ -27,17 +26,29 @@ extension DatabaseManager: NSCopying {
     }
 }
 
-
+// MARK: -
+// MARK: - main
 
 extension DatabaseManager {
     func saveCompletedTask(_ model: TaskModel) {
         try! realm.write {
+            model.isComplete = true
             realm.add(model, update: .all)
         }
     }
     
     func getAllCompletedTasks() -> [TaskModel] {
-        let m = realm.objects(TaskModel.self)
+        let m = realm.objects(TaskModel.self).filter({$0.isComplete == true})
         return Array(m)
+    }
+    
+    func updateTask(_ model: TaskModel) {
+        try! realm.write {
+            realm.add(model, update: .all)
+        }
+    }
+    
+    func getInProgressTask() -> TaskModel? {
+        return realm.objects(TaskModel.self).first(where: {$0.isInProgress == true})
     }
 }

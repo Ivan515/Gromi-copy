@@ -6,6 +6,7 @@
 //
 
 import UIKit
+import RealmSwift
 
 @main
 class AppDelegate: UIResponder, UIApplicationDelegate {
@@ -24,6 +25,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
 extension AppDelegate {
     func configure() {
+        configureRealm()
         configureNavigation()
         configureTab()
         configureViewControllers()
@@ -86,6 +88,15 @@ extension AppDelegate {
                                                           NSAttributedString.Key.font: UIFont.systemFont(ofSize: 11, weight: .semibold)], for: .normal)
 
         UITabBarItem.appearance().setTitleTextAttributes([NSAttributedString.Key.foregroundColor:UIColor.selectedTabBarColor], for: .selected)
+    }
+    
+    func configureRealm() {
+        let config = Realm.Configuration(schemaVersion: UInt64(REALM_SCHEME_NUMBER), migrationBlock: { migration, oldSchemaVersion in
+            if oldSchemaVersion < REALM_SCHEME_NUMBER {
+                
+            }
+        })
+        Realm.Configuration.defaultConfiguration = config
     }
 
 }
