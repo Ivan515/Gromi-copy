@@ -106,7 +106,7 @@ class MainActivityTableCell: UITableViewCell {
         currentTaskLbl.isHidden = false
         currentTaskDescrLbl.isHidden = true
         
-        currentTaskLbl.text = model.treeModel.name
+        currentTaskLbl.text = model.treeModel!.name
         
         checkAffirmationProgress()
         checkBreathProgress()
@@ -238,11 +238,6 @@ extension MainActivityTableCell {
     }
     
     func checkTaskStatus() {
-//        if currentAffirmationCount >= taskModel.affiramtionsRepeatCount,
-//           currentBreathCount >= taskModel.breathRepeatCount {
-//            gifImageView.image = UIImage.gif(url: taskModel.getCurrentTreeGifUrl(isTaskComplete: true)!.absoluteString)
-            
-        
         let gifsArr = taskManager.getGifs(model: taskModel)
         for (index, m) in gifsArr.enumerated() {
             if index == 0 {
@@ -255,13 +250,13 @@ extension MainActivityTableCell {
                 }
             }
             if index == 2 {
-                let ping = taskModel.treeModel.stageCount == 3 ? 3.6 : 1.2
+                let ping = taskModel.treeModel!.stageCount == 3 ? 3.6 : 1.2
                 DispatchQueue.main.asyncAfter(deadline: .now() + ping) {
                     self.gifImageView.image = UIImage.gif(url: m!.absoluteString)
                 }
             }
             
-            if index == taskModel.treeModel.stageCount - 1 {
+            if index == taskModel.treeModel!.stageCount - 1 {
                 let ping = 3.6
                 DispatchQueue.main.asyncAfter(deadline: .now() + ping) {
                     self.gifImageView.image = UIImage.gif(url: m!.absoluteString)
@@ -271,14 +266,7 @@ extension MainActivityTableCell {
                 }
             }
         }
-//            gifImageView.image = UIImage.gif(url: taskModel.aa()!.absoluteString)
-//            DispatchQueue.main.asyncAfter(deadline: .now() + 1.2) {
-//                self.gifImageView.image = UIImage.gif(url: self.taskModel.bb()!.absoluteString)
-//                DispatchQueue.main.asyncAfter(deadline: .now() + 1.8) {
-//                    self.gifImageView.image = UIImage.gif(url: self.taskModel.getCurrentTreeGifUrl(isTaskComplete: true)!.absoluteString)
-//                }
-//            }
-//        }
+
     }
 }
 

@@ -216,6 +216,7 @@
 		AB6D921E261200BD00C9DDB3 /* Tindoel_03.gif in Resources */ = {isa = PBXBuildFile; fileRef = AB6D9217261200BD00C9DDB3 /* Tindoel_03.gif */; };
 		AB6D921F261200BD00C9DDB3 /* Tindoel_fin.gif in Resources */ = {isa = PBXBuildFile; fileRef = AB6D9218261200BD00C9DDB3 /* Tindoel_fin.gif */; };
 		AB6D9225261373B200C9DDB3 /* TaskManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB6D9224261373B200C9DDB3 /* TaskManager.swift */; };
+		AB6D92AE261734F000C9DDB3 /* DatabaseManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB6D92AD261734F000C9DDB3 /* DatabaseManager.swift */; };
 		AB7004A525D571C40002D475 /* BaseNibView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB7004A425D571C40002D475 /* BaseNibView.swift */; };
 		AB72709725D5753A00C42871 /* UICollectionView+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB72709625D5753A00C42871 /* UICollectionView+Extension.swift */; };
 		AB7EE6CF25E933E700DF26D6 /* MotivationViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB7EE6CD25E933E700DF26D6 /* MotivationViewController.swift */; };
@@ -469,6 +470,7 @@
 		AB6D9217261200BD00C9DDB3 /* Tindoel_03.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = Tindoel_03.gif; sourceTree = "<group>"; };
 		AB6D9218261200BD00C9DDB3 /* Tindoel_fin.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = Tindoel_fin.gif; sourceTree = "<group>"; };
 		AB6D9224261373B200C9DDB3 /* TaskManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskManager.swift; sourceTree = "<group>"; };
+		AB6D92AD261734F000C9DDB3 /* DatabaseManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DatabaseManager.swift; sourceTree = "<group>"; };
 		AB7004A425D571C40002D475 /* BaseNibView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BaseNibView.swift; sourceTree = "<group>"; };
 		AB72709625D5753A00C42871 /* UICollectionView+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UICollectionView+Extension.swift"; sourceTree = "<group>"; };
 		AB7EE6CD25E933E700DF26D6 /* MotivationViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MotivationViewController.swift; sourceTree = "<group>"; };
@@ -1306,6 +1308,7 @@
 		AB40144525D54D530081D004 /* Core */ = {
 			isa = PBXGroup;
 			children = (
+				AB6D92AC261734E000C9DDB3 /* Realm */,
 				AB6D9223261373A900C9DDB3 /* TaskManager */,
 				ABC7459D25D5835D0099E848 /* Constants.swift */,
 				AB40143E25D54CC40081D004 /* Extensions */,
@@ -1371,6 +1374,14 @@
 				AB6D9224261373B200C9DDB3 /* TaskManager.swift */,
 			);
 			path = TaskManager;
+			sourceTree = "<group>";
+		};
+		AB6D92AC261734E000C9DDB3 /* Realm */ = {
+			isa = PBXGroup;
+			children = (
+				AB6D92AD261734F000C9DDB3 /* DatabaseManager.swift */,
+			);
+			path = Realm;
 			sourceTree = "<group>";
 		};
 		AB7EE6CB25E933D000DF26D6 /* Motivation */ = {
@@ -1933,6 +1944,7 @@
 				AB20E6A825F7AC6D00159F06 /* BreathDescriptionView.swift in Sources */,
 				AB6D920E2611E80300C9DDB3 /* TaskModel.swift in Sources */,
 				AB7EE6CF25E933E700DF26D6 /* MotivationViewController.swift in Sources */,
+				AB6D92AE261734F000C9DDB3 /* DatabaseManager.swift in Sources */,
 				AB3A24EE25DE783600755EC7 /* StatisticView.swift in Sources */,
 				AB3A24B025DACD8E00755EC7 /* String+Extension.swift in Sources */,
 				AB20E69925F775B300159F06 /* BreathInfoView.swift in Sources */,

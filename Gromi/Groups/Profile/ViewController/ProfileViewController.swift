@@ -11,6 +11,8 @@ class ProfileViewController: UIViewController {
     
     @IBOutlet weak var tableView: UITableView!
     @IBOutlet weak var seedsNameLbl: UILabel!
+    
+    let data = DatabaseManager.shared.getAllCompletedTasks()
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -72,7 +74,7 @@ extension ProfileViewController: UITableViewDataSource {
             return cell
         case 1:
             let cell = tableView.dequeueReusableCell(ofType: YourTableCell.self)
-            cell.set(data: CompleteTasks)
+            cell.set(data: data)
             cell.configure()
             cell.delegate = self
             return cell

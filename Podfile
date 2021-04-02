@@ -10,5 +10,6 @@ target 'Gromi' do
 pod 'R.swift'
 pod 'KDCircularProgress'
 pod 'SwiftGifOrigin'
+pod 'RealmSwift'
 
 end

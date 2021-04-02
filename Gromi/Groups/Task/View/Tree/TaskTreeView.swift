@@ -27,7 +27,8 @@ class TaskTreeView: BaseNibView {
     }
     
     func configureWith(model: TaskModel) {
-        self.treeImg.image = model.treeModel.mainImg
+        
+        self.treeImg.image = UIImage(named: model.treeModel!.mainImgName)
         seedsCountLbl.text = "\(model.seedsRewardCount)"
     }
 
@@ -41,7 +42,7 @@ extension TaskTreeView {
         
         treeImg.makeRound()
         
-        makeSmallShadowOnBottom(shadowColor: UIColor().hex(" 8A9BBD").withAlphaComponent(0.38))
+        makeSmallShadowOnBottom(shadowColor: UIColor().hex("8A9BBD").withAlphaComponent(0.38))
         
         seedsView.makeRound()
         seedsView.layer.borderWidth = 1

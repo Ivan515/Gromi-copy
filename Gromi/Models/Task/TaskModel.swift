@@ -6,13 +6,34 @@
 //
 
 import Foundation
+import RealmSwift
 
-struct TaskModel {
-    var affiramtionsRepeatCount: Int
-    var breathRepeatCount: Int
-    var seedsRewardCount: Int
-    var minimalDaysCount: Int
-    var treeModel: TreeModel
+class TaskModel: Object {
+    @objc dynamic var id: Int = 0
+    @objc dynamic var affiramtionsRepeatCount: Int = 0
+    @objc dynamic var breathRepeatCount: Int = 0
+    @objc dynamic var seedsRewardCount: Int = 0
+    @objc dynamic var minimalDaysCount: Int = 0
+    @objc dynamic var treeModel: TreeModel? = nil
+    
+    override class func primaryKey() -> String? {
+        return "id"
+    }
+    
+    override init() {
+        super.init()
+    }
+    
+    init(id: Int, affiramtionsRepeatCount: Int, breathRepeatCount: Int, seedsRewardCount: Int, minimalDaysCount: Int, treeModel: TreeModel) {
+        self.id = id
+        self.affiramtionsRepeatCount = affiramtionsRepeatCount
+        self.breathRepeatCount = breathRepeatCount
+        self.seedsRewardCount = seedsRewardCount
+        self.minimalDaysCount = minimalDaysCount
+        self.treeModel = treeModel
+        
+        super.init()
+    }
 }
 
 extension TaskModel {
@@ -22,38 +43,33 @@ extension TaskModel {
     }
 }
 
-extension TaskModel: Hashable, Equatable {
-    static func == (lhs: TaskModel, rhs: TaskModel) -> Bool {
-        return lhs.treeModel.name == rhs.treeModel.name
-    }
-    
-    func hash(into hasher: inout Hasher) {
-        hasher.combine(treeModel.name)
-    }
-}
-
 // MARK: -
 // MARK: - gifs
 
 extension TaskModel {
     func getGrowGifFor(stage: Int) -> URL? {
-        return treeModel.arrOfFiles.first(where: {$0.absoluteString.contains("0\(stage)")})
+        let str = treeModel!.arrOfFiles.first(where: {$0.contains("0\(stage)")})
+        return URL(string: str!)
     }
     
     func getIdleGifFor(stage: Int) -> URL? {
-        return treeModel.arrOfFiles.first(where: {$0.absoluteString.contains("idle_0\(stage)")})
+        let str = treeModel!.arrOfFiles.first(where: {$0.contains("idle_0\(stage)")})
+        return URL(string: str!)
     }
     
     func getLastGrowGif() -> URL? {
-        return treeModel.arrOfFiles.first(where: {$0.absoluteString.hasSuffix("0\(treeModel.stageCount).gif")})
+        let str = treeModel!.arrOfFiles.first(where: {$0.hasSuffix("0\(treeModel!.stageCount).gif")})
+        return URL(string: str!)
     }
     
     func getLastIdleGif() -> URL? {
-        return treeModel.arrOfFiles.first(where: {$0.absoluteString.hasSuffix("idle_0\(treeModel.stageCount).gif")})
+        let str = treeModel!.arrOfFiles.first(where: {$0.hasSuffix("idle_0\(treeModel!.stageCount).gif")})
+        return URL(string: str!)
     }
     
     func getFinGif() -> URL? {
-        return treeModel.arrOfFiles.first(where: {$0.absoluteString.hasSuffix("fin.gif")})
+        let str = treeModel!.arrOfFiles.first(where: {$0.hasSuffix("fin.gif")})
+        return URL(string: str!)
     }
 }
 

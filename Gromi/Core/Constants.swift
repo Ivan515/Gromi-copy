@@ -105,14 +105,20 @@ func GetBreathModels() -> [BreathBaseModel] {
 
 
 let AllTasksArray: [TaskModel] = [
-    .init(affiramtionsRepeatCount: 1, breathRepeatCount: 1, seedsRewardCount: 30, minimalDaysCount: 1,
-          treeModel: .init(name: "Tindoel", mainImg: R.image.onboardTree3()!, stageCount: 3,
-                           arrOfFiles: [R.file.tindoel_01Gif()!, R.file.tindoel_idle_01Gif()!,
-                                        R.file.tindoel_02Gif()!, R.file.tindoel_idle_02Gif()!,
-                                        R.file.tindoel_03Gif()!, R.file.tindoel_idle_03Gif()!,
-                                        R.file.tindoel_finGif()!]))
+//    .init(affiramtionsRepeatCount: 1, breathRepeatCount: 1, seedsRewardCount: 30, minimalDaysCount: 1,
+//          treeModel: .init(name: "Tindoel", mainImg: R.image.onboardTree3()!, stageCount: 3,
+//                           arrOfFiles: [R.file.tindoel_01Gif()!, R.file.tindoel_idle_01Gif()!,
+//                                        R.file.tindoel_02Gif()!, R.file.tindoel_idle_02Gif()!,
+//                                        R.file.tindoel_03Gif()!, R.file.tindoel_idle_03Gif()!,
+//                                        R.file.tindoel_finGif()!]))
+    .init(id: 1, affiramtionsRepeatCount: 1, breathRepeatCount: 1, seedsRewardCount: 30, minimalDaysCount: 1, treeModel:
+            .init(name: "Tindoel", mainImgName: R.image.onboardTree3.name, completedImgName: R.image.tindoelCompleted.name, stageCount: 3,
+                  arrOfURLs: [R.file.tindoel_01Gif()!, R.file.tindoel_idle_01Gif()!,
+                              R.file.tindoel_02Gif()!, R.file.tindoel_idle_02Gif()!,
+                              R.file.tindoel_03Gif()!, R.file.tindoel_idle_03Gif()!,
+                              R.file.tindoel_finGif()!]))
 ]
 
 
-var CompleteTasks = Set<TaskModel>()
+//var CompleteTasks = Set<TaskModel>()
 

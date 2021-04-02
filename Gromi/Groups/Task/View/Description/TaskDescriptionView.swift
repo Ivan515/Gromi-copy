@@ -41,7 +41,7 @@ class TaskDescriptionView: BaseNibView {
     }
     
     func set(model: TaskModel) { // needModel
-        titleLbl.text = model.treeModel.name
+        titleLbl.text = model.treeModel!.name
         descrLbl.text = "\(model.minimalDaysCount) day"
         affirmCountLbl.text = "\(model.affiramtionsRepeatCount)"
         breathCountLbl.text = "\(model.breathRepeatCount )"

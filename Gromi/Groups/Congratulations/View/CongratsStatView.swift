@@ -21,6 +21,14 @@ class CongratsStatView: BaseNibView {
             case .seeds: return #colorLiteral(red: 0, green: 0.7987864017, blue: 0.2793552876, alpha: 1)
             }
         }
+        
+        var title: String {
+            switch self {
+            case .affirm: return "Affirmations".localized
+            case .breath: return "Breath".localized
+            case .seeds: return "Seeds".localized
+            }
+        }
     }
     
     @IBOutlet weak var mainView: UIView!
@@ -37,12 +45,7 @@ class CongratsStatView: BaseNibView {
         mainView.backgroundColor = mode.color
         minsCountLbl.text = "\(minsCount)"
         minsLbl.isHidden = mode == .seeds
-        
-        if mode == .breath {
-            titleLbl.text = "Breath".localized
-        } else if mode == .seeds {
-            titleLbl.text = "Seeds".localized
-        }
+        titleLbl.text = mode.title
     }
 }
 

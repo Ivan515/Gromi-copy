@@ -64,7 +64,7 @@ extension CongratulationsViewController {
         descrLbl.configure(config: .descr)
         
         treeImgView.makeRound()
-        treeImgView.image = R.image.onboardTree3()
+//        treeImgView.image = R.image.onboardTree3()
         
         botSeparator.backgroundColor = UIColor().hex("3C3C43").withAlphaComponent(0.36)
         
@@ -81,6 +81,7 @@ extension CongratulationsViewController {
     
     func setWithModel() {
         daysCountLbl.text = model.getDaysString()
+        treeImgView.image = UIImage(named: model.treeModel?.mainImgName ?? "")
         
         let affirmSeconds = UserDefaults.standard.get(key: .affirmationsTaskSeconds) as? Int ?? 0
         var mins = affirmSeconds.secondsToINTMinutesSeconds().0
@@ -100,12 +101,13 @@ extension CongratulationsViewController {
         let attrs2 = [NSAttributedString.Key.foregroundColor : UIColor.breathColor]
         
         let attributedString1 = NSMutableAttributedString(string: "You_grew_a_tree".localized, attributes:attrs1)
-        let attributedString2 = NSMutableAttributedString(string: " \(model.treeModel.name)", attributes:attrs2)
+        let attributedString2 = NSMutableAttributedString(string: " \(model.treeModel!.name)", attributes:attrs2)
         
         attributedString1.append(attributedString2)
         
         descrLbl.attributedText = attributedString1
         
-        CompleteTasks.insert(model)
+//        CompleteTasks.insert(model)
+        DatabaseManager.shared.saveCompletedTask(model)
     }
 }

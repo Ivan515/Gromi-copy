@@ -3,11 +3,17 @@ PODS:
   - R.swift (5.3.1):
     - R.swift.Library (~> 5.3.0)
   - R.swift.Library (5.3.0)
+  - Realm (10.5.0):
+    - Realm/Headers (= 10.5.0)
+  - Realm/Headers (10.5.0)
+  - RealmSwift (10.5.0):
+    - Realm (= 10.5.0)
   - SwiftGifOrigin (1.7.0)
 
 DEPENDENCIES:
   - KDCircularProgress
   - R.swift
+  - RealmSwift
   - SwiftGifOrigin
 
 SPEC REPOS:
@@ -15,14 +21,18 @@ SPEC REPOS:
     - KDCircularProgress
     - R.swift
     - R.swift.Library
+    - Realm
+    - RealmSwift
     - SwiftGifOrigin
 
 SPEC CHECKSUMS:
   KDCircularProgress: 98200c6b8e85d22bc04eb644721d3b1e12b0686b
   R.swift: 56ec7e3aef34b9eee47a659e42462db2c1cc5ac3
   R.swift.Library: 0fc583cb55a99e28901299cc451614cad1161962
+  Realm: e1c22c3d83b229afb70ebc10e1771c91e9542d12
+  RealmSwift: 6fc078d9d3fd7e58c71bfdbb694e252462f112a5
   SwiftGifOrigin: fbd6cf37afcfcf97a5c3db996ddc0492e5c5c145
 
-PODFILE CHECKSUM: 9121889018b0c8ac58750d5156a8b73e07317624
+PODFILE CHECKSUM: e16f91b115a336af89dce1f14d6a2c9c0b8da786
 
-COCOAPODS: 1.9.3
+COCOAPODS: 1.10.1

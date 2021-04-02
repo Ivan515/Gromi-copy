@@ -21,7 +21,7 @@ class YourTableCell: UITableViewCell {
     
     weak var delegate: NewTreesDelegate?
     
-    var data: Set<TaskModel>!
+    var data: [TaskModel]!
 
     override func awakeFromNib() {
         super.awakeFromNib()
@@ -34,7 +34,7 @@ class YourTableCell: UITableViewCell {
         isFirst = false
     }
     
-    func set(data: Set<TaskModel>) {
+    func set(data: [TaskModel]) {
         self.data = data
     }
     
