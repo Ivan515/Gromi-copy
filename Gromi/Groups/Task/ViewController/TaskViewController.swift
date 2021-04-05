@@ -26,6 +26,7 @@ extension TaskViewController {
         view.backgroundColor = .mainColor
         treeTaskView.set(title: "First_tree_title".localized, descr: "First_tree_descr".localized)
         set(model: task)
+        DatabaseManager.shared.saveInpProgress(task: task)
     }
     
     func set(model: TaskModel) {

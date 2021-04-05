@@ -33,6 +33,7 @@ extension DatabaseManager {
     func saveCompletedTask(_ model: TaskModel) {
         try! realm.write {
             model.isComplete = true
+            model.isInProgress = false
             realm.add(model, update: .all)
         }
     }
@@ -50,5 +51,16 @@ extension DatabaseManager {
     
     func getInProgressTask() -> TaskModel? {
         return realm.objects(TaskModel.self).first(where: {$0.isInProgress == true})
+    }
+    
+    func saveInpProgress(task: TaskModel) {
+        try! realm.write {
+            task.isInProgress = true
+            realm.add(task, update: .all)
+        }
+    }
+    
+    func getLastCompletedTask() -> TaskModel? {
+        return realm.objects(TaskModel.self).last(where: {$0.isComplete == true})
     }
 }

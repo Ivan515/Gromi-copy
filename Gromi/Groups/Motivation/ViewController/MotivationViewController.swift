@@ -78,7 +78,7 @@ class MotivationViewController: UIViewController {
     func saveSelectedAffirmationName() {
         let fileName = data[selectedId!].fileName.rawValue
         UserDefaults.standard.save(value: fileName, key: .selectedAffirmationFileName)
-        NotificationCenter.default.post(name: .progressChanged, object: nil)
+//        NotificationCenter.default.post(name: .progressChanged, object: nil)
     }
 }
 

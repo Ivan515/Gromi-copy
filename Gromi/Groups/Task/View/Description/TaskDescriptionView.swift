@@ -35,6 +35,7 @@ class TaskDescriptionView: BaseNibView {
     
     @IBAction func growAction(_ sender: Any) {
         window!.rootViewController?.dismiss(animated: true, completion: {
+//            NotificationCenter.default.post(name: .progressChanged, object: nil)
             NotificationCenter.default.post(name: .onboardEnded, object: nil)
         })
         

@@ -15,6 +15,8 @@ class MainViewController: UIViewController {
     
     private var isNeedToCheckProgress = false
     
+    private var progressTask: TaskModel?
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         configure()
@@ -32,6 +34,7 @@ class MainViewController: UIViewController {
     
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
+        progressTask = DatabaseManager.shared.getInProgressTask()
         if isNeedToCheckProgress == false { return }
         isNeedToCheckProgress = false
         progressChangedAction()
@@ -43,10 +46,14 @@ class MainViewController: UIViewController {
     }
     
     @objc func onboardEndedAction() {
+        progressTask = DatabaseManager.shared.getInProgressTask()
+        let cell = tableView.cellForRow(at: [0,0]) as! MainActivityTableCell
+        cell.set(model: progressTask)
         router.openToolTips()
     }
     
     @objc func progressChangedAction() {
+        progressTask = DatabaseManager.shared.getInProgressTask()
         let cell = tableView.cellForRow(at: [0,0]) as! MainActivityTableCell
         cell.progressChangedAction()
     }
@@ -56,8 +63,8 @@ class MainViewController: UIViewController {
     }
     
     @objc func showTaskComplete() {
-        
-        router.openCongratulations(model: AllTasksArray.first!)
+        guard let task = DatabaseManager.shared.getInProgressTask() else {return}
+        router.openCongratulations(model: task)
     }
     
 }
@@ -120,7 +127,8 @@ extension MainViewController: UITableViewDataSource {
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         if indexPath.row == 0 {
             let cell = tableView.dequeueReusableCell(ofType: MainActivityTableCell.self)
-            cell.set(model: AllTasksArray.first!)
+            let task: TaskModel? = progressTask ?? DatabaseManager.shared.getLastCompletedTask()
+            cell.set(model: task)
             cell.delegate = self
             cell.configureTexts()
             return cell

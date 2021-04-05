@@ -96,12 +96,15 @@ class MainActivityTableCell: UITableViewCell {
         delegate?.openTaskDetails()
     }
     
-    func set(model: TaskModel) {
+    func set(model: TaskModel?) {
+        
+        guard let model = model else {
+            return
+        }
         taskModel = model
         affirmationsValueLbl.text = "\(model.affiramtionsRepeatCount)"
         breathValueLbl.text = "\(model.breathRepeatCount)"
-        
-//        gifImageView.image = UIImage.gif(url: model.getCurrentTreeGifUrl()!.absoluteString)
+    
         
         currentTaskLbl.isHidden = false
         currentTaskDescrLbl.isHidden = true
@@ -238,7 +241,8 @@ extension MainActivityTableCell {
     }
     
     func checkTaskStatus() {
-        let gifsArr = taskManager.getGifs(model: taskModel)
+        guard let localTaskObj = AllTasksArray.first(where: {$0.id == taskModel.id}) else {return}
+        let gifsArr = taskManager.getGifs(model: localTaskObj)
         for (index, m) in gifsArr.enumerated() {
             if index == 0 {
                 self.gifImageView.image = UIImage.gif(url: m!.absoluteString)
