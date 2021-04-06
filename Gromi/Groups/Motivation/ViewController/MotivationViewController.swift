@@ -74,6 +74,7 @@ class MotivationViewController: UIViewController {
     func openTaskDetails() {
         let vc = TaskViewController.loadFromNib()
         vc.task = AllTasksArray.first
+        vc.isOnboard = true
         vc.modalPresentationStyle = .overFullScreen
         present(vc, animated: true, completion: nil)
     }

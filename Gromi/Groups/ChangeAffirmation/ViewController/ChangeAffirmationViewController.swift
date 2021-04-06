@@ -52,10 +52,15 @@ extension ChangeAffirmationViewController {
         descriptionLbl.text = "Выбери и сохрани".localized
         saveBtn.setTitle("Save".localized, for: .normal)
         
+        
+        configureAffirmation()
+        
         tableView.register(cellClass: AffirmationTableCell.self)
         
         tableView.delegate = self
         tableView.dataSource = self
+        
+        tableView.tableFooterView = UIView(frame: CGRect(x: 0, y: 0, width: tableView.frame.width, height: 10))
     }
     
     func configureUI() {
@@ -69,6 +74,11 @@ extension ChangeAffirmationViewController {
         saveBtn.titleLabel?.textColor = .white
         saveBackView.baseConfig()
         saveBackView.clipsToBounds = true
+    }
+    
+    func configureAffirmation() {
+        guard let selectedAffirm = UserDefaults.standard.get(key: .selectedAffirmationFileName) as? String else {return}
+        selectedAffirmation = data.first(where: {$0.fileName.rawValue == selectedAffirm})
     }
 }
 
@@ -95,5 +105,7 @@ extension ChangeAffirmationViewController: UITableViewDelegate {
         }
         let cell = tableView.cellForRow(at: indexPath) as! AffirmationTableCell
         cell.configureStyle(data[indexPath.row].title == selectedAffirmation?.title ? .selected : .unSelected)
+        UserDefaults.standard.save(value: data[indexPath.row].fileName.rawValue, key: .selectedAffirmationFileName)
+        NotificationCenter.default.post(name: .affirmationFileChanged, object: nil)
     }
 }

@@ -187,6 +187,10 @@ class MainActivityTableCell: UITableViewCell {
             self.checkTaskStatus()
         }
     }
+    
+    func reloadAffirmationName() {
+        checkTaskName()
+    }
 }
 
 extension MainActivityTableCell {

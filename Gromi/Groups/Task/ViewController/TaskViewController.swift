@@ -13,10 +13,18 @@ class TaskViewController: UIViewController {
     @IBOutlet weak var taskDecriptionView: TaskDescriptionView!
 
     var task: TaskModel!
+    var isOnboard = false
     
     override func viewDidLoad() {
         super.viewDidLoad()
         configure()
+    }
+    
+    override func viewDidDisappear(_ animated: Bool) {
+        super.viewDidDisappear(animated)
+        if isOnboard {
+            UserDefaults.standard.save(value: true, key: .isOnboardingDone)
+        }
     }
 
 }

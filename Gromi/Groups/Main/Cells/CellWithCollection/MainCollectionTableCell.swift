@@ -89,7 +89,7 @@ extension MainCollectionTableCell {
     
     func configureCollectionLayout() {
         let layout = UICollectionViewFlowLayout()
-        layout.minimumLineSpacing = 20
+        layout.minimumLineSpacing = 14
         layout.minimumInteritemSpacing = 20
         layout.sectionInset = UIEdgeInsets(top: 0, left: 14, bottom: 0, right: 14)
         layout.itemSize = CGSize(width: 100, height: 140)

@@ -26,6 +26,7 @@ class MainViewController: UIViewController {
         NotificationCenter.default.addObserver(self, selector: #selector(progressBreathChanged), name: .progressBreathChanged, object: nil)
         NotificationCenter.default.addObserver(self, selector: #selector(showTaskComplete), name: .showTaskComplete, object: nil)
         NotificationCenter.default.addObserver(self, selector: #selector(reloadWithCompleteTask), name: .taskIsDone, object: nil)
+        NotificationCenter.default.addObserver(self, selector: #selector(reloadAffirmationName), name: .affirmationFileChanged, object: nil)
     }
     
     override func viewDidLayoutSubviews() {
@@ -71,6 +72,11 @@ class MainViewController: UIViewController {
     @objc func reloadWithCompleteTask() {
         let cell = tableView.cellForRow(at: [0,0]) as! MainActivityTableCell
         cell.set(model: DatabaseManager.shared.getLastCompletedTask())
+    }
+    
+    @objc func reloadAffirmationName() {
+        let cell = tableView.cellForRow(at: [0,0]) as! MainActivityTableCell
+        cell.reloadAffirmationName()
     }
     
 }
