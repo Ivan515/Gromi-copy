@@ -122,7 +122,7 @@ class PlayerManager: NSObject {
 extension PlayerManager: AVAudioPlayerDelegate {
     func audioPlayerDidFinishPlaying(_ player: AVAudioPlayer, successfully flag: Bool) {
         currentTime += getTimeDuration(fileName: currentFileName ?? "")
-
+        currentTime = .zero
         delegate?.finishPlay(fileName: currentFileName ?? "")
         
         if mode == .affirmation {

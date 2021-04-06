@@ -50,9 +50,10 @@ class AffirmationPlayerViewController: UIViewController {
         timer = nil
         
         if isNeedUpdateWithTaskComplete {
-            let value = UserDefaults.standard.get(key: .taskCountAffirmations) as? Int ?? 0
-            UserDefaults.standard.save(value: value + 1 , key: .taskCountAffirmations)
-            NotificationCenter.default.post(name: .progressChanged, object: nil)
+            TaskManager.shared.affrmationLissened()
+//            let value = UserDefaults.standard.get(key: .taskCountAffirmations) as? Int ?? 0
+//            UserDefaults.standard.save(value: value + 1 , key: .taskCountAffirmations)
+//            NotificationCenter.default.post(name: .progressChanged, object: nil)
         }
     }
     
@@ -104,8 +105,6 @@ extension AffirmationPlayerViewController {
         let time = player?.getTimeDuration(fileName: model.makeFilePath())
         let seconds = Int(time ?? 0)
         playerView.configure(title: model.title.name.localized, totalSeconds: seconds, mode: .affirmation)
-        
-        
     }
     
     func configureReaderPhoto() {
@@ -150,6 +149,7 @@ extension AffirmationPlayerViewController: PlayerDelegate {
     func finishPlay(fileName: String) {
         timer?.invalidate()
         playerView.setNeedsLayout()
+        playerView.finishPlaing()
         if isTask {
             isNeedUpdateWithTaskComplete = true
             let savedTaskSeconds = UserDefaults.standard.get(key: .affirmationsTaskSeconds) as? Int ?? 0
@@ -165,7 +165,13 @@ extension AffirmationPlayerViewController: PlayerDelegate {
 }
 
 extension AffirmationPlayerViewController: PlayerViewDelegate {
-    func chnageState(isPlaing: Bool) {
+    func chnageState(isPlaing: Bool, isReplay: Bool) {
+        if isReplay {
+//            player?.play()
+            play()
+            player?.playSound(fileName: model.makeFilePath())
+            return
+        }
         isPlaing ? player?.play() : player?.pause()
     }
     

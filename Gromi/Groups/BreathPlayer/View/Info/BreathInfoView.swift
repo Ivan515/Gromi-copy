@@ -66,6 +66,8 @@ extension BreathInfoView {
         
         descriptionView.backgroundColor = .clear
         
+        collectionView.scrollToItem(at: [0,selectedIndex], at: .centeredHorizontally, animated: false)
+        
         heightConstraint.constant = SCREEN_SIZE.height > 700 ? 314 : 280
     }
     

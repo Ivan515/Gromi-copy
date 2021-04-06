@@ -47,6 +47,14 @@ extension TaskManager {
         
         return [model.getLastGrowGif(), model.getLastIdleGif()]
     }
+    
+    func affrmationLissened() {
+        guard let currentTask = DatabaseManager.shared.getInProgressTask() else {return}
+        let affirmationsListenedCount = UserDefaults.standard.get(key: .taskCountAffirmations) as? Int ?? 0
+        if currentTask.affiramtionsRepeatCount < affirmationsListenedCount {
+            UserDefaults.standard.save(value: affirmationsListenedCount + 1, key: .taskCountAffirmations)
+        }
+    }
 }
 
 

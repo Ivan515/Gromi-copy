@@ -8,7 +8,7 @@
 import UIKit
 
 protocol PlayerViewDelegate: class {
-    func chnageState(isPlaing: Bool)
+    func chnageState(isPlaing: Bool, isReplay: Bool)
 }
 
 class PlayerView: BaseNibView {
@@ -16,11 +16,13 @@ class PlayerView: BaseNibView {
     enum State {
         case plaing
         case pause
+        case replay
         
         var img: UIImage  {
             switch self {
             case .plaing: return R.image.pause()!
             case .pause: return R.image.playBtn()!
+            case .replay: return R.image.replay()!
             }
         }
     }
@@ -53,9 +55,22 @@ class PlayerView: BaseNibView {
     }
     
     @IBAction func btnAction(_ sender: Any) {
+        if state == .replay {
+            state = .plaing
+            actionBtn.setImage(state.img, for: .normal)
+            delegate?.chnageState(isPlaing: true, isReplay: true)
+            progressView.progress = 0
+            currentTimeLbl.text = "00:00"
+            return
+        }
         state = state == .plaing ? .pause : .plaing
         actionBtn.setImage(state.img, for: .normal)
-        delegate?.chnageState(isPlaing: state == .plaing)
+        delegate?.chnageState(isPlaing: state == .plaing, isReplay: false)
+    }
+    
+    func finishPlaing() {
+        state = .replay
+        actionBtn.setImage(state.img, for: .normal)
     }
 
 }
