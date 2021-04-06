@@ -19,6 +19,8 @@ class BreathInfoView: BaseNibView {
     @IBOutlet weak var descriptionView: UIView!
     @IBOutlet weak var descriptionLineView: UIView!
     
+    @IBOutlet weak var heightConstraint: NSLayoutConstraint!
+    
     private var selectedIndex = 0
     
     private var model: BreathBaseModel!
@@ -63,6 +65,8 @@ extension BreathInfoView {
         collectionView.dataSource = self
         
         descriptionView.backgroundColor = .clear
+        
+        heightConstraint.constant = SCREEN_SIZE.height > 700 ? 314 : 280
     }
     
     func configureCollection() {

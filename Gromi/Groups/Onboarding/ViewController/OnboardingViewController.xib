@@ -15,6 +15,7 @@
                 <outlet property="actionView" destination="q0p-ti-JNs" id="7nQ-mc-0UO"/>
                 <outlet property="collectionView" destination="GqH-dV-XM6" id="HOj-Sx-Wdx"/>
                 <outlet property="pageControll" destination="ip3-YC-QKx" id="M7f-Sh-kNx"/>
+                <outlet property="pageTopConstraint" destination="edl-ab-u6B" id="iEM-Zq-wqf"/>
                 <outlet property="view" destination="i5M-Pr-FkT" id="sfx-zR-JGt"/>
             </connections>
         </placeholder>

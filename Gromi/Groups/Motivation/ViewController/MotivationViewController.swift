@@ -21,6 +21,8 @@ class MotivationViewController: UIViewController {
     
     @IBOutlet weak var botActionViewConstraint: NSLayoutConstraint!
     
+    @IBOutlet weak var topConstraint: NSLayoutConstraint!
+    
     private var isFirst = true
     
     private var selectedId: Int?
@@ -100,6 +102,8 @@ extension MotivationViewController {
         botActionViewConstraint.constant = -100
         actionBtn.setTitleColor(.titleTextColor, for: .normal)
         actionBtn.setTitle("Continue".localized, for: .normal)
+        
+        topConstraint.constant = SCREEN_SIZE.height > 700 ? 53 : 20
     }
 }
 

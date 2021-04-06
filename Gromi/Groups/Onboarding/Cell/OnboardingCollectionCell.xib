@@ -65,6 +65,7 @@
                 <outlet property="descrLbl" destination="h0r-S1-dCq" id="HP9-3A-TJI"/>
                 <outlet property="image" destination="ES5-2G-XJV" id="Od9-AI-QvT"/>
                 <outlet property="titleLbl" destination="J8d-e1-lrP" id="H3w-E7-DLe"/>
+                <outlet property="titleTopConstraint" destination="sRb-ya-Dn9" id="oVk-BT-N0X"/>
             </connections>
             <point key="canvasLocation" x="270.28985507246381" y="405.13392857142856"/>
         </collectionViewCell>

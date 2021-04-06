@@ -14,6 +14,7 @@
                 <outlet property="collectionView" destination="j79-O9-YTU" id="2HZ-0Q-je2"/>
                 <outlet property="descriptionLineView" destination="Mlt-x1-oYh" id="ysw-uv-lSq"/>
                 <outlet property="descriptionView" destination="5jX-7n-1uT" id="Fe9-Dm-XSR"/>
+                <outlet property="heightConstraint" destination="Fki-NM-cUu" id="FYw-wg-JLl"/>
                 <outlet property="mainView" destination="1TA-gs-oDI" id="cja-Km-FQx"/>
             </connections>
         </placeholder>

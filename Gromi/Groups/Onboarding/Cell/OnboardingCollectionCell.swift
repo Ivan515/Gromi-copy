@@ -12,6 +12,8 @@ class OnboardingCollectionCell: UICollectionViewCell {
     @IBOutlet weak var image: UIImageView!
     @IBOutlet weak var titleLbl: UILabel!
     @IBOutlet weak var descrLbl: UILabel!
+    
+    @IBOutlet weak var titleTopConstraint: NSLayoutConstraint!
 
     override func awakeFromNib() {
         super.awakeFromNib()
@@ -32,5 +34,7 @@ extension OnboardingCollectionCell {
         titleLbl.configure(config: .viewControllerTitle)
         descrLbl.configure(config: .descr)
         image.makeRound()
+        
+        titleTopConstraint.constant = SCREEN_SIZE.height > 700 ? 84 : 44
     }
 }

@@ -12,11 +12,13 @@
         <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="BreathViewController" customModule="Gromi" customModuleProvider="target">
             <connections>
                 <outlet property="actionNameLbl" destination="0as-x7-Oqg" id="Wgl-me-KdQ"/>
+                <outlet property="animationHeightConstraint" destination="PYH-11-l7Z" id="fwM-XP-vOR"/>
                 <outlet property="animationView" destination="L4n-Iq-VPS" id="qaf-KO-rIs"/>
                 <outlet property="breathPlayerView" destination="Kea-YH-oo8" id="eo5-oW-at6"/>
                 <outlet property="durationLbl" destination="VYU-tB-FhN" id="30E-ds-XZf"/>
                 <outlet property="infoBotConstraint" destination="fmR-0E-097" id="xsO-hx-ofd"/>
                 <outlet property="infoView" destination="sB8-53-Ox1" id="uNv-0e-i34"/>
+                <outlet property="infoViewHeightConstraint" destination="eMS-cB-wea" id="3e3-RM-3d2"/>
                 <outlet property="playerBotConstraint" destination="RjW-7t-1er" id="Cop-oD-pTI"/>
                 <outlet property="setCountView" destination="rXS-FT-N5w" id="y8e-gz-6VX"/>
                 <outlet property="timeLbl" destination="AEK-4b-g3g" id="L18-yR-1mZ"/>

@@ -21,6 +21,9 @@ class BreathViewController: UIViewController {
     
     @IBOutlet weak var playerBotConstraint: NSLayoutConstraint!
     @IBOutlet weak var infoBotConstraint: NSLayoutConstraint!
+    
+    @IBOutlet weak var infoViewHeightConstraint: NSLayoutConstraint!
+    @IBOutlet weak var animationHeightConstraint: NSLayoutConstraint!
 
     var model = BreathBalanceModel
     private var currentNumberOfSets = 1
@@ -80,6 +83,10 @@ extension BreathViewController {
         
         player = PlayerManager(mode: .breath)
         player?.delegate = self
+        
+        infoViewHeightConstraint.constant = SCREEN_SIZE.height > 700 ? 314 : 280
+        
+        animationHeightConstraint.constant = SCREEN_SIZE.height > 700 ? 538 : 450
     }
 }
 

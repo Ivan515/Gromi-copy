@@ -20,6 +20,8 @@ class OnboardingViewController: UIViewController {
     
     @IBOutlet weak var actionView: UIView!
     @IBOutlet weak var actionBtn: UIButton!
+    
+    @IBOutlet weak var pageTopConstraint: NSLayoutConstraint!
 
     private var isFirst = true
     
@@ -81,6 +83,8 @@ extension OnboardingViewController {
         pageControll.isUserInteractionEnabled = false
 //        pageControll.pageIndicatorTintColor = .breathColor // не выбранные
         pageControll.currentPageIndicatorTintColor = .breathColor
+        
+        pageTopConstraint.constant = SCREEN_SIZE.height > 700 ? 64 : 20
     }
     
     func configureCollection() {
