@@ -13,4 +13,5 @@ extension Notification.Name {
     static let progressChanged = Notification.Name("progressChanged")
     static let progressBreathChanged = Notification.Name("progressBreathChanged")
     static let showTaskComplete = Notification.Name("showTaskComplete")
+    static let taskIsDone = Notification.Name("taskIsDone")
 }

@@ -25,6 +25,7 @@ class MainViewController: UIViewController {
         NotificationCenter.default.addObserver(self, selector: #selector(progressChangedAction), name: .progressChanged, object: nil)
         NotificationCenter.default.addObserver(self, selector: #selector(progressBreathChanged), name: .progressBreathChanged, object: nil)
         NotificationCenter.default.addObserver(self, selector: #selector(showTaskComplete), name: .showTaskComplete, object: nil)
+        NotificationCenter.default.addObserver(self, selector: #selector(reloadWithCompleteTask), name: .taskIsDone, object: nil)
     }
     
     override func viewDidLayoutSubviews() {
@@ -65,6 +66,11 @@ class MainViewController: UIViewController {
     @objc func showTaskComplete() {
         guard let task = DatabaseManager.shared.getInProgressTask() else {return}
         router.openCongratulations(model: task)
+    }
+    
+    @objc func reloadWithCompleteTask() {
+        let cell = tableView.cellForRow(at: [0,0]) as! MainActivityTableCell
+        cell.set(model: DatabaseManager.shared.getLastCompletedTask())
     }
     
 }

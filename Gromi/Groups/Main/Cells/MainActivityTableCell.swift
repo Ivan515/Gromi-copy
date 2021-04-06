@@ -42,6 +42,11 @@ class MainActivityTableCell: UITableViewCell {
     
     @IBOutlet weak var gifImageView: UIImageView!
     
+    @IBOutlet weak var growNewView: UIView!
+    @IBOutlet weak var grwoNewBtn: UIButton!
+    
+    @IBOutlet weak var affirmNameView: UIView!
+
     private var isFirst = true
     
     var delegate: MainActivityDelegate?
@@ -97,7 +102,6 @@ class MainActivityTableCell: UITableViewCell {
     }
     
     func set(model: TaskModel?) {
-        
         guard let model = model else {
             return
         }
@@ -110,6 +114,32 @@ class MainActivityTableCell: UITableViewCell {
         currentTaskDescrLbl.isHidden = true
         
         currentTaskLbl.text = model.treeModel!.name
+        
+        
+        
+        if model.isComplete {
+            backBreathView.isHidden = true
+            backAffirmationsView.isHidden = true
+            affirmNameView.isHidden = true
+            growNewView.isHidden = false
+            progressBreath.removeFromSuperview()
+            progressAffirmation.removeFromSuperview()
+        } else {
+            backBreathView.isHidden = false
+            backAffirmationsView.isHidden = false
+            affirmNameView.isHidden = false
+            growNewView.isHidden = true
+            
+//            let affirmTap = UITapGestureRecognizer(target: self, action: #selector(affirmTapAction))
+//            progressAffirmation = KDCircularProgress(frame: CGRect(x: 0, y: 0, width: 100, height: 100))
+//            progressAffirmation.addGestureRecognizer(affirmTap)
+//            addSubview(progressAffirmation)
+//
+//            let breathTap = UITapGestureRecognizer(target: self, action: #selector(breathTapAction))
+//            progressBreath = KDCircularProgress(frame: CGRect(x: 0, y: 0, width: 100, height: 100))
+//            progressBreath.addGestureRecognizer(breathTap)
+//            addSubview(progressBreath)
+        }
         
         checkAffirmationProgress()
         checkBreathProgress()
@@ -161,7 +191,8 @@ class MainActivityTableCell: UITableViewCell {
 
 extension MainActivityTableCell {
     func configure() {
-        taskNameLbl.text = "No_tree".localized
+        growNewView.isHidden = true
+        taskNameLbl.text = "No_tree.".localized
         affirmationsValueLbl.text = "-"
         breathValueLbl.text = "-"
         
@@ -185,6 +216,8 @@ extension MainActivityTableCell {
         
         affirmCheckIcon.isHidden = true
         breathCheckIcon.isHidden = true
+        
+        grwoNewBtn.setTitle("Grow_new".localized, for: .normal)
     }
     
     func configureTexts() {
