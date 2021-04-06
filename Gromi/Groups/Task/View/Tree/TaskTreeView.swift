@@ -48,6 +48,7 @@ extension TaskTreeView {
         seedsView.layer.borderWidth = 1
         seedsView.layer.borderColor = UIColor.white.withAlphaComponent(0.2).cgColor
         seedsView.backgroundColor = UIColor().hex("34C759")
-
+        
+        seedsView.makeSmallShadowOnBottomRight(shadowColor: UIColor().hex("050505").withAlphaComponent(0.25))
     }
 }

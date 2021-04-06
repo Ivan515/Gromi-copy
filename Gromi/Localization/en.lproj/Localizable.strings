@@ -27,12 +27,12 @@
 "AfFood" = "Food";
 "AfCommon" = "Common";
 
-"mReduceAnexity" = "Reduce anxiety";
-"mFeelHappy" = "Feel happy";
-"mBuildSelf" = "Build self esteem";
-"mBoostMotivation" = "Boost motivation";
-"mAttractMoney" = "Attract money";
-"mRelationships" = "Build loving relationships";
+"mReduceAnexity" = "Reduce\nanxiety";
+"mFeelHappy" = "Increase\nhappiness";
+"mBuildSelf" = "Build\nself esteem";
+"mBoostMotivation" = "Boost\nmotivation";
+"mAttractMoney" = "Attract\nmoney";
+"mRelationships" = "Loving\nrelationships";
 
 //Affirmations File Names
 

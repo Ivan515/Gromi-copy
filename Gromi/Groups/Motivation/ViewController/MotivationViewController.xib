@@ -41,6 +41,12 @@
                 <outletCollection property="btnsCollection" destination="fK2-Tc-L6D" collectionClass="NSMutableArray" id="Hjl-HV-35E"/>
                 <outletCollection property="btnsCollection" destination="7E1-Vi-qgh" collectionClass="NSMutableArray" id="OaX-LV-GrI"/>
                 <outletCollection property="btnsCollection" destination="ITB-j1-oy8" collectionClass="NSMutableArray" id="3ms-46-59U"/>
+                <outletCollection property="mainImagesCollection" destination="xIj-jx-Ouw" collectionClass="NSMutableArray" id="039-rD-yaw"/>
+                <outletCollection property="mainImagesCollection" destination="HcD-vI-3hE" collectionClass="NSMutableArray" id="okm-M2-bLv"/>
+                <outletCollection property="mainImagesCollection" destination="DB8-ie-Reg" collectionClass="NSMutableArray" id="3WE-Rm-FN8"/>
+                <outletCollection property="mainImagesCollection" destination="pL7-8o-eQT" collectionClass="NSMutableArray" id="jWb-3f-QjQ"/>
+                <outletCollection property="mainImagesCollection" destination="EwK-U0-5dk" collectionClass="NSMutableArray" id="Bdx-vd-iBw"/>
+                <outletCollection property="mainImagesCollection" destination="F0E-OS-w9O" collectionClass="NSMutableArray" id="zIu-Fv-ooM"/>
             </connections>
         </placeholder>
         <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
@@ -59,6 +65,12 @@
                                     <subviews>
                                         <imageView userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="SelectedRectangle" translatesAutoresizingMaskIntoConstraints="NO" id="Jat-EZ-uT8">
                                             <rect key="frame" x="0.0" y="0.0" width="116" height="130"/>
+                                        </imageView>
+                                        <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="xIj-jx-Ouw">
+                                            <rect key="frame" x="0.0" y="0.0" width="116" height="99"/>
+                                            <constraints>
+                                                <constraint firstAttribute="height" constant="99" id="Ife-YI-g7p"/>
+                                            </constraints>
                                         </imageView>
                                         <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Fc1-Zw-tbM">
                                             <rect key="frame" x="0.0" y="0.0" width="116" height="130"/>
@@ -85,8 +97,11 @@
                                         <constraint firstItem="Fc1-Zw-tbM" firstAttribute="leading" secondItem="638-kx-TJG" secondAttribute="leading" id="M62-uR-3ry"/>
                                         <constraint firstItem="Fc1-Zw-tbM" firstAttribute="top" secondItem="638-kx-TJG" secondAttribute="top" id="MxR-qC-Nrf"/>
                                         <constraint firstItem="EaQ-Ft-vh6" firstAttribute="leading" secondItem="638-kx-TJG" secondAttribute="leading" id="T0S-qY-OqQ"/>
+                                        <constraint firstItem="xIj-jx-Ouw" firstAttribute="top" secondItem="638-kx-TJG" secondAttribute="top" id="h7A-Gc-DkX"/>
                                         <constraint firstAttribute="trailing" secondItem="Jat-EZ-uT8" secondAttribute="trailing" id="kGE-m8-unq"/>
                                         <constraint firstAttribute="bottom" secondItem="Fc1-Zw-tbM" secondAttribute="bottom" id="poo-nX-wbo"/>
+                                        <constraint firstItem="xIj-jx-Ouw" firstAttribute="leading" secondItem="638-kx-TJG" secondAttribute="leading" id="r8u-do-HLe"/>
+                                        <constraint firstAttribute="trailing" secondItem="xIj-jx-Ouw" secondAttribute="trailing" id="w7F-Zx-VEy"/>
                                         <constraint firstAttribute="bottom" secondItem="EaQ-Ft-vh6" secondAttribute="bottom" constant="12" id="xV8-2J-UiM"/>
                                     </constraints>
                                 </view>
@@ -95,6 +110,12 @@
                                     <subviews>
                                         <imageView userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="RectangleWithSahdow" translatesAutoresizingMaskIntoConstraints="NO" id="agS-HT-xdw">
                                             <rect key="frame" x="0.0" y="0.0" width="116" height="130"/>
+                                        </imageView>
+                                        <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="HcD-vI-3hE">
+                                            <rect key="frame" x="0.0" y="0.0" width="116" height="99"/>
+                                            <constraints>
+                                                <constraint firstAttribute="height" constant="99" id="y1i-eQ-6oP"/>
+                                            </constraints>
                                         </imageView>
                                         <button opaque="NO" tag="1" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Vef-iY-BDj">
                                             <rect key="frame" x="0.0" y="0.0" width="116" height="130"/>
@@ -117,12 +138,15 @@
                                         <constraint firstItem="Vef-iY-BDj" firstAttribute="leading" secondItem="JkL-JN-Ega" secondAttribute="leading" id="ClR-oR-BCB"/>
                                         <constraint firstAttribute="trailing" secondItem="Vef-iY-BDj" secondAttribute="trailing" id="GxC-F3-XYl"/>
                                         <constraint firstAttribute="bottom" secondItem="agS-HT-xdw" secondAttribute="bottom" id="LgK-wf-cGF"/>
+                                        <constraint firstAttribute="trailing" secondItem="HcD-vI-3hE" secondAttribute="trailing" id="UF4-DN-zqf"/>
                                         <constraint firstItem="2x0-p4-yxW" firstAttribute="leading" secondItem="JkL-JN-Ega" secondAttribute="leading" id="emc-sU-mhA"/>
                                         <constraint firstItem="Vef-iY-BDj" firstAttribute="top" secondItem="JkL-JN-Ega" secondAttribute="top" id="hej-pt-IpZ"/>
                                         <constraint firstAttribute="bottom" secondItem="2x0-p4-yxW" secondAttribute="bottom" constant="12" id="ip5-HA-wwx"/>
                                         <constraint firstItem="agS-HT-xdw" firstAttribute="leading" secondItem="JkL-JN-Ega" secondAttribute="leading" id="kna-Yy-gTr"/>
+                                        <constraint firstItem="HcD-vI-3hE" firstAttribute="top" secondItem="JkL-JN-Ega" secondAttribute="top" id="oDv-5M-DIo"/>
                                         <constraint firstAttribute="trailing" secondItem="agS-HT-xdw" secondAttribute="trailing" id="oe2-jM-DXf"/>
                                         <constraint firstAttribute="trailing" secondItem="2x0-p4-yxW" secondAttribute="trailing" id="pUy-wv-gbm"/>
+                                        <constraint firstItem="HcD-vI-3hE" firstAttribute="leading" secondItem="JkL-JN-Ega" secondAttribute="leading" id="r7e-YM-1T9"/>
                                     </constraints>
                                 </view>
                             </subviews>
@@ -139,6 +163,12 @@
                                     <subviews>
                                         <imageView userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="SelectedRectangle" translatesAutoresizingMaskIntoConstraints="NO" id="vCB-yX-uz9">
                                             <rect key="frame" x="0.0" y="0.0" width="116" height="130"/>
+                                        </imageView>
+                                        <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="DB8-ie-Reg">
+                                            <rect key="frame" x="0.0" y="0.0" width="116" height="99"/>
+                                            <constraints>
+                                                <constraint firstAttribute="height" constant="99" id="YCp-bV-21K"/>
+                                            </constraints>
                                         </imageView>
                                         <button opaque="NO" tag="2" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="efL-pr-RR5">
                                             <rect key="frame" x="0.0" y="0.0" width="116" height="130"/>
@@ -165,9 +195,12 @@
                                         <constraint firstAttribute="bottom" secondItem="2o1-Qv-P5R" secondAttribute="bottom" constant="12" id="YmI-z3-uTa"/>
                                         <constraint firstAttribute="bottom" secondItem="vCB-yX-uz9" secondAttribute="bottom" id="bUP-90-4Xo"/>
                                         <constraint firstItem="efL-pr-RR5" firstAttribute="leading" secondItem="ZDJ-QR-cBT" secondAttribute="leading" id="e6t-vx-rtu"/>
+                                        <constraint firstAttribute="trailing" secondItem="DB8-ie-Reg" secondAttribute="trailing" id="eIb-UJ-EZQ"/>
                                         <constraint firstAttribute="trailing" secondItem="vCB-yX-uz9" secondAttribute="trailing" id="l70-CL-USU"/>
                                         <constraint firstAttribute="width" constant="116" id="pUT-dV-ade"/>
                                         <constraint firstItem="2o1-Qv-P5R" firstAttribute="leading" secondItem="ZDJ-QR-cBT" secondAttribute="leading" id="wj4-7h-p4a"/>
+                                        <constraint firstItem="DB8-ie-Reg" firstAttribute="top" secondItem="ZDJ-QR-cBT" secondAttribute="top" id="x4A-dw-DWs"/>
+                                        <constraint firstItem="DB8-ie-Reg" firstAttribute="leading" secondItem="ZDJ-QR-cBT" secondAttribute="leading" id="ynJ-r6-lfg"/>
                                     </constraints>
                                 </view>
                                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="655-pm-iPL">
@@ -175,6 +208,12 @@
                                     <subviews>
                                         <imageView userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="RectangleWithSahdow" translatesAutoresizingMaskIntoConstraints="NO" id="Oba-ai-CHi">
                                             <rect key="frame" x="0.0" y="0.0" width="116" height="128"/>
+                                        </imageView>
+                                        <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="pL7-8o-eQT">
+                                            <rect key="frame" x="0.0" y="0.0" width="116" height="99"/>
+                                            <constraints>
+                                                <constraint firstAttribute="height" constant="99" id="Ey0-uV-akH"/>
+                                            </constraints>
                                         </imageView>
                                         <button opaque="NO" tag="3" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="fK2-Tc-L6D">
                                             <rect key="frame" x="0.0" y="0.0" width="116" height="128"/>
@@ -193,10 +232,13 @@
                                     <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                     <constraints>
                                         <constraint firstItem="976-FR-slQ" firstAttribute="leading" secondItem="655-pm-iPL" secondAttribute="leading" id="1Nn-n8-LkS"/>
+                                        <constraint firstItem="pL7-8o-eQT" firstAttribute="leading" secondItem="655-pm-iPL" secondAttribute="leading" id="2cu-8n-7gU"/>
                                         <constraint firstItem="Oba-ai-CHi" firstAttribute="top" secondItem="655-pm-iPL" secondAttribute="top" id="9UQ-dX-SAU"/>
                                         <constraint firstAttribute="bottom" secondItem="Oba-ai-CHi" secondAttribute="bottom" id="9kW-uu-4ey"/>
+                                        <constraint firstItem="pL7-8o-eQT" firstAttribute="top" secondItem="655-pm-iPL" secondAttribute="top" id="AwK-0P-Qdt"/>
                                         <constraint firstAttribute="bottom" secondItem="976-FR-slQ" secondAttribute="bottom" constant="12" id="FfK-oT-FRK"/>
                                         <constraint firstAttribute="bottom" secondItem="fK2-Tc-L6D" secondAttribute="bottom" id="Lm4-Lc-WqM"/>
+                                        <constraint firstAttribute="trailing" secondItem="pL7-8o-eQT" secondAttribute="trailing" id="M2u-V3-1cZ"/>
                                         <constraint firstItem="fK2-Tc-L6D" firstAttribute="top" secondItem="655-pm-iPL" secondAttribute="top" id="Pc8-Dy-WyH"/>
                                         <constraint firstItem="fK2-Tc-L6D" firstAttribute="leading" secondItem="655-pm-iPL" secondAttribute="leading" id="SHj-w1-5Pd"/>
                                         <constraint firstAttribute="trailing" secondItem="976-FR-slQ" secondAttribute="trailing" id="ULz-IR-xs9"/>
@@ -219,6 +261,12 @@
                                         <imageView userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="SelectedRectangle" translatesAutoresizingMaskIntoConstraints="NO" id="GLj-9f-Nqh">
                                             <rect key="frame" x="0.0" y="0.0" width="116" height="130"/>
                                         </imageView>
+                                        <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="EwK-U0-5dk">
+                                            <rect key="frame" x="0.0" y="0.0" width="116" height="99"/>
+                                            <constraints>
+                                                <constraint firstAttribute="height" constant="99" id="tGX-hK-XYo"/>
+                                            </constraints>
+                                        </imageView>
                                         <button opaque="NO" tag="4" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="7E1-Vi-qgh">
                                             <rect key="frame" x="0.0" y="0.0" width="116" height="130"/>
                                             <state key="normal" image="Career"/>
@@ -238,12 +286,15 @@
                                         <constraint firstAttribute="trailing" secondItem="GLj-9f-Nqh" secondAttribute="trailing" id="1dI-K1-W7P"/>
                                         <constraint firstItem="7E1-Vi-qgh" firstAttribute="top" secondItem="52C-qk-fjy" secondAttribute="top" id="3Rp-Ix-Kn6"/>
                                         <constraint firstAttribute="trailing" secondItem="eWG-ZL-dGF" secondAttribute="trailing" id="5ag-Ay-MbR"/>
+                                        <constraint firstAttribute="trailing" secondItem="EwK-U0-5dk" secondAttribute="trailing" id="AG7-pj-SR0"/>
                                         <constraint firstAttribute="bottom" secondItem="GLj-9f-Nqh" secondAttribute="bottom" id="B8g-G7-lOO"/>
                                         <constraint firstAttribute="bottom" secondItem="eWG-ZL-dGF" secondAttribute="bottom" constant="12" id="RRj-8g-9f3"/>
+                                        <constraint firstItem="EwK-U0-5dk" firstAttribute="top" secondItem="52C-qk-fjy" secondAttribute="top" id="SoZ-ay-lJG"/>
                                         <constraint firstItem="GLj-9f-Nqh" firstAttribute="top" secondItem="52C-qk-fjy" secondAttribute="top" id="W0h-MF-BZl"/>
                                         <constraint firstItem="eWG-ZL-dGF" firstAttribute="leading" secondItem="52C-qk-fjy" secondAttribute="leading" id="Xny-KC-E7S"/>
                                         <constraint firstItem="GLj-9f-Nqh" firstAttribute="leading" secondItem="52C-qk-fjy" secondAttribute="leading" id="bz0-6O-uO5"/>
                                         <constraint firstAttribute="trailing" secondItem="7E1-Vi-qgh" secondAttribute="trailing" id="cjZ-kU-02S"/>
+                                        <constraint firstItem="EwK-U0-5dk" firstAttribute="leading" secondItem="52C-qk-fjy" secondAttribute="leading" id="l09-z0-8DF"/>
                                         <constraint firstAttribute="bottom" secondItem="7E1-Vi-qgh" secondAttribute="bottom" id="lcM-1t-aUr"/>
                                         <constraint firstAttribute="width" constant="116" id="m3c-9c-AFj"/>
                                         <constraint firstItem="7E1-Vi-qgh" firstAttribute="leading" secondItem="52C-qk-fjy" secondAttribute="leading" id="yA8-Rx-z1u"/>
@@ -254,6 +305,12 @@
                                     <subviews>
                                         <imageView userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="RectangleWithSahdow" translatesAutoresizingMaskIntoConstraints="NO" id="7vD-9h-X4o">
                                             <rect key="frame" x="0.0" y="0.0" width="116" height="128"/>
+                                        </imageView>
+                                        <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="F0E-OS-w9O">
+                                            <rect key="frame" x="0.0" y="0.0" width="116" height="99"/>
+                                            <constraints>
+                                                <constraint firstAttribute="height" constant="99" id="qIf-ta-sSv"/>
+                                            </constraints>
                                         </imageView>
                                         <button opaque="NO" tag="5" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ITB-j1-oy8">
                                             <rect key="frame" x="0.0" y="0.0" width="116" height="128"/>
@@ -271,6 +328,7 @@
                                     </subviews>
                                     <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                     <constraints>
+                                        <constraint firstItem="F0E-OS-w9O" firstAttribute="top" secondItem="K9p-v2-njK" secondAttribute="top" id="Fao-hW-LI4"/>
                                         <constraint firstItem="7vD-9h-X4o" firstAttribute="top" secondItem="K9p-v2-njK" secondAttribute="top" id="IVI-HN-4G2"/>
                                         <constraint firstAttribute="trailing" secondItem="7vD-9h-X4o" secondAttribute="trailing" id="Kfx-cA-yaW"/>
                                         <constraint firstAttribute="trailing" secondItem="ITB-j1-oy8" secondAttribute="trailing" id="Okx-WD-Lj0"/>
@@ -278,7 +336,9 @@
                                         <constraint firstItem="ITB-j1-oy8" firstAttribute="leading" secondItem="K9p-v2-njK" secondAttribute="leading" id="UTf-wl-88v"/>
                                         <constraint firstItem="nPv-cO-Gar" firstAttribute="leading" secondItem="K9p-v2-njK" secondAttribute="leading" id="Y4n-PD-lqf"/>
                                         <constraint firstAttribute="trailing" secondItem="nPv-cO-Gar" secondAttribute="trailing" id="ZlH-Kg-6Lo"/>
+                                        <constraint firstItem="F0E-OS-w9O" firstAttribute="leading" secondItem="K9p-v2-njK" secondAttribute="leading" id="agI-Ps-bsF"/>
                                         <constraint firstItem="7vD-9h-X4o" firstAttribute="leading" secondItem="K9p-v2-njK" secondAttribute="leading" id="nEM-rv-fC1"/>
+                                        <constraint firstAttribute="trailing" secondItem="F0E-OS-w9O" secondAttribute="trailing" id="pqe-0R-EeV"/>
                                         <constraint firstAttribute="bottom" secondItem="ITB-j1-oy8" secondAttribute="bottom" id="sP8-fR-vem"/>
                                         <constraint firstAttribute="bottom" secondItem="7vD-9h-X4o" secondAttribute="bottom" id="t75-Ea-StP"/>
                                         <constraint firstAttribute="bottom" secondItem="nPv-cO-Gar" secondAttribute="bottom" constant="12" id="ubz-fm-0r3"/>

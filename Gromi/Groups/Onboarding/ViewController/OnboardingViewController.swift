@@ -45,7 +45,7 @@ class OnboardingViewController: UIViewController {
     
     @IBAction func continueAction(_ sender: Any) {
         if pageControll.currentPage == 2 {
-            UserDefaults.standard.save(value: true, key: .isOnboardingDone)
+//            UserDefaults.standard.save(value: true, key: .isOnboardingDone)
             let motivationVC = MotivationViewController.loadFromNib()
             motivationVC.modalPresentationStyle = .overFullScreen
             present(motivationVC, animated: true, completion: nil)

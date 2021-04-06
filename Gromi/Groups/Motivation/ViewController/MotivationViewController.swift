@@ -14,6 +14,7 @@ class MotivationViewController: UIViewController {
     @IBOutlet var viewCollection: [UIView]!
     @IBOutlet var btnsCollection: [UIButton]!
     @IBOutlet var backgroundImageCollection: [UIImageView]!
+    @IBOutlet var mainImagesCollection: [UIImageView]!
     @IBOutlet var titlesLbls: [UILabel]!
     @IBOutlet weak var botActionView: UIView!
     @IBOutlet weak var actionBtn: UIButton!
@@ -29,12 +30,12 @@ class MotivationViewController: UIViewController {
     
     
     let data: [AffirmationModel] = [
-        .init(title: .mReduceAnexity, image: R.image.mAnexity()!, fileName: .health),
         .init(title: .mFeelHappy, image: R.image.mHappy()!, fileName: .happiness),
-        .init(title: .mBuildSelf, image: R.image.`self`()!, fileName: .forSelf),
         .init(title: .mBoostMotivation, image: R.image.mMotivation()!, fileName: .success),
-        .init(title: .mAttractMoney, image: R.image.mMoney()!, fileName: .money),
+        .init(title: .mBuildSelf, image: R.image.mEsteem()!, fileName: .confidence),
         .init(title: .mRelationships, image: R.image.mRelationships()!, fileName: .relation),
+        .init(title: .mAttractMoney, image: R.image.mMoney()!, fileName: .money),
+        .init(title: .mReduceAnexity, image: R.image.mAnexity()!, fileName: .relieve),
     ]
     
     override func viewDidLoad() {
@@ -95,8 +96,9 @@ extension MotivationViewController {
         botActionView.baseConfig()
         
         for (index, obj) in data.enumerated() {
-            btnsCollection[index].setImage(obj.image, for: .normal)
+            btnsCollection[index].setImage(nil, for: .normal)
             titlesLbls[index].text = obj.title.name.localized
+            mainImagesCollection[index].image = obj.image
         }
         
         botActionViewConstraint.constant = -100
