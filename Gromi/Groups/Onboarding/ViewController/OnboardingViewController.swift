@@ -6,6 +6,7 @@
 //
 
 import UIKit
+import CHIPageControl
 
 struct OnboardModel {
     var img: UIImage
@@ -16,7 +17,8 @@ struct OnboardModel {
 class OnboardingViewController: UIViewController {
     
     @IBOutlet weak var collectionView: UICollectionView!
-    @IBOutlet weak var pageControll: UIPageControl!
+    @IBOutlet weak var customPageControll: CHIBasePageControl!
+    
     
     @IBOutlet weak var actionView: UIView!
     @IBOutlet weak var actionBtn: UIButton!
@@ -33,6 +35,8 @@ class OnboardingViewController: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
+        customPageControll.numberOfPages = 3
+//        customPageControll.progress = 0.5
         configure()
     }
     
@@ -44,7 +48,7 @@ class OnboardingViewController: UIViewController {
     }
     
     @IBAction func continueAction(_ sender: Any) {
-        if pageControll.currentPage == 2 {
+        if customPageControll.currentPage == 2 {
 //            UserDefaults.standard.save(value: true, key: .isOnboardingDone)
             let motivationVC = MotivationViewController.loadFromNib()
             motivationVC.modalPresentationStyle = .overFullScreen
@@ -52,9 +56,7 @@ class OnboardingViewController: UIViewController {
             return
         }
         collectionView.scrollToNextItem()
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
-            self.scrollViewDidEndDecelerating(self.collectionView)
-        }
+
     }
 
 }
@@ -76,13 +78,6 @@ extension OnboardingViewController {
         collectionView.register(cellClass: OnboardingCollectionCell.self)
         collectionView.dataSource = self
         collectionView.delegate = self
-        
-        pageControll.subviews.forEach {
-            $0.transform = CGAffineTransform(scaleX: 2, y: 2)
-        }
-        pageControll.isUserInteractionEnabled = false
-//        pageControll.pageIndicatorTintColor = .breathColor // не выбранные
-        pageControll.currentPageIndicatorTintColor = .breathColor
         
         pageTopConstraint.constant = SCREEN_SIZE.height > 700 ? 64 : 20
     }
@@ -114,9 +109,23 @@ extension OnboardingViewController: UICollectionViewDataSource {
 }
 
 extension OnboardingViewController: UICollectionViewDelegate {
-    func scrollViewDidEndDecelerating(_ scrollView: UIScrollView) {
-        let pageWidth = collectionView.frame.size.width
-        let index = Int(collectionView.contentOffset.x / pageWidth)
-        pageControll.currentPage = index
+//    func scrollViewDidEndDecelerating(_ scrollView: UIScrollView) {
+//        let pageWidth = collectionView.frame.size.width
+//        let index = Int(collectionView.contentOffset.x / pageWidth)
+////        pageControll.currentPage = index
+//        customPageControll.set(progress: index, animated: true)
+//        
+//        
+//    }
+    
+    func scrollViewDidScroll(_ scrollView: UIScrollView) {
+        let total = scrollView.contentSize.width - scrollView.bounds.width
+        let offset = scrollView.contentOffset.x
+        let percent = Double(offset / total)
+        
+        let progress = percent * Double(3 - 1)
+        
+        
+        customPageControll.progress = progress
     }
 }

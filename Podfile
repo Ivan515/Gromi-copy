@@ -11,5 +11,7 @@ pod 'R.swift'
 pod 'KDCircularProgress'
 pod 'SwiftGifOrigin'
 pod 'RealmSwift'
+pod 'CHIPageControl'
+pod 'CHIPageControl/Chimayo'
 
 end

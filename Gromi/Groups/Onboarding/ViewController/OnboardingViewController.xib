@@ -14,8 +14,8 @@
                 <outlet property="actionBtn" destination="BqX-Vu-spA" id="R9U-YL-Mtx"/>
                 <outlet property="actionView" destination="q0p-ti-JNs" id="7nQ-mc-0UO"/>
                 <outlet property="collectionView" destination="GqH-dV-XM6" id="HOj-Sx-Wdx"/>
-                <outlet property="pageControll" destination="ip3-YC-QKx" id="M7f-Sh-kNx"/>
-                <outlet property="pageTopConstraint" destination="edl-ab-u6B" id="iEM-Zq-wqf"/>
+                <outlet property="customPageControll" destination="QMN-j1-VH5" id="VSB-OH-gJE"/>
+                <outlet property="pageTopConstraint" destination="MHQ-0Q-Req" id="omH-zp-nn4"/>
                 <outlet property="view" destination="i5M-Pr-FkT" id="sfx-zR-JGt"/>
             </connections>
         </placeholder>
@@ -55,26 +55,45 @@
                         <constraint firstItem="BqX-Vu-spA" firstAttribute="top" secondItem="q0p-ti-JNs" secondAttribute="top" id="lXh-T9-Ch6"/>
                     </constraints>
                 </view>
-                <pageControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" numberOfPages="3" translatesAutoresizingMaskIntoConstraints="NO" id="ip3-YC-QKx">
-                    <rect key="frame" x="145.5" y="657" width="123" height="28"/>
-                </pageControl>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="QMN-j1-VH5" customClass="CHIPageControlChimayo" customModule="CHIPageControl">
+                    <rect key="frame" x="87" y="667" width="240" height="18"/>
+                    <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    <color key="tintColor" red="0.0" green="0.47843137254901957" blue="1" alpha="1" colorSpace="calibratedRGB"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="18" id="aza-7j-WCk"/>
+                        <constraint firstAttribute="width" constant="240" id="qgG-uK-K3L"/>
+                    </constraints>
+                    <userDefinedRuntimeAttributes>
+                        <userDefinedRuntimeAttribute type="number" keyPath="inactiveTransparency">
+                            <real key="value" value="0.0"/>
+                        </userDefinedRuntimeAttribute>
+                        <userDefinedRuntimeAttribute type="number" keyPath="borderWidth">
+                            <real key="value" value="1"/>
+                        </userDefinedRuntimeAttribute>
+                    </userDefinedRuntimeAttributes>
+                </view>
             </subviews>
             <viewLayoutGuide key="safeArea" id="fnl-2z-Ty3"/>
             <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
             <constraints>
                 <constraint firstItem="q0p-ti-JNs" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="42" id="Fsl-At-WAG"/>
                 <constraint firstItem="GqH-dV-XM6" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" id="GHE-Ej-hlh"/>
+                <constraint firstItem="q0p-ti-JNs" firstAttribute="top" secondItem="QMN-j1-VH5" secondAttribute="bottom" constant="64" id="MHQ-0Q-Req"/>
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="GqH-dV-XM6" secondAttribute="trailing" id="QJP-Af-Y1n"/>
-                <constraint firstItem="ip3-YC-QKx" firstAttribute="centerX" secondItem="fnl-2z-Ty3" secondAttribute="centerX" id="ZqY-w9-UVV"/>
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="bottom" secondItem="GqH-dV-XM6" secondAttribute="bottom" id="c4e-gC-V37"/>
-                <constraint firstItem="q0p-ti-JNs" firstAttribute="top" secondItem="ip3-YC-QKx" secondAttribute="bottom" constant="64" id="edl-ab-u6B"/>
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="q0p-ti-JNs" secondAttribute="trailing" constant="42" id="fz8-9L-GOh"/>
+                <constraint firstItem="QMN-j1-VH5" firstAttribute="centerX" secondItem="GqH-dV-XM6" secondAttribute="centerX" id="h3n-Mv-eBR"/>
                 <constraint firstItem="GqH-dV-XM6" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" id="rau-f3-Z7A"/>
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="bottom" secondItem="q0p-ti-JNs" secondAttribute="bottom" constant="49" id="v8Q-oM-pnk"/>
             </constraints>
-            <point key="canvasLocation" x="139" y="153"/>
+            <point key="canvasLocation" x="137.68115942028987" y="152.67857142857142"/>
         </view>
     </objects>
+    <designables>
+        <designable name="QMN-j1-VH5">
+            <size key="intrinsicContentSize" width="-5" height="20"/>
+        </designable>
+    </designables>
     <resources>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>

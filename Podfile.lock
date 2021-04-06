@@ -1,4 +1,21 @@
 PODS:
+  - CHIPageControl (0.2):
+    - CHIPageControl/Aji (= 0.2)
+    - CHIPageControl/Aleppo (= 0.2)
+    - CHIPageControl/Chimayo (= 0.2)
+    - CHIPageControl/Fresno (= 0.2)
+    - CHIPageControl/Jalapeno (= 0.2)
+    - CHIPageControl/Jaloro (= 0.2)
+    - CHIPageControl/Paprika (= 0.2)
+    - CHIPageControl/Puya (= 0.2)
+  - CHIPageControl/Aji (0.2)
+  - CHIPageControl/Aleppo (0.2)
+  - CHIPageControl/Chimayo (0.2)
+  - CHIPageControl/Fresno (0.2)
+  - CHIPageControl/Jalapeno (0.2)
+  - CHIPageControl/Jaloro (0.2)
+  - CHIPageControl/Paprika (0.2)
+  - CHIPageControl/Puya (0.2)
   - KDCircularProgress (1.5.4)
   - R.swift (5.3.1):
     - R.swift.Library (~> 5.3.0)
@@ -11,6 +28,8 @@ PODS:
   - SwiftGifOrigin (1.7.0)
 
 DEPENDENCIES:
+  - CHIPageControl
+  - CHIPageControl/Chimayo
   - KDCircularProgress
   - R.swift
   - RealmSwift
@@ -18,6 +37,7 @@ DEPENDENCIES:
 
 SPEC REPOS:
   trunk:
+    - CHIPageControl
     - KDCircularProgress
     - R.swift
     - R.swift.Library
@@ -26,6 +46,7 @@ SPEC REPOS:
     - SwiftGifOrigin
 
 SPEC CHECKSUMS:
+  CHIPageControl: a787bf7205c9b7e7fbfc412be36c5e8636b68f86
   KDCircularProgress: 98200c6b8e85d22bc04eb644721d3b1e12b0686b
   R.swift: 56ec7e3aef34b9eee47a659e42462db2c1cc5ac3
   R.swift.Library: 0fc583cb55a99e28901299cc451614cad1161962
@@ -33,6 +54,6 @@ SPEC CHECKSUMS:
   RealmSwift: 6fc078d9d3fd7e58c71bfdbb694e252462f112a5
   SwiftGifOrigin: fbd6cf37afcfcf97a5c3db996ddc0492e5c5c145
 
-PODFILE CHECKSUM: e16f91b115a336af89dce1f14d6a2c9c0b8da786
+PODFILE CHECKSUM: 3c12524227a530e2e985afe49adb765321104a3e
 
 COCOAPODS: 1.10.1
