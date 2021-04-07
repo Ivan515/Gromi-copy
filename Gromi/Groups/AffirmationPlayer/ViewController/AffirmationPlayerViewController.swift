@@ -71,7 +71,8 @@ class AffirmationPlayerViewController: UIViewController {
     @IBAction func settingsAction(_ sender: Any) {
         topViewConstraint.constant = -200
         view.animate()
-        player?.pause()
+//        player?.pause()
+        
         let vc = AffirmationsSettingsViewController.loadFromNib()
         vc.delegate = self
         vc.modalTransitionStyle = .crossDissolve
@@ -187,10 +188,16 @@ extension AffirmationPlayerViewController: PlayerViewDelegate {
 }
 
 extension AffirmationPlayerViewController: AffirmationsSettingsDelegate {
-    func readerSelected(model: ReaderModel, volume: Float) {
+    func showDefState() {
         topViewConstraint.constant = 0
         view.animate()
-        
+    }
+    
+    func volumeChanged(lvl: Float) {
+        player?.setVolume(value: lvl)
+    }
+    
+    func readerSelected(model: ReaderModel, volume: Float) {
         player?.setVolume(value: volume)
         let readerId = UserDefaults.standard.get(key: .selectedVoiceId) as! String
         if readerId == model.id.rawValue {

@@ -10,6 +10,8 @@ import MediaPlayer
 
 protocol AffirmationsSettingsDelegate: class {
     func readerSelected(model: ReaderModel, volume: Float)
+    func volumeChanged(lvl: Float)
+    func showDefState()
 }
 
 class AffirmationsSettingsViewController: UIViewController {
@@ -56,9 +58,15 @@ class AffirmationsSettingsViewController: UIViewController {
     }
     
     @IBAction func saveAction(_ sender: Any) {
+        delegate?.showDefState()
         delegate?.readerSelected(model: selectedModel!, volume: volumeSlider.value)
         dismiss(animated: true, completion: nil)
     }
+    
+    @IBAction func volumeChangedAction(_ sender: Any) {
+        delegate?.volumeChanged(lvl: volumeSlider.value)
+    }
+    
 }
 
 extension AffirmationsSettingsViewController {
@@ -101,7 +109,8 @@ extension AffirmationsSettingsViewController {
             if mainView.frame.minY > 550 {
                 UIView.animate(withDuration: 0.3) {
                     self.mainView.frame = CGRect(x: 0, y: SCREEN_SIZE.height, width: self.view.frame.width, height: self.mainView.frame.height)
-                    self.delegate?.readerSelected(model: self.selectedModel!, volume: self.volumeSlider.value)
+//                    self.delegate?.readerSelected(model: self.selectedModel!, volume: self.volumeSlider.value)
+                    self.delegate?.showDefState()
                     self.dismiss(animated: true, completion: nil)
                 }
             } else {
@@ -150,6 +159,7 @@ extension AffirmationsSettingsViewController: UICollectionViewDelegate {
     func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
         selectedModel = data[indexPath.row]
         collectionView.reloadData()
+        delegate?.readerSelected(model: selectedModel!, volume: volumeSlider.value)
     }
 }
 
