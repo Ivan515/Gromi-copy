@@ -7,6 +7,11 @@
 
 import UIKit
 
+protocol ToolTipDelegate: class {
+    func affirmationTooltipAction()
+    func breathToolTipAction()
+}
+
 class ToolTipViewController: UIViewController {
     enum State {
         case affirm
@@ -39,17 +44,27 @@ class ToolTipViewController: UIViewController {
     @IBOutlet weak var leadingToolTipConstraint: NSLayoutConstraint!
     @IBOutlet weak var leadingArrowConstraint: NSLayoutConstraint!
     
+    weak var delegate: ToolTipDelegate?
+    
+    var state: State!
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         configure()
     }
     
     @IBAction func affirmationAction(_ sender: Any) {
-        set(state: .breath)
+//        set(state: .breath)
+        
+        dismiss(animated: true) {
+            self.delegate?.affirmationTooltipAction()
+        }
+//        dismiss(animated: true, completion: nil)
     }
     
     @IBAction func breathAction(_ sender: Any) {
 //        set(state: .affirm)
+        delegate?.breathToolTipAction()
         dismiss(animated: true, completion: nil)
     }
     
@@ -80,6 +95,6 @@ extension ToolTipViewController {
         toolTipView.makeCorners(radius: 14)
         toolTipView.backgroundColor = .mainColor
         
-        set(state: .affirm)
+        set(state: state)
     }
 }

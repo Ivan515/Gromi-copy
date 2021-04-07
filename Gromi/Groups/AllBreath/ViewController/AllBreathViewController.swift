@@ -14,6 +14,10 @@ class AllBreathViewController: UIViewController {
     let data = GetBreathModels()
     
     var isTask = false
+    
+    var isOnboard = false
+    
+    var breathPlayerDelegate: OnboardingDelegate?
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -88,6 +92,12 @@ extension AllBreathViewController: UICollectionViewDelegate {
         let vc = BreathViewController.loadFromNib()
         vc.model = data[indexPath.row]
         vc.isTask = isTask
-        present(vc, animated: true, completion: nil)
+        vc.isOnboard = isOnboard
+        vc.delegate = breathPlayerDelegate
+        vc.modalPresentationStyle = .overFullScreen
+        present(vc, animated: true) {
+            self.navigationController?.popViewController(animated: false)
+        }
+        
     }
 }

@@ -27,8 +27,10 @@ extension MainVcRouter {
         present(vc: vc, animated: false)
     }
     
-    func openToolTips() {
+    func openToolTips(state: ToolTipViewController.State) {
         let vc = ToolTipViewController.loadFromNib()
+        vc.state = state
+        vc.delegate = viewController
         vc.modalPresentationStyle = .overFullScreen
         vc.modalTransitionStyle = .crossDissolve
         present(vc: vc)
@@ -61,18 +63,22 @@ extension MainVcRouter {
         present(vc: vc)
     }
     
-    func seeAll(state: ContentState, isTask: Bool = false) {
+    func seeAll(state: ContentState, isTask: Bool = false, isOnboard: Bool = false) {
         let vc = state == .affirmations ? AllAffirmationsViewController() : AllBreathViewController()
         if vc is AllBreathViewController {
             (vc as! AllBreathViewController).isTask = isTask
+            (vc as! AllBreathViewController).isOnboard = isOnboard
+            (vc as! AllBreathViewController).breathPlayerDelegate = viewController
         }
         push(vc: vc)
     }
     
-    func openPlayAffirmation(model: AffirmationModel, isTask: Bool = false) {
+    func openPlayAffirmation(model: AffirmationModel, isTask: Bool = false, isOnboard: Bool = false) {
         let vc = AffirmationPlayerViewController.loadFromNib()
         vc.set(model: model)
         vc.isTask = isTask
+        vc.delegate = viewController
+        vc.isOnboard = isOnboard
         let navig = UINavigationController(rootViewController: vc)
         navig.modalPresentationStyle = .overFullScreen
         navig.modalTransitionStyle = .coverVertical
@@ -99,4 +105,5 @@ private extension MainVcRouter {
         viewController.navigationController?.pushViewController(vc, animated: true)
     }
 }
+
 

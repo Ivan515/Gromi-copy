@@ -51,7 +51,7 @@ class MainViewController: UIViewController {
         progressTask = DatabaseManager.shared.getInProgressTask()
         let cell = tableView.cellForRow(at: [0,0]) as! MainActivityTableCell
         cell.set(model: progressTask)
-        router.openToolTips()
+        router.openToolTips(state: .affirm)
     }
     
     @objc func progressChangedAction() {
@@ -122,6 +122,10 @@ extension MainViewController {
     
     func checkForOnboarding() {
         if let _ = UserDefaults.standard.get(key: .isOnboardingDone) as? Bool {
+            if UserDefaults.standard.get(key: .isTooltipDone) == nil {
+                let state: ToolTipViewController.State = UserDefaults.standard.get(key: .taskCountAffirmations) as? Int ?? 0 > 0 ? .breath : .affirm
+                router.openToolTips(state: state)
+            }
             return
         }
         router.openOnboard()
@@ -174,14 +178,14 @@ extension MainViewController: CollectionDelegate {
 
 
 extension MainViewController: MainActivityDelegate {
-    func openAffirmationTask() {
+    func openAffirmationTask(isOnboard: Bool) {
         guard let currentAffirmationFileName = UserDefaults.standard.get(key: .selectedAffirmationFileName) as? String,
               let afModel = Affirmations_Array.first(where: {$0.fileName.rawValue == currentAffirmationFileName}) else {return}
-        router.openPlayAffirmation(model: afModel, isTask: true)
-    }
+        router.openPlayAffirmation(model: afModel, isTask: true, isOnboard: isOnboard)
+    } 
     
-    func openBreathTask() {
-        router.seeAll(state: .breath, isTask: true)
+    func openBreathTask(isOnboard: Bool) {
+        router.seeAll(state: .breath, isTask: true, isOnboard: isOnboard)
     }
     
     func openTasks() {
@@ -193,4 +197,34 @@ extension MainViewController: MainActivityDelegate {
     }
 }
 
- 
+// MARK: -
+// MARK: - Tooltip Delegate
+
+extension MainViewController: ToolTipDelegate {
+    func affirmationTooltipAction() {
+        openAffirmationTask(isOnboard: true)
+    }
+    
+    func breathToolTipAction() {
+        router.seeAll(state: .breath, isTask: true, isOnboard: true)
+    }
+}
+
+// MARK: -
+// MARK: - Onboarding delegate
+
+extension MainViewController: OnboardingDelegate {
+    func affirmationIsDone() {
+        if UserDefaults.standard.get(key: .isTooltipDone) == nil {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
+                self.router.openToolTips(state: .breath)
+            }
+        }
+    }
+    
+    func breathIsDone() {
+        if UserDefaults.standard.get(key: .isTooltipDone) == nil {
+            UserDefaults.standard.save(value: true, key: .isTooltipDone)
+        }
+    }
+}

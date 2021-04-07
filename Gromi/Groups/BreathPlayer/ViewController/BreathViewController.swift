@@ -41,6 +41,10 @@ class BreathViewController: UIViewController {
     
     var isTask = false
     
+    var isOnboard = false
+    
+    weak var delegate: OnboardingDelegate?
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         configure()
@@ -51,6 +55,10 @@ class BreathViewController: UIViewController {
         super.viewWillDisappear(animated)
         player?.stopAction()
         player = nil
+        if isTask {
+            delegate?.breathIsDone()
+            NotificationCenter.default.post(name: .progressChanged, object: nil)
+        }
     }
     
     @IBAction func closeAction(_ sender: Any) {
@@ -163,9 +171,16 @@ extension BreathViewController: ChangeBreathModelDelegate {
     
     func updateTask() {
         if isTask == false { return }
-        let value = UserDefaults.standard.get(key: .taskCountBreath) as? Int ?? 0
-        UserDefaults.standard.save(value: value + 1, key: .taskCountBreath)
-        NotificationCenter.default.post(name: .progressBreathChanged, object: nil)
+        TaskManager.shared.breathTaskDone()
+        if isTask, isOnboard {
+            dismiss(animated: true, completion: nil)
+        }
+        
+//        let value = UserDefaults.standard.get(key: .taskCountBreath) as? Int ?? 0
+//        UserDefaults.standard.save(value: value + 1, key: .taskCountBreath)
+        
+//        NotificationCenter.default.post(name: .progressBreathChanged, object: nil)
+//        NotificationCenter.default.post(name: .progressChanged, object: nil)
     }
 }
 

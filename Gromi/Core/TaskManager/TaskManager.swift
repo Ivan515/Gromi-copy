@@ -51,8 +51,16 @@ extension TaskManager {
     func affrmationLissened() {
         guard let currentTask = DatabaseManager.shared.getInProgressTask() else {return}
         let affirmationsListenedCount = UserDefaults.standard.get(key: .taskCountAffirmations) as? Int ?? 0
-        if currentTask.affiramtionsRepeatCount < affirmationsListenedCount {
+        if currentTask.affiramtionsRepeatCount > affirmationsListenedCount {
             UserDefaults.standard.save(value: affirmationsListenedCount + 1, key: .taskCountAffirmations)
+        }
+    }
+    
+    func breathTaskDone() {
+        guard let currentTask = DatabaseManager.shared.getInProgressTask() else {return}
+        let breathDoneCount = UserDefaults.standard.get(key: .taskCountBreath) as? Int ?? 0
+        if currentTask.breathRepeatCount > breathDoneCount {
+            UserDefaults.standard.save(value: breathDoneCount + 1, key: .taskCountBreath)
         }
     }
 }

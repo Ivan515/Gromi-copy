@@ -12,8 +12,8 @@ import SwiftGifOrigin
 protocol MainActivityDelegate: class {
     func openTasks()
     func openTaskDetails()
-    func openAffirmationTask()
-    func openBreathTask()
+    func openAffirmationTask(isOnboard: Bool)
+    func openBreathTask(isOnboard: Bool)
 }
 
 class MainActivityTableCell: UITableViewCell {
@@ -172,11 +172,11 @@ class MainActivityTableCell: UITableViewCell {
     }
    
     @objc func affirmTapAction() {
-        delegate?.openAffirmationTask()
+        delegate?.openAffirmationTask(isOnboard: false)
     }
     
     @objc func breathTapAction() {
-        delegate?.openBreathTask()
+        delegate?.openBreathTask(isOnboard: false)
     }
     
     @objc func progressChangedAction() {
@@ -196,9 +196,11 @@ class MainActivityTableCell: UITableViewCell {
 extension MainActivityTableCell {
     func configure() {
         growNewView.isHidden = true
-        taskNameLbl.text = "No_tree.".localized
+        taskNameLbl.text = "No_tree".localized
         affirmationsValueLbl.text = "-"
         breathValueLbl.text = "-"
+        currentTaskDescrLbl.text = ""
+        currentTaskDescrLbl.text = ""
         
         mainBackView.backgroundColor = .mainColor
         selectionStyle = .none

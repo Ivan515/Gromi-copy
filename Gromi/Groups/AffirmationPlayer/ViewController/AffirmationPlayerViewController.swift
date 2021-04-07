@@ -8,6 +8,11 @@
 import UIKit
 import AVKit
 
+protocol OnboardingDelegate: class {
+    func affirmationIsDone()
+    func breathIsDone()
+}
+
 class AffirmationPlayerViewController: UIViewController {
     
     @IBOutlet weak var affirmationView: UIView!
@@ -29,7 +34,12 @@ class AffirmationPlayerViewController: UIViewController {
     
     var isTask: Bool!
     
+    var isOnboard = false
+    
     private var isNeedUpdateWithTaskComplete = false
+    
+    weak var delegate: OnboardingDelegate?
+    
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -51,9 +61,10 @@ class AffirmationPlayerViewController: UIViewController {
         
         if isNeedUpdateWithTaskComplete {
             TaskManager.shared.affrmationLissened()
+            delegate?.affirmationIsDone()
 //            let value = UserDefaults.standard.get(key: .taskCountAffirmations) as? Int ?? 0
 //            UserDefaults.standard.save(value: value + 1 , key: .taskCountAffirmations)
-//            NotificationCenter.default.post(name: .progressChanged, object: nil)
+            NotificationCenter.default.post(name: .progressChanged, object: nil)
         }
     }
     
@@ -156,6 +167,10 @@ extension AffirmationPlayerViewController: PlayerDelegate {
             let savedTaskSeconds = UserDefaults.standard.get(key: .affirmationsTaskSeconds) as? Int ?? 0
             let seconsDuration = Int(player?.getTimeDuration(fileName: fileName) ?? 0)
             UserDefaults.standard.save(value: savedTaskSeconds + seconsDuration, key: .affirmationsTaskSeconds)
+            
+            if isOnboard {
+                dismiss(animated: true, completion: nil)
+            }
         }
     }
     
