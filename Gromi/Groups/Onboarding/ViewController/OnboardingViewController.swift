@@ -109,15 +109,6 @@ extension OnboardingViewController: UICollectionViewDataSource {
 }
 
 extension OnboardingViewController: UICollectionViewDelegate {
-//    func scrollViewDidEndDecelerating(_ scrollView: UIScrollView) {
-//        let pageWidth = collectionView.frame.size.width
-//        let index = Int(collectionView.contentOffset.x / pageWidth)
-////        pageControll.currentPage = index
-//        customPageControll.set(progress: index, animated: true)
-//        
-//        
-//    }
-    
     func scrollViewDidScroll(_ scrollView: UIScrollView) {
         let total = scrollView.contentSize.width - scrollView.bounds.width
         let offset = scrollView.contentOffset.x

@@ -204,6 +204,50 @@
 		AB3FC927260B483200F0A36B /* Balance.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = AB3FC921260B483200F0A36B /* Balance.mp3 */; };
 		AB40144225D54CE50081D004 /* UIView+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB40144125D54CE50081D004 /* UIView+Extension.swift */; };
 		AB40145625D551700081D004 /* UIColor+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB40145525D551700081D004 /* UIColor+Extension.swift */; };
+		AB5BA88D2695C12300026FEA /* Pushildo_idle_06.gif in Resources */ = {isa = PBXBuildFile; fileRef = AB5BA8802695C12300026FEA /* Pushildo_idle_06.gif */; };
+		AB5BA88E2695C12300026FEA /* Pushildo_idle_05.gif in Resources */ = {isa = PBXBuildFile; fileRef = AB5BA8812695C12300026FEA /* Pushildo_idle_05.gif */; };
+		AB5BA88F2695C12300026FEA /* Pushildo_idle_04.gif in Resources */ = {isa = PBXBuildFile; fileRef = AB5BA8822695C12300026FEA /* Pushildo_idle_04.gif */; };
+		AB5BA8902695C12300026FEA /* Pushildo_idle_01.gif in Resources */ = {isa = PBXBuildFile; fileRef = AB5BA8832695C12300026FEA /* Pushildo_idle_01.gif */; };
+		AB5BA8912695C12300026FEA /* Pushildo_idle_03.gif in Resources */ = {isa = PBXBuildFile; fileRef = AB5BA8842695C12300026FEA /* Pushildo_idle_03.gif */; };
+		AB5BA8922695C12300026FEA /* Pushildo_idle_02.gif in Resources */ = {isa = PBXBuildFile; fileRef = AB5BA8852695C12300026FEA /* Pushildo_idle_02.gif */; };
+		AB5BA8932695C12300026FEA /* Pushildo_06.gif in Resources */ = {isa = PBXBuildFile; fileRef = AB5BA8862695C12300026FEA /* Pushildo_06.gif */; };
+		AB5BA8942695C12300026FEA /* Pushildo_04.gif in Resources */ = {isa = PBXBuildFile; fileRef = AB5BA8872695C12300026FEA /* Pushildo_04.gif */; };
+		AB5BA8952695C12300026FEA /* Pushildo_05.gif in Resources */ = {isa = PBXBuildFile; fileRef = AB5BA8882695C12300026FEA /* Pushildo_05.gif */; };
+		AB5BA8962695C12300026FEA /* Pushildo_fin.gif in Resources */ = {isa = PBXBuildFile; fileRef = AB5BA8892695C12300026FEA /* Pushildo_fin.gif */; };
+		AB5BA8972695C12300026FEA /* Pushildo_01.gif in Resources */ = {isa = PBXBuildFile; fileRef = AB5BA88A2695C12300026FEA /* Pushildo_01.gif */; };
+		AB5BA8982695C12300026FEA /* Pushildo_02.gif in Resources */ = {isa = PBXBuildFile; fileRef = AB5BA88B2695C12300026FEA /* Pushildo_02.gif */; };
+		AB5BA8992695C12300026FEA /* Pushildo_03.gif in Resources */ = {isa = PBXBuildFile; fileRef = AB5BA88C2695C12300026FEA /* Pushildo_03.gif */; };
+		AB5BA8B72695D24B00026FEA /* Willowost_idle_03.gif in Resources */ = {isa = PBXBuildFile; fileRef = AB5BA8AE2695D24B00026FEA /* Willowost_idle_03.gif */; };
+		AB5BA8B82695D24B00026FEA /* Willowost_idle_02.gif in Resources */ = {isa = PBXBuildFile; fileRef = AB5BA8AF2695D24B00026FEA /* Willowost_idle_02.gif */; };
+		AB5BA8B92695D24B00026FEA /* Willowost_idle_01.gif in Resources */ = {isa = PBXBuildFile; fileRef = AB5BA8B02695D24B00026FEA /* Willowost_idle_01.gif */; };
+		AB5BA8BA2695D24B00026FEA /* Willowost_idle_04.gif in Resources */ = {isa = PBXBuildFile; fileRef = AB5BA8B12695D24B00026FEA /* Willowost_idle_04.gif */; };
+		AB5BA8BB2695D24B00026FEA /* Willowost_fin.gif in Resources */ = {isa = PBXBuildFile; fileRef = AB5BA8B22695D24B00026FEA /* Willowost_fin.gif */; };
+		AB5BA8BC2695D24B00026FEA /* Willowost_04.gif in Resources */ = {isa = PBXBuildFile; fileRef = AB5BA8B32695D24B00026FEA /* Willowost_04.gif */; };
+		AB5BA8BD2695D24B00026FEA /* Willowost_03.gif in Resources */ = {isa = PBXBuildFile; fileRef = AB5BA8B42695D24B00026FEA /* Willowost_03.gif */; };
+		AB5BA8BE2695D24B00026FEA /* Willowost_02.gif in Resources */ = {isa = PBXBuildFile; fileRef = AB5BA8B52695D24B00026FEA /* Willowost_02.gif */; };
+		AB5BA8BF2695D24B00026FEA /* Willowost_01.gif in Resources */ = {isa = PBXBuildFile; fileRef = AB5BA8B62695D24B00026FEA /* Willowost_01.gif */; };
+		AB5BA8CA2695D28F00026FEA /* Pushista_02.gif in Resources */ = {isa = PBXBuildFile; fileRef = AB5BA8C12695D28F00026FEA /* Pushista_02.gif */; };
+		AB5BA8CB2695D28F00026FEA /* Pushista_03.gif in Resources */ = {isa = PBXBuildFile; fileRef = AB5BA8C22695D28F00026FEA /* Pushista_03.gif */; };
+		AB5BA8CC2695D28F00026FEA /* Pushista_idle_04.gif in Resources */ = {isa = PBXBuildFile; fileRef = AB5BA8C32695D28F00026FEA /* Pushista_idle_04.gif */; };
+		AB5BA8CD2695D28F00026FEA /* Pushista_01.gif in Resources */ = {isa = PBXBuildFile; fileRef = AB5BA8C42695D28F00026FEA /* Pushista_01.gif */; };
+		AB5BA8CE2695D28F00026FEA /* Pushista_idle_01.gif in Resources */ = {isa = PBXBuildFile; fileRef = AB5BA8C52695D28F00026FEA /* Pushista_idle_01.gif */; };
+		AB5BA8CF2695D28F00026FEA /* Pushista_04.gif in Resources */ = {isa = PBXBuildFile; fileRef = AB5BA8C62695D28F00026FEA /* Pushista_04.gif */; };
+		AB5BA8D02695D28F00026FEA /* Pushista_idle_02.gif in Resources */ = {isa = PBXBuildFile; fileRef = AB5BA8C72695D28F00026FEA /* Pushista_idle_02.gif */; };
+		AB5BA8D12695D28F00026FEA /* Pushista_idle_03.gif in Resources */ = {isa = PBXBuildFile; fileRef = AB5BA8C82695D28F00026FEA /* Pushista_idle_03.gif */; };
+		AB5BA8D22695D28F00026FEA /* Pushista_fin.gif in Resources */ = {isa = PBXBuildFile; fileRef = AB5BA8C92695D28F00026FEA /* Pushista_fin.gif */; };
+		AB5BA8E12695D2F000026FEA /* Willowa_02.gif in Resources */ = {isa = PBXBuildFile; fileRef = AB5BA8D42695D2F000026FEA /* Willowa_02.gif */; };
+		AB5BA8E22695D2F000026FEA /* Willowa_03.gif in Resources */ = {isa = PBXBuildFile; fileRef = AB5BA8D52695D2F000026FEA /* Willowa_03.gif */; };
+		AB5BA8E32695D2F000026FEA /* Willowa_01.gif in Resources */ = {isa = PBXBuildFile; fileRef = AB5BA8D62695D2F000026FEA /* Willowa_01.gif */; };
+		AB5BA8E42695D2F000026FEA /* Willowa_04.gif in Resources */ = {isa = PBXBuildFile; fileRef = AB5BA8D72695D2F000026FEA /* Willowa_04.gif */; };
+		AB5BA8E52695D2F000026FEA /* Willowa_05.gif in Resources */ = {isa = PBXBuildFile; fileRef = AB5BA8D82695D2F000026FEA /* Willowa_05.gif */; };
+		AB5BA8E62695D2F000026FEA /* Willowa_06.gif in Resources */ = {isa = PBXBuildFile; fileRef = AB5BA8D92695D2F000026FEA /* Willowa_06.gif */; };
+		AB5BA8E72695D2F000026FEA /* Willowa_idle_04.gif in Resources */ = {isa = PBXBuildFile; fileRef = AB5BA8DA2695D2F000026FEA /* Willowa_idle_04.gif */; };
+		AB5BA8E82695D2F000026FEA /* Willowa_idle_05.gif in Resources */ = {isa = PBXBuildFile; fileRef = AB5BA8DB2695D2F000026FEA /* Willowa_idle_05.gif */; };
+		AB5BA8E92695D2F000026FEA /* Willowa_idle_06.gif in Resources */ = {isa = PBXBuildFile; fileRef = AB5BA8DC2695D2F000026FEA /* Willowa_idle_06.gif */; };
+		AB5BA8EA2695D2F000026FEA /* Willowa_idle_02.gif in Resources */ = {isa = PBXBuildFile; fileRef = AB5BA8DD2695D2F000026FEA /* Willowa_idle_02.gif */; };
+		AB5BA8EB2695D2F000026FEA /* Willowa_idle_03.gif in Resources */ = {isa = PBXBuildFile; fileRef = AB5BA8DE2695D2F000026FEA /* Willowa_idle_03.gif */; };
+		AB5BA8EC2695D2F000026FEA /* Willowa_idle_01.gif in Resources */ = {isa = PBXBuildFile; fileRef = AB5BA8DF2695D2F000026FEA /* Willowa_idle_01.gif */; };
+		AB5BA8ED2695D2F000026FEA /* Willowa_fin.gif in Resources */ = {isa = PBXBuildFile; fileRef = AB5BA8E02695D2F000026FEA /* Willowa_fin.gif */; };
 		AB5FC00E25E3FFE60065FD27 /* ProfileViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB5FC00C25E3FFE60065FD27 /* ProfileViewController.swift */; };
 		AB5FC00F25E3FFE60065FD27 /* ProfileViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB5FC00D25E3FFE60065FD27 /* ProfileViewController.xib */; };
 		AB6D92092611DA7B00C9DDB3 /* TreeModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB6D92082611DA7B00C9DDB3 /* TreeModel.swift */; };
@@ -458,6 +502,50 @@
 		AB3FC921260B483200F0A36B /* Balance.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = Balance.mp3; sourceTree = "<group>"; };
 		AB40144125D54CE50081D004 /* UIView+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIView+Extension.swift"; sourceTree = "<group>"; };
 		AB40145525D551700081D004 /* UIColor+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIColor+Extension.swift"; sourceTree = "<group>"; };
+		AB5BA8802695C12300026FEA /* Pushildo_idle_06.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = Pushildo_idle_06.gif; sourceTree = "<group>"; };
+		AB5BA8812695C12300026FEA /* Pushildo_idle_05.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = Pushildo_idle_05.gif; sourceTree = "<group>"; };
+		AB5BA8822695C12300026FEA /* Pushildo_idle_04.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = Pushildo_idle_04.gif; sourceTree = "<group>"; };
+		AB5BA8832695C12300026FEA /* Pushildo_idle_01.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = Pushildo_idle_01.gif; sourceTree = "<group>"; };
+		AB5BA8842695C12300026FEA /* Pushildo_idle_03.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = Pushildo_idle_03.gif; sourceTree = "<group>"; };
+		AB5BA8852695C12300026FEA /* Pushildo_idle_02.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = Pushildo_idle_02.gif; sourceTree = "<group>"; };
+		AB5BA8862695C12300026FEA /* Pushildo_06.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = Pushildo_06.gif; sourceTree = "<group>"; };
+		AB5BA8872695C12300026FEA /* Pushildo_04.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = Pushildo_04.gif; sourceTree = "<group>"; };
+		AB5BA8882695C12300026FEA /* Pushildo_05.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = Pushildo_05.gif; sourceTree = "<group>"; };
+		AB5BA8892695C12300026FEA /* Pushildo_fin.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = Pushildo_fin.gif; sourceTree = "<group>"; };
+		AB5BA88A2695C12300026FEA /* Pushildo_01.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = Pushildo_01.gif; sourceTree = "<group>"; };
+		AB5BA88B2695C12300026FEA /* Pushildo_02.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = Pushildo_02.gif; sourceTree = "<group>"; };
+		AB5BA88C2695C12300026FEA /* Pushildo_03.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = Pushildo_03.gif; sourceTree = "<group>"; };
+		AB5BA8AE2695D24B00026FEA /* Willowost_idle_03.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = Willowost_idle_03.gif; sourceTree = "<group>"; };
+		AB5BA8AF2695D24B00026FEA /* Willowost_idle_02.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = Willowost_idle_02.gif; sourceTree = "<group>"; };
+		AB5BA8B02695D24B00026FEA /* Willowost_idle_01.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = Willowost_idle_01.gif; sourceTree = "<group>"; };
+		AB5BA8B12695D24B00026FEA /* Willowost_idle_04.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = Willowost_idle_04.gif; sourceTree = "<group>"; };
+		AB5BA8B22695D24B00026FEA /* Willowost_fin.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = Willowost_fin.gif; sourceTree = "<group>"; };
+		AB5BA8B32695D24B00026FEA /* Willowost_04.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = Willowost_04.gif; sourceTree = "<group>"; };
+		AB5BA8B42695D24B00026FEA /* Willowost_03.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = Willowost_03.gif; sourceTree = "<group>"; };
+		AB5BA8B52695D24B00026FEA /* Willowost_02.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = Willowost_02.gif; sourceTree = "<group>"; };
+		AB5BA8B62695D24B00026FEA /* Willowost_01.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = Willowost_01.gif; sourceTree = "<group>"; };
+		AB5BA8C12695D28F00026FEA /* Pushista_02.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = Pushista_02.gif; sourceTree = "<group>"; };
+		AB5BA8C22695D28F00026FEA /* Pushista_03.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = Pushista_03.gif; sourceTree = "<group>"; };
+		AB5BA8C32695D28F00026FEA /* Pushista_idle_04.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = Pushista_idle_04.gif; sourceTree = "<group>"; };
+		AB5BA8C42695D28F00026FEA /* Pushista_01.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = Pushista_01.gif; sourceTree = "<group>"; };
+		AB5BA8C52695D28F00026FEA /* Pushista_idle_01.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = Pushista_idle_01.gif; sourceTree = "<group>"; };
+		AB5BA8C62695D28F00026FEA /* Pushista_04.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = Pushista_04.gif; sourceTree = "<group>"; };
+		AB5BA8C72695D28F00026FEA /* Pushista_idle_02.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = Pushista_idle_02.gif; sourceTree = "<group>"; };
+		AB5BA8C82695D28F00026FEA /* Pushista_idle_03.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = Pushista_idle_03.gif; sourceTree = "<group>"; };
+		AB5BA8C92695D28F00026FEA /* Pushista_fin.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = Pushista_fin.gif; sourceTree = "<group>"; };
+		AB5BA8D42695D2F000026FEA /* Willowa_02.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = Willowa_02.gif; sourceTree = "<group>"; };
+		AB5BA8D52695D2F000026FEA /* Willowa_03.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = Willowa_03.gif; sourceTree = "<group>"; };
+		AB5BA8D62695D2F000026FEA /* Willowa_01.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = Willowa_01.gif; sourceTree = "<group>"; };
+		AB5BA8D72695D2F000026FEA /* Willowa_04.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = Willowa_04.gif; sourceTree = "<group>"; };
+		AB5BA8D82695D2F000026FEA /* Willowa_05.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = Willowa_05.gif; sourceTree = "<group>"; };
+		AB5BA8D92695D2F000026FEA /* Willowa_06.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = Willowa_06.gif; sourceTree = "<group>"; };
+		AB5BA8DA2695D2F000026FEA /* Willowa_idle_04.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = Willowa_idle_04.gif; sourceTree = "<group>"; };
+		AB5BA8DB2695D2F000026FEA /* Willowa_idle_05.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = Willowa_idle_05.gif; sourceTree = "<group>"; };
+		AB5BA8DC2695D2F000026FEA /* Willowa_idle_06.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = Willowa_idle_06.gif; sourceTree = "<group>"; };
+		AB5BA8DD2695D2F000026FEA /* Willowa_idle_02.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = Willowa_idle_02.gif; sourceTree = "<group>"; };
+		AB5BA8DE2695D2F000026FEA /* Willowa_idle_03.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = Willowa_idle_03.gif; sourceTree = "<group>"; };
+		AB5BA8DF2695D2F000026FEA /* Willowa_idle_01.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = Willowa_idle_01.gif; sourceTree = "<group>"; };
+		AB5BA8E02695D2F000026FEA /* Willowa_fin.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = Willowa_fin.gif; sourceTree = "<group>"; };
 		AB5FC00C25E3FFE60065FD27 /* ProfileViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileViewController.swift; sourceTree = "<group>"; };
 		AB5FC00D25E3FFE60065FD27 /* ProfileViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = ProfileViewController.xib; sourceTree = "<group>"; };
 		AB6D92082611DA7B00C9DDB3 /* TreeModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TreeModel.swift; sourceTree = "<group>"; };
@@ -1320,6 +1408,78 @@
 			path = Core;
 			sourceTree = "<group>";
 		};
+		AB5BA87F2695C12300026FEA /* Pushildo */ = {
+			isa = PBXGroup;
+			children = (
+				AB5BA8802695C12300026FEA /* Pushildo_idle_06.gif */,
+				AB5BA8812695C12300026FEA /* Pushildo_idle_05.gif */,
+				AB5BA8822695C12300026FEA /* Pushildo_idle_04.gif */,
+				AB5BA8832695C12300026FEA /* Pushildo_idle_01.gif */,
+				AB5BA8842695C12300026FEA /* Pushildo_idle_03.gif */,
+				AB5BA8852695C12300026FEA /* Pushildo_idle_02.gif */,
+				AB5BA8862695C12300026FEA /* Pushildo_06.gif */,
+				AB5BA8872695C12300026FEA /* Pushildo_04.gif */,
+				AB5BA8882695C12300026FEA /* Pushildo_05.gif */,
+				AB5BA8892695C12300026FEA /* Pushildo_fin.gif */,
+				AB5BA88A2695C12300026FEA /* Pushildo_01.gif */,
+				AB5BA88B2695C12300026FEA /* Pushildo_02.gif */,
+				AB5BA88C2695C12300026FEA /* Pushildo_03.gif */,
+			);
+			path = Pushildo;
+			sourceTree = "<group>";
+		};
+		AB5BA8AD2695D24B00026FEA /* Willowost */ = {
+			isa = PBXGroup;
+			children = (
+				AB5BA8AE2695D24B00026FEA /* Willowost_idle_03.gif */,
+				AB5BA8AF2695D24B00026FEA /* Willowost_idle_02.gif */,
+				AB5BA8B02695D24B00026FEA /* Willowost_idle_01.gif */,
+				AB5BA8B12695D24B00026FEA /* Willowost_idle_04.gif */,
+				AB5BA8B22695D24B00026FEA /* Willowost_fin.gif */,
+				AB5BA8B32695D24B00026FEA /* Willowost_04.gif */,
+				AB5BA8B42695D24B00026FEA /* Willowost_03.gif */,
+				AB5BA8B52695D24B00026FEA /* Willowost_02.gif */,
+				AB5BA8B62695D24B00026FEA /* Willowost_01.gif */,
+			);
+			path = Willowost;
+			sourceTree = "<group>";
+		};
+		AB5BA8C02695D28F00026FEA /* Pushista */ = {
+			isa = PBXGroup;
+			children = (
+				AB5BA8C12695D28F00026FEA /* Pushista_02.gif */,
+				AB5BA8C22695D28F00026FEA /* Pushista_03.gif */,
+				AB5BA8C32695D28F00026FEA /* Pushista_idle_04.gif */,
+				AB5BA8C42695D28F00026FEA /* Pushista_01.gif */,
+				AB5BA8C52695D28F00026FEA /* Pushista_idle_01.gif */,
+				AB5BA8C62695D28F00026FEA /* Pushista_04.gif */,
+				AB5BA8C72695D28F00026FEA /* Pushista_idle_02.gif */,
+				AB5BA8C82695D28F00026FEA /* Pushista_idle_03.gif */,
+				AB5BA8C92695D28F00026FEA /* Pushista_fin.gif */,
+			);
+			path = Pushista;
+			sourceTree = "<group>";
+		};
+		AB5BA8D32695D2F000026FEA /* Willowa */ = {
+			isa = PBXGroup;
+			children = (
+				AB5BA8D42695D2F000026FEA /* Willowa_02.gif */,
+				AB5BA8D52695D2F000026FEA /* Willowa_03.gif */,
+				AB5BA8D62695D2F000026FEA /* Willowa_01.gif */,
+				AB5BA8D72695D2F000026FEA /* Willowa_04.gif */,
+				AB5BA8D82695D2F000026FEA /* Willowa_05.gif */,
+				AB5BA8D92695D2F000026FEA /* Willowa_06.gif */,
+				AB5BA8DA2695D2F000026FEA /* Willowa_idle_04.gif */,
+				AB5BA8DB2695D2F000026FEA /* Willowa_idle_05.gif */,
+				AB5BA8DC2695D2F000026FEA /* Willowa_idle_06.gif */,
+				AB5BA8DD2695D2F000026FEA /* Willowa_idle_02.gif */,
+				AB5BA8DE2695D2F000026FEA /* Willowa_idle_03.gif */,
+				AB5BA8DF2695D2F000026FEA /* Willowa_idle_01.gif */,
+				AB5BA8E02695D2F000026FEA /* Willowa_fin.gif */,
+			);
+			path = Willowa;
+			sourceTree = "<group>";
+		};
 		AB5FC00A25E3FFD10065FD27 /* Profile */ = {
 			isa = PBXGroup;
 			children = (
@@ -1575,6 +1735,10 @@
 		ABD8075D25E64A90001989C6 /* Gif */ = {
 			isa = PBXGroup;
 			children = (
+				AB5BA8D32695D2F000026FEA /* Willowa */,
+				AB5BA8C02695D28F00026FEA /* Pushista */,
+				AB5BA8AD2695D24B00026FEA /* Willowost */,
+				AB5BA87F2695C12300026FEA /* Pushildo */,
 				AB6D9211261200BD00C9DDB3 /* Tindoel */,
 				ABD8075E25E64A9F001989C6 /* Tree.gif */,
 			);
@@ -1706,6 +1870,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				AB20E5F425EF8E1600159F06 /* InfoView.xib in Resources */,
+				AB5BA8D22695D28F00026FEA /* Pushista_fin.gif in Resources */,
 				AB3A247C25DAB32A00755EC7 /* af_en1_007_Money.mp3 in Resources */,
 				AB3A24D325DC0B0C00755EC7 /* af_ru2_014_Счастье.mp3 in Resources */,
 				ABD8075F25E64A9F001989C6 /* Tree.gif in Resources */,
@@ -1715,13 +1880,18 @@
 				AB3A24A825DAB35200755EC7 /* af_en3_017_Creator of life.mp3 in Resources */,
 				AB3A245725DAB2F800755EC7 /* af_en2_015_Food.mp3 in Resources */,
 				AB6D921B261200BD00C9DDB3 /* Tindoel_idle_03.gif in Resources */,
+				AB5BA8962695C12300026FEA /* Pushildo_fin.gif in Resources */,
 				AB3A248225DAB32A00755EC7 /* af_en1_015_Food.mp3 in Resources */,
 				AB3A24D625DC0B0C00755EC7 /* af_ru2_006_Карьера.mp3 in Resources */,
 				AB3A24CC25DC0B0C00755EC7 /* af_ru2_017_Творец жизни.mp3 in Resources */,
 				AB34281225D53E4B00C30B61 /* LaunchScreen.storyboard in Resources */,
+				AB5BA88F2695C12300026FEA /* Pushildo_idle_04.gif in Resources */,
+				AB5BA8EA2695D2F000026FEA /* Willowa_idle_02.gif in Resources */,
 				AB3FC8E02608CEB700F0A36B /* ToolTipViewController.xib in Resources */,
 				ABD8074D25E559E5001989C6 /* YourTableCell.xib in Resources */,
+				AB5BA8EC2695D2F000026FEA /* Willowa_idle_01.gif in Resources */,
 				AB3A248125DAB32A00755EC7 /* af_en1_013_Health.mp3 in Resources */,
+				AB5BA8972695C12300026FEA /* Pushildo_01.gif in Resources */,
 				AB3A24DD25DC0B0C00755EC7 /* af_ru2_001_Успех.mp3 in Resources */,
 				AB3A23F825DAAFFB00755EC7 /* af_ru1_013_Здоровье.mp3 in Resources */,
 				AB3FC907260A34B700F0A36B /* NotificationsPermissionViewController.xib in Resources */,
@@ -1729,11 +1899,15 @@
 				AB3A24A625DAB35200755EC7 /* af_en3_013_Health.mp3 in Resources */,
 				AB34280F25D53E4B00C30B61 /* Assets.xcassets in Resources */,
 				AB3A248525DAB32A00755EC7 /* af_en1_012_I have all that I need.mp3 in Resources */,
+				AB5BA8902695C12300026FEA /* Pushildo_idle_01.gif in Resources */,
+				AB5BA8952695C12300026FEA /* Pushildo_05.gif in Resources */,
+				AB5BA8EB2695D2F000026FEA /* Willowa_idle_03.gif in Resources */,
 				AB3A240225DAAFFB00755EC7 /* af_ru1_007_Деньги.mp3 in Resources */,
 				AB3A24CE25DC0B0C00755EC7 /* af_ru2_012_У меня есть всё необходимое.mp3 in Resources */,
 				ABD8074625E535DF001989C6 /* NewTreesTableCell.xib in Resources */,
 				AB20E70925FA211200159F06 /* PlayerView.xib in Resources */,
 				AB3FC8CC260899E800F0A36B /* TaskTreeView.xib in Resources */,
+				AB5BA8912695C12300026FEA /* Pushildo_idle_03.gif in Resources */,
 				AB3A245425DAB2F800755EC7 /* af_en2_003_Relieve Anxiety.mp3 in Resources */,
 				AB20E62B25F0D5EB00159F06 /* ChangeLanguageViewController.xib in Resources */,
 				AB8D014426035485006D6686 /* AllBreathViewController.xib in Resources */,
@@ -1744,23 +1918,31 @@
 				AB20E69425F7755900159F06 /* BreathViewController.xib in Resources */,
 				AB3A23FD25DAAFFB00755EC7 /* af_ru1_002_Для себя.mp3 in Resources */,
 				AB3A245B25DAB2F800755EC7 /* af_en2_008_Mindfullness.mp3 in Resources */,
+				AB5BA8CE2695D28F00026FEA /* Pushista_idle_01.gif in Resources */,
 				AB3A23FF25DAAFFB00755EC7 /* af_ru1_014_Счастье.mp3 in Resources */,
 				AB3A23FB25DAAFFB00755EC7 /* af_ru1_015_Правильное питание.mp3 in Resources */,
 				AB3A24A325DAB35200755EC7 /* af_en3_004_Confidence.mp3 in Resources */,
 				AB3A247525DAB32A00755EC7 /* af_en1_014_Happiness.mp3 in Resources */,
 				AB3A245025DAB2F800755EC7 /* af_en2_009_Relationships.mp3 in Resources */,
+				AB5BA8BD2695D24B00026FEA /* Willowost_03.gif in Resources */,
 				AB3A245325DAB2F800755EC7 /* af_en2_006_Career.mp3 in Resources */,
 				AB3A248425DAB32A00755EC7 /* af_en1_005_Potential.mp3 in Resources */,
+				AB5BA8ED2695D2F000026FEA /* Willowa_fin.gif in Resources */,
 				AB3A245C25DAB2F800755EC7 /* af_en2_005_Potential.mp3 in Resources */,
 				ABD8073F25E53278001989C6 /* TreeCollectionCell.xib in Resources */,
 				AB3A24A525DAB35200755EC7 /* af_en3_009_Relationships.mp3 in Resources */,
 				AB34280D25D53E4900C30B61 /* Main.storyboard in Resources */,
 				AB3A251625DFF28F00755EC7 /* AffirmationTableCell.xib in Resources */,
 				AB3A247F25DAB32A00755EC7 /* af_en1_018_Common.mp3 in Resources */,
+				AB5BA8B92695D24B00026FEA /* Willowost_idle_01.gif in Resources */,
 				AB3A24A725DAB35200755EC7 /* af_en3_014_Happiness.mp3 in Resources */,
 				AB3A24CB25DC0B0C00755EC7 /* af_ru2_008_Осознанность.mp3 in Resources */,
+				AB5BA8D02695D28F00026FEA /* Pushista_idle_02.gif in Resources */,
+				AB5BA8982695C12300026FEA /* Pushildo_02.gif in Resources */,
 				AB3A249D25DAB35200755EC7 /* af_en3_002_Self.mp3 in Resources */,
 				AB3A24A225DAB35200755EC7 /* af_en3_005_Potential.mp3 in Resources */,
+				AB5BA8E42695D2F000026FEA /* Willowa_04.gif in Resources */,
+				AB5BA8E82695D2F000026FEA /* Willowa_idle_05.gif in Resources */,
 				AB20E5EB25EF866100159F06 /* SettingsPersonalTableCell.xib in Resources */,
 				AB3A23F625DAAFFB00755EC7 /* af_ru1_001_Успех.mp3 in Resources */,
 				AB3A23F525DAAFFB00755EC7 /* af_ru1_005_Возможности.mp3 in Resources */,
@@ -1771,13 +1953,18 @@
 				AB3A240625DAAFFB00755EC7 /* af_ru1_006_Карьера.mp3 in Resources */,
 				AB3A24CF25DC0B0C00755EC7 /* af_ru2_002_Для себя.mp3 in Resources */,
 				AB3A240125DAAFFB00755EC7 /* af_ru1_019_Ум.mp3 in Resources */,
+				AB5BA8E92695D2F000026FEA /* Willowa_idle_06.gif in Resources */,
 				AB3A238725D6A08200755EC7 /* MainActivityTableCell.xib in Resources */,
 				AB3A23FC25DAAFFB00755EC7 /* af_ru1_003_От тревоги.mp3 in Resources */,
+				AB5BA8992695C12300026FEA /* Pushildo_03.gif in Resources */,
 				AB3A240525DAAFFB00755EC7 /* af_ru1_011_Любовь.mp3 in Resources */,
+				AB5BA8E12695D2F000026FEA /* Willowa_02.gif in Resources */,
 				AB3FC8BF2604DAB700F0A36B /* TaskViewController.xib in Resources */,
 				AB3A247A25DAB32A00755EC7 /* af_en1_006_Career.mp3 in Resources */,
 				AB3FC925260B483200F0A36B /* Concentration.mp3 in Resources */,
+				AB5BA8B72695D24B00026FEA /* Willowost_idle_03.gif in Resources */,
 				ABD8077E25E691A5001989C6 /* TaskDetailsViewController.xib in Resources */,
+				AB5BA8922695C12300026FEA /* Pushildo_idle_02.gif in Resources */,
 				AB3A24A425DAB35200755EC7 /* af_en3_001_Success.mp3 in Resources */,
 				AB3A23F725DAAFFB00755EC7 /* af_ru1_004_Уверенность.mp3 in Resources */,
 				AB3A247D25DAB32A00755EC7 /* af_en1_017_Creator of life.mp3 in Resources */,
@@ -1787,20 +1974,28 @@
 				AB3A250F25DFC6B200755EC7 /* ChangeAffirmationViewController.xib in Resources */,
 				AB3A24D225DC0B0C00755EC7 /* af_ru2_010_Друзья и семья.mp3 in Resources */,
 				AB20E61525EFCE9100159F06 /* ProfileInfoViewController.xib in Resources */,
+				AB5BA8942695C12300026FEA /* Pushildo_04.gif in Resources */,
 				AB20E63525F0D79000159F06 /* ViewWithDot.xib in Resources */,
 				AB3A23FE25DAAFFB00755EC7 /* af_ru1_008_Осознанность.mp3 in Resources */,
 				AB8D014E26035C43006D6686 /* TitleInfoCollectionCell.xib in Resources */,
+				AB5BA8D12695D28F00026FEA /* Pushista_idle_03.gif in Resources */,
+				AB5BA8CD2695D28F00026FEA /* Pushista_01.gif in Resources */,
 				AB3A245E25DAB2F800755EC7 /* af_en2_004_Confidence.mp3 in Resources */,
 				AB3A249F25DAB35200755EC7 /* af_en3_008_Mindfullness.mp3 in Resources */,
 				AB3A245F25DAB2F800755EC7 /* af_en2_013_Health.mp3 in Resources */,
+				AB5BA8CA2695D28F00026FEA /* Pushista_02.gif in Resources */,
 				AB6D921C261200BD00C9DDB3 /* Tindoel_01.gif in Resources */,
 				AB3FC926260B483200F0A36B /* Creation.mp3 in Resources */,
+				AB5BA8BC2695D24B00026FEA /* Willowost_04.gif in Resources */,
 				AB3A24D725DC0B0C00755EC7 /* af_ru2_019_Ум.mp3 in Resources */,
 				AB3A245825DAB2F800755EC7 /* af_en2_012_I have all that I need.mp3 in Resources */,
 				AB3FC924260B483200F0A36B /* Activation.mp3 in Resources */,
 				AB3A249C25DAB35200755EC7 /* af_en3_018_Common.mp3 in Resources */,
+				AB5BA8BE2695D24B00026FEA /* Willowost_02.gif in Resources */,
 				AB3A24D125DC0B0C00755EC7 /* af_ru2_005_Возможности.mp3 in Resources */,
 				AB20E63D25F0F83300159F06 /* ViewWithTextField.xib in Resources */,
+				AB5BA88D2695C12300026FEA /* Pushildo_idle_06.gif in Resources */,
+				AB5BA88E2695C12300026FEA /* Pushildo_idle_05.gif in Resources */,
 				AB20E60825EFB50F00159F06 /* RemindersTableCell.xib in Resources */,
 				AB6D921E261200BD00C9DDB3 /* Tindoel_03.gif in Resources */,
 				AB3A24A125DAB35200755EC7 /* af_en3_010_Friends & family.mp3 in Resources */,
@@ -1808,6 +2003,7 @@
 				ABD8077625E66BBC001989C6 /* TreesCollectionTableCell.xib in Resources */,
 				AB3A245525DAB2F800755EC7 /* af_en2_014_Happiness.mp3 in Resources */,
 				AB6D9219261200BD00C9DDB3 /* Tindoel_idle_01.gif in Resources */,
+				AB5BA8BF2695D24B00026FEA /* Willowost_01.gif in Resources */,
 				AB3A247725DAB32A00755EC7 /* af_en1_011_Love.mp3 in Resources */,
 				AB3A245A25DAB2F800755EC7 /* af_en2_010_Friends & family.mp3 in Resources */,
 				AB3A24A925DAB35200755EC7 /* af_en3_003_Relieve Anxiety.mp3 in Resources */,
@@ -1815,19 +2011,23 @@
 				AB8D013D26023963006D6686 /* BreathSetView.xib in Resources */,
 				AB3A245125DAB2F800755EC7 /* af_en2_001_Success.mp3 in Resources */,
 				AB6D921D261200BD00C9DDB3 /* Tindoel_02.gif in Resources */,
+				AB5BA8B82695D24B00026FEA /* Willowost_idle_02.gif in Resources */,
 				AB3A23F425DAAFFB00755EC7 /* af_ru1_010_Друзья и семья.mp3 in Resources */,
 				AB3A248625DAB32A00755EC7 /* af_en1_001_Success.mp3 in Resources */,
 				AB3A249B25DAB35200755EC7 /* af_en3_011_Love.mp3 in Resources */,
 				AB20E6A325F77D6200159F06 /* BreathInfoCollectionCell.xib in Resources */,
 				AB3A23F925DAAFFB00755EC7 /* af_ru1_017_Творец жизни.mp3 in Resources */,
+				AB5BA8CC2695D28F00026FEA /* Pushista_idle_04.gif in Resources */,
 				AB3FC8EE2609E28600F0A36B /* CongratulationsViewController.xib in Resources */,
 				AB5FC00F25E3FFE60065FD27 /* ProfileViewController.xib in Resources */,
+				AB5BA8E52695D2F000026FEA /* Willowa_05.gif in Resources */,
 				AB3A24CD25DC0B0C00755EC7 /* af_ru2_009_Для отношений.mp3 in Resources */,
 				AB20E71725FB67C300159F06 /* AffirmationVoiceCollectionCell.xib in Resources */,
 				AB3A24F225DE784600755EC7 /* StatisticView.xib in Resources */,
 				AB3A247825DAB32A00755EC7 /* af_en1_010_Friends & family.mp3 in Resources */,
 				AB20E6BA25F8C9F100159F06 /* BreathAnimationView.xib in Resources */,
 				AB3A248025DAB32A00755EC7 /* af_en1_016_Daily.mp3 in Resources */,
+				AB5BA8E22695D2F000026FEA /* Willowa_03.gif in Resources */,
 				AB3FC922260B483200F0A36B /* Awaking.mp3 in Resources */,
 				AB3A238E25D6CD7200755EC7 /* MainCollectionTableCell.xib in Resources */,
 				AB20E71025FA670600159F06 /* AffirmationsSettingsViewController.xib in Resources */,
@@ -1845,9 +2045,13 @@
 				AB3A240325DAAFFB00755EC7 /* af_ru1_009_Для отношений.mp3 in Resources */,
 				AB3A248325DAB32A00755EC7 /* af_en1_002_Self.mp3 in Resources */,
 				ABC7459A25D581570099E848 /* AllAffirmationsViewController.xib in Resources */,
+				AB5BA8BA2695D24B00026FEA /* Willowost_idle_04.gif in Resources */,
 				AB3FC8F62609F9F300F0A36B /* CongratsStatView.xib in Resources */,
 				AB3A24D925DC0B0C00755EC7 /* af_ru2_018_Общая.mp3 in Resources */,
 				AB3A247B25DAB32A00755EC7 /* af_en1_009_Relationships.mp3 in Resources */,
+				AB5BA8CF2695D28F00026FEA /* Pushista_04.gif in Resources */,
+				AB5BA8E62695D2F000026FEA /* Willowa_06.gif in Resources */,
+				AB5BA8BB2695D24B00026FEA /* Willowost_fin.gif in Resources */,
 				AB3A24D025DC0B0C00755EC7 /* af_ru2_004_Уверенность.mp3 in Resources */,
 				AB3A245625DAB2F800755EC7 /* af_en2_007_Money.mp3 in Resources */,
 				AB3FC923260B483200F0A36B /* Relax.mp3 in Resources */,
@@ -1859,12 +2063,16 @@
 				AB3A249E25DAB35200755EC7 /* af_en3_012_I have all that I need.mp3 in Resources */,
 				AB3A247625DAB32A00755EC7 /* af_en1_008_Mindfullness.mp3 in Resources */,
 				AB3A24AB25DAB35200755EC7 /* af_en3_007_Money.mp3 in Resources */,
+				AB5BA8E72695D2F000026FEA /* Willowa_idle_04.gif in Resources */,
 				AB3A247E25DAB32A00755EC7 /* af_en1_003_Relieve Anxiety.mp3 in Resources */,
 				AB3FC927260B483200F0A36B /* Balance.mp3 in Resources */,
+				AB5BA8E32695D2F000026FEA /* Willowa_01.gif in Resources */,
 				ABD8076E25E66A87001989C6 /* TreesInfoTableCell.xib in Resources */,
 				AB3A245225DAB2F800755EC7 /* af_en2_017_Creator of life.mp3 in Resources */,
 				AB20E5E325EF862100159F06 /* SettingsViewController.xib in Resources */,
 				AB20E6AC25F7AC8E00159F06 /* BreathDescriptionView.xib in Resources */,
+				AB5BA8CB2695D28F00026FEA /* Pushista_03.gif in Resources */,
+				AB5BA8932695C12300026FEA /* Pushildo_06.gif in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -9,7 +9,7 @@ import UIKit
 
 protocol NewTreesDelegate: class {
     func seeAllAction()
-    func openTreeDetails()
+    func openTreeDetails(model: TaskModel)
 }
 
 extension NewTreesDelegate {
@@ -27,6 +27,8 @@ class NewTreesTableCell: UITableViewCell {
     private var isFirst = true
     
     weak var delegate: NewTreesDelegate?
+    
+    var taskArr: [TaskModel] = []
     
     override func awakeFromNib() {
         super.awakeFromNib()
@@ -58,6 +60,9 @@ extension NewTreesTableCell {
         
         titleLbl.text = "New_trees".localized
         seeAllLbl.text = "See_all".localized
+        
+        taskArr = AllTasksArray
+        taskArr.removeAll(where: {$0.id == 1})
 
         configureLayout()
         collectionView.register(cellClass: TreeCollectionCell.self)
@@ -84,13 +89,13 @@ extension NewTreesTableCell: UICollectionViewDataSource {
     
     func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
         let cell = collectionView.dequeueReusableCell(ofType: TreeCollectionCell.self, indexPath: indexPath)
-//        cell.set(model: )
+        cell.set(model: taskArr[indexPath.row])
         return cell
     }
 }
 
 extension NewTreesTableCell: UICollectionViewDelegate {
     func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
-        delegate?.openTreeDetails()
+        delegate?.openTreeDetails(model: taskArr[indexPath.row])
     }
 }

@@ -91,8 +91,9 @@ extension ProfileViewController: NewTreesDelegate {
         navigationController?.pushViewController(vc, animated: true)
     }
     
-    func openTreeDetails() {
+    func openTreeDetails(model: TaskModel) {
         let vc = TaskDetailsViewController.loadFromNib()
+        vc.set(model: model)
         navigationController?.pushViewController(vc, animated: true)
     }
 }

@@ -37,11 +37,12 @@ class TaskDetailsViewController: UIViewController {
     @IBOutlet weak var gifImgView: UIImageView!
     
     private var isFirst = true
+    var model: TaskModel!
     
     override func viewDidLoad() {
         super.viewDidLoad()
         configure()
-        
+        configureModel()
         navigationController?.setNavigationBarHidden(false, animated: false)
     }
     
@@ -62,10 +63,30 @@ class TaskDetailsViewController: UIViewController {
         isFirst = false
     }
     
-    func set() {
-        
+    func set(model: TaskModel) {
+        self.model = model
     }
-
+    
+    func configureModel() {
+        gifImgView.image = UIImage(named: model.treeModel?.mainImgName ?? "")
+        treeNameLbl.text = model.treeModel?.name
+        taskDaysLbl.text = "in \(model.minimalDaysCount) days"
+        affirmCountLbl.text = "\(model.affiramtionsRepeatCount)"
+        breathCountLbl.text = "\(model.breathRepeatCount)"
+        countLbl.text = "\(model.seedsRewardCount)"
+    }
+    
+    @IBAction func growNewAction(_ sender: Any) {
+        DatabaseManager.shared.saveInpProgress(task: model)
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
+            let mainVC = self.tabBarController?.children.first?.children.first as? MainViewController
+            mainVC?.isNeedToCheckProgress = true
+            self.navigationController?.popViewController(animated: true)
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
+                UIApplication.topViewController()?.tabBarController?.selectedIndex = 0
+            }
+        }
+    }
 }
 
 extension TaskDetailsViewController {

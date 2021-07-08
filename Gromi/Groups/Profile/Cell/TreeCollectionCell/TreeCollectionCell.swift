@@ -25,10 +25,11 @@ class TreeCollectionCell: UICollectionViewCell {
     func set(model: TaskModel) {
         counterLbl.text = "\(model.seedsRewardCount)"
 //        treeImgView.image = UIImage.gif(url: model.getLastIdleGif()!.absoluteString)
-        treeImgView.image = UIImage(named: model.treeModel?.completedImgName ?? "")
+        treeImgView.image = UIImage(named: model.treeModel?.mainImgName ?? "")
         nameLbl.text = model.treeModel!.name
         treeImgView.backgroundColor = .clear
-
+        treeImgView.makeRound()
+        treeImgView.clipsToBounds = true
     }
 
 }

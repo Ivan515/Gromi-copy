@@ -99,6 +99,6 @@ extension YourTableCell: UICollectionViewDataSource {
 
 extension YourTableCell: UICollectionViewDelegate {
     func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
-        delegate?.openTreeDetails()
+        delegate?.openTreeDetails(model: data[indexPath.row])
     }
 }

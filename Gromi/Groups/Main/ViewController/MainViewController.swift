@@ -13,7 +13,7 @@ class MainViewController: UIViewController {
     
     private var router: MainVcRouter!
     
-    private var isNeedToCheckProgress = false
+    var isNeedToCheckProgress = false
     
     private var progressTask: TaskModel?
     
@@ -41,7 +41,7 @@ class MainViewController: UIViewController {
         isNeedToCheckProgress = false
         progressChangedAction()
     }
-    
+
     @objc func changeLanguage() {
         title = "Mental_activity".localized
         tableView.reloadData()
@@ -57,7 +57,8 @@ class MainViewController: UIViewController {
     @objc func progressChangedAction() {
         progressTask = DatabaseManager.shared.getInProgressTask()
         let cell = tableView.cellForRow(at: [0,0]) as! MainActivityTableCell
-        cell.progressChangedAction()
+        cell.set(model: progressTask)
+//        cell.progressChangedAction()
     }
     
     @objc func progressBreathChanged() {

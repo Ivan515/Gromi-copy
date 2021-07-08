@@ -18,6 +18,8 @@ class TreesCollectionTableCell: UITableViewCell {
     
     weak var delegate: NewTreesDelegate?
     
+    var task = TaskModel()
+    
     override func awakeFromNib() {
         super.awakeFromNib()
         configure()
@@ -74,7 +76,7 @@ extension TreesCollectionTableCell: UICollectionViewDataSource {
 
 extension TreesCollectionTableCell: UICollectionViewDelegate {
     func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
-        delegate?.openTreeDetails()
+        delegate?.openTreeDetails(model: task)
     }
 }
 

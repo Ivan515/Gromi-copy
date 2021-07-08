@@ -112,7 +112,32 @@ let AllTasksArray: [TaskModel] = [
                   arrOfURLs: [R.file.tindoel_01Gif()!, R.file.tindoel_idle_01Gif()!,
                               R.file.tindoel_02Gif()!, R.file.tindoel_idle_02Gif()!,
                               R.file.tindoel_03Gif()!, R.file.tindoel_idle_03Gif()!,
-                              R.file.tindoel_finGif()!]))
+                              R.file.tindoel_finGif()!])),
+    .init(id: 2, affiramtionsRepeatCount: 2, breathRepeatCount: 2, seedsRewardCount: 45, minimalDaysCount: 2, treeModel:
+            .init(name: "Willowa", mainImgName: R.image.willowa.name, completedImgName: R.image.willowaCompleted.name, stageCount: 6, arrOfURLs: [
+                R.file.willowa_01Gif()!, R.file.willowa_idle_01Gif()!,
+                R.file.willowa_02Gif()!, R.file.willowa_idle_02Gif()!,
+                R.file.willowa_03Gif()!, R.file.willowa_idle_03Gif()!,
+                R.file.willowa_04Gif()!, R.file.willowa_idle_04Gif()!,
+                R.file.willowa_05Gif()!, R.file.willowa_idle_05Gif()!,
+                R.file.willowa_finGif()!
+            ])),
+    .init(id: 3, affiramtionsRepeatCount: 2, breathRepeatCount: 2, seedsRewardCount: 45, minimalDaysCount: 2, treeModel:
+            .init(name: "Pushista", mainImgName: R.image.pushista.name, completedImgName: R.image.willowaCompleted.name, stageCount: 4, arrOfURLs: [
+                R.file.pushista_01Gif()!, R.file.pushista_idle_01Gif()!,
+                R.file.pushista_02Gif()!, R.file.pushista_idle_02Gif()!,
+                R.file.pushista_03Gif()!, R.file.pushista_idle_03Gif()!,
+                R.file.pushista_04Gif()!, R.file.pushista_idle_04Gif()!,
+                R.file.pushista_finGif()!
+            ])),
+    .init(id: 4, affiramtionsRepeatCount: 2, breathRepeatCount: 2, seedsRewardCount: 45, minimalDaysCount: 2, treeModel:
+            .init(name: "Willowost", mainImgName: R.image.willowost.name, completedImgName: R.image.willowaCompleted.name, stageCount: 4, arrOfURLs: [
+                R.file.willowost_01Gif()!, R.file.willowost_idle_01Gif()!,
+                R.file.willowost_02Gif()!, R.file.willowost_idle_02Gif()!,
+                R.file.willowost_03Gif()!, R.file.willowost_idle_03Gif()!,
+                R.file.willowost_04Gif()!, R.file.willowost_idle_04Gif()!,
+                R.file.willowost_finGif()!
+            ])),
 ]
 
 

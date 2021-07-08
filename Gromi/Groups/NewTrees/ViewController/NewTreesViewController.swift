@@ -66,7 +66,7 @@ extension NewTreesViewController: UITableViewDataSource {
 
 
 extension NewTreesViewController: NewTreesDelegate {
-    func openTreeDetails() {
+    func openTreeDetails(model: TaskModel) {
         let vc = TaskDetailsViewController.loadFromNib()
         navigationController?.pushViewController(vc, animated: true)
     }

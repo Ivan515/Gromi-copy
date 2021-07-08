@@ -55,6 +55,9 @@ extension DatabaseManager {
     
     func saveInpProgress(task: TaskModel) {
         try! realm.write {
+            let allTasks = realm.objects(TaskModel.self)
+            allTasks.forEach({$0.isInProgress = false})
+            realm.add(allTasks, update: .all)
             task.isInProgress = true
             realm.add(task, update: .all)
         }
