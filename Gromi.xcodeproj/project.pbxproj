@@ -248,6 +248,28 @@
 		AB5BA8EB2695D2F000026FEA /* Willowa_idle_03.gif in Resources */ = {isa = PBXBuildFile; fileRef = AB5BA8DE2695D2F000026FEA /* Willowa_idle_03.gif */; };
 		AB5BA8EC2695D2F000026FEA /* Willowa_idle_01.gif in Resources */ = {isa = PBXBuildFile; fileRef = AB5BA8DF2695D2F000026FEA /* Willowa_idle_01.gif */; };
 		AB5BA8ED2695D2F000026FEA /* Willowa_fin.gif in Resources */ = {isa = PBXBuildFile; fileRef = AB5BA8E02695D2F000026FEA /* Willowa_fin.gif */; };
+		AB5BA8F8269855C700026FEA /* Scalindo_idle_04.gif in Resources */ = {isa = PBXBuildFile; fileRef = AB5BA8EF269855C700026FEA /* Scalindo_idle_04.gif */; };
+		AB5BA8F9269855C700026FEA /* Scalindo_idle_01.gif in Resources */ = {isa = PBXBuildFile; fileRef = AB5BA8F0269855C700026FEA /* Scalindo_idle_01.gif */; };
+		AB5BA8FA269855C700026FEA /* Scalindo_idle_02.gif in Resources */ = {isa = PBXBuildFile; fileRef = AB5BA8F1269855C700026FEA /* Scalindo_idle_02.gif */; };
+		AB5BA8FB269855C700026FEA /* Scalindo_idle_03.gif in Resources */ = {isa = PBXBuildFile; fileRef = AB5BA8F2269855C700026FEA /* Scalindo_idle_03.gif */; };
+		AB5BA8FC269855C700026FEA /* Scalindo_01.gif in Resources */ = {isa = PBXBuildFile; fileRef = AB5BA8F3269855C700026FEA /* Scalindo_01.gif */; };
+		AB5BA8FD269855C700026FEA /* Scalindo_fin.gif in Resources */ = {isa = PBXBuildFile; fileRef = AB5BA8F4269855C700026FEA /* Scalindo_fin.gif */; };
+		AB5BA8FE269855C700026FEA /* Scalindo_02.gif in Resources */ = {isa = PBXBuildFile; fileRef = AB5BA8F5269855C700026FEA /* Scalindo_02.gif */; };
+		AB5BA8FF269855C700026FEA /* Scalindo_03.gif in Resources */ = {isa = PBXBuildFile; fileRef = AB5BA8F6269855C700026FEA /* Scalindo_03.gif */; };
+		AB5BA900269855C700026FEA /* Scalindo_04.gif in Resources */ = {isa = PBXBuildFile; fileRef = AB5BA8F7269855C700026FEA /* Scalindo_04.gif */; };
+		AB5BA90F2698562100026FEA /* Skalinara_fin.gif in Resources */ = {isa = PBXBuildFile; fileRef = AB5BA9022698562100026FEA /* Skalinara_fin.gif */; };
+		AB5BA9102698562100026FEA /* Skalinara_06.gif in Resources */ = {isa = PBXBuildFile; fileRef = AB5BA9032698562100026FEA /* Skalinara_06.gif */; };
+		AB5BA9112698562100026FEA /* Skalinara_04.gif in Resources */ = {isa = PBXBuildFile; fileRef = AB5BA9042698562100026FEA /* Skalinara_04.gif */; };
+		AB5BA9122698562100026FEA /* Skalinara_05.gif in Resources */ = {isa = PBXBuildFile; fileRef = AB5BA9052698562100026FEA /* Skalinara_05.gif */; };
+		AB5BA9132698562100026FEA /* Skalinara_01.gif in Resources */ = {isa = PBXBuildFile; fileRef = AB5BA9062698562100026FEA /* Skalinara_01.gif */; };
+		AB5BA9142698562100026FEA /* Skalinara_02.gif in Resources */ = {isa = PBXBuildFile; fileRef = AB5BA9072698562100026FEA /* Skalinara_02.gif */; };
+		AB5BA9152698562100026FEA /* Skalinara_03.gif in Resources */ = {isa = PBXBuildFile; fileRef = AB5BA9082698562100026FEA /* Skalinara_03.gif */; };
+		AB5BA9162698562100026FEA /* Skalinara_idle_03.gif in Resources */ = {isa = PBXBuildFile; fileRef = AB5BA9092698562100026FEA /* Skalinara_idle_03.gif */; };
+		AB5BA9172698562100026FEA /* Skalinara_idle_02.gif in Resources */ = {isa = PBXBuildFile; fileRef = AB5BA90A2698562100026FEA /* Skalinara_idle_02.gif */; };
+		AB5BA9182698562100026FEA /* Skalinara_idle_01.gif in Resources */ = {isa = PBXBuildFile; fileRef = AB5BA90B2698562100026FEA /* Skalinara_idle_01.gif */; };
+		AB5BA9192698562100026FEA /* Skalinara_idle_05.gif in Resources */ = {isa = PBXBuildFile; fileRef = AB5BA90C2698562100026FEA /* Skalinara_idle_05.gif */; };
+		AB5BA91A2698562100026FEA /* Skalinara_idle_04.gif in Resources */ = {isa = PBXBuildFile; fileRef = AB5BA90D2698562100026FEA /* Skalinara_idle_04.gif */; };
+		AB5BA91B2698562100026FEA /* Skalinara_idle_06.gif in Resources */ = {isa = PBXBuildFile; fileRef = AB5BA90E2698562100026FEA /* Skalinara_idle_06.gif */; };
 		AB5FC00E25E3FFE60065FD27 /* ProfileViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB5FC00C25E3FFE60065FD27 /* ProfileViewController.swift */; };
 		AB5FC00F25E3FFE60065FD27 /* ProfileViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB5FC00D25E3FFE60065FD27 /* ProfileViewController.xib */; };
 		AB6D92092611DA7B00C9DDB3 /* TreeModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB6D92082611DA7B00C9DDB3 /* TreeModel.swift */; };
@@ -546,6 +568,28 @@
 		AB5BA8DE2695D2F000026FEA /* Willowa_idle_03.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = Willowa_idle_03.gif; sourceTree = "<group>"; };
 		AB5BA8DF2695D2F000026FEA /* Willowa_idle_01.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = Willowa_idle_01.gif; sourceTree = "<group>"; };
 		AB5BA8E02695D2F000026FEA /* Willowa_fin.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = Willowa_fin.gif; sourceTree = "<group>"; };
+		AB5BA8EF269855C700026FEA /* Scalindo_idle_04.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = Scalindo_idle_04.gif; sourceTree = "<group>"; };
+		AB5BA8F0269855C700026FEA /* Scalindo_idle_01.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = Scalindo_idle_01.gif; sourceTree = "<group>"; };
+		AB5BA8F1269855C700026FEA /* Scalindo_idle_02.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = Scalindo_idle_02.gif; sourceTree = "<group>"; };
+		AB5BA8F2269855C700026FEA /* Scalindo_idle_03.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = Scalindo_idle_03.gif; sourceTree = "<group>"; };
+		AB5BA8F3269855C700026FEA /* Scalindo_01.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = Scalindo_01.gif; sourceTree = "<group>"; };
+		AB5BA8F4269855C700026FEA /* Scalindo_fin.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = Scalindo_fin.gif; sourceTree = "<group>"; };
+		AB5BA8F5269855C700026FEA /* Scalindo_02.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = Scalindo_02.gif; sourceTree = "<group>"; };
+		AB5BA8F6269855C700026FEA /* Scalindo_03.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = Scalindo_03.gif; sourceTree = "<group>"; };
+		AB5BA8F7269855C700026FEA /* Scalindo_04.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = Scalindo_04.gif; sourceTree = "<group>"; };
+		AB5BA9022698562100026FEA /* Skalinara_fin.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = Skalinara_fin.gif; sourceTree = "<group>"; };
+		AB5BA9032698562100026FEA /* Skalinara_06.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = Skalinara_06.gif; sourceTree = "<group>"; };
+		AB5BA9042698562100026FEA /* Skalinara_04.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = Skalinara_04.gif; sourceTree = "<group>"; };
+		AB5BA9052698562100026FEA /* Skalinara_05.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = Skalinara_05.gif; sourceTree = "<group>"; };
+		AB5BA9062698562100026FEA /* Skalinara_01.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = Skalinara_01.gif; sourceTree = "<group>"; };
+		AB5BA9072698562100026FEA /* Skalinara_02.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = Skalinara_02.gif; sourceTree = "<group>"; };
+		AB5BA9082698562100026FEA /* Skalinara_03.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = Skalinara_03.gif; sourceTree = "<group>"; };
+		AB5BA9092698562100026FEA /* Skalinara_idle_03.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = Skalinara_idle_03.gif; sourceTree = "<group>"; };
+		AB5BA90A2698562100026FEA /* Skalinara_idle_02.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = Skalinara_idle_02.gif; sourceTree = "<group>"; };
+		AB5BA90B2698562100026FEA /* Skalinara_idle_01.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = Skalinara_idle_01.gif; sourceTree = "<group>"; };
+		AB5BA90C2698562100026FEA /* Skalinara_idle_05.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = Skalinara_idle_05.gif; sourceTree = "<group>"; };
+		AB5BA90D2698562100026FEA /* Skalinara_idle_04.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = Skalinara_idle_04.gif; sourceTree = "<group>"; };
+		AB5BA90E2698562100026FEA /* Skalinara_idle_06.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = Skalinara_idle_06.gif; sourceTree = "<group>"; };
 		AB5FC00C25E3FFE60065FD27 /* ProfileViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileViewController.swift; sourceTree = "<group>"; };
 		AB5FC00D25E3FFE60065FD27 /* ProfileViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = ProfileViewController.xib; sourceTree = "<group>"; };
 		AB6D92082611DA7B00C9DDB3 /* TreeModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TreeModel.swift; sourceTree = "<group>"; };
@@ -1480,6 +1524,42 @@
 			path = Willowa;
 			sourceTree = "<group>";
 		};
+		AB5BA8EE269855C700026FEA /* Scalindo */ = {
+			isa = PBXGroup;
+			children = (
+				AB5BA8EF269855C700026FEA /* Scalindo_idle_04.gif */,
+				AB5BA8F0269855C700026FEA /* Scalindo_idle_01.gif */,
+				AB5BA8F1269855C700026FEA /* Scalindo_idle_02.gif */,
+				AB5BA8F2269855C700026FEA /* Scalindo_idle_03.gif */,
+				AB5BA8F3269855C700026FEA /* Scalindo_01.gif */,
+				AB5BA8F4269855C700026FEA /* Scalindo_fin.gif */,
+				AB5BA8F5269855C700026FEA /* Scalindo_02.gif */,
+				AB5BA8F6269855C700026FEA /* Scalindo_03.gif */,
+				AB5BA8F7269855C700026FEA /* Scalindo_04.gif */,
+			);
+			path = Scalindo;
+			sourceTree = "<group>";
+		};
+		AB5BA9012698562000026FEA /* Skalinara */ = {
+			isa = PBXGroup;
+			children = (
+				AB5BA9022698562100026FEA /* Skalinara_fin.gif */,
+				AB5BA9032698562100026FEA /* Skalinara_06.gif */,
+				AB5BA9042698562100026FEA /* Skalinara_04.gif */,
+				AB5BA9052698562100026FEA /* Skalinara_05.gif */,
+				AB5BA9062698562100026FEA /* Skalinara_01.gif */,
+				AB5BA9072698562100026FEA /* Skalinara_02.gif */,
+				AB5BA9082698562100026FEA /* Skalinara_03.gif */,
+				AB5BA9092698562100026FEA /* Skalinara_idle_03.gif */,
+				AB5BA90A2698562100026FEA /* Skalinara_idle_02.gif */,
+				AB5BA90B2698562100026FEA /* Skalinara_idle_01.gif */,
+				AB5BA90C2698562100026FEA /* Skalinara_idle_05.gif */,
+				AB5BA90D2698562100026FEA /* Skalinara_idle_04.gif */,
+				AB5BA90E2698562100026FEA /* Skalinara_idle_06.gif */,
+			);
+			path = Skalinara;
+			sourceTree = "<group>";
+		};
 		AB5FC00A25E3FFD10065FD27 /* Profile */ = {
 			isa = PBXGroup;
 			children = (
@@ -1735,11 +1815,13 @@
 		ABD8075D25E64A90001989C6 /* Gif */ = {
 			isa = PBXGroup;
 			children = (
-				AB5BA8D32695D2F000026FEA /* Willowa */,
-				AB5BA8C02695D28F00026FEA /* Pushista */,
-				AB5BA8AD2695D24B00026FEA /* Willowost */,
-				AB5BA87F2695C12300026FEA /* Pushildo */,
 				AB6D9211261200BD00C9DDB3 /* Tindoel */,
+				AB5BA87F2695C12300026FEA /* Pushildo */,
+				AB5BA8C02695D28F00026FEA /* Pushista */,
+				AB5BA8D32695D2F000026FEA /* Willowa */,
+				AB5BA8AD2695D24B00026FEA /* Willowost */,
+				AB5BA8EE269855C700026FEA /* Scalindo */,
+				AB5BA9012698562000026FEA /* Skalinara */,
 				ABD8075E25E64A9F001989C6 /* Tree.gif */,
 			);
 			path = Gif;
@@ -1912,6 +1994,7 @@
 				AB20E62B25F0D5EB00159F06 /* ChangeLanguageViewController.xib in Resources */,
 				AB8D014426035485006D6686 /* AllBreathViewController.xib in Resources */,
 				AB3A244F25DAB2F800755EC7 /* af_en2_016_Daily.mp3 in Resources */,
+				AB5BA91A2698562100026FEA /* Skalinara_idle_04.gif in Resources */,
 				AB3A237C25D68CF700755EC7 /* AffirmationCollectionCell.xib in Resources */,
 				AB3A24DC25DC0B0C00755EC7 /* af_ru2_013_Здоровье.mp3 in Resources */,
 				AB20E64325F10CA600159F06 /* SyncTableCell.xib in Resources */,
@@ -1927,6 +2010,7 @@
 				AB5BA8BD2695D24B00026FEA /* Willowost_03.gif in Resources */,
 				AB3A245325DAB2F800755EC7 /* af_en2_006_Career.mp3 in Resources */,
 				AB3A248425DAB32A00755EC7 /* af_en1_005_Potential.mp3 in Resources */,
+				AB5BA8FF269855C700026FEA /* Scalindo_03.gif in Resources */,
 				AB5BA8ED2695D2F000026FEA /* Willowa_fin.gif in Resources */,
 				AB3A245C25DAB2F800755EC7 /* af_en2_005_Potential.mp3 in Resources */,
 				ABD8073F25E53278001989C6 /* TreeCollectionCell.xib in Resources */,
@@ -1936,10 +2020,12 @@
 				AB3A247F25DAB32A00755EC7 /* af_en1_018_Common.mp3 in Resources */,
 				AB5BA8B92695D24B00026FEA /* Willowost_idle_01.gif in Resources */,
 				AB3A24A725DAB35200755EC7 /* af_en3_014_Happiness.mp3 in Resources */,
+				AB5BA8FE269855C700026FEA /* Scalindo_02.gif in Resources */,
 				AB3A24CB25DC0B0C00755EC7 /* af_ru2_008_Осознанность.mp3 in Resources */,
 				AB5BA8D02695D28F00026FEA /* Pushista_idle_02.gif in Resources */,
 				AB5BA8982695C12300026FEA /* Pushildo_02.gif in Resources */,
 				AB3A249D25DAB35200755EC7 /* af_en3_002_Self.mp3 in Resources */,
+				AB5BA8FC269855C700026FEA /* Scalindo_01.gif in Resources */,
 				AB3A24A225DAB35200755EC7 /* af_en3_005_Potential.mp3 in Resources */,
 				AB5BA8E42695D2F000026FEA /* Willowa_04.gif in Resources */,
 				AB5BA8E82695D2F000026FEA /* Willowa_idle_05.gif in Resources */,
@@ -1948,13 +2034,17 @@
 				AB3A23F525DAAFFB00755EC7 /* af_ru1_005_Возможности.mp3 in Resources */,
 				AB3A245925DAB2F800755EC7 /* af_en2_011_Love.mp3 in Resources */,
 				AB3A239C25DAA19A00755EC7 /* Localizable.strings in Resources */,
+				AB5BA9122698562100026FEA /* Skalinara_05.gif in Resources */,
 				AB3A240425DAAFFB00755EC7 /* af_ru1_016_Ежедневная.mp3 in Resources */,
 				AB3A24DB25DC0B0C00755EC7 /* af_ru2_003_От тревоги.mp3 in Resources */,
 				AB3A240625DAAFFB00755EC7 /* af_ru1_006_Карьера.mp3 in Resources */,
+				AB5BA9112698562100026FEA /* Skalinara_04.gif in Resources */,
 				AB3A24CF25DC0B0C00755EC7 /* af_ru2_002_Для себя.mp3 in Resources */,
 				AB3A240125DAAFFB00755EC7 /* af_ru1_019_Ум.mp3 in Resources */,
+				AB5BA8F8269855C700026FEA /* Scalindo_idle_04.gif in Resources */,
 				AB5BA8E92695D2F000026FEA /* Willowa_idle_06.gif in Resources */,
 				AB3A238725D6A08200755EC7 /* MainActivityTableCell.xib in Resources */,
+				AB5BA9152698562100026FEA /* Skalinara_03.gif in Resources */,
 				AB3A23FC25DAAFFB00755EC7 /* af_ru1_003_От тревоги.mp3 in Resources */,
 				AB5BA8992695C12300026FEA /* Pushildo_03.gif in Resources */,
 				AB3A240525DAAFFB00755EC7 /* af_ru1_011_Любовь.mp3 in Resources */,
@@ -1968,11 +2058,14 @@
 				AB3A24A425DAB35200755EC7 /* af_en3_001_Success.mp3 in Resources */,
 				AB3A23F725DAAFFB00755EC7 /* af_ru1_004_Уверенность.mp3 in Resources */,
 				AB3A247D25DAB32A00755EC7 /* af_en1_017_Creator of life.mp3 in Resources */,
+				AB5BA8FB269855C700026FEA /* Scalindo_idle_03.gif in Resources */,
+				AB5BA900269855C700026FEA /* Scalindo_04.gif in Resources */,
 				AB3A24AC25DAB35200755EC7 /* af_en3_016_Daily.mp3 in Resources */,
 				AB3FC8C72604DB0C00F0A36B /* TaskDescriptionView.xib in Resources */,
 				AB3FC8AB2604A97100F0A36B /* OnboardingCollectionCell.xib in Resources */,
 				AB3A250F25DFC6B200755EC7 /* ChangeAffirmationViewController.xib in Resources */,
 				AB3A24D225DC0B0C00755EC7 /* af_ru2_010_Друзья и семья.mp3 in Resources */,
+				AB5BA8FA269855C700026FEA /* Scalindo_idle_02.gif in Resources */,
 				AB20E61525EFCE9100159F06 /* ProfileInfoViewController.xib in Resources */,
 				AB5BA8942695C12300026FEA /* Pushildo_04.gif in Resources */,
 				AB20E63525F0D79000159F06 /* ViewWithDot.xib in Resources */,
@@ -1980,25 +2073,31 @@
 				AB8D014E26035C43006D6686 /* TitleInfoCollectionCell.xib in Resources */,
 				AB5BA8D12695D28F00026FEA /* Pushista_idle_03.gif in Resources */,
 				AB5BA8CD2695D28F00026FEA /* Pushista_01.gif in Resources */,
+				AB5BA9172698562100026FEA /* Skalinara_idle_02.gif in Resources */,
 				AB3A245E25DAB2F800755EC7 /* af_en2_004_Confidence.mp3 in Resources */,
 				AB3A249F25DAB35200755EC7 /* af_en3_008_Mindfullness.mp3 in Resources */,
 				AB3A245F25DAB2F800755EC7 /* af_en2_013_Health.mp3 in Resources */,
 				AB5BA8CA2695D28F00026FEA /* Pushista_02.gif in Resources */,
+				AB5BA9102698562100026FEA /* Skalinara_06.gif in Resources */,
 				AB6D921C261200BD00C9DDB3 /* Tindoel_01.gif in Resources */,
 				AB3FC926260B483200F0A36B /* Creation.mp3 in Resources */,
 				AB5BA8BC2695D24B00026FEA /* Willowost_04.gif in Resources */,
 				AB3A24D725DC0B0C00755EC7 /* af_ru2_019_Ум.mp3 in Resources */,
 				AB3A245825DAB2F800755EC7 /* af_en2_012_I have all that I need.mp3 in Resources */,
 				AB3FC924260B483200F0A36B /* Activation.mp3 in Resources */,
+				AB5BA8FD269855C700026FEA /* Scalindo_fin.gif in Resources */,
 				AB3A249C25DAB35200755EC7 /* af_en3_018_Common.mp3 in Resources */,
 				AB5BA8BE2695D24B00026FEA /* Willowost_02.gif in Resources */,
 				AB3A24D125DC0B0C00755EC7 /* af_ru2_005_Возможности.mp3 in Resources */,
 				AB20E63D25F0F83300159F06 /* ViewWithTextField.xib in Resources */,
+				AB5BA90F2698562100026FEA /* Skalinara_fin.gif in Resources */,
 				AB5BA88D2695C12300026FEA /* Pushildo_idle_06.gif in Resources */,
 				AB5BA88E2695C12300026FEA /* Pushildo_idle_05.gif in Resources */,
 				AB20E60825EFB50F00159F06 /* RemindersTableCell.xib in Resources */,
 				AB6D921E261200BD00C9DDB3 /* Tindoel_03.gif in Resources */,
 				AB3A24A125DAB35200755EC7 /* af_en3_010_Friends & family.mp3 in Resources */,
+				AB5BA9192698562100026FEA /* Skalinara_idle_05.gif in Resources */,
+				AB5BA9132698562100026FEA /* Skalinara_01.gif in Resources */,
 				AB3A245D25DAB2F800755EC7 /* af_en2_018_Common.mp3 in Resources */,
 				ABD8077625E66BBC001989C6 /* TreesCollectionTableCell.xib in Resources */,
 				AB3A245525DAB2F800755EC7 /* af_en2_014_Happiness.mp3 in Resources */,
@@ -2031,6 +2130,7 @@
 				AB3FC922260B483200F0A36B /* Awaking.mp3 in Resources */,
 				AB3A238E25D6CD7200755EC7 /* MainCollectionTableCell.xib in Resources */,
 				AB20E71025FA670600159F06 /* AffirmationsSettingsViewController.xib in Resources */,
+				AB5BA91B2698562100026FEA /* Skalinara_idle_06.gif in Resources */,
 				AB6D921F261200BD00C9DDB3 /* Tindoel_fin.gif in Resources */,
 				AB20E69D25F775BA00159F06 /* BreathInfoView.xib in Resources */,
 				AB7EE6D025E933E700DF26D6 /* MotivationViewController.xib in Resources */,
@@ -2053,6 +2153,7 @@
 				AB5BA8E62695D2F000026FEA /* Willowa_06.gif in Resources */,
 				AB5BA8BB2695D24B00026FEA /* Willowost_fin.gif in Resources */,
 				AB3A24D025DC0B0C00755EC7 /* af_ru2_004_Уверенность.mp3 in Resources */,
+				AB5BA9162698562100026FEA /* Skalinara_idle_03.gif in Resources */,
 				AB3A245625DAB2F800755EC7 /* af_en2_007_Money.mp3 in Resources */,
 				AB3FC923260B483200F0A36B /* Relax.mp3 in Resources */,
 				AB3FC910260A3ABC00F0A36B /* NotificationInfoView.xib in Resources */,
@@ -2070,6 +2171,9 @@
 				ABD8076E25E66A87001989C6 /* TreesInfoTableCell.xib in Resources */,
 				AB3A245225DAB2F800755EC7 /* af_en2_017_Creator of life.mp3 in Resources */,
 				AB20E5E325EF862100159F06 /* SettingsViewController.xib in Resources */,
+				AB5BA9142698562100026FEA /* Skalinara_02.gif in Resources */,
+				AB5BA9182698562100026FEA /* Skalinara_idle_01.gif in Resources */,
+				AB5BA8F9269855C700026FEA /* Scalindo_idle_01.gif in Resources */,
 				AB20E6AC25F7AC8E00159F06 /* BreathDescriptionView.xib in Resources */,
 				AB5BA8CB2695D28F00026FEA /* Pushista_03.gif in Resources */,
 				AB5BA8932695C12300026FEA /* Pushildo_06.gif in Resources */,
