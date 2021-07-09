@@ -92,7 +92,7 @@ extension YourTableCell: UICollectionViewDataSource {
     func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
         let cell = collectionView.dequeueReusableCell(ofType: TreeCollectionCell.self, indexPath: indexPath)
         let mySetIndex = data.index(data.startIndex, offsetBy: indexPath.row)
-        cell.set(model: data[mySetIndex])
+        cell.set(model: data[mySetIndex], isCompleted: true)
         return cell
     }
 }

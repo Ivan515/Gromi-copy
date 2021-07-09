@@ -86,7 +86,7 @@ extension CongratulationsViewController {
     
     func setWithModel() {
         daysCountLbl.text = model.getDaysString()
-        treeImgView.image = UIImage(named: model.treeModel?.mainImgName ?? "")
+        treeImgView.image = UIImage(named: model.treeModel?.completedImgName ?? "")
         
         let affirmSeconds = UserDefaults.standard.get(key: .affirmationsTaskSeconds) as? Int ?? 0
         var mins = affirmSeconds.secondsToINTMinutesSeconds().0

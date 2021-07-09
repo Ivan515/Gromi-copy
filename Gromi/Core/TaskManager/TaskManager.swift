@@ -33,19 +33,32 @@ extension TaskManager {
         
         let completeTasksCount = affirmCurrentValue + breathCurrentValue
         
-        if completeTasksCount >= allTasksCount {
-            return [model.getLastGrowGif(), model.getFinGif(), model.getLastIdleGif()]
-        }
+        let taskPercent = Double(completeTasksCount) / Double(allTasksCount)
+        let stageCount = model.getStageCount()
         
-        if Double(completeTasksCount) / Double(allTasksCount) == 0.5 {
-            return [model.getGrowGifFor(stage: 2), model.getIdleGifFor(stage: 2)]
-        }
-        
+        // first - задание выбрано, начиванием выполнение
         if completeTasksCount == 0 {
             return [model.getGrowGifFor(stage: 1), model.getIdleGifFor(stage: 1)]
         }
         
-        return [model.getLastGrowGif(), model.getLastIdleGif()]
+        // last - задание выполенно, показываем 3 гифки
+        if completeTasksCount >= allTasksCount {
+            return [model.getLastGrowGif(), model.getFinGif(), model.getLastIdleGif()]
+        }
+        
+//        // половина задания выполенна
+//        if taskPercent == 0.5 {
+//            return [model.getGrowGifFor(stage: stageCount / 2), model.getIdleGifFor(stage: stageCount / 2)]
+//        }
+        
+        // оставшиеся стадии
+        var currentStage = Int((Double(stageCount) * taskPercent).rounded())
+        if currentStage == 1, taskPercent > 0 {
+            currentStage = 2
+        }
+        return [model.getGrowGifFor(stage: currentStage), model.getIdleGifFor(stage: currentStage)]
+        
+//        return [model.getLastGrowGif(), model.getLastIdleGif()]
     }
     
     func affrmationLissened() {

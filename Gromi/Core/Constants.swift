@@ -120,6 +120,7 @@ let AllTasksArray: [TaskModel] = [
                 R.file.willowa_03Gif()!, R.file.willowa_idle_03Gif()!,
                 R.file.willowa_04Gif()!, R.file.willowa_idle_04Gif()!,
                 R.file.willowa_05Gif()!, R.file.willowa_idle_05Gif()!,
+                R.file.willowa_06Gif()!, R.file.willowa_idle_06Gif()!,
                 R.file.willowa_finGif()!
             ])),
     .init(id: 3, affiramtionsRepeatCount: 2, breathRepeatCount: 2, seedsRewardCount: 45, minimalDaysCount: 2, treeModel:
@@ -131,7 +132,7 @@ let AllTasksArray: [TaskModel] = [
                 R.file.pushista_finGif()!
             ])),
     .init(id: 4, affiramtionsRepeatCount: 2, breathRepeatCount: 2, seedsRewardCount: 45, minimalDaysCount: 2, treeModel:
-            .init(name: "Willowost", mainImgName: R.image.willowost.name, completedImgName: R.image.willowaCompleted.name, stageCount: 4, arrOfURLs: [
+            .init(name: "Willowost", mainImgName: R.image.willowost.name, completedImgName: R.image.willowostCompleted.name, stageCount: 4, arrOfURLs: [
                 R.file.willowost_01Gif()!, R.file.willowost_idle_01Gif()!,
                 R.file.willowost_02Gif()!, R.file.willowost_idle_02Gif()!,
                 R.file.willowost_03Gif()!, R.file.willowost_idle_03Gif()!,

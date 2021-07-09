@@ -101,6 +101,10 @@ class MainActivityTableCell: UITableViewCell {
         delegate?.openTaskDetails()
     }
     
+    @IBAction func growNewAction(_ sender: Any) {
+        UIApplication.topViewController()?.tabBarController?.selectedIndex = 2
+    }
+    
     func set(model: TaskModel?) {
         guard let model = model else {
             return
@@ -122,14 +126,18 @@ class MainActivityTableCell: UITableViewCell {
             backAffirmationsView.isHidden = true
             affirmNameView.isHidden = true
             growNewView.isHidden = false
-            progressBreath.removeFromSuperview()
-            progressAffirmation.removeFromSuperview()
+//            progressBreath.removeFromSuperview()
+//            progressAffirmation.removeFromSuperview()
+            progressBreath.isHidden = true
+            progressAffirmation.isHidden = true
         } else {
             backBreathView.isHidden = false
             backAffirmationsView.isHidden = false
             affirmNameView.isHidden = false
             growNewView.isHidden = true
             
+            progressBreath.isHidden = false
+            progressAffirmation.isHidden = false
 //            let affirmTap = UITapGestureRecognizer(target: self, action: #selector(affirmTapAction))
 //            progressAffirmation = KDCircularProgress(frame: CGRect(x: 0, y: 0, width: 100, height: 100))
 //            progressAffirmation.addGestureRecognizer(affirmTap)
@@ -245,10 +253,11 @@ extension MainActivityTableCell {
                 }
                 return
             }
-            let progress: Double = Double(affirmValue / taskModel.affiramtionsRepeatCount)
+            let progress: Double = Double(affirmValue)/Double(taskModel.affiramtionsRepeatCount)
             let value = 360 * progress
             progressAffirmation.animate(toAngle: value, duration: 1) { (_) in
                 //count of left tasks
+                self.affirmCheckIcon.isHidden = true
             }
 //            progressAffirmation.progress = progress
             return
@@ -267,10 +276,11 @@ extension MainActivityTableCell {
                 }
                 return
             }
-            let progress: Double = Double(breathValue / taskModel.breathRepeatCount)
+            let progress: Double = Double(breathValue) / Double(taskModel.breathRepeatCount)
             let value = 360 * progress
             progressBreath.animate(toAngle: value, duration: 1) { (_) in
                 //count of left tasks
+                self.breathCheckIcon.isHidden = true
             }
             progressBreath.progress = progress
             return
@@ -299,7 +309,9 @@ extension MainActivityTableCell {
                 }
             }
             
-            if index == taskModel.treeModel!.stageCount - 1 {
+//            if index == taskModel.treeModel!.stageCount - 1 {
+            //3 гифки только после выполения всего задания
+            if gifsArr.count == 3, index == 2 {
                 let ping = 3.6
                 DispatchQueue.main.asyncAfter(deadline: .now() + ping) {
                     self.gifImageView.image = UIImage.gif(url: m!.absoluteString)

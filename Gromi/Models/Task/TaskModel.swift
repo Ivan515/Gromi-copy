@@ -75,5 +75,9 @@ extension TaskModel {
         let str = treeModel!.arrOfFiles.first(where: {$0.hasSuffix("fin.gif")})
         return URL(string: str!)
     }
+    
+    func getStageCount() -> Int {
+        return treeModel?.stageCount ?? 1
+    }
 }
 
