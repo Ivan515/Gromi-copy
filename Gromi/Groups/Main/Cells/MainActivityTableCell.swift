@@ -109,6 +109,7 @@ class MainActivityTableCell: UITableViewCell {
         guard let model = model else {
             return
         }
+
         taskModel = model
         affirmationsValueLbl.text = "\(model.affiramtionsRepeatCount)"
         breathValueLbl.text = "\(model.breathRepeatCount)"
@@ -246,6 +247,11 @@ extension MainActivityTableCell {
     func checkAffirmationProgress() {
         if let affirmValue = UserDefaults.standard.get(key: .taskCountAffirmations) as? Int {
             currentAffirmationCount = affirmValue
+            if currentAffirmationCount == 0 {
+                affirmCheckIcon.isHidden = true
+                progressAffirmation.animate(toAngle: 0, duration: 1, completion: nil)
+                return
+            }
             if affirmValue >= taskModel.affiramtionsRepeatCount {
                 progressAffirmation.animate(toAngle: 360, duration: 1) { (_) in
                     self.affirmationsValueLbl.text = ""
@@ -269,9 +275,15 @@ extension MainActivityTableCell {
     func checkBreathProgress() {
         if let breathValue = UserDefaults.standard.get(key: .taskCountBreath) as? Int {
             currentBreathCount = breathValue
+            if currentBreathCount == 0 {
+                breathCheckIcon.isHidden = true
+                progressBreath.animate(toAngle: 0, duration: 1, completion: nil)
+                return
+            }
             if breathValue >= taskModel.breathRepeatCount {
+//                breathValueLbl.isHidden = true
+                breathValueLbl.text = ""
                 progressBreath.animate(toAngle: 360, duration: 1) { (_) in
-                    self.breathValueLbl.text = ""
                     self.breathCheckIcon.isHidden = false
                 }
                 return
@@ -280,9 +292,10 @@ extension MainActivityTableCell {
             let value = 360 * progress
             progressBreath.animate(toAngle: value, duration: 1) { (_) in
                 //count of left tasks
+                self.breathValueLbl.isHidden = false
                 self.breathCheckIcon.isHidden = true
             }
-            progressBreath.progress = progress
+//            progressBreath.progress = progress
             return
         }
          

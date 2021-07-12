@@ -83,8 +83,9 @@ class TaskDetailsViewController: UIViewController {
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
             let mainVC = self.tabBarController?.children.first?.children.first as? MainViewController
             mainVC?.isNeedToCheckProgress = true
-            self.navigationController?.popViewController(animated: true)
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
+            UIApplication.topViewController()?.tabBarController?.setTabBar(hidden: false)
+            self.navigationController?.popToRootViewController(animated: true)
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
                 UIApplication.topViewController()?.tabBarController?.selectedIndex = 0
             }
         }

@@ -56,7 +56,6 @@ extension NewTreesViewController: UITableViewDataSource {
         case 1:
             let cell = tableView.dequeueReusableCell(ofType: TreesCollectionTableCell.self)
             cell.delegate = self
-//            cell.set()
             return cell
         default: return UITableViewCell()
         }
@@ -68,6 +67,7 @@ extension NewTreesViewController: UITableViewDataSource {
 extension NewTreesViewController: NewTreesDelegate {
     func openTreeDetails(model: TaskModel) {
         let vc = TaskDetailsViewController.loadFromNib()
+        vc.set(model: model)
         navigationController?.pushViewController(vc, animated: true)
     }
 }

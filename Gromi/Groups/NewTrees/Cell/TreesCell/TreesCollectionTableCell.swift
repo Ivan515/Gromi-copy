@@ -19,6 +19,7 @@ class TreesCollectionTableCell: UITableViewCell {
     weak var delegate: NewTreesDelegate?
     
     var task = TaskModel()
+    var allTasks: [TaskModel] = []
     
     override func awakeFromNib() {
         super.awakeFromNib()
@@ -31,6 +32,10 @@ class TreesCollectionTableCell: UITableViewCell {
         isFirst = false
     }
     
+    func set() {
+        
+    }
+    
 }
 
 extension TreesCollectionTableCell {
@@ -38,6 +43,9 @@ extension TreesCollectionTableCell {
         selectionStyle = .none
         backgroundColor = .mainColor
         shadowView.baseConfig()
+        
+        allTasks = AllTasksArray
+        allTasks.removeAll(where: {$0.id == 1})
         
         configureCollection()
         collectionView.register(cellClass: TreeCollectionCell.self)
@@ -64,19 +72,19 @@ extension TreesCollectionTableCell {
 
 extension TreesCollectionTableCell: UICollectionViewDataSource {
     func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
-        return 6
+        return allTasks.count
     }
     
     func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
         let cell = collectionView.dequeueReusableCell(ofType: TreeCollectionCell.self, indexPath: indexPath)
-//        cell.set(model: data[indexPath.row])
+        cell.set(model: allTasks[indexPath.row], isCompleted: false)
         return cell
     }
 }
 
 extension TreesCollectionTableCell: UICollectionViewDelegate {
     func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
-        delegate?.openTreeDetails(model: task)
+        delegate?.openTreeDetails(model: allTasks[indexPath.row])
     }
 }
 

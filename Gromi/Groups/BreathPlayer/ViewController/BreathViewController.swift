@@ -100,7 +100,11 @@ extension BreathViewController {
 
 extension BreathViewController: PlayerDelegate {
     func finishPlay(fileName: String) {
-       
+        if isTask {
+            let savedTaskSeconds = UserDefaults.standard.get(key: .breathTaskSeconds) as? Int ?? 0
+            let seconsDuration = Int(player?.getTimeDuration(fileName: fileName) ?? 0)
+            UserDefaults.standard.save(value: savedTaskSeconds + seconsDuration, key: .breathTaskSeconds)
+        }
     }
     
     func progressChanged(value: Float, currentTime: Double) {
