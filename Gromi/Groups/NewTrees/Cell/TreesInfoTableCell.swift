@@ -16,12 +16,15 @@ class TreesInfoTableCell: UITableViewCell {
         configure()
     }
     
+    func set(isCompleted: Bool) {
+        titleLbl.text = isCompleted ? "Collect_coins".localized : "Choose_tree_description".localized
+    }
+    
 }
 
 extension TreesInfoTableCell {
     func configure() {
         selectionStyle = .none
         backgroundColor = .mainColor
-        titleLbl.text = "Choose_tree_description".localized
     }
 }

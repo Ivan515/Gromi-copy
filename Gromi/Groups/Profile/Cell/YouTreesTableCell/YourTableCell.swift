@@ -14,6 +14,8 @@ class YourTableCell: UITableViewCell {
     @IBOutlet weak var mainView: UIView!
     @IBOutlet weak var mainColorView: UIView!
     @IBOutlet weak var emptyLbl: UILabel!
+    @IBOutlet weak var seeAllBtn: UIButton!
+    @IBOutlet weak var seeAllLbl: UILabel!
     
     @IBOutlet weak var mainViewHeightConstraint: NSLayoutConstraint!
     
@@ -38,6 +40,10 @@ class YourTableCell: UITableViewCell {
         self.data = data
     }
     
+    @IBAction func seeAllAction(_ sender: Any) {
+        delegate?.seeAllAction(isCompleted: true)
+    }
+    
 }
 
 extension YourTableCell {
@@ -54,6 +60,8 @@ extension YourTableCell {
         collectionView.register(cellClass: TreeCollectionCell.self)
         collectionView.dataSource = self
         collectionView.delegate = self
+        
+        seeAllLbl.text = "See_all".localized
         
         var height = collectionView.collectionViewLayout.collectionViewContentSize.height + 53
         if height < 354 {
@@ -86,7 +94,7 @@ extension YourTableCell {
 
 extension YourTableCell: UICollectionViewDataSource {
     func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
-        return data.count
+        return data.count > 6 ? 6 : data.count
     }
  
     func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {

@@ -53,7 +53,7 @@ extension TaskModel {
 
 extension TaskModel {
     func getGrowGifFor(stage: Int) -> URL? {
-        let str = treeModel!.arrOfFiles.first(where: {$0.contains("0\(stage)")})
+        let str = treeModel!.arrOfFiles.first(where: {$0.contains("_0\(stage)")})
         return URL(string: str!)
     }
     

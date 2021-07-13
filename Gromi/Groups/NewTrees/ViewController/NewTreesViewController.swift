@@ -10,6 +10,8 @@ import UIKit
 class NewTreesViewController: UIViewController {
     
     @IBOutlet weak var tableView: UITableView!
+    
+    var isCompleted = false
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -29,7 +31,7 @@ class NewTreesViewController: UIViewController {
 
 extension NewTreesViewController {
     func configure() {
-        title = "New_trees".localized
+        title = isCompleted ? "Your trees".localized : "New_trees".localized
         
         view.backgroundColor = .mainColor
         tableView.backgroundColor = .mainColor
@@ -52,9 +54,11 @@ extension NewTreesViewController: UITableViewDataSource {
         switch indexPath.row {
         case 0:
             let cell = tableView.dequeueReusableCell(ofType: TreesInfoTableCell.self)
+            cell.set(isCompleted: isCompleted)
             return cell
         case 1:
             let cell = tableView.dequeueReusableCell(ofType: TreesCollectionTableCell.self)
+            cell.set(isCompleted: isCompleted)
             cell.delegate = self
             return cell
         default: return UITableViewCell()
@@ -65,6 +69,10 @@ extension NewTreesViewController: UITableViewDataSource {
 
 
 extension NewTreesViewController: NewTreesDelegate {
+    func seeAllAction(isCompleted: Bool) {
+        
+    }
+    
     func openTreeDetails(model: TaskModel) {
         let vc = TaskDetailsViewController.loadFromNib()
         vc.set(model: model)

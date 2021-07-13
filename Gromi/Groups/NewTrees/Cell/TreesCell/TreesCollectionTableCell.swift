@@ -18,7 +18,7 @@ class TreesCollectionTableCell: UITableViewCell {
     
     weak var delegate: NewTreesDelegate?
     
-    var task = TaskModel()
+    var isCompleted = false
     var allTasks: [TaskModel] = []
     
     override func awakeFromNib() {
@@ -32,8 +32,18 @@ class TreesCollectionTableCell: UITableViewCell {
         isFirst = false
     }
     
-    func set() {
+    func set(isCompleted: Bool) {
+        self.isCompleted = isCompleted
+        allTasks = isCompleted ? DatabaseManager.shared.getAllCompletedTasks(): AllTasksArray
+        if isCompleted == false {
+            allTasks.removeAll(where: {$0.id == 1})
+        }
+        collectionView.reloadData()
         
+        let height = collectionView.collectionViewLayout.collectionViewContentSize.height
+        mainViewHeightConstraint.constant = height
+        
+        layoutIfNeeded()
     }
     
 }
@@ -44,18 +54,10 @@ extension TreesCollectionTableCell {
         backgroundColor = .mainColor
         shadowView.baseConfig()
         
-        allTasks = AllTasksArray
-        allTasks.removeAll(where: {$0.id == 1})
-        
         configureCollection()
         collectionView.register(cellClass: TreeCollectionCell.self)
         collectionView.dataSource = self
         collectionView.delegate = self
-        
-        let height = collectionView.collectionViewLayout.collectionViewContentSize.height
-        mainViewHeightConstraint.constant = height
-        
-        layoutIfNeeded()
     }
     
     func configureCollection() {
@@ -77,7 +79,7 @@ extension TreesCollectionTableCell: UICollectionViewDataSource {
     
     func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
         let cell = collectionView.dequeueReusableCell(ofType: TreeCollectionCell.self, indexPath: indexPath)
-        cell.set(model: allTasks[indexPath.row], isCompleted: false)
+        cell.set(model: allTasks[indexPath.row], isCompleted: isCompleted)
         return cell
     }
 }

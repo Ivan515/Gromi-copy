@@ -8,7 +8,7 @@
 import UIKit
 
 protocol NewTreesDelegate: class {
-    func seeAllAction()
+    func seeAllAction(isCompleted: Bool)
     func openTreeDetails(model: TaskModel)
 }
 
@@ -42,7 +42,7 @@ class NewTreesTableCell: UITableViewCell {
     }
     
     @IBAction func seeAllAction(_ sender: Any) {
-        delegate?.seeAllAction()
+        delegate?.seeAllAction(isCompleted: false)
     }
     
     func set() {

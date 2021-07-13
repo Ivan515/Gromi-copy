@@ -86,8 +86,9 @@ extension ProfileViewController: UITableViewDataSource {
 }
 
 extension ProfileViewController: NewTreesDelegate {
-    func seeAllAction() {
+    func seeAllAction(isCompleted: Bool) {
         let vc = NewTreesViewController.loadFromNib()
+        vc.isCompleted = isCompleted
         navigationController?.pushViewController(vc, animated: true)
     }
     
