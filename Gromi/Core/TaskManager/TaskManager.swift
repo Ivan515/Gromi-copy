@@ -65,6 +65,9 @@ extension TaskManager {
         guard let currentTask = DatabaseManager.shared.getInProgressTask() else {return}
         let affirmationsListenedCount = UserDefaults.standard.get(key: .taskCountAffirmations) as? Int ?? 0
         if currentTask.affiramtionsRepeatCount > affirmationsListenedCount {
+            print("\n\n\n\n Affirmation count UPDATE")
+            print(affirmationsListenedCount + 1)
+            print("\n\n\n\n")
             UserDefaults.standard.save(value: affirmationsListenedCount + 1, key: .taskCountAffirmations)
         }
     }
@@ -73,6 +76,9 @@ extension TaskManager {
         guard let currentTask = DatabaseManager.shared.getInProgressTask() else {return}
         let breathDoneCount = UserDefaults.standard.get(key: .taskCountBreath) as? Int ?? 0
         if currentTask.breathRepeatCount > breathDoneCount {
+            print("\n\n\n\n Breath count UPDATE")
+            print(breathDoneCount + 1)
+            print("\n\n\n\n")
             UserDefaults.standard.save(value: breathDoneCount + 1, key: .taskCountBreath)
         }
     }

@@ -16,6 +16,7 @@ class TaskModel: Object {
     @objc dynamic var minimalDaysCount: Int = 0
     @objc dynamic var isInProgress: Bool = false
     @objc dynamic var isComplete: Bool = false
+    @objc dynamic var completeDate: Date? = nil
     @objc dynamic var treeModel: TreeModel? = nil
     
     override class func primaryKey() -> String? {

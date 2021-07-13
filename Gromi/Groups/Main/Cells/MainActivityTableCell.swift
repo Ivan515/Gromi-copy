@@ -253,8 +253,8 @@ extension MainActivityTableCell {
                 return
             }
             if affirmValue >= taskModel.affiramtionsRepeatCount {
+                affirmationsValueLbl.text = ""
                 progressAffirmation.animate(toAngle: 360, duration: 1) { (_) in
-                    self.affirmationsValueLbl.text = ""
                     self.affirmCheckIcon.isHidden = false
                 }
                 return
@@ -281,7 +281,6 @@ extension MainActivityTableCell {
                 return
             }
             if breathValue >= taskModel.breathRepeatCount {
-//                breathValueLbl.isHidden = true
                 breathValueLbl.text = ""
                 progressBreath.animate(toAngle: 360, duration: 1) { (_) in
                     self.breathCheckIcon.isHidden = false
@@ -305,6 +304,9 @@ extension MainActivityTableCell {
     func checkTaskStatus() {
         guard let localTaskObj = AllTasksArray.first(where: {$0.id == taskModel.id}) else {return}
         let gifsArr = taskManager.getGifs(model: localTaskObj)
+        print("\n\n\n\n")
+        print(gifsArr)
+        print("\n\n\n\n")
         for (index, m) in gifsArr.enumerated() {
             if index == 0 {
                 self.gifImageView.image = UIImage.gif(url: m!.absoluteString)

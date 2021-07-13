@@ -34,6 +34,7 @@ extension DatabaseManager {
         try! realm.write {
             model.isComplete = true
             model.isInProgress = false
+            model.completeDate = Date()
             realm.add(model, update: .all)
         }
     }
@@ -64,6 +65,7 @@ extension DatabaseManager {
     }
     
     func getLastCompletedTask() -> TaskModel? {
-        return realm.objects(TaskModel.self).last(where: {$0.isComplete == true})
+        let model = getAllCompletedTasks().sorted(by: {$0.completeDate! > $1.completeDate!}).first
+        return model
     }
 }
