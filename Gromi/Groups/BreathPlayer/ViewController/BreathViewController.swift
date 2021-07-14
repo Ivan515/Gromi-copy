@@ -96,15 +96,20 @@ extension BreathViewController {
         
         animationHeightConstraint.constant = SCREEN_SIZE.height > 700 ? 538 : 450
     }
+    
+    func finishBreathSet() {
+        if isTask {
+            let savedTaskSeconds = UserDefaults.standard.get(key: .breathTaskSeconds) as? Int ?? 0
+            let seconsDuration = Int(player?.getTimeDuration(fileName: model.soundFileName) ?? 0)
+            UserDefaults.standard.save(value: savedTaskSeconds + seconsDuration, key: .breathTaskSeconds)
+            dismiss(animated: true, completion: nil)
+        }
+    }
 }
 
 extension BreathViewController: PlayerDelegate {
     func finishPlay(fileName: String) {
-        if isTask {
-            let savedTaskSeconds = UserDefaults.standard.get(key: .breathTaskSeconds) as? Int ?? 0
-            let seconsDuration = Int(player?.getTimeDuration(fileName: fileName) ?? 0)
-            UserDefaults.standard.save(value: savedTaskSeconds + seconsDuration, key: .breathTaskSeconds)
-        }
+        
     }
     
     func progressChanged(value: Float, currentTime: Double) {
@@ -159,6 +164,7 @@ extension BreathViewController: ChangeBreathModelDelegate {
             player?.stopAction()
             animationView.stopAnimate()
             updateTask()
+            finishBreathSet()
             return
         }
         let progress: Float = Float(Double(currentTime) / (Double(totalSecondsDuration)))

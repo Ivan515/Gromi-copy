@@ -168,9 +168,9 @@ extension AffirmationPlayerViewController: PlayerDelegate {
             let seconsDuration = Int(player?.getTimeDuration(fileName: fileName) ?? 0)
             UserDefaults.standard.save(value: savedTaskSeconds + seconsDuration, key: .affirmationsTaskSeconds)
             
-            if isOnboard {
+//            if isOnboard {
                 dismiss(animated: true, completion: nil)
-            }
+//            }
         }
     }
     
