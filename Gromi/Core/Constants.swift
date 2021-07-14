@@ -139,7 +139,7 @@ let AllTasksArray: [TaskModel] = [
                 R.file.willowost_04Gif()!, R.file.willowost_idle_04Gif()!,
                 R.file.willowost_finGif()!
             ])),
-    .init(id: 5, affiramtionsRepeatCount: 6, breathRepeatCount: 6, seedsRewardCount: 45, minimalDaysCount: 2, treeModel:
+    .init(id: 5, affiramtionsRepeatCount: 5, breathRepeatCount: 5, seedsRewardCount: 45, minimalDaysCount: 5, treeModel:
             .init(name: "Pushildo", mainImgName: R.image.pushildo.name, completedImgName: R.image.pushildo_completed.name, stageCount: 6, arrOfURLs: [
                 R.file.pushildo_01Gif()!, R.file.pushildo_idle_01Gif()!,
                 R.file.pushildo_02Gif()!, R.file.pushildo_idle_02Gif()!,

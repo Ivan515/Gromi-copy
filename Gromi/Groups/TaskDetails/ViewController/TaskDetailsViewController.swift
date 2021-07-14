@@ -80,6 +80,8 @@ class TaskDetailsViewController: UIViewController {
         DatabaseManager.shared.saveInpProgress(task: model)
         UserDefaults.standard.save(value: 0, key: .taskCountAffirmations)
         UserDefaults.standard.save(value: 0, key: .taskCountBreath)
+        UserDefaults.standard.save(value: 0, key: .affirmationsTaskSeconds)
+        UserDefaults.standard.save(value: 0, key: .breathTaskSeconds)
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
             let mainVC = self.tabBarController?.children.first?.children.first as? MainViewController
             mainVC?.isNeedToCheckProgress = true

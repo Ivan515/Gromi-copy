@@ -19,9 +19,9 @@ class TaskModel: Object {
     @objc dynamic var completeDate: Date? = nil
     @objc dynamic var treeModel: TreeModel? = nil
     
-    override class func primaryKey() -> String? {
-        return "id"
-    }
+//    override class func primaryKey() -> String? {
+//        return "id"
+//    }
     
     override init() {
         super.init()

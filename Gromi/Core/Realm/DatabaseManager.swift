@@ -36,19 +36,25 @@ extension DatabaseManager {
                 realm.add(CompletedTasks())
             }
             let completed = realm.objects(CompletedTasks.self).first
+//            realm.add(model, update: .all)
             
             model.isComplete = true
             model.isInProgress = false
             model.completeDate = Date()
-//            realm.add(model, update: .all)
+            
             completed?.arrayOfModels.append(model)
             realm.add(completed!)
+            if let progressTask = getInProgressTask() {
+                realm.delete(progressTask)
+            }
         }
     }
     
     func getAllCompletedTasks() -> [TaskModel] {
         if let a = realm.objects(CompletedTasks.self).first?.arrayOfModels {
             let result: [TaskModel] = Array(a)
+            print("\n\n\n All completed tasks")
+            print(a)
             return Array(result)
         }
         return []
@@ -58,7 +64,7 @@ extension DatabaseManager {
     
     func updateTask(_ model: TaskModel) {
         try! realm.write {
-            realm.add(model, update: .all)
+            realm.add(model)
         }
     }
     
@@ -70,11 +76,11 @@ extension DatabaseManager {
         try! realm.write {
             let allTasks = realm.objects(TaskModel.self)
             allTasks.forEach({$0.isInProgress = false})
-            realm.add(allTasks, update: .all)
+            realm.add(allTasks)
             task.isInProgress = true
             task.completeDate = nil
             task.isComplete = false
-            realm.add(task, update: .modified)
+            realm.add(task)
         }
     }
     

@@ -122,33 +122,8 @@ class MainActivityTableCell: UITableViewCell {
         
         
         
-        if model.isComplete {
-            backBreathView.isHidden = true
-            backAffirmationsView.isHidden = true
-            affirmNameView.isHidden = true
-            growNewView.isHidden = false
-//            progressBreath.removeFromSuperview()
-//            progressAffirmation.removeFromSuperview()
-            progressBreath.isHidden = true
-            progressAffirmation.isHidden = true
-        } else {
-            backBreathView.isHidden = false
-            backAffirmationsView.isHidden = false
-            affirmNameView.isHidden = false
-            growNewView.isHidden = true
-            
-            progressBreath.isHidden = false
-            progressAffirmation.isHidden = false
-//            let affirmTap = UITapGestureRecognizer(target: self, action: #selector(affirmTapAction))
-//            progressAffirmation = KDCircularProgress(frame: CGRect(x: 0, y: 0, width: 100, height: 100))
-//            progressAffirmation.addGestureRecognizer(affirmTap)
-//            addSubview(progressAffirmation)
-//
-//            let breathTap = UITapGestureRecognizer(target: self, action: #selector(breathTapAction))
-//            progressBreath = KDCircularProgress(frame: CGRect(x: 0, y: 0, width: 100, height: 100))
-//            progressBreath.addGestureRecognizer(breathTap)
-//            addSubview(progressBreath)
-        }
+        model.isComplete ? completeState() : progressState()
+        
         
         checkAffirmationProgress()
         checkBreathProgress()
@@ -156,6 +131,24 @@ class MainActivityTableCell: UITableViewCell {
         checkTaskStatus()
         
         checkTaskName()
+    }
+    
+    func completeState() {
+        backBreathView.isHidden = true
+        backAffirmationsView.isHidden = true
+        affirmNameView.isHidden = true
+        growNewView.isHidden = false
+        progressBreath.isHidden = true
+        progressAffirmation.isHidden = true
+    }
+    
+    func progressState() {
+        backBreathView.isHidden = false
+        backAffirmationsView.isHidden = false
+        affirmNameView.isHidden = false
+        growNewView.isHidden = true
+        progressBreath.isHidden = false
+        progressAffirmation.isHidden = false
     }
     
     func checkTaskName() {
@@ -265,6 +258,8 @@ extension MainActivityTableCell {
                 //count of left tasks
                 self.affirmCheckIcon.isHidden = true
             }
+            let afTaskValue = taskModel.affiramtionsRepeatCount - affirmValue
+            affirmationsValueLbl.text = "\(afTaskValue)"
 //            progressAffirmation.progress = progress
             return
         }
@@ -294,6 +289,8 @@ extension MainActivityTableCell {
                 self.breathValueLbl.isHidden = false
                 self.breathCheckIcon.isHidden = true
             }
+            let breathTaskValue = taskModel.breathRepeatCount - breathValue
+            breathValueLbl.text = "\(breathTaskValue)"
 //            progressBreath.progress = progress
             return
         }
@@ -331,6 +328,7 @@ extension MainActivityTableCell {
                 DispatchQueue.main.asyncAfter(deadline: .now() + ping) {
                     self.gifImageView.image = UIImage.gif(url: m!.absoluteString)
                     DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
+                        self.completeState()
                         NotificationCenter.default.post(name: .showTaskComplete, object: nil)
                     }
                 }
