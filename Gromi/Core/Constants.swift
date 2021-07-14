@@ -123,7 +123,7 @@ let AllTasksArray: [TaskModel] = [
                 R.file.willowa_06Gif()!, R.file.willowa_idle_06Gif()!,
                 R.file.willowa_finGif()!
             ])),
-    .init(id: 3, affiramtionsRepeatCount: 4, breathRepeatCount: 4, seedsRewardCount: 45, minimalDaysCount: 2, treeModel:
+    .init(id: 3, affiramtionsRepeatCount: 2, breathRepeatCount: 2, seedsRewardCount: 45, minimalDaysCount: 2, treeModel:
             .init(name: "Pushista", mainImgName: R.image.pushista.name, completedImgName: R.image.pushista_Completed.name, stageCount: 4, arrOfURLs: [
                 R.file.pushista_01Gif()!, R.file.pushista_idle_01Gif()!,
                 R.file.pushista_02Gif()!, R.file.pushista_idle_02Gif()!,
@@ -149,7 +149,7 @@ let AllTasksArray: [TaskModel] = [
                 R.file.pushildo_06Gif()!, R.file.pushildo_idle_06Gif()!,
                 R.file.pushildo_finGif()!
             ])),
-    .init(id: 6, affiramtionsRepeatCount: 4, breathRepeatCount: 4, seedsRewardCount: 45, minimalDaysCount: 2, treeModel:
+    .init(id: 6, affiramtionsRepeatCount: 2, breathRepeatCount: 2, seedsRewardCount: 45, minimalDaysCount: 2, treeModel:
             .init(name: "Scalindo", mainImgName: R.image.scalindo.name, completedImgName: R.image.scalindo_completed.name, stageCount: 4, arrOfURLs: [
                 R.file.scalindo_01Gif()!, R.file.scalindo_idle_01Gif()!,
                 R.file.scalindo_02Gif()!, R.file.scalindo_idle_02Gif()!,

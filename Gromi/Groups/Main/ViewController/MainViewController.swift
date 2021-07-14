@@ -67,7 +67,12 @@ class MainViewController: UIViewController {
     
     @objc func showTaskComplete() {
         guard let task = DatabaseManager.shared.getInProgressTask() else {return}
-        router.openCongratulations(model: task)
+        let taskCount = task.affiramtionsRepeatCount + task.breathRepeatCount
+        let affirmCount: Int = UserDefaults.standard.get(key: .taskCountAffirmations) as? Int ?? 0
+        let breathCount: Int  = UserDefaults.standard.get(key: .taskCountBreath) as? Int ?? 0
+        if taskCount <= (affirmCount + breathCount) {
+            router.openCongratulations(model: task)
+        }
     }
     
     @objc func reloadWithCompleteTask() {

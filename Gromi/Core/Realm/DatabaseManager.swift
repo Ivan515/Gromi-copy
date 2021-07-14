@@ -32,16 +32,28 @@ extension DatabaseManager: NSCopying {
 extension DatabaseManager {
     func saveCompletedTask(_ model: TaskModel) {
         try! realm.write {
+            if realm.objects(CompletedTasks.self).first == nil {
+                realm.add(CompletedTasks())
+            }
+            let completed = realm.objects(CompletedTasks.self).first
+            
             model.isComplete = true
             model.isInProgress = false
             model.completeDate = Date()
-            realm.add(model, update: .all)
+//            realm.add(model, update: .all)
+            completed?.arrayOfModels.append(model)
+            realm.add(completed!)
         }
     }
     
     func getAllCompletedTasks() -> [TaskModel] {
-        let m = realm.objects(TaskModel.self).filter({$0.isComplete == true})
-        return Array(m)
+        if let a = realm.objects(CompletedTasks.self).first?.arrayOfModels {
+            let result: [TaskModel] = Array(a)
+            return Array(result)
+        }
+        return []
+//        let m = realm.objects(TaskModel.self).filter({$0.isComplete == true})
+        
     }
     
     func updateTask(_ model: TaskModel) {
@@ -60,7 +72,9 @@ extension DatabaseManager {
             allTasks.forEach({$0.isInProgress = false})
             realm.add(allTasks, update: .all)
             task.isInProgress = true
-            realm.add(task, update: .all)
+            task.completeDate = nil
+            task.isComplete = false
+            realm.add(task, update: .modified)
         }
     }
     

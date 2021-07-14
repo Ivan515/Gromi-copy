@@ -270,6 +270,7 @@
 		AB5BA9192698562100026FEA /* Skalinara_idle_05.gif in Resources */ = {isa = PBXBuildFile; fileRef = AB5BA90C2698562100026FEA /* Skalinara_idle_05.gif */; };
 		AB5BA91A2698562100026FEA /* Skalinara_idle_04.gif in Resources */ = {isa = PBXBuildFile; fileRef = AB5BA90D2698562100026FEA /* Skalinara_idle_04.gif */; };
 		AB5BA91B2698562100026FEA /* Skalinara_idle_06.gif in Resources */ = {isa = PBXBuildFile; fileRef = AB5BA90E2698562100026FEA /* Skalinara_idle_06.gif */; };
+		AB5BA91D269ED76400026FEA /* CompletedTasks.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB5BA91C269ED76400026FEA /* CompletedTasks.swift */; };
 		AB5FC00E25E3FFE60065FD27 /* ProfileViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB5FC00C25E3FFE60065FD27 /* ProfileViewController.swift */; };
 		AB5FC00F25E3FFE60065FD27 /* ProfileViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB5FC00D25E3FFE60065FD27 /* ProfileViewController.xib */; };
 		AB6D92092611DA7B00C9DDB3 /* TreeModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB6D92082611DA7B00C9DDB3 /* TreeModel.swift */; };
@@ -590,6 +591,7 @@
 		AB5BA90C2698562100026FEA /* Skalinara_idle_05.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = Skalinara_idle_05.gif; sourceTree = "<group>"; };
 		AB5BA90D2698562100026FEA /* Skalinara_idle_04.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = Skalinara_idle_04.gif; sourceTree = "<group>"; };
 		AB5BA90E2698562100026FEA /* Skalinara_idle_06.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = Skalinara_idle_06.gif; sourceTree = "<group>"; };
+		AB5BA91C269ED76400026FEA /* CompletedTasks.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompletedTasks.swift; sourceTree = "<group>"; };
 		AB5FC00C25E3FFE60065FD27 /* ProfileViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileViewController.swift; sourceTree = "<group>"; };
 		AB5FC00D25E3FFE60065FD27 /* ProfileViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = ProfileViewController.xib; sourceTree = "<group>"; };
 		AB6D92082611DA7B00C9DDB3 /* TreeModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TreeModel.swift; sourceTree = "<group>"; };
@@ -1590,6 +1592,7 @@
 			isa = PBXGroup;
 			children = (
 				AB6D920D2611E80300C9DDB3 /* TaskModel.swift */,
+				AB5BA91C269ED76400026FEA /* CompletedTasks.swift */,
 			);
 			path = Task;
 			sourceTree = "<group>";
@@ -2253,6 +2256,7 @@
 				ABD8073E25E53278001989C6 /* TreeCollectionCell.swift in Sources */,
 				AB3A24F625DE78E600755EC7 /* DateSelectorView.swift in Sources */,
 				ABD8077525E66BBC001989C6 /* TreesCollectionTableCell.swift in Sources */,
+				AB5BA91D269ED76400026FEA /* CompletedTasks.swift in Sources */,
 				AB20E6A825F7AC6D00159F06 /* BreathDescriptionView.swift in Sources */,
 				AB6D920E2611E80300C9DDB3 /* TaskModel.swift in Sources */,
 				AB7EE6CF25E933E700DF26D6 /* MotivationViewController.swift in Sources */,
