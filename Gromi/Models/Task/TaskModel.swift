@@ -39,6 +39,20 @@ class TaskModel: Object {
         
         super.init()
     }
+    
+    init(completedTask: CompletedTaskModel) {
+        self.id = completedTask.id
+        self.affiramtionsRepeatCount = completedTask.affiramtionsRepeatCount
+        self.breathRepeatCount = completedTask.breathRepeatCount
+        self.seedsRewardCount = completedTask.seedsRewardCount
+        self.minimalDaysCount = completedTask.minimalDaysCount
+        self.isInProgress = completedTask.isInProgress
+        self.isComplete = completedTask.isComplete
+        self.completeDate = completedTask.completeDate
+        self.treeModel = completedTask.treeModel
+        
+        super.init()
+    }
 }
 
 extension TaskModel {

@@ -42,7 +42,10 @@ extension DatabaseManager {
             model.isInProgress = false
             model.completeDate = Date()
             
-            completed?.arrayOfModels.append(model)
+            let completedModel = CompletedTaskModel(task: model)
+            
+//            completed?.arrayOfModels.append(model)
+            completed?.arrayOfModels.append(completedModel)
             realm.add(completed!)
             if let progressTask = getInProgressTask() {
                 realm.delete(progressTask)
@@ -52,10 +55,15 @@ extension DatabaseManager {
     
     func getAllCompletedTasks() -> [TaskModel] {
         if let a = realm.objects(CompletedTasks.self).first?.arrayOfModels {
-            let result: [TaskModel] = Array(a)
+            let result: [CompletedTaskModel] = Array(a)
+            var models: [TaskModel] = []
+            for r in result {
+                let m = TaskModel(completedTask: r)
+                models.append(m)
+            }
             print("\n\n\n All completed tasks")
-            print(a)
-            return Array(result)
+            print(models)
+            return Array(models)
         }
         return []
 //        let m = realm.objects(TaskModel.self).filter({$0.isComplete == true})

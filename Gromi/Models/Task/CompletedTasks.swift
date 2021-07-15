@@ -10,5 +10,5 @@ import RealmSwift
 
 class CompletedTasks: Object {
     
-    var arrayOfModels: List<TaskModel> = List<TaskModel>()
+    var arrayOfModels: List<CompletedTaskModel> = List<CompletedTaskModel>()
 }
