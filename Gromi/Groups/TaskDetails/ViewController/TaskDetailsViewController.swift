@@ -82,6 +82,11 @@ class TaskDetailsViewController: UIViewController {
         UserDefaults.standard.save(value: 0, key: .taskCountBreath)
         UserDefaults.standard.save(value: 0, key: .affirmationsTaskSeconds)
         UserDefaults.standard.save(value: 0, key: .breathTaskSeconds)
+        
+        let currentSeeds = UserDefaults.standard.get(key: .seedsCount) as? Int ?? 0
+        UserDefaults.standard.save(value: currentSeeds - model.seedsRewardCount, key: .seedsCount)
+        NotificationCenter.default.post(name: .seedsUpdate, object: nil)
+        
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
             let mainVC = self.tabBarController?.children.first?.children.first as? MainViewController
             mainVC?.isNeedToCheckProgress = true
