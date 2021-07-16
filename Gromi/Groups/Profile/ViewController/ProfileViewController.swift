@@ -11,12 +11,14 @@ class ProfileViewController: UIViewController {
     
     @IBOutlet weak var tableView: UITableView!
     @IBOutlet weak var seedsNameLbl: UILabel!
+    @IBOutlet weak var seedsCountLbl: UILabel!
     
     var data = [TaskModel]()
     
     override func viewDidLoad() {
         super.viewDidLoad()
         configure()
+        NotificationCenter.default.addObserver(self, selector: #selector(seedsUpdate), name: .seedsUpdate, object: nil)
     }
     
     override func viewWillAppear(_ animated: Bool) {
@@ -25,12 +27,20 @@ class ProfileViewController: UIViewController {
         navigationController?.setNavigationBarHidden(true, animated: false)
         data = DatabaseManager.shared.getAllCompletedTasks()
         tableView.reloadData()
+        
+        let seedsCount = UserDefaults.standard.get(key: .seedsCount) as? Int ?? 0
+        seedsCountLbl.text = "\(seedsCount)"
     }
     
     @objc func changeLanguage() {
         seedsNameLbl.text = "Seeds".localized.lowercased()
         tableView.reloadData()
         tabBarController?.localizeTabBar()
+    }
+    
+    @objc func seedsUpdate() {
+        let seedsCount = UserDefaults.standard.get(key: .seedsCount) as? Int ?? 0
+        seedsCountLbl.text = "\(seedsCount)"
     }
     
     

@@ -33,7 +33,7 @@ class CongratulationsViewController: UIViewController {
     
     override func viewWillDisappear(_ animated: Bool) {
         super.viewWillDisappear(animated)
-//        NotificationCenter.default.post(name: .taskIsDone, object: nil)
+        NotificationCenter.default.post(name: .taskIsDone, object: nil)
     }
     
     @IBAction func closeAction(_ sender: Any) {
@@ -113,5 +113,7 @@ extension CongratulationsViewController {
         descrLbl.attributedText = attributedString1
         
         DatabaseManager.shared.saveCompletedTask(model)
+        let currentSeeds = UserDefaults.standard.get(key: .seedsCount) as? Int ?? 0
+        UserDefaults.standard.save(value: currentSeeds + model.seedsRewardCount, key: .seedsCount)
     }
 }

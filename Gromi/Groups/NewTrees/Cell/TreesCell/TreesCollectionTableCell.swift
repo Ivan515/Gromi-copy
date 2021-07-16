@@ -86,6 +86,20 @@ extension TreesCollectionTableCell: UICollectionViewDataSource {
 
 extension TreesCollectionTableCell: UICollectionViewDelegate {
     func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
+        let seeds = allTasks[indexPath.row].seedsReward()
+        if seeds > 0 {
+            let cell = collectionView.cellForItem(at: indexPath) as! TreeCollectionCell
+            cell.collectSeeds()
+            
+            let model = allTasks[indexPath.row]
+            DatabaseManager.shared.updateCollectDate(model: model)
+            
+            let currentSeeds = UserDefaults.standard.get(key: .seedsCount) as? Int ?? 0
+            UserDefaults.standard.save(value: currentSeeds + seeds, key: .seedsCount)
+            NotificationCenter.default.post(name: .seedsUpdate, object: nil)
+            return
+        }
+//        delegate?.openTreeDetails(model: data[indexPath.row])
         delegate?.openTreeDetails(model: allTasks[indexPath.row])
     }
 }

@@ -17,6 +17,7 @@ class CompletedTaskModel: Object {
     @objc dynamic var isInProgress: Bool = false
     @objc dynamic var isComplete: Bool = false
     @objc dynamic var completeDate: Date? = nil
+    @objc dynamic var lastCollectDate: Date? = nil
     @objc dynamic var treeModel: TreeModel? = nil
     
 //    override class func primaryKey() -> String? {
@@ -36,6 +37,7 @@ class CompletedTaskModel: Object {
         self.isInProgress = false
         self.isComplete = true
         self.completeDate = Date()
+        self.lastCollectDate = Date()
         self.treeModel = task.treeModel
         
         super.init()

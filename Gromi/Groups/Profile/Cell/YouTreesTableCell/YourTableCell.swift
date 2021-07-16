@@ -49,6 +49,10 @@ class YourTableCell: UITableViewCell {
 extension YourTableCell {
     func configure() {
 //        mainViewHeightConstraint.constant = 354
+        if collectionView.dataSource != nil {
+            collectionView.reloadData()
+            return
+        }
         selectionStyle = .none
         mainView.baseConfig()
         mainColorView.baseConfig()
@@ -107,6 +111,19 @@ extension YourTableCell: UICollectionViewDataSource {
 
 extension YourTableCell: UICollectionViewDelegate {
     func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
+        let seeds = data[indexPath.row].seedsReward()
+        if seeds > 0 {
+            let cell = collectionView.cellForItem(at: indexPath) as! TreeCollectionCell
+            cell.collectSeeds()
+            
+            let model = data[indexPath.row]
+            DatabaseManager.shared.updateCollectDate(model: model)
+            
+            let currentSeeds = UserDefaults.standard.get(key: .seedsCount) as? Int ?? 0
+            UserDefaults.standard.save(value: currentSeeds + seeds, key: .seedsCount)
+            NotificationCenter.default.post(name: .seedsUpdate, object: nil)
+            return
+        }
         delegate?.openTreeDetails(model: data[indexPath.row])
     }
 }

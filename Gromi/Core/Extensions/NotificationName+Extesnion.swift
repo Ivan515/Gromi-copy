@@ -16,4 +16,5 @@ extension Notification.Name {
     static let taskIsDone = Notification.Name("taskIsDone")
     static let affirmationFileChanged = Notification.Name("affirmationFileChanged")
     static let newTaskSelected = Notification.Name("newTaskSelected")
+    static let seedsUpdate = Notification.Name("seedsUpdate")
 }

@@ -11,6 +11,8 @@ let SCREEN_SIZE = UIScreen.main.bounds
 
 let REALM_SCHEME_NUMBER = 1
 
+let SEEDS_EVERY_MIN_VALUE = 3
+
 func BUILD_INFO() -> String {
     let dictionary = Bundle.main.infoDictionary!
     let version = dictionary["CFBundleShortVersionString"] as! String

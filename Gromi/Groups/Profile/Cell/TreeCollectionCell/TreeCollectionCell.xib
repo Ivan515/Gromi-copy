@@ -42,7 +42,7 @@
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="pjk-8G-lUH">
                                 <rect key="frame" x="-4" y="7" width="40" height="18"/>
                                 <fontDescription key="fontDescription" type="boldSystem" pointSize="15"/>
-                                <color key="textColor" red="0.47580802439999997" green="0.5273324251" blue="0.63530862330000004" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+                                <color key="textColor" red="0.47450980392156861" green="0.52549019607843139" blue="0.63529411764705879" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
                                 <nil key="highlightedColor"/>
                             </label>
                         </subviews>
@@ -79,6 +79,7 @@
             <size key="customSize" width="337" height="187"/>
             <connections>
                 <outlet property="counterLbl" destination="pjk-8G-lUH" id="Fhs-fv-6qr"/>
+                <outlet property="counterSmallCircle" destination="lKm-sv-Pik" id="srA-DT-vSQ"/>
                 <outlet property="counterView" destination="Y6a-6q-clm" id="0Hz-7l-DMf"/>
                 <outlet property="imageView" destination="JRR-vZ-0rY" id="Mk9-rb-bbi"/>
                 <outlet property="nameLbl" destination="HQu-hr-XrH" id="V7T-VC-zdl"/>

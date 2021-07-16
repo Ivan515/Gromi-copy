@@ -12,6 +12,7 @@ class MainViewController: UIViewController {
     @IBOutlet weak var tableView: UITableView!
     
     private var router: MainVcRouter!
+    private var counterLbl: UILabel!
     
     var isNeedToCheckProgress = false
     
@@ -27,6 +28,7 @@ class MainViewController: UIViewController {
         NotificationCenter.default.addObserver(self, selector: #selector(showTaskComplete), name: .showTaskComplete, object: nil)
         NotificationCenter.default.addObserver(self, selector: #selector(reloadWithCompleteTask), name: .taskIsDone, object: nil)
         NotificationCenter.default.addObserver(self, selector: #selector(reloadAffirmationName), name: .affirmationFileChanged, object: nil)
+        NotificationCenter.default.addObserver(self, selector: #selector(seedsUpdate), name: .seedsUpdate, object: nil)
     }
     
     override func viewDidLayoutSubviews() {
@@ -37,6 +39,8 @@ class MainViewController: UIViewController {
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         progressTask = DatabaseManager.shared.getInProgressTask()
+        let seedsCount = UserDefaults.standard.get(key: .seedsCount) as? Int ?? 0
+        counterLbl.text = "\(seedsCount)"
         if isNeedToCheckProgress == false { return }
         isNeedToCheckProgress = false
         progressChangedAction()
@@ -77,13 +81,20 @@ class MainViewController: UIViewController {
     }
     
     @objc func reloadWithCompleteTask() {
-        let cell = tableView.cellForRow(at: [0,0]) as! MainActivityTableCell
-        cell.set(model: DatabaseManager.shared.getLastCompletedTask())
+//        let cell = tableView.cellForRow(at: [0,0]) as! MainActivityTableCell
+//        cell.set(model: DatabaseManager.shared.getLastCompletedTask())
+        let seedsCount = UserDefaults.standard.get(key: .seedsCount) as? Int ?? 0
+        counterLbl.text = "\(seedsCount)"
     }
     
     @objc func reloadAffirmationName() {
         let cell = tableView.cellForRow(at: [0,0]) as! MainActivityTableCell
         cell.reloadAffirmationName()
+    }
+    
+    @objc func seedsUpdate() {
+        let seedsCount = UserDefaults.standard.get(key: .seedsCount) as? Int ?? 0
+        counterLbl.text = "\(seedsCount)"
     }
     
 }
@@ -114,11 +125,12 @@ extension MainViewController {
         let button1 = UIButton(frame: viewFN.frame)
         let img = UIImageView(image: R.image.counterView())
 //        button1.addTarget(self, action: #selector(self.didTapOnRightButton), forControlEvents: UIControlEvents.TouchUpInside)
-        let counterLbl = UILabel(frame: CGRect(x: 0, y: 0, width: viewFN.frame.width - 24, height: viewFN.frame.height ))
+        counterLbl = UILabel(frame: CGRect(x: 0, y: 0, width: viewFN.frame.width - 24, height: viewFN.frame.height ))
         counterLbl.textColor = .textMainColor
         counterLbl.font = UIFont.systemFont(ofSize: 15, weight: .bold)
         counterLbl.textAlignment = .right
-        counterLbl.text = "0"
+        let seedsCount = UserDefaults.standard.get(key: .seedsCount) as? Int ?? 0
+        counterLbl.text = "\(seedsCount)"
         
         viewFN.addSubview(img)
         viewFN.addSubview(counterLbl)

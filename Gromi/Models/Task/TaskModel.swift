@@ -17,6 +17,7 @@ class TaskModel: Object {
     @objc dynamic var isInProgress: Bool = false
     @objc dynamic var isComplete: Bool = false
     @objc dynamic var completeDate: Date? = nil
+    @objc dynamic var lastCollectDate: Date? = nil
     @objc dynamic var treeModel: TreeModel? = nil
     
 //    override class func primaryKey() -> String? {
@@ -49,6 +50,7 @@ class TaskModel: Object {
         self.isInProgress = completedTask.isInProgress
         self.isComplete = completedTask.isComplete
         self.completeDate = completedTask.completeDate
+        self.lastCollectDate = completedTask.lastCollectDate
         self.treeModel = completedTask.treeModel
         
         super.init()
@@ -59,6 +61,20 @@ extension TaskModel {
     func getDaysString() -> String {
         let d = "Days".localized.lowercased()
         return "\(minimalDaysCount) \(d)"
+    }
+    
+    func getDifFromLastCollectDate() -> Int {
+        guard let colDate = lastCollectDate else {return 0}
+        let diffComponents = Calendar.current.dateComponents([.minute], from: colDate, to:Date())
+        let minutes = diffComponents.minute ?? 0
+        return minutes
+    }
+    
+    func seedsReward() -> Int {
+        let dif = getDifFromLastCollectDate()
+        let multiplier = dif / SEEDS_EVERY_MIN_VALUE
+        let value = seedsRewardCount * multiplier
+        return value
     }
 }
 
