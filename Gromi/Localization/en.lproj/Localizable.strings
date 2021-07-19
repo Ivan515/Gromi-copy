@@ -6,6 +6,8 @@
   
 */
 
+"Ok" = "Ok";
+
 // Affirmations
 
 "AfSelf" = "Self";
@@ -168,3 +170,6 @@
 "No_grown_tree" = "No grown trees";
 
 "Grow_new" = "Grow new tree";
+
+"Not_enough_seeds" = "Not enough seeds";
+"Choose_another" = "Please choose another tree";

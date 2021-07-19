@@ -77,13 +77,18 @@ class TaskDetailsViewController: UIViewController {
     }
     
     @IBAction func growNewAction(_ sender: Any) {
+        let currentSeeds = UserDefaults.standard.get(key: .seedsCount) as? Int ?? 0
+        if model.seedsRewardCount > currentSeeds {
+            showNoSeedsAlert()
+            return
+        }
+        
         DatabaseManager.shared.saveInpProgress(task: model)
         UserDefaults.standard.save(value: 0, key: .taskCountAffirmations)
         UserDefaults.standard.save(value: 0, key: .taskCountBreath)
         UserDefaults.standard.save(value: 0, key: .affirmationsTaskSeconds)
         UserDefaults.standard.save(value: 0, key: .breathTaskSeconds)
         
-        let currentSeeds = UserDefaults.standard.get(key: .seedsCount) as? Int ?? 0
         UserDefaults.standard.save(value: currentSeeds - model.seedsRewardCount, key: .seedsCount)
         NotificationCenter.default.post(name: .seedsUpdate, object: nil)
         
@@ -96,6 +101,14 @@ class TaskDetailsViewController: UIViewController {
                 UIApplication.topViewController()?.tabBarController?.selectedIndex = 0
             }
         }
+    }
+    
+    func showNoSeedsAlert() {
+        let alert = UIAlertController(title: "Not_enough_seeds".localized, message: "Choose_another".localized, preferredStyle: .alert)
+        alert.view.subviews.first?.subviews.first?.subviews.first?.backgroundColor = UIColor().hex("E3EDF7")
+        
+        alert.addAction(UIAlertAction(title: "Ok".localized, style: .default, handler: nil))
+        present(alert, animated: true, completion: nil)
     }
 }
 
