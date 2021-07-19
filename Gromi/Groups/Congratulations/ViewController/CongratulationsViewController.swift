@@ -115,5 +115,9 @@ extension CongratulationsViewController {
         DatabaseManager.shared.saveCompletedTask(model)
         let currentSeeds = UserDefaults.standard.get(key: .seedsCount) as? Int ?? 0
         UserDefaults.standard.save(value: currentSeeds + model.seedsRewardCount, key: .seedsCount)
+        
+        if DatabaseManager.shared.getAllCompletedTasks().count == 1 {
+            UserDefaults.standard.save(value: Date(), key: .firstCompletedTreeDate)
+        }
     }
 }

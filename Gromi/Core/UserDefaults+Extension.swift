@@ -18,6 +18,9 @@ enum UserDefaultKeys: String {
     case affirmationsTaskSeconds = "affirmationsTaskSeconds"
     case breathTaskSeconds = "breathTaskSeconds"
     case isTooltipDone = "isTooltipDone"
+    case seedsCollectionPushDate = "seedsCollectionPushDate"
+    case treeReminderPushDate = "treeReminderPushDate"
+    case firstCompletedTreeDate = "firstCompletedTreeDate"
     
     var key: String {
         return rawValue

@@ -7,11 +7,14 @@
 
 import UIKit
 import RealmSwift
+import UserNotifications
 
 @main
 class AppDelegate: UIResponder, UIApplicationDelegate {
 
     var window: UIWindow?
+    
+    let notificationCenter = UNUserNotificationCenter.current()
     
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         configure()
@@ -26,11 +29,69 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 extension AppDelegate {
     func configure() {
         configureRealm()
+//        configureLocalNotifications()
         configureNavigation()
         configureTab()
         configureViewControllers()
         configureReader()
     }
+    
+    func configureLocalNotifications(type: PushType, date: Date) {
+        UNUserNotificationCenter.current().getNotificationSettings { (settings) in
+            if settings.authorizationStatus == UNAuthorizationStatus.authorized {
+                self.planNotifiaction(type: type, date: date)
+                return
+            }
+            self.requestAuthForLocalNotifications { isAllow in
+                if isAllow {
+                    self.planNotifiaction(type: type, date: date)
+                }
+            }
+        }
+    }
+    
+    func planNotifiaction(type: PushType, date: Date) {
+        let dateInfo = Calendar.current.dateComponents([.year,.month,.day,.hour,.minute], from: date)
+        let trigger = UNCalendarNotificationTrigger(dateMatching: dateInfo, repeats: false)
+        
+        let content = UNMutableNotificationContent()
+        content.title = type.title
+        content.body = type.text
+        content.sound = UNNotificationSound.default
+        
+        let request = UNNotificationRequest(identifier: type.id, content: content, trigger: trigger)
+
+        notificationCenter.add(request) { (error) in
+           if error != nil {
+              print("error in notification!")
+           }
+        }
+    }
+    
+    func requestAuthForLocalNotifications(completion: @escaping (_ isAllow: Bool) ->()) {
+         notificationCenter.delegate = self
+         let options: UNAuthorizationOptions = [.alert, .sound, .badge]
+         notificationCenter.requestAuthorization(options: options) { (didAllow, error) in
+            print("User allow notification = \(didAllow)")
+//            if didAllow {
+//                self.configureLocalNotifications()
+//            }
+            completion(didAllow)
+         }
+    }
+    
+    func scheduleLocalNotification() {
+      UNUserNotificationCenter.current().getNotificationSettings { (settings) in
+          if settings.authorizationStatus == UNAuthorizationStatus.authorized {
+            //contents
+            //trigger
+            //request
+            
+            
+          }
+      }
+    }
+
     
     func configureReader() {
         if UserDefaults.standard.get(key: .selectedVoiceId) == nil {
@@ -99,4 +160,8 @@ extension AppDelegate {
         Realm.Configuration.defaultConfiguration = config
     }
 
+}
+
+extension AppDelegate: UNUserNotificationCenterDelegate {
+    
 }
