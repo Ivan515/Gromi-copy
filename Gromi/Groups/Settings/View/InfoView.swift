@@ -20,7 +20,7 @@ class InfoView: BaseNibView {
     @IBOutlet weak var actionBtn: UIButton!
     @IBOutlet weak var actionSwitch: UISwitch!
     
-    var theClosure: (() -> Void)?
+    var theClosure: ((_ isOn: Bool) -> Void)?
     
     var state: State = .action
     
@@ -31,17 +31,17 @@ class InfoView: BaseNibView {
     
     @IBAction func action(_ sender: Any) {
         if let action = theClosure {
-            action()
+            action(true)
         }
     }
     
     @IBAction func switchChanged(_ sender: Any) {
         if let action = theClosure {
-            action()
+            action(actionSwitch.isOn)
         }
     }
     
-    func set(title: String, state: State, theClosure: @escaping (() -> Void)) {
+    func set(title: String, state: State, theClosure: @escaping ((_ isOn: Bool) -> Void)) {
         titleLbl.text = title
         self.theClosure = theClosure
         actionSwitch.isHidden = state != .sswitch

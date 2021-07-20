@@ -15,6 +15,7 @@ class RemindersTableCell: UITableViewCell {
     @IBOutlet weak var botView: InfoView!
 
     private var isFirst = true
+    private let appDel = UIApplication.shared.delegate as! AppDelegate
     
     override func awakeFromNib() {
         super.awakeFromNib()
@@ -36,15 +37,32 @@ extension RemindersTableCell {
         
         titleLbl.text = "Reminders".localized
         
-        topView.set(title: "Tree_reminders".localized, state: .sswitch) {
-            print("topview tap")
+        
+        topView.set(title: "Tree_reminders".localized, state: .sswitch) { isOn in
+            UserDefaults.standard.save(value: isOn, key: .treeReminderPushIsOn)
+            self.configurePush(type: .treeReminders, isOn: isOn)
         }
         
-        botView.set(title: "Seed_collection".localized, state: .sswitch) {
-            print("botview tap")
+        botView.set(title: "Seed_collection".localized, state: .sswitch) { isOn in
+            UserDefaults.standard.save(value: isOn, key: .seedsReminderPushIsOn)
+            self.configurePush(type: .seedsCollection, isOn: isOn)
         }
         
         topView.customCorners(corners: [.layerMinXMinYCorner, .layerMaxXMinYCorner])
         botView.customCorners(corners: [.layerMinXMaxYCorner, .layerMaxXMaxYCorner])
+    }
+    
+    func configurePush(type: PushType, isOn: Bool) {
+        if isOn {
+            switch type {
+            case .seedsCollection:
+                let firstCompletedTask = DatabaseManager.shared.getFirstCompletedTask()
+                let date = Calendar.current.date(byAdding: .hour, value: 24, to: firstCompletedTask?.lastCollectDate ?? Date()) ?? Date()
+                appDel.configureLocalNotifications(type: .seedsCollection, date: date)
+            case .treeReminders: break
+            }
+            return
+        }
+        appDel.removePendingNotification(type: type)
     }
 }

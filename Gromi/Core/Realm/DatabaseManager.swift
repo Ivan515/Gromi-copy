@@ -97,6 +97,11 @@ extension DatabaseManager {
         return model
     }
     
+    func getFirstCompletedTask() -> TaskModel? {
+        let model = getAllCompletedTasks().sorted(by: {$0.completeDate! < $1.completeDate!}).first
+        return model
+    }
+    
     func updateCollectDate(model: TaskModel) {
         guard let complObj = realm.objects(CompletedTasks.self).first,
               let complDate = model.completeDate else {return}

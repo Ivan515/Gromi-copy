@@ -83,13 +83,13 @@ extension AppDelegate {
     func scheduleLocalNotification() {
       UNUserNotificationCenter.current().getNotificationSettings { (settings) in
           if settings.authorizationStatus == UNAuthorizationStatus.authorized {
-            //contents
-            //trigger
-            //request
-            
             
           }
       }
+    }
+    
+    func removePendingNotification(type: PushType) {
+        UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: [type.id])
     }
 
     
