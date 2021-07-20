@@ -23,6 +23,8 @@ enum UserDefaultKeys: String {
     case firstCompletedTreeDate = "firstCompletedTreeDate"
     case treeReminderPushIsOn = "treeReminderPushIsOn"
     case seedsReminderPushIsOn = "seedsReminderPushIsOn"
+    case pushPermissionShowed = "pushPermissionShowed"
+    case pushIsEnabled = "pushIsEnabled"
     
     var key: String {
         return rawValue

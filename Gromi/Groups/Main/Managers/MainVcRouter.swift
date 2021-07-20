@@ -44,7 +44,7 @@ extension MainVcRouter {
         present(vc: vc)
     }
     
-    func openPermissions() {
+    func openPushPermissions() {
         let vc = NotificationsPermissionViewController.loadFromNib()
         vc.modalPresentationStyle = .overFullScreen
         vc.modalTransitionStyle = .crossDissolve

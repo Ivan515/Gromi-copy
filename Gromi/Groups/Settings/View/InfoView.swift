@@ -41,12 +41,13 @@ class InfoView: BaseNibView {
         }
     }
     
-    func set(title: String, state: State, theClosure: @escaping ((_ isOn: Bool) -> Void)) {
+    func set(title: String, state: State, switchIsOn: Bool = false, theClosure: @escaping ((_ isOn: Bool) -> Void)) {
         titleLbl.text = title
         self.theClosure = theClosure
         actionSwitch.isHidden = state != .sswitch
         actionBtn.isHidden = state == .sswitch
         iconImg.isHidden = state == .sswitch
+        actionSwitch.isOn = switchIsOn
     }
     
 }

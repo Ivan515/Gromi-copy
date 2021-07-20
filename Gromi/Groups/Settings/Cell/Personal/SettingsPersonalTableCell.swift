@@ -43,11 +43,11 @@ extension SettingsPersonalTableCell {
         
         titleLbl.text = "Personal".localized
         
-        topInfoView.set(title: "Account".localized, state: .action) {
+        topInfoView.set(title: "Account".localized, state: .action) { isOn in
             self.delegate?.openProfile()
         }
         
-        botInfoView.set(title: "Change_language".localized, state: .action) {
+        botInfoView.set(title: "Change_language".localized, state: .action) { isOn in
             self.delegate?.openChangeLanguage()
         }
         

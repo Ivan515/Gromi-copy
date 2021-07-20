@@ -35,7 +35,7 @@ extension SyncTableCell {
         
         titleLbl.text = "Apple Health"
         
-        topView.set(title: "Sync".localized, state: .sswitch) {
+        topView.set(title: "Sync".localized, state: .sswitch) { isOn in
             print("topview tap")
         }
         topView.makeCorners()

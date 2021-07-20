@@ -11,7 +11,7 @@ class MainViewController: UIViewController {
 
     @IBOutlet weak var tableView: UITableView!
     
-    private var router: MainVcRouter!
+    var router: MainVcRouter!
     private var counterLbl: UILabel!
     
     var isNeedToCheckProgress = false
@@ -55,6 +55,10 @@ class MainViewController: UIViewController {
         progressTask = DatabaseManager.shared.getInProgressTask()
         let cell = tableView.cellForRow(at: [0,0]) as! MainActivityTableCell
         cell.set(model: progressTask)
+        if UserDefaults.standard.get(key: .pushPermissionShowed) == nil {
+            router.openPushPermissions()
+            return
+        }
         router.openToolTips(state: .affirm)
     }
     
@@ -141,6 +145,11 @@ extension MainViewController {
     
     func checkForOnboarding() {
         if let _ = UserDefaults.standard.get(key: .isOnboardingDone) as? Bool {
+            if UserDefaults.standard.get(key: .pushPermissionShowed) == nil {
+                router.openPushPermissions()
+                return
+            }
+            
             if UserDefaults.standard.get(key: .isTooltipDone) == nil {
                 let state: ToolTipViewController.State = UserDefaults.standard.get(key: .taskCountAffirmations) as? Int ?? 0 > 0 ? .breath : .affirm
                 router.openToolTips(state: state)

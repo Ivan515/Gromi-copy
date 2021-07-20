@@ -37,19 +37,24 @@ extension RemindersTableCell {
         
         titleLbl.text = "Reminders".localized
         
+//        let isPushEnabled = UserDefaults.standard.get(key: .pushIsEnabled) as? Bool ?? false
+        let isTreeReminder = UserDefaults.standard.get(key: .treeReminderPushIsOn) as? Bool ?? false
+        let isSeedsReminder = UserDefaults.standard.get(key: .seedsReminderPushIsOn) as? Bool ?? false
         
-        topView.set(title: "Tree_reminders".localized, state: .sswitch) { isOn in
+        topView.set(title: "Tree_reminders".localized, state: .sswitch, switchIsOn: isTreeReminder) { isOn in
             UserDefaults.standard.save(value: isOn, key: .treeReminderPushIsOn)
             self.configurePush(type: .treeReminders, isOn: isOn)
         }
         
-        botView.set(title: "Seed_collection".localized, state: .sswitch) { isOn in
+        botView.set(title: "Seed_collection".localized, state: .sswitch, switchIsOn: isSeedsReminder) { isOn in
             UserDefaults.standard.save(value: isOn, key: .seedsReminderPushIsOn)
             self.configurePush(type: .seedsCollection, isOn: isOn)
         }
         
         topView.customCorners(corners: [.layerMinXMinYCorner, .layerMaxXMinYCorner])
         botView.customCorners(corners: [.layerMinXMaxYCorner, .layerMaxXMaxYCorner])
+        
+        
     }
     
     func configurePush(type: PushType, isOn: Bool) {

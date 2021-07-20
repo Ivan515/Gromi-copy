@@ -38,15 +38,15 @@ extension SettingsGeneralTableCell {
         
         titleLbl.text = "General".localized
         
-        topView.set(title: "Terms".localized, state: .action) {
+        topView.set(title: "Terms".localized, state: .action) { isOn in
             print("topview tap")
         }
         
-        midleView.set(title: "Privacy".localized, state: .action) {
+        midleView.set(title: "Privacy".localized, state: .action) { isOn in
             
         }
         
-        botView.set(title: "Faq".localized, state: .action) {
+        botView.set(title: "Faq".localized, state: .action) { isOn in
             print("botview tap")
         }
         

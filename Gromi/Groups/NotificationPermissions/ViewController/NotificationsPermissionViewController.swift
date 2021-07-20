@@ -24,6 +24,7 @@ class NotificationsPermissionViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         configure()
+        UserDefaults.standard.save(value: true, key: .pushPermissionShowed)
     }
     
     override func viewDidLayoutSubviews() {
@@ -36,7 +37,10 @@ class NotificationsPermissionViewController: UIViewController {
     }
     
     @IBAction func closeAction(_ sender: Any) {
-        dismiss(animated: true, completion: nil)
+        dismiss(animated: true) {
+            let vc = UIApplication.topViewController() as? MainViewController
+            vc?.router.openToolTips(state: .affirm)
+        }
     }
 }
 
@@ -61,5 +65,7 @@ extension NotificationsPermissionViewController {
         
         treeBackView.baseConfig()
         seedsBackView.baseConfig()
+        
+        
     }
 }
