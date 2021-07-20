@@ -9,7 +9,7 @@ import UIKit
 
 protocol NewTreesDelegate: class {
     func seeAllAction(isCompleted: Bool)
-    func openTreeDetails(model: TaskModel)
+    func openTreeDetails(model: TaskModel, isCompleted: Bool)
 }
 
 extension NewTreesDelegate {
@@ -96,6 +96,6 @@ extension NewTreesTableCell: UICollectionViewDataSource {
 
 extension NewTreesTableCell: UICollectionViewDelegate {
     func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
-        delegate?.openTreeDetails(model: taskArr[indexPath.row])
+        delegate?.openTreeDetails(model: taskArr[indexPath.row], isCompleted: false)
     }
 }

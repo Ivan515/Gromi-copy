@@ -25,6 +25,7 @@
                 <outlet property="breathDotView" destination="Fov-Bn-zmY" id="tQr-ss-ru9"/>
                 <outlet property="breathLbl" destination="zbo-Pb-z6i" id="tJl-bj-ETt"/>
                 <outlet property="breathMainView" destination="EXN-cf-LHL" id="eD0-w4-QdX"/>
+                <outlet property="circleImg" destination="PuI-qE-AlT" id="QSD-kg-aXt"/>
                 <outlet property="countLbl" destination="YPh-fF-eRr" id="x8n-B6-Y8Y"/>
                 <outlet property="gifImgView" destination="8FI-oG-oUK" id="kRO-oa-Rvd"/>
                 <outlet property="taskBackView" destination="3p4-Fh-kwo" id="g8r-pd-VDL"/>

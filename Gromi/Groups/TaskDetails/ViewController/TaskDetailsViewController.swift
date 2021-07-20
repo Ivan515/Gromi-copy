@@ -36,8 +36,11 @@ class TaskDetailsViewController: UIViewController {
     @IBOutlet weak var countLbl: UILabel!
     @IBOutlet weak var gifImgView: UIImageView!
     
+    @IBOutlet weak var circleImg: UIImageView!
+    
     private var isFirst = true
     var model: TaskModel!
+    var isCompleted = false
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -68,12 +71,18 @@ class TaskDetailsViewController: UIViewController {
     }
     
     func configureModel() {
-        gifImgView.image = UIImage(named: model.treeModel?.mainImgName ?? "")
+        gifImgView.image = isCompleted ? UIImage(named: model.treeModel?.completedImgName ?? "") :
+            UIImage(named: model.treeModel?.mainImgName ?? "")
         treeNameLbl.text = model.treeModel?.name
         taskDaysLbl.text = "in \(model.minimalDaysCount) days"
         affirmCountLbl.text = "\(model.affiramtionsRepeatCount)"
         breathCountLbl.text = "\(model.breathRepeatCount)"
         countLbl.text = "\(model.seedsRewardCount)"
+        circleImg.image = isCompleted ? R.image.greenCircle() : R.image.circle()
+        countLbl.textColor = isCompleted ? .white : UIColor().hex("7987A2")
+        
+        let btnTitle = isCompleted ? "Grow_again".localized : "Growth".localized
+        actionBtn.setTitle(btnTitle, for: .normal)
     }
     
     @IBAction func growNewAction(_ sender: Any) {

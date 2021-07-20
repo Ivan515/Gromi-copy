@@ -116,7 +116,7 @@ extension YourTableCell: UICollectionViewDelegate {
             collectSeeds(indexPath: indexPath, seeds: seeds)
             return
         }
-        delegate?.openTreeDetails(model: data[indexPath.row])
+        delegate?.openTreeDetails(model: data[indexPath.row], isCompleted: true)
     }
     
     func collectSeeds(indexPath: IndexPath, seeds: Int) {

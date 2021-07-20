@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="17701" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="18122" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
     <device id="retina6_1" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="17703"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="18093"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
@@ -54,6 +54,16 @@
                     <color key="textColor" red="0.47580802439999997" green="0.5273324251" blue="0.63530862330000004" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
                     <nil key="highlightedColor"/>
                 </label>
+                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="quh-8Y-peB">
+                    <rect key="frame" x="172" y="103" width="70" height="70"/>
+                    <constraints>
+                        <constraint firstAttribute="width" constant="70" id="Gs1-uj-RD4"/>
+                        <constraint firstAttribute="height" constant="70" id="Qxb-wP-z6X"/>
+                    </constraints>
+                    <connections>
+                        <action selector="btnAction:" destination="-1" eventType="touchUpInside" id="MTV-1j-t5u"/>
+                    </connections>
+                </button>
             </subviews>
             <viewLayoutGuide key="safeArea" id="vUN-kp-3ea"/>
             <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
@@ -62,9 +72,11 @@
                 <constraint firstItem="bMx-7h-i9a" firstAttribute="leading" secondItem="vUN-kp-3ea" secondAttribute="leading" constant="25" id="3tC-uj-qEd"/>
                 <constraint firstItem="bcd-8i-Pxw" firstAttribute="leading" secondItem="vUN-kp-3ea" secondAttribute="leading" constant="25" id="6F6-1e-wJH"/>
                 <constraint firstItem="vUN-kp-3ea" firstAttribute="trailing" secondItem="bcd-8i-Pxw" secondAttribute="trailing" constant="25" id="8TS-ST-cIt"/>
+                <constraint firstItem="quh-8Y-peB" firstAttribute="centerY" secondItem="EWo-Rj-e6g" secondAttribute="centerY" id="D3r-Ip-ev9"/>
                 <constraint firstItem="Jm0-q1-Ejm" firstAttribute="top" secondItem="bcd-8i-Pxw" secondAttribute="bottom" constant="7" id="HCT-DV-M2z"/>
                 <constraint firstItem="bMx-7h-i9a" firstAttribute="top" secondItem="bcd-8i-Pxw" secondAttribute="bottom" constant="7" id="IB1-Sf-gS3"/>
                 <constraint firstItem="EWo-Rj-e6g" firstAttribute="centerX" secondItem="vUN-kp-3ea" secondAttribute="centerX" id="WRe-s2-FoS"/>
+                <constraint firstItem="quh-8Y-peB" firstAttribute="centerX" secondItem="EWo-Rj-e6g" secondAttribute="centerX" id="WYw-CP-y0h"/>
                 <constraint firstItem="EWo-Rj-e6g" firstAttribute="top" secondItem="bcd-8i-Pxw" secondAttribute="bottom" constant="43" id="iQK-dT-61g"/>
                 <constraint firstItem="Qkg-uS-Nv9" firstAttribute="leading" secondItem="vUN-kp-3ea" secondAttribute="leading" constant="25" id="kxI-ax-oWP"/>
                 <constraint firstItem="vUN-kp-3ea" firstAttribute="trailing" secondItem="Jm0-q1-Ejm" secondAttribute="trailing" constant="25" id="lvN-GQ-7ge"/>

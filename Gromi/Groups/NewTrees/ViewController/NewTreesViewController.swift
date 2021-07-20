@@ -73,9 +73,10 @@ extension NewTreesViewController: NewTreesDelegate {
         
     }
     
-    func openTreeDetails(model: TaskModel) {
+    func openTreeDetails(model: TaskModel, isCompleted: Bool) {
         let vc = TaskDetailsViewController.loadFromNib()
         vc.set(model: model)
+        vc.isCompleted = isCompleted
         navigationController?.pushViewController(vc, animated: true)
     }
 }
