@@ -10,6 +10,7 @@
 "Yes" = "Да";
 "No" = "Нет";
 "Cancel" = "Отменить";
+"Done" = "Готово";
 
 // Affirmations
 
@@ -174,6 +175,9 @@
 "Not_enough_seeds" = "Не хватает семян";
 "Choose_another" = "Пожалуйста, выберите другое дерево";
 
-
 "Are_you_sure" = "Вы уверены?";
 "Change_affirmation_message" = "При смене аффирмации вам придётся выращивать дерево заново";
+
+"Well_done" = "Молодец!";
+"Listened_affirmation" = "Ты прослушал аффирмацию\n\"%@\"";
+"You_breath_session" = "Ты подышал сессию\n\"%@\"";

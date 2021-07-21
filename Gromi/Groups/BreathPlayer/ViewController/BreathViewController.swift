@@ -98,12 +98,12 @@ extension BreathViewController {
     }
     
     func finishBreathSet() {
-        if isTask {
+        openWellDone()
+        if isTask == false { return }
             let savedTaskSeconds = UserDefaults.standard.get(key: .breathTaskSeconds) as? Int ?? 0
             let seconsDuration = Int(player?.getTimeDuration(fileName: model.soundFileName) ?? 0)
             UserDefaults.standard.save(value: savedTaskSeconds + seconsDuration, key: .breathTaskSeconds)
-            dismiss(animated: true, completion: nil)
-        }
+//            dismiss(animated: true, completion: nil)
     }
 }
 
@@ -191,6 +191,14 @@ extension BreathViewController: ChangeBreathModelDelegate {
         
 //        NotificationCenter.default.post(name: .progressBreathChanged, object: nil)
 //        NotificationCenter.default.post(name: .progressChanged, object: nil)
+    }
+    
+    func openWellDone() {
+        let vc = WellDoneViewController.loadFromNib()
+        vc.set(breathModel: model)
+        vc.modalTransitionStyle = .crossDissolve
+        vc.modalPresentationStyle = .overFullScreen
+        present(vc, animated: true, completion: nil)
     }
 }
 

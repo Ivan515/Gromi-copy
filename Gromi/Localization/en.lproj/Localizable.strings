@@ -10,6 +10,7 @@
 "Yes" = "Yes";
 "No" = "No";
 "Cancel" = "Cancel";
+"Done" = "Done";
 
 // Affirmations
 
@@ -179,3 +180,7 @@
 
 "Are_you_sure" = "Are you sure?";
 "Change_affirmation_message" = "When you change the affirmation, you need to start growing the tree again";
+
+"Well_done" = "Well done!";
+"Listened_affirmation" = "You listened the affirmation\n\"%@\"";
+"You_breath_session" = "You breathed the session\n\"%@\"";

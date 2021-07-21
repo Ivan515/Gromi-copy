@@ -52,6 +52,8 @@
 		AB29C4C425D56F9600E89FCD /* NibLoadableView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB29C4C325D56F9600E89FCD /* NibLoadableView.swift */; };
 		AB31399C26A59CD200D19412 /* PushType.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB31399B26A59CD200D19412 /* PushType.swift */; };
 		AB31399E26A722D100D19412 /* Date+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB31399D26A722D100D19412 /* Date+Extension.swift */; };
+		AB3139A326A82B1F00D19412 /* WellDoneViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB3139A126A82B1F00D19412 /* WellDoneViewController.swift */; };
+		AB3139A426A82B1F00D19412 /* WellDoneViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB3139A226A82B1F00D19412 /* WellDoneViewController.xib */; };
 		AB34280625D53E4900C30B61 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB34280525D53E4900C30B61 /* AppDelegate.swift */; };
 		AB34280A25D53E4900C30B61 /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB34280925D53E4900C30B61 /* ViewController.swift */; };
 		AB34280D25D53E4900C30B61 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = AB34280B25D53E4900C30B61 /* Main.storyboard */; };
@@ -373,6 +375,8 @@
 		AB29C4C325D56F9600E89FCD /* NibLoadableView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NibLoadableView.swift; sourceTree = "<group>"; };
 		AB31399B26A59CD200D19412 /* PushType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PushType.swift; sourceTree = "<group>"; };
 		AB31399D26A722D100D19412 /* Date+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Date+Extension.swift"; sourceTree = "<group>"; };
+		AB3139A126A82B1F00D19412 /* WellDoneViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WellDoneViewController.swift; sourceTree = "<group>"; };
+		AB3139A226A82B1F00D19412 /* WellDoneViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = WellDoneViewController.xib; sourceTree = "<group>"; };
 		AB34280225D53E4900C30B61 /* Gromi.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Gromi.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		AB34280525D53E4900C30B61 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		AB34280925D53E4900C30B61 /* ViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewController.swift; sourceTree = "<group>"; };
@@ -927,6 +931,23 @@
 				AB20E71525FB67C300159F06 /* AffirmationVoiceCollectionCell.xib */,
 			);
 			path = Cell;
+			sourceTree = "<group>";
+		};
+		AB31399F26A8239B00D19412 /* WellDone */ = {
+			isa = PBXGroup;
+			children = (
+				AB3139A026A823A700D19412 /* ViewController */,
+			);
+			path = WellDone;
+			sourceTree = "<group>";
+		};
+		AB3139A026A823A700D19412 /* ViewController */ = {
+			isa = PBXGroup;
+			children = (
+				AB3139A126A82B1F00D19412 /* WellDoneViewController.swift */,
+				AB3139A226A82B1F00D19412 /* WellDoneViewController.xib */,
+			);
+			path = ViewController;
 			sourceTree = "<group>";
 		};
 		AB3427F925D53E4900C30B61 = {
@@ -1716,6 +1737,7 @@
 		ABC60A8525D57681000A4323 /* Groups */ = {
 			isa = PBXGroup;
 			children = (
+				AB31399F26A8239B00D19412 /* WellDone */,
 				AB3FC902260A349800F0A36B /* NotificationPermissions */,
 				AB3FC8E92609E26E00F0A36B /* Congratulations */,
 				AB3FC8DB2608CE9B00F0A36B /* ToolTip */,
@@ -2189,6 +2211,7 @@
 				AB20E6AC25F7AC8E00159F06 /* BreathDescriptionView.xib in Resources */,
 				AB5BA8CB2695D28F00026FEA /* Pushista_03.gif in Resources */,
 				AB5BA8932695C12300026FEA /* Pushildo_06.gif in Resources */,
+				AB3139A426A82B1F00D19412 /* WellDoneViewController.xib in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -2327,6 +2350,7 @@
 				ABD8074525E535DF001989C6 /* NewTreesTableCell.swift in Sources */,
 				AB20E5E225EF862100159F06 /* SettingsViewController.swift in Sources */,
 				AB20E71B25FB708000159F06 /* ReaderModel.swift in Sources */,
+				AB3139A326A82B1F00D19412 /* WellDoneViewController.swift in Sources */,
 				AB20E64225F10CA600159F06 /* SyncTableCell.swift in Sources */,
 				AB3A250825DEC20000755EC7 /* BreathViewModel.swift in Sources */,
 				ABD8074C25E559E5001989C6 /* YourTableCell.swift in Sources */,

@@ -152,6 +152,14 @@ extension AffirmationPlayerViewController {
     func topViewVisibility(isShow: Bool) {
         
     }
+    
+    func openWellDone() {
+        let vc = WellDoneViewController.loadFromNib()
+        vc.set(affirmationModel: model)
+        vc.modalTransitionStyle = .crossDissolve
+        vc.modalPresentationStyle = .overFullScreen
+        present(vc, animated: true, completion: nil)
+    }
 }
 
 // MARK: -
@@ -162,15 +170,16 @@ extension AffirmationPlayerViewController: PlayerDelegate {
         timer?.invalidate()
         playerView.setNeedsLayout()
         playerView.finishPlaing()
+        openWellDone()
         if isTask {
             isNeedUpdateWithTaskComplete = true
             let savedTaskSeconds = UserDefaults.standard.get(key: .affirmationsTaskSeconds) as? Int ?? 0
             let seconsDuration = Int(player?.getTimeDuration(fileName: fileName) ?? 0)
             UserDefaults.standard.save(value: savedTaskSeconds + seconsDuration, key: .affirmationsTaskSeconds)
             
-//            if isOnboard {
-                dismiss(animated: true, completion: nil)
-//            }
+            
+//            dismiss(animated: true, completion: nil)
+
         }
     }
     
