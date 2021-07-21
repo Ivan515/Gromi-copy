@@ -181,3 +181,10 @@
 "Well_done" = "Молодец!";
 "Listened_affirmation" = "Ты прослушал аффирмацию\n\"%@\"";
 "You_breath_session" = "Ты подышал сессию\n\"%@\"";
+
+//Push
+"SeedCollectionTitle" = "Пришло время собрать семена!";
+"SeedsCollectionText" = "Зайди на страницу профиля и собери семена со своих деревьев";
+
+"TreeRemindersText" = "";
+"TreeReminderTitle" = "";

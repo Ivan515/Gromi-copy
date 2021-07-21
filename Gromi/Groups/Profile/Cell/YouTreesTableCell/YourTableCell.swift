@@ -140,13 +140,13 @@ extension YourTableCell: UICollectionViewDelegate {
         // проверка первого дерева (обновлять дату пуша нужно только у 1го дерева)
         if let firstCompletedDate = UserDefaults.standard.get(key: .firstCompletedTreeDate) as? Date,
            firstCompletedDate.minutes(from: model.completeDate ?? Date()) == 0 {
-            checkPushNotificationReminder()
+            updatePushReminder()
         }
     }
     
-    func checkPushNotificationReminder() {
+    func updatePushReminder() {
         let date = Date()
-        let notificationDate = Calendar.current.date(byAdding: .hour, value: 24, to: date)!
+        let notificationDate = Calendar.current.date(byAdding: .minute, value: 2, to: date)!
         let appDelegate = UIApplication.shared.delegate as! AppDelegate
         appDelegate.configureLocalNotifications(type: .seedsCollection, date: notificationDate)
         UserDefaults.standard.save(value: date, key: .seedsCollectionPushDate)

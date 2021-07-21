@@ -184,3 +184,10 @@
 "Well_done" = "Well done!";
 "Listened_affirmation" = "You listened the affirmation\n\"%@\"";
 "You_breath_session" = "You breathed the session\n\"%@\"";
+
+//Push
+"SeedCollectionTitle" = "Time to collect seeds!";
+"SeedsCollectionText" = "Go to your profile page and collect all the seeds from your trees";
+
+"TreeRemindersText" = "";
+"TreeReminderTitle" = "";
