@@ -64,13 +64,12 @@ extension TreeCollectionCell {
         addSubview(collectProgressView)
         counterView.isHidden = true
         collectProgressView.animate(toAngle: 360, duration: 2) { _ in
-//            self.collectProgressView.removeFromSuperview()
+            self.collectProgressView.removeFromSuperview()
             self.shake()
             
-            DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
-                self.collectProgressView.removeFromSuperview()
-//                self.counterView.isHidden = false
-            }
+//            DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
+//                self.collectProgressView.removeFromSuperview()
+//            }
         }
         
     }

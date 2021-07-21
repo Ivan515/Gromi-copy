@@ -94,6 +94,7 @@ class MainViewController: UIViewController {
     @objc func reloadAffirmationName() {
         let cell = tableView.cellForRow(at: [0,0]) as! MainActivityTableCell
         cell.reloadAffirmationName()
+        cell.set(model: DatabaseManager.shared.getInProgressTask())
     }
     
     @objc func seedsUpdate() {

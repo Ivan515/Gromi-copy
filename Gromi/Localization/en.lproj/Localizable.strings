@@ -7,6 +7,9 @@
 */
 
 "Ok" = "Ok";
+"Yes" = "Yes";
+"No" = "No";
+"Cancel" = "Cancel";
 
 // Affirmations
 
@@ -173,3 +176,6 @@
 
 "Not_enough_seeds" = "Not enough seeds";
 "Choose_another" = "Please choose another tree";
+
+"Are_you_sure" = "Are you sure?";
+"Change_affirmation_message" = "When you change the affirmation, you need to start growing the tree again";

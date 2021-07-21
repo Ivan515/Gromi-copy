@@ -97,6 +97,19 @@ extension ChangeAffirmationViewController: UITableViewDataSource {
 
 extension ChangeAffirmationViewController: UITableViewDelegate {
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+        if let _ = DatabaseManager.shared.getInProgressTask() {
+            let alert = alert(title: "Are_you_sure".localized, message: "Change_affirmation_message".localized)
+            alert.addAction(UIAlertAction(title: "Yes".localized, style: .default, handler: { _ in
+                self.changeSelectedAffirmation(indexPath: indexPath)
+            }))
+            alert.addAction(UIAlertAction(title: "Cancel".localized, style: .default, handler: { _ in
+                tableView.deselectRow(at: indexPath, animated: true)
+            }))
+            present(alert, animated: true, completion: nil)
+        }
+    }
+    
+    func changeSelectedAffirmation(indexPath: IndexPath) {
         tableView.deselectRow(at: indexPath, animated: true)
         selectedAffirmation = data[indexPath.row]
         for cellA in tableView.visibleCells {
@@ -106,6 +119,10 @@ extension ChangeAffirmationViewController: UITableViewDelegate {
         let cell = tableView.cellForRow(at: indexPath) as! AffirmationTableCell
         cell.configureStyle(data[indexPath.row].title == selectedAffirmation?.title ? .selected : .unSelected)
         UserDefaults.standard.save(value: data[indexPath.row].fileName.rawValue, key: .selectedAffirmationFileName)
+        UserDefaults.standard.save(value: 0, key: .taskCountAffirmations)
+        UserDefaults.standard.save(value: 0, key: .taskCountBreath)
         NotificationCenter.default.post(name: .affirmationFileChanged, object: nil)
+        
+        dismiss(animated: true, completion: nil)
     }
 }

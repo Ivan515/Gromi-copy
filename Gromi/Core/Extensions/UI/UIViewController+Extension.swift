@@ -39,4 +39,10 @@ extension UIViewController {
         
         return presentingIsModal || presentingIsNavigation || presentingIsTabBar
     }
+    
+    func alert(title: String, message: String) -> UIAlertController {
+        let alert = UIAlertController(title: title, message: message, preferredStyle: .alert)
+        alert.view.subviews.first?.subviews.first?.subviews.first?.backgroundColor = UIColor().hex("E3EDF7")
+        return alert
+    }
 }

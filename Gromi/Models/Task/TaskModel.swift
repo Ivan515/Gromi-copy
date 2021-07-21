@@ -72,7 +72,8 @@ extension TaskModel {
     
     func seedsReward() -> Int {
         let dif = getDifFromLastCollectDate()
-        let multiplier = dif / SEEDS_EVERY_MIN_VALUE
+        var multiplier = dif / SEEDS_EVERY_MIN_VALUE
+        if multiplier > 0 { multiplier = 1}
         let value = seedsRewardCount * multiplier
         return value
     }
