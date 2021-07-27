@@ -182,9 +182,9 @@ extension BreathViewController: ChangeBreathModelDelegate {
     func updateTask() {
         if isTask == false { return }
         TaskManager.shared.breathTaskDone()
-        if isTask, isOnboard {
-            dismiss(animated: true, completion: nil)
-        }
+//        if isTask, isOnboard {
+//            dismiss(animated: true, completion: nil)
+//        }
         
 //        let value = UserDefaults.standard.get(key: .taskCountBreath) as? Int ?? 0
 //        UserDefaults.standard.save(value: value + 1, key: .taskCountBreath)

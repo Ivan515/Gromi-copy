@@ -81,6 +81,7 @@ class MainViewController: UIViewController {
         let breathCount: Int  = UserDefaults.standard.get(key: .taskCountBreath) as? Int ?? 0
         if taskCount <= (affirmCount + breathCount) {
             router.openCongratulations(model: localTask)
+            addNewNotification()
         }
     }
     
@@ -100,6 +101,14 @@ class MainViewController: UIViewController {
     @objc func seedsUpdate() {
         let seedsCount = UserDefaults.standard.get(key: .seedsCount) as? Int ?? 0
         counterLbl.text = "\(seedsCount)"
+    }
+    
+    func addNewNotification() {
+        let date = Date()
+        let notificationDate = Calendar.current.date(byAdding: .minute, value: PUSH_NEW_TREE_TIME_LAG, to: date)!
+        let appDelegate = UIApplication.shared.delegate as! AppDelegate
+        appDelegate.configureLocalNotifications(type: .newTree, date: notificationDate)
+//        UserDefaults.standard.save(value: date, key: .seedsCollectionPushDate)
     }
     
 }

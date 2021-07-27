@@ -45,10 +45,23 @@ extension MainVcRouter {
     }
     
     func openPushPermissions() {
-        let vc = NotificationsPermissionViewController.loadFromNib()
-        vc.modalPresentationStyle = .overFullScreen
-        vc.modalTransitionStyle = .crossDissolve
-        present(vc: vc)
+//        let vc = NotificationsPermissionViewController.loadFromNib()
+//        vc.modalPresentationStyle = .overFullScreen
+//        vc.modalTransitionStyle = .crossDissolve
+//        present(vc: vc)
+        
+        
+        UserDefaults.standard.save(value: true, key: .pushPermissionShowed)
+        let appDel = UIApplication.shared.delegate as! AppDelegate 
+        appDel.requestAuthForLocalNotifications { isOn in
+            UserDefaults.standard.save(value: isOn, key: .pushIsEnabled)
+            UserDefaults.standard.save(value: isOn, key: .seedsReminderPushIsOn)
+            UserDefaults.standard.save(value: isOn, key: .treeReminderPushIsOn)
+            DispatchQueue.main.async {
+                self.openToolTips(state: .affirm)
+            }
+        }
+        
     }
     
     func openTasks() {

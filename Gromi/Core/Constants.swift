@@ -11,7 +11,8 @@ let SCREEN_SIZE = UIScreen.main.bounds
 
 let REALM_SCHEME_NUMBER = 1
 
-let SEEDS_EVERY_MIN_VALUE = 3
+let PUSH_SEEDS_COLLECTION_TIME_LAG = 24
+let PUSH_NEW_TREE_TIME_LAG = 23
 
 func BUILD_INFO() -> String {
     let dictionary = Bundle.main.infoDictionary!

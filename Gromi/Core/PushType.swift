@@ -10,11 +10,13 @@ import Foundation
 enum PushType {
     case seedsCollection
     case treeReminders
+    case newTree
     
     var title: String {
         switch self {
         case .seedsCollection: return "SeedCollectionTitle".localized
         case .treeReminders: return "TreeReminderTitle".localized
+        case .newTree: return "NewTreePushTitle".localized
         }
     }
     
@@ -22,6 +24,7 @@ enum PushType {
         switch self {
         case .seedsCollection: return "SeedsCollectionText".localized
         case .treeReminders: return "TreeRemindersText".localized
+        case .newTree: return "NewTreePushText".localized
         }
     }
     
@@ -29,6 +32,7 @@ enum PushType {
         switch self {
         case .seedsCollection: return "SeedsCollectionId"
         case .treeReminders: return "TreeReminderId"
+        case .newTree: return "NewTreePushId".localized
         }
     }
 }
