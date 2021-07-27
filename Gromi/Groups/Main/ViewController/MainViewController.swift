@@ -48,6 +48,7 @@ class MainViewController: UIViewController {
 
     @objc func changeLanguage() {
         title = "Mental_activity".localized
+        tabBarItem.title = "Main".localized
         tableView.reloadData()
     }
     

@@ -156,6 +156,7 @@ extension AffirmationPlayerViewController {
     func openWellDone() {
         let vc = WellDoneViewController.loadFromNib()
         vc.set(affirmationModel: model)
+        vc.isTask = isTask
         vc.modalTransitionStyle = .crossDissolve
         vc.modalPresentationStyle = .overFullScreen
         present(vc, animated: true, completion: nil)

@@ -18,6 +18,7 @@ class WellDoneViewController: UIViewController {
     
     var breathModel: BreathBaseModel?
     var affirmationModel: AffirmationModel?
+    var isTask = false
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -57,11 +58,13 @@ extension WellDoneViewController {
         
         if let model = affirmationModel {
             imgView.image = model.image
-            descrLbl.text = "Listened_affirmation".localized(arguments: [model.title.name.localized])
+            let text = isTask ? "Listened_affirmation".localized(arguments: [model.title.name.localized]) : "Simple_affirmation_text".localized
+            descrLbl.text = text
         }
         if let model = breathModel {
             imgView.image = model.image
-            descrLbl.text = "You_breath_session".localized(arguments: [model.name.localized])
+            let text = isTask ? "You_breath_session".localized(arguments: [model.name.localized]) : "Simple_breath_text".localized
+            descrLbl.text = text
         }
     }
     

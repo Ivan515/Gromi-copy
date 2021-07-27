@@ -109,7 +109,7 @@ extension BreathInfoView: UICollectionViewDataSource {
     
     func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
         let cell = collectionView.dequeueReusableCell(ofType: BreathInfoCollectionCell.self, indexPath: indexPath)
-        cell.set(title: data[indexPath.row].name, state: selectedIndex == indexPath.row ? .selected : .unSelected)
+        cell.set(title: data[indexPath.row].name.localized, state: selectedIndex == indexPath.row ? .selected : .unSelected)
         return cell
     }
 }

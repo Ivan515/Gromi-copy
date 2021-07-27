@@ -141,6 +141,10 @@
 "Deep" = "Deep";
 "Energy" = "Energy";
 "Relax" = "Relax";
+"Awaking" = "Awaking";
+"Concentration" = "Concentration";
+"Activation" = "Activation";
+"Creation" = "Creation";
 
 
 // Onboarding
@@ -184,6 +188,8 @@
 "Well_done" = "Well done!";
 "Listened_affirmation" = "You listened the affirmation\n\"%@\"";
 "You_breath_session" = "You breathed the session\n\"%@\"";
+"Simple_breath_text" = "Your breath session is over";
+"Simple_affirmation_text" = "Well done! Your affirmation session is over";
 
 //Push
 "SeedCollectionTitle" = "Time to collect seeds!";
@@ -191,3 +197,5 @@
 
 "TreeRemindersText" = "";
 "TreeReminderTitle" = "";
+
+"Quit_session" = "Are you sure you want to quit the session?";

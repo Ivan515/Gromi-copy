@@ -19,6 +19,7 @@ class ProfileViewController: UIViewController {
         super.viewDidLoad()
         configure()
         NotificationCenter.default.addObserver(self, selector: #selector(seedsUpdate), name: .seedsUpdate, object: nil)
+        NotificationCenter.default.addObserver(self, selector: #selector(changeLanguage), name: .languageChanged, object: nil)
     }
     
     override func viewWillAppear(_ animated: Bool) {
@@ -33,16 +34,18 @@ class ProfileViewController: UIViewController {
     }
     
     @objc func changeLanguage() {
+        tabBarItem.title = "Profile".localized
+        tableView.reloadData()
         seedsNameLbl.text = "Seeds".localized.lowercased()
         tableView.reloadData()
-        tabBarController?.localizeTabBar()
+//        tabBarController?.localizeTabBar()
     }
     
     @objc func seedsUpdate() {
         let seedsCount = UserDefaults.standard.get(key: .seedsCount) as? Int ?? 0
         seedsCountLbl.text = "\(seedsCount)"
     }
-    
+
     
     @IBAction func settingsAction(_ sender: Any) {
         let vc = SettingsViewController.loadFromNib()

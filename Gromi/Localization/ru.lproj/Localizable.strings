@@ -25,12 +25,12 @@
 "AfMindfulness" = "Осознанность";
 "AfLove" = "Любовь";
 "AfRelation" = "Отношения";
-"AfIHave" = "У меня есть все";
+"AfIHave" = "Благодарность";
 "AfCreator" = "Творец жизни";
 "AfHealth" = "Здоровье";
 "AfDaily" = "Ежедневная";
 "AfHappiness" = "Счастье";
-"AfFood" = "Питание";
+"AfFood" = "Еда";
 "AfCommon" = "Общая";
 
 "mReduceAnexity" = "Спокойствие";
@@ -68,7 +68,7 @@
 "Affirmations" = "Аффирмации";
 "Breath" = "Дыхание";
 "See_all" = "Все";
-"Main" = "Дом";
+"Main" = "Главная";
 "Progress" = "Прогресс";
 "Profile" = "Профиль";
 
@@ -138,6 +138,10 @@
 "Deep" = "Глубина";
 "Energy" = "Энергия ";
 "Relax" = "Релакс";
+"Awaking" = "Глубина";
+"Concentration" = "Фокус";
+"Activation" = "Стимул";
+"Creation" = "Энергия";
 
 // Onboarding
 "Onboard_title1" = "Становись";
@@ -181,6 +185,8 @@
 "Well_done" = "Молодец!";
 "Listened_affirmation" = "Ты прослушал аффирмацию\n\"%@\"";
 "You_breath_session" = "Ты подышал сессию\n\"%@\"";
+"Simple_breath_text" = "Твоя сессия дыхания окончена";
+"Simple_affirmation_text" = "Ты прослушал аффирмацию";
 
 //Push
 "SeedCollectionTitle" = "Пришло время собрать семена!";
@@ -188,3 +194,5 @@
 
 "TreeRemindersText" = "";
 "TreeReminderTitle" = "";
+
+"Quit_session" = "Вы уверены, что хотите закончить сессию?";

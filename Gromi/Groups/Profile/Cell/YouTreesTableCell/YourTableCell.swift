@@ -38,6 +38,8 @@ class YourTableCell: UITableViewCell {
     
     func set(data: [TaskModel]) {
         self.data = data
+        titleLbl.text = "Your_trees".localized
+        seeAllLbl.text = "See_all".localized
     }
     
     @IBAction func seeAllAction(_ sender: Any) {
@@ -58,14 +60,14 @@ extension YourTableCell {
         mainColorView.baseConfig()
         backgroundColor = .mainColor
         
-        titleLbl.text = "Your_trees".localized
+//        titleLbl.text = "Your_trees".localized
 
         configureLayout()
         collectionView.register(cellClass: TreeCollectionCell.self)
         collectionView.dataSource = self
         collectionView.delegate = self
         
-        seeAllLbl.text = "See_all".localized
+//        seeAllLbl.text = "See_all".localized
         
         var height = collectionView.collectionViewLayout.collectionViewContentSize.height + 53
         if height < 354 {
