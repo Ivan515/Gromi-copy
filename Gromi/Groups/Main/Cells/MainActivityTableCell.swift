@@ -114,16 +114,12 @@ class MainActivityTableCell: UITableViewCell {
         affirmationsValueLbl.text = "\(model.affiramtionsRepeatCount)"
         breathValueLbl.text = "\(model.breathRepeatCount)"
     
-        
         currentTaskLbl.isHidden = false
         currentTaskDescrLbl.isHidden = true
         
-        currentTaskLbl.text = model.treeModel!.name
-        
-        
+        currentTaskLbl.text = model.treeModel!.name.localized
         
         model.isComplete ? completeState() : progressState()
-        
         
         checkAffirmationProgress()
         checkBreathProgress()

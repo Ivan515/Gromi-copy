@@ -199,3 +199,21 @@
 "TreeReminderTitle" = "";
 
 "Quit_session" = "Are you sure you want to quit the session?";
+
+//TREES
+"Tindoel" = "Tindoel";
+"Pushildo" = "Pushildo";
+"Pushista" = "Pushista";
+"Willowa" = "Willowa";
+"Willowost" = "Willowost";
+"Scalindo" = "Scalindo";
+"Skalinara" = "Skalinara";
+
+"Change_affirmation" = "Change the affirmation";
+"Change_affirmation_descr" = "To change the affirmation select the new one and click save";
+
+//Affirmations player
+"Voice" = "Voice";
+
+
+

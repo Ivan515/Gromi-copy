@@ -48,8 +48,8 @@ class ChangeAffirmationViewController: UIViewController {
 extension ChangeAffirmationViewController {
     func configure() {
         configureUI()
-        titleLbl.text = "Change affirmation".localized
-        descriptionLbl.text = "Выбери и сохрани".localized
+        titleLbl.text = "Change_affirmation".localized
+        descriptionLbl.text = "Change_affirmation_descr".localized
         saveBtn.setTitle("Save".localized, for: .normal)
         
         

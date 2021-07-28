@@ -106,7 +106,7 @@ extension CongratulationsViewController {
         let attrs2 = [NSAttributedString.Key.foregroundColor : UIColor.breathColor]
         
         let attributedString1 = NSMutableAttributedString(string: "You_grew_a_tree".localized, attributes:attrs1)
-        let attributedString2 = NSMutableAttributedString(string: " \(model.treeModel!.name)", attributes:attrs2)
+        let attributedString2 = NSMutableAttributedString(string: " \(model.treeModel!.name.localized)", attributes:attrs2)
         
         attributedString1.append(attributedString2)
         

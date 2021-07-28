@@ -62,8 +62,8 @@
 "fCommon" = "af_%@_018_Общая";
 
 //Home
-"Mental_activity" = "Ментальная активность";
-"Choose_a_tree" = "Выбери дерево ";
+"Mental_activity" = "Главная";//"Ментальная активность";
+"Choose_a_tree" = "Выбери дерево";
 "No_tree" = "Пока нет дерева";
 "Affirmations" = "Аффирмации";
 "Breath" = "Дыхание";
@@ -196,3 +196,18 @@
 "TreeReminderTitle" = "";
 
 "Quit_session" = "Вы уверены, что хотите закончить сессию?";
+
+//TREES
+"Tindoel" = "Тиндоэль";
+"Pushildo" = "Пушильдо";
+"Pushista" = "Пушиста";
+"Willowa" = "Виллова";
+"Willowost" = "Вилловост";
+"Scalindo" = "Скалиндо";
+"Skalinara" = "Скалинара";
+
+"Change_affirmation" = "Изменить аффирмацию";
+"Change_affirmation_descr" = "Чтобы изменить аффирмацию, выбери новую и сохрани";
+
+//Affirmations player
+"Voice" = "Голос";

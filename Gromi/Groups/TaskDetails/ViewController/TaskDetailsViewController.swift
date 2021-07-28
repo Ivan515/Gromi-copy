@@ -73,7 +73,7 @@ class TaskDetailsViewController: UIViewController {
     func configureModel() {
         gifImgView.image = isCompleted ? UIImage(named: model.treeModel?.completedImgName ?? "") :
             UIImage(named: model.treeModel?.mainImgName ?? "")
-        treeNameLbl.text = model.treeModel?.name
+        treeNameLbl.text = model.treeModel?.name.localized
         taskDaysLbl.text = "in \(model.minimalDaysCount) days"
         affirmCountLbl.text = "\(model.affiramtionsRepeatCount)"
         breathCountLbl.text = "\(model.breathRepeatCount)"

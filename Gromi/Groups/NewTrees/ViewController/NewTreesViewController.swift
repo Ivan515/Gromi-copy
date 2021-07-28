@@ -31,7 +31,7 @@ class NewTreesViewController: UIViewController {
 
 extension NewTreesViewController {
     func configure() {
-        title = isCompleted ? "Your trees".localized : "New_trees".localized
+        title = isCompleted ? "Your_trees".localized : "New_trees".localized
         
         view.backgroundColor = .mainColor
         tableView.backgroundColor = .mainColor

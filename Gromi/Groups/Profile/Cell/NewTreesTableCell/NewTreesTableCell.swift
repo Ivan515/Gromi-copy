@@ -53,13 +53,16 @@ class NewTreesTableCell: UITableViewCell {
 
 extension NewTreesTableCell {
     func configure() {
+        titleLbl.text = "New_trees".localized
+        seeAllLbl.text = "See_all".localized
+        if collectionView.dataSource != nil {
+            collectionView.reloadData()
+            return
+        }
         selectionStyle = .none
         mainView.baseConfig()
         mainColorView.baseConfig()
         backgroundColor = .mainColor
-        
-        titleLbl.text = "New_trees".localized
-        seeAllLbl.text = "See_all".localized
         
         taskArr = AllTasksArray
         taskArr.removeAll(where: {$0.id == 1})

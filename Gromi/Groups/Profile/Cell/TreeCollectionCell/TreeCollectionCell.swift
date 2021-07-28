@@ -30,7 +30,7 @@ class TreeCollectionCell: UICollectionViewCell {
 //        counterLbl.text = "\(model.seedsRewardCount)"
 //        treeImgView.image = UIImage.gif(url: model.getLastIdleGif()!.absoluteString)
         treeImgView.image = UIImage(named: isCompleted ? model.treeModel?.completedImgName ?? "" : model.treeModel?.mainImgName ?? "")
-        nameLbl.text = model.treeModel!.name
+        nameLbl.text = model.treeModel!.name.localized
         treeImgView.backgroundColor = .clear
         treeImgView.makeRound()
         treeImgView.clipsToBounds = true
@@ -43,7 +43,6 @@ class TreeCollectionCell: UICollectionViewCell {
             let seedsReward = model.seedsReward()
             counterView.isHidden = seedsReward == 0
             counterLbl.text = "\(seedsReward)"
-            
         }
     }
 

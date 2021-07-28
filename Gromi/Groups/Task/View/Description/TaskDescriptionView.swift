@@ -42,7 +42,7 @@ class TaskDescriptionView: BaseNibView {
     }
     
     func set(model: TaskModel) { // needModel
-        titleLbl.text = model.treeModel!.name
+        titleLbl.text = model.treeModel!.name.localized
         descrLbl.text = "\(model.minimalDaysCount) day"
         affirmCountLbl.text = "\(model.affiramtionsRepeatCount)"
         breathCountLbl.text = "\(model.breathRepeatCount )"
@@ -66,5 +66,7 @@ extension TaskDescriptionView {
         actionBtn.isEnabled = true
         
         actionBtn.setTitle("Grow_the_tree".localized, for: .normal)
+        affirmTimesTextLbl.text = "Times_a_day".localized
+        breathTimesTextLbl.text = "Times_a_day".localized
     }
 }

@@ -30,10 +30,15 @@ extension AppDelegate {
     func configure() {
         configureRealm()
 //        configureLocalNotifications()
+        configureLanguage()
         configureNavigation()
         configureTab()
         configureViewControllers()
         configureReader()
+    }
+    
+    func configureLanguage() {
+//        UserDefaults.standard.save(value: "ru", key: .appLanguage)
     }
     
     func configureLocalNotifications(type: PushType, date: Date) {

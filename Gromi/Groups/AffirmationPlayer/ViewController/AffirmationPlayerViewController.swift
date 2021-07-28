@@ -32,7 +32,7 @@ class AffirmationPlayerViewController: UIViewController {
     
     private var isFirst = true
     
-    var isTask: Bool!
+    var isTask: Bool = false
     
     var isOnboard = false
     
