@@ -14,6 +14,8 @@ let REALM_SCHEME_NUMBER = 1
 let PUSH_SEEDS_COLLECTION_TIME_LAG = 24
 let PUSH_NEW_TREE_TIME_LAG = 23
 
+let MINUTES_TO_UNLOCK_AFFIRMATIONS_TASKS = 2 // for 24 hours use 1440
+
 func BUILD_INFO() -> String {
     let dictionary = Bundle.main.infoDictionary!
     let version = dictionary["CFBundleShortVersionString"] as! String
@@ -110,13 +112,17 @@ func GetBreathModels() -> [BreathBaseModel] {
 
 
 let AllTasksArray: [TaskModel] = [
-    .init(id: 1, affiramtionsRepeatCount: 1, breathRepeatCount: 1, seedsRewardCount: 30, minimalDaysCount: 1, treeModel:
+    .init(id: 1, affiramtionsRepeatCount: 1, breathRepeatCount: 1, seedsRewardCount: 30, minimalDaysCount: 1,
+          availableAffirmationsPerDay: 1, availableBreathPerDay: 1,
+          treeModel:
             .init(name: "Tindoel", mainImgName: R.image.onboardTree3.name, completedImgName: R.image.tindoelCompleted.name, stageCount: 3,
                   arrOfURLs: [R.file.tindoel_01Gif()!, R.file.tindoel_idle_01Gif()!,
                               R.file.tindoel_02Gif()!, R.file.tindoel_idle_02Gif()!,
                               R.file.tindoel_03Gif()!, R.file.tindoel_idle_03Gif()!,
                               R.file.tindoel_finGif()!])),
-    .init(id: 2, affiramtionsRepeatCount: 10, breathRepeatCount: 5, seedsRewardCount: 45, minimalDaysCount: 5, treeModel:
+    .init(id: 2, affiramtionsRepeatCount: 10, breathRepeatCount: 5, seedsRewardCount: 45, minimalDaysCount: 5,
+          availableAffirmationsPerDay: 2, availableBreathPerDay: 1,
+          treeModel:
             .init(name: "Willowa", mainImgName: R.image.willowa.name, completedImgName: R.image.willowaCompleted.name, stageCount: 6, arrOfURLs: [
                 R.file.willowa_01Gif()!, R.file.willowa_idle_01Gif()!,
                 R.file.willowa_02Gif()!, R.file.willowa_idle_02Gif()!,
@@ -126,7 +132,9 @@ let AllTasksArray: [TaskModel] = [
                 R.file.willowa_06Gif()!, R.file.willowa_idle_06Gif()!,
                 R.file.willowa_finGif()!
             ])),
-    .init(id: 3, affiramtionsRepeatCount: 2, breathRepeatCount: 2, seedsRewardCount: 45, minimalDaysCount: 2, treeModel:
+    .init(id: 3, affiramtionsRepeatCount: 2, breathRepeatCount: 2, seedsRewardCount: 45, minimalDaysCount: 2,
+          availableAffirmationsPerDay: 1, availableBreathPerDay: 1,
+          treeModel:
             .init(name: "Pushista", mainImgName: R.image.pushista.name, completedImgName: R.image.pushista_Completed.name, stageCount: 4, arrOfURLs: [
                 R.file.pushista_01Gif()!, R.file.pushista_idle_01Gif()!,
                 R.file.pushista_02Gif()!, R.file.pushista_idle_02Gif()!,
@@ -134,7 +142,9 @@ let AllTasksArray: [TaskModel] = [
                 R.file.pushista_04Gif()!, R.file.pushista_idle_04Gif()!,
                 R.file.pushista_finGif()!
             ])),
-    .init(id: 4, affiramtionsRepeatCount: 4, breathRepeatCount: 2, seedsRewardCount: 45, minimalDaysCount: 2, treeModel:
+    .init(id: 4, affiramtionsRepeatCount: 4, breathRepeatCount: 2, seedsRewardCount: 45, minimalDaysCount: 2,
+          availableAffirmationsPerDay: 2, availableBreathPerDay: 1,
+          treeModel:
             .init(name: "Willowost", mainImgName: R.image.willowost.name, completedImgName: R.image.willowostCompleted.name, stageCount: 4, arrOfURLs: [
                 R.file.willowost_01Gif()!, R.file.willowost_idle_01Gif()!,
                 R.file.willowost_02Gif()!, R.file.willowost_idle_02Gif()!,
@@ -142,7 +152,9 @@ let AllTasksArray: [TaskModel] = [
                 R.file.willowost_04Gif()!, R.file.willowost_idle_04Gif()!,
                 R.file.willowost_finGif()!
             ])),
-    .init(id: 5, affiramtionsRepeatCount: 5, breathRepeatCount: 5, seedsRewardCount: 45, minimalDaysCount: 5, treeModel:
+    .init(id: 5, affiramtionsRepeatCount: 5, breathRepeatCount: 5, seedsRewardCount: 45, minimalDaysCount: 5,
+          availableAffirmationsPerDay: 1, availableBreathPerDay: 1,
+          treeModel:
             .init(name: "Pushildo", mainImgName: R.image.pushildo.name, completedImgName: R.image.pushildo_completed.name, stageCount: 6, arrOfURLs: [
                 R.file.pushildo_01Gif()!, R.file.pushildo_idle_01Gif()!,
                 R.file.pushildo_02Gif()!, R.file.pushildo_idle_02Gif()!,
@@ -152,7 +164,9 @@ let AllTasksArray: [TaskModel] = [
                 R.file.pushildo_06Gif()!, R.file.pushildo_idle_06Gif()!,
                 R.file.pushildo_finGif()!
             ])),
-    .init(id: 6, affiramtionsRepeatCount: 4, breathRepeatCount: 4, seedsRewardCount: 45, minimalDaysCount: 2, treeModel:
+    .init(id: 6, affiramtionsRepeatCount: 4, breathRepeatCount: 4, seedsRewardCount: 45, minimalDaysCount: 2,
+          availableAffirmationsPerDay: 2, availableBreathPerDay: 2,
+          treeModel:
             .init(name: "Scalindo", mainImgName: R.image.scalindo.name, completedImgName: R.image.scalindo_completed.name, stageCount: 4, arrOfURLs: [
                 R.file.scalindo_01Gif()!, R.file.scalindo_idle_01Gif()!,
                 R.file.scalindo_02Gif()!, R.file.scalindo_idle_02Gif()!,
@@ -160,7 +174,9 @@ let AllTasksArray: [TaskModel] = [
                 R.file.scalindo_04Gif()!, R.file.scalindo_idle_04Gif()!,
                 R.file.scalindo_finGif()!
             ])),
-    .init(id: 7, affiramtionsRepeatCount: 10, breathRepeatCount: 10, seedsRewardCount: 45, minimalDaysCount: 5, treeModel:
+    .init(id: 7, affiramtionsRepeatCount: 10, breathRepeatCount: 10, seedsRewardCount: 45, minimalDaysCount: 5,
+          availableAffirmationsPerDay: 2, availableBreathPerDay: 2,
+          treeModel:
             .init(name: "Skalinara", mainImgName: R.image.skalinara.name, completedImgName: R.image.skalinara_completed.name, stageCount: 6, arrOfURLs: [
                 R.file.skalinara_01Gif()!, R.file.skalinara_idle_01Gif()!,
                 R.file.skalinara_02Gif()!, R.file.skalinara_idle_02Gif()!,

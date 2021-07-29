@@ -104,6 +104,12 @@ extension MainVcRouter {
         vc.modalPresentationStyle = .overFullScreen
         present(vc: vc)
     }
+    
+    func openAFUnavailable() {
+        let alert = viewController.alert(title: "Af_unavailable".localized, message: "Af_unavailable_text".localized)
+        alert.addAction(UIAlertAction(title: "Ok".localized, style: .default, handler: nil))
+        viewController.present(alert, animated: true, completion: nil)
+    }
 }
 
 // MARK: -

@@ -24,6 +24,8 @@ class TaskViewController: UIViewController {
         super.viewDidDisappear(animated)
         if isOnboard {
             UserDefaults.standard.save(value: true, key: .isOnboardingDone)
+            UserDefaults.standard.save(value: task.availableAffirmationsPerDay, key: .availableAffirmationsTaskCount)
+            UserDefaults.standard.save(value: task.availableBreathPerDay, key: .availableBreathTaskCount)
         }
     }
 

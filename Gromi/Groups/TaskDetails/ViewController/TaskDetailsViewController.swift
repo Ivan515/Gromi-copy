@@ -93,12 +93,20 @@ class TaskDetailsViewController: UIViewController {
         }
         
         DatabaseManager.shared.saveInpProgress(task: model)
+        
+        //сбрасываем текущий прогресс
         UserDefaults.standard.save(value: 0, key: .taskCountAffirmations)
         UserDefaults.standard.save(value: 0, key: .taskCountBreath)
         UserDefaults.standard.save(value: 0, key: .affirmationsTaskSeconds)
         UserDefaults.standard.save(value: 0, key: .breathTaskSeconds)
         
+        //устанавливаем ограничение на задание
+        UserDefaults.standard.save(value: model.availableAffirmationsPerDay, key: .availableAffirmationsTaskCount)
+        UserDefaults.standard.save(value: model.availableBreathPerDay, key: .availableBreathTaskCount)
+        
+        //тратим семки
         UserDefaults.standard.save(value: currentSeeds - model.seedsRewardCount, key: .seedsCount)
+        
         NotificationCenter.default.post(name: .seedsUpdate, object: nil)
         
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {

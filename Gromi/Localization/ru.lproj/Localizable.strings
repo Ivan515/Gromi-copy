@@ -195,6 +195,9 @@
 "TreeRemindersText" = "";
 "TreeReminderTitle" = "";
 
+"NewTreePushTitle" = "Вырасти новое дерево";
+"NewTreePushText" = "Прослушай аффирмацию и подыши с приложением, чтобы чувствовать себя лучше";
+
 "Quit_session" = "Вы уверены, что хотите закончить сессию?";
 
 //TREES
@@ -211,3 +214,6 @@
 
 //Affirmations player
 "Voice" = "Голос";
+
+"Af_unavailable" = "Отдохни";
+"Af_unavailable_text" = "Ты можешь вернуться к этому заданию через час";

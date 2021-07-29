@@ -219,7 +219,14 @@ extension MainViewController: CollectionDelegate {
 extension MainViewController: MainActivityDelegate {
     func openAffirmationTask(isOnboard: Bool) {
         guard let currentAffirmationFileName = UserDefaults.standard.get(key: .selectedAffirmationFileName) as? String,
-              let afModel = Affirmations_Array.first(where: {$0.fileName.rawValue == currentAffirmationFileName}) else {return}
+              let afModel = Affirmations_Array.first(where: {$0.fileName.rawValue == currentAffirmationFileName}),
+              let progressTask = DatabaseManager.shared.getInProgressTask() else {return}
+
+        if progressTask.checkAfTasksBlocked() {
+            router.openAFUnavailable()
+            return
+        }
+        
         router.openPlayAffirmation(model: afModel, isTask: true, isOnboard: isOnboard)
     } 
     

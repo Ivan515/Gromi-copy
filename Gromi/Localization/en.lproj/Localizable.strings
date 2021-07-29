@@ -198,6 +198,9 @@
 "TreeRemindersText" = "";
 "TreeReminderTitle" = "";
 
+"NewTreePushTitle" = "Grow new tree today!";
+"NewTreePushText" = "Listen affirmation and breath in order to feel better";
+
 "Quit_session" = "Are you sure you want to quit the session?";
 
 //TREES
@@ -215,5 +218,6 @@
 //Affirmations player
 "Voice" = "Voice";
 
-
+"Af_unavailable" = "Get some rest";
+"Af_unavailable_text" = "You can return to this task in an hour";
 

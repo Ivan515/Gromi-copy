@@ -25,6 +25,9 @@ enum UserDefaultKeys: String {
     case seedsReminderPushIsOn = "seedsReminderPushIsOn"
     case pushPermissionShowed = "pushPermissionShowed"
     case pushIsEnabled = "pushIsEnabled"
+    case availableAffirmationsTaskCount = "availableAffirmationsTaskCount"
+    case availableBreathTaskCount = "availableBreathTaskCount"
+    case affiramationTaskBlockDate = "affiramationTaskBlockDate"
     
     var key: String {
         return rawValue

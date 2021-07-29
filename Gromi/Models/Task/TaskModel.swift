@@ -18,6 +18,8 @@ class TaskModel: Object {
     @objc dynamic var isComplete: Bool = false
     @objc dynamic var completeDate: Date? = nil
     @objc dynamic var lastCollectDate: Date? = nil
+    @objc dynamic var availableAffirmationsPerDay: Int = 0
+    @objc dynamic var availableBreathPerDay: Int = 0
     @objc dynamic var treeModel: TreeModel? = nil
     
 //    override class func primaryKey() -> String? {
@@ -28,7 +30,8 @@ class TaskModel: Object {
         super.init()
     }
     
-    init(id: Int, affiramtionsRepeatCount: Int, breathRepeatCount: Int, seedsRewardCount: Int, minimalDaysCount: Int, treeModel: TreeModel) {
+    init(id: Int, affiramtionsRepeatCount: Int, breathRepeatCount: Int, seedsRewardCount: Int, minimalDaysCount: Int,
+         availableAffirmationsPerDay: Int, availableBreathPerDay: Int ,treeModel: TreeModel) {
         self.id = id
         self.affiramtionsRepeatCount = affiramtionsRepeatCount
         self.breathRepeatCount = breathRepeatCount
@@ -36,6 +39,8 @@ class TaskModel: Object {
         self.minimalDaysCount = minimalDaysCount
         self.isInProgress = false
         self.isComplete = false
+        self.availableAffirmationsPerDay = availableAffirmationsPerDay
+        self.availableBreathPerDay = availableBreathPerDay
         self.treeModel = treeModel
         
         super.init()
@@ -76,6 +81,31 @@ extension TaskModel {
         if multiplier > 0 { multiplier = 1}
         let value = seedsRewardCount * multiplier
         return value
+    }
+    
+//    func afUnlockDate() -> Int {
+//        guard let blockDate = UserDefaults.standard.get(key: .affiramationTaskBlockDate) as? Date else {return -1}
+//        let dif = Calendar.current.dateComponents([.minute], from: blockDate, to: Date()) //need to use .hour in production
+//        if dif.minute ?? 0 > MINUTES_TO_UNLOCK_AFFIRMATIONS_TASKS {
+//            return dif.minute ?? 0
+//        }
+//        return 0
+//    }
+    
+    func checkAfTasksBlocked() -> Bool {
+        guard let blockDate = UserDefaults.standard.get(key: .affiramationTaskBlockDate) as? Date else {
+//            UserDefaults.standard.save(value: availableAffirmationsPerDay, key: .availableAffirmationsTaskCount)
+            return false
+        }
+        let dif = Calendar.current.dateComponents([.minute], from: blockDate, to: Date()) //need to use .hour in production
+        if dif.minute ?? 0 >= MINUTES_TO_UNLOCK_AFFIRMATIONS_TASKS {
+            UserDefaults.standard.removeObject(forKey: "affiramationTaskBlockDate")
+            UserDefaults.standard.save(value: availableAffirmationsPerDay, key: .availableAffirmationsTaskCount)
+            return false
+        }
+        UserDefaults.standard.save(value: 0, key: .availableAffirmationsTaskCount)
+        return true
+//        UserDefaults.standard.removeObject(forKey: "affiramationTaskBlockDate")
     }
 }
 

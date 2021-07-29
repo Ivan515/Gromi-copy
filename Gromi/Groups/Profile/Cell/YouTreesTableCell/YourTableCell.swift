@@ -38,6 +38,7 @@ class YourTableCell: UITableViewCell {
     
     func set(data: [TaskModel]) {
         self.data = data
+        collectionView.reloadData()
         titleLbl.text = "Your_trees".localized
         seeAllLbl.text = "See_all".localized
     }
