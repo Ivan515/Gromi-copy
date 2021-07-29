@@ -28,6 +28,7 @@ enum UserDefaultKeys: String {
     case availableAffirmationsTaskCount = "availableAffirmationsTaskCount"
     case availableBreathTaskCount = "availableBreathTaskCount"
     case affiramationTaskBlockDate = "affiramationTaskBlockDate"
+    case breathTaskBlockDate = "breathTaskBlockDate"
     
     var key: String {
         return rawValue

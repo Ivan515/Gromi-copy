@@ -109,9 +109,15 @@ extension BreathViewController {
     func finishBreathSet() {
         openWellDone()
         if isTask == false { return }
-            let savedTaskSeconds = UserDefaults.standard.get(key: .breathTaskSeconds) as? Int ?? 0
-            let seconsDuration = Int(player?.getTimeDuration(fileName: model.soundFileName) ?? 0)
-            UserDefaults.standard.save(value: savedTaskSeconds + seconsDuration, key: .breathTaskSeconds)
+        let savedTaskSeconds = UserDefaults.standard.get(key: .breathTaskSeconds) as? Int ?? 0
+        let seconsDuration = Int(player?.getTimeDuration(fileName: model.soundFileName) ?? 0)
+        UserDefaults.standard.save(value: savedTaskSeconds + seconsDuration, key: .breathTaskSeconds)
+        
+        let availableBreathTaskCount = UserDefaults.standard.get(key: .availableBreathTaskCount) as? Int ?? 0
+        UserDefaults.standard.save(value: availableBreathTaskCount - 1, key: .availableBreathTaskCount)
+        if availableBreathTaskCount - 1 <= 0 {
+            UserDefaults.standard.save(value: Date(), key: .breathTaskBlockDate)
+        }
 //            dismiss(animated: true, completion: nil)
     }
 }
@@ -205,6 +211,7 @@ extension BreathViewController: ChangeBreathModelDelegate {
     func openWellDone() {
         let vc = WellDoneViewController.loadFromNib()
         vc.set(breathModel: model)
+        vc.isTask = isTask
         vc.modalTransitionStyle = .crossDissolve
         vc.modalPresentationStyle = .overFullScreen
         present(vc, animated: true, completion: nil)

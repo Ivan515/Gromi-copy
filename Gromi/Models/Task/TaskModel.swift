@@ -98,14 +98,28 @@ extension TaskModel {
             return false
         }
         let dif = Calendar.current.dateComponents([.minute], from: blockDate, to: Date()) //need to use .hour in production
-        if dif.minute ?? 0 >= MINUTES_TO_UNLOCK_AFFIRMATIONS_TASKS {
+        if dif.minute ?? 0 >= MINUTES_TO_UNLOCK_TASKS {
             UserDefaults.standard.removeObject(forKey: "affiramationTaskBlockDate")
             UserDefaults.standard.save(value: availableAffirmationsPerDay, key: .availableAffirmationsTaskCount)
             return false
         }
         UserDefaults.standard.save(value: 0, key: .availableAffirmationsTaskCount)
         return true
-//        UserDefaults.standard.removeObject(forKey: "affiramationTaskBlockDate")
+    }
+    
+    func checkBreathTasksBlocked() -> Bool {
+        guard let blockDate = UserDefaults.standard.get(key: .breathTaskBlockDate) as? Date else {
+//            UserDefaults.standard.save(value: availableAffirmationsPerDay, key: .availableAffirmationsTaskCount)
+            return false
+        }
+        let dif = Calendar.current.dateComponents([.minute], from: blockDate, to: Date()) //need to use .hour in production
+        if dif.minute ?? 0 >= MINUTES_TO_UNLOCK_TASKS {
+            UserDefaults.standard.removeObject(forKey: "breathTaskBlockDate")
+            UserDefaults.standard.save(value: availableBreathPerDay, key: .availableBreathTaskCount)
+            return false
+        }
+        UserDefaults.standard.save(value: 0, key: .availableBreathTaskCount)
+        return true
     }
 }
 

@@ -231,6 +231,10 @@ extension MainViewController: MainActivityDelegate {
     } 
     
     func openBreathTask(isOnboard: Bool) {
+        if progressTask?.checkBreathTasksBlocked() ?? false {
+            router.openBreathUnavailable()
+            return
+        }
         router.seeAll(state: .breath, isTask: true, isOnboard: isOnboard)
     }
     
