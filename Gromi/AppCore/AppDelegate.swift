@@ -70,6 +70,9 @@ extension AppDelegate {
     }
     
     func planNotifiaction(type: PushType, date: Date) {
+        if notificationCenter.delegate == nil {
+            notificationCenter.delegate = self
+        }
         let dateInfo = Calendar.current.dateComponents([.year,.month,.day,.hour,.minute], from: date)
         let trigger = UNCalendarNotificationTrigger(dateMatching: dateInfo, repeats: false)
         
@@ -188,5 +191,32 @@ extension AppDelegate {
 }
 
 extension AppDelegate: UNUserNotificationCenterDelegate {
+    func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse, withCompletionHandler completionHandler: @escaping () -> Void) {
+        let id = response.notification.request.identifier
+        if id == "SeedsCollectionId" {
+            if let tab = UIApplication.topViewController()?.tabBarController {
+                tab.selectedIndex = 1
+                return
+            }
+            if let topNav = UIApplication.topViewController()?.navigationController {
+                topNav.popToRootViewController(animated: true)
+                openProfile()
+                return
+            } 
+            if let topModalVC = UIApplication.topViewController(), topModalVC.isModal {
+                topModalVC.view.window!.rootViewController?.dismiss(animated: false, completion: nil)
+                openProfile()
+                return
+            }
+
+        }
+        
+        completionHandler()
+    }
     
+    func openProfile() {
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
+            UIApplication.topViewController()?.tabBarController?.selectedIndex = 1
+        }
+    }
 }
