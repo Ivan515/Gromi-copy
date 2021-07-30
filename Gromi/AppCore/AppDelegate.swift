@@ -22,7 +22,14 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 //        application.windows.first?.layer.speed = 0.1
         return true
     }
-
+    
+    func applicationWillTerminate(_ application: UIApplication) {
+        configureTreeReminder()
+    }
+    
+    func applicationDidEnterBackground(_ application: UIApplication) {
+        configureTreeReminder()
+    }
 }
 
 
@@ -164,6 +171,11 @@ extension AppDelegate {
             }
         })
         Realm.Configuration.defaultConfiguration = config
+    }
+    
+    func configureTreeReminder() {
+        guard let date = Calendar.current.date(byAdding: .hour, value: 24, to: Date()) else {return}
+        planNotifiaction(type: .treeReminders, date: date)
     }
 
 }
