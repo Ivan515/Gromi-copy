@@ -17,6 +17,12 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     let notificationCenter = UNUserNotificationCenter.current()
     
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+        #if TESTFLIGHT
+        IS_Production = false
+        #else
+        IS_Production = true
+        #endif
+        
         configure()
 //        window?.layer.speed = 0.1
 //        application.windows.first?.layer.speed = 0.1
@@ -174,7 +180,7 @@ extension AppDelegate {
     }
     
     func configureTreeReminder() {
-        guard let date = Calendar.current.date(byAdding: .hour, value: 24, to: Date()) else {return}
+        guard let date = Calendar.current.date(byAdding: .minute, value: PUSH_TREE_REMINDER_TIMELAG, to: Date()) else {return}
         planNotifiaction(type: .treeReminders, date: date)
     }
 

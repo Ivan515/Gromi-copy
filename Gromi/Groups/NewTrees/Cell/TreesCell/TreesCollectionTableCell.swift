@@ -100,7 +100,7 @@ extension TreesCollectionTableCell: UICollectionViewDelegate {
             return
         }
 //        delegate?.openTreeDetails(model: data[indexPath.row])
-        delegate?.openTreeDetails(model: allTasks[indexPath.row], isCompleted: true)
+        delegate?.openTreeDetails(model: allTasks[indexPath.row], isCompleted: isCompleted)
     }
 }
 

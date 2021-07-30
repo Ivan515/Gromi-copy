@@ -13,6 +13,7 @@ class TaskModel: Object {
     @objc dynamic var affiramtionsRepeatCount: Int = 0
     @objc dynamic var breathRepeatCount: Int = 0
     @objc dynamic var seedsRewardCount: Int = 0
+    @objc dynamic var treeCost: Int = 0
     @objc dynamic var minimalDaysCount: Int = 0
     @objc dynamic var isInProgress: Bool = false
     @objc dynamic var isComplete: Bool = false
@@ -30,12 +31,13 @@ class TaskModel: Object {
         super.init()
     }
     
-    init(id: Int, affiramtionsRepeatCount: Int, breathRepeatCount: Int, seedsRewardCount: Int, minimalDaysCount: Int,
+    init(id: Int, affiramtionsRepeatCount: Int, breathRepeatCount: Int, seedsRewardCount: Int, treeCost: Int, minimalDaysCount: Int,
          availableAffirmationsPerDay: Int, availableBreathPerDay: Int ,treeModel: TreeModel) {
         self.id = id
         self.affiramtionsRepeatCount = affiramtionsRepeatCount
         self.breathRepeatCount = breathRepeatCount
         self.seedsRewardCount = seedsRewardCount
+        self.treeCost = treeCost
         self.minimalDaysCount = minimalDaysCount
         self.isInProgress = false
         self.isComplete = false

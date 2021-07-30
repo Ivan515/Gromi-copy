@@ -13,6 +13,7 @@ class CompletedTaskModel: Object {
     @objc dynamic var affiramtionsRepeatCount: Int = 0
     @objc dynamic var breathRepeatCount: Int = 0
     @objc dynamic var seedsRewardCount: Int = 0
+    @objc dynamic var treeCost: Int = 0
     @objc dynamic var minimalDaysCount: Int = 0
     @objc dynamic var isInProgress: Bool = false
     @objc dynamic var isComplete: Bool = false
@@ -33,6 +34,7 @@ class CompletedTaskModel: Object {
         self.affiramtionsRepeatCount = task.affiramtionsRepeatCount
         self.breathRepeatCount = task.breathRepeatCount
         self.seedsRewardCount = task.seedsRewardCount
+        self.treeCost = task.treeCost
         self.minimalDaysCount = task.minimalDaysCount
         self.isInProgress = false
         self.isComplete = true

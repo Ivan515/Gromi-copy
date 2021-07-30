@@ -38,6 +38,13 @@ class TaskDetailsViewController: UIViewController {
     
     @IBOutlet weak var circleImg: UIImageView!
     
+    @IBOutlet weak var costLbl: UILabel!
+    @IBOutlet weak var costCircleView: UIView!
+    @IBOutlet weak var costSeedsLbl: UILabel!
+    @IBOutlet weak var costStackView: UIStackView!
+    
+    @IBOutlet weak var topViewHeightConstraint: NSLayoutConstraint! // 73 - 97
+    
     private var isFirst = true
     var model: TaskModel!
     var isCompleted = false
@@ -83,11 +90,16 @@ class TaskDetailsViewController: UIViewController {
         
         let btnTitle = isCompleted ? "Grow_again".localized : "Growth".localized
         actionBtn.setTitle(btnTitle, for: .normal)
+        
+        topViewHeightConstraint.constant = isCompleted ? 73 : 97
+        costStackView.isHidden = isCompleted
+        
+        costLbl.text = "\(model.treeCost)"
     }
     
     @IBAction func growNewAction(_ sender: Any) {
         let currentSeeds = UserDefaults.standard.get(key: .seedsCount) as? Int ?? 0
-        if model.seedsRewardCount > currentSeeds {
+        if model.treeCost > currentSeeds {
             showNoSeedsAlert()
             return
         }
@@ -105,7 +117,7 @@ class TaskDetailsViewController: UIViewController {
         UserDefaults.standard.save(value: model.availableBreathPerDay, key: .availableBreathTaskCount)
         
         //тратим семки
-        UserDefaults.standard.save(value: currentSeeds - model.seedsRewardCount, key: .seedsCount)
+        UserDefaults.standard.save(value: currentSeeds - model.treeCost, key: .seedsCount)
         
         NotificationCenter.default.post(name: .seedsUpdate, object: nil)
         
@@ -173,6 +185,18 @@ extension TaskDetailsViewController {
         
         gifImgView.makeRound()
         gifImgView.backgroundColor = .white
+        
+        costLbl.font = UIFont.systemFont(ofSize: 18, weight: .bold)
+        costLbl.textColor = UIColor().hex("23314B")
+        
+        costSeedsLbl.font = UIFont.systemFont(ofSize: 15, weight: .bold)
+        costSeedsLbl.textColor = UIColor().hex("7987A2")
+        costSeedsLbl.text = "Seeds".localized.lowercased()
+        
+        costCircleView.makeRound()
+        costCircleView.backgroundColor = UIColor().hex("34C759")
+        costCircleView.layer.borderWidth = 1
+        costCircleView.layer.borderColor = UIColor.white.withAlphaComponent(0.2).cgColor
     }
 }
 
