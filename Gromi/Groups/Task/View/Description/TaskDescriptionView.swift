@@ -46,6 +46,9 @@ class TaskDescriptionView: BaseNibView {
         descrLbl.text = "\(model.minimalDaysCount) day"
         affirmCountLbl.text = "\(model.affiramtionsRepeatCount)"
         breathCountLbl.text = "\(model.breathRepeatCount )"
+        
+        affirmTimesTextLbl.text = model.affiramtionsRepeatCount > 1 ? "Times_a_day".localized : "Time_a_day".localized
+        breathTimesTextLbl.text = model.breathRepeatCount > 1 ? "Times_a_day".localized : "Time_a_day".localized
     }
 }
 
@@ -66,7 +69,5 @@ extension TaskDescriptionView {
         actionBtn.isEnabled = true
         
         actionBtn.setTitle("Grow_the_tree".localized, for: .normal)
-        affirmTimesTextLbl.text = "Times_a_day".localized
-        breathTimesTextLbl.text = "Times_a_day".localized
     }
 }

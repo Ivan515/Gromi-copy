@@ -323,7 +323,7 @@ extension MainActivityTableCell {
                 let ping = 3.6
                 DispatchQueue.main.asyncAfter(deadline: .now() + ping) {
                     self.gifImageView.image = UIImage.gif(url: m!.absoluteString)
-                    DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
                         self.completeState()
                         NotificationCenter.default.post(name: .showTaskComplete, object: nil)
                     }

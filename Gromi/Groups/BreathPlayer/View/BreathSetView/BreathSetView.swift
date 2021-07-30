@@ -64,7 +64,7 @@ extension BreathSetView {
         var result = "Set".localized.lowercased()
         if UserDefaults.standard.get(key: .appLanguage) as? String == "en" {
             if number == 1 {
-                return "\(number) result)"
+                return "\(number) set"
             }
             return "\(number) sets"
         }

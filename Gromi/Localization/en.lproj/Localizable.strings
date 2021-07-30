@@ -17,7 +17,7 @@
 "AfSelf" = "Self";
 "AfSuccess" = "Success";
 "AfRelieve" = "Relieve anxiety";
-"AfConfidence" = "Confidece";
+"AfConfidence" = "Confidence";
 "AfFamily" = "Family";
 "AfMoney" = "Money";
 "AfPotential" = "Potential";
@@ -93,6 +93,7 @@
 "Seeds" = "Seeds";
 "Choose_tree_description" = "Choose a tree to relax and keep a clean state of mind";
 "Times_a_day" = "Times a day";
+"Time_a_day" = "Time a day";
 "Growth" = "Grow tree";
 "Collect_coins" = "Collect coins from grown trees everyday";
 
@@ -220,4 +221,6 @@
 
 "Af_unavailable" = "Get some rest";
 "Af_unavailable_text" = "You can return to this task in %@ %@";
+
+"Grow_again" = "Grow again";
 

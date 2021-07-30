@@ -95,6 +95,9 @@ class TaskDetailsViewController: UIViewController {
         costStackView.isHidden = isCompleted
         
         costLbl.text = "\(model.treeCost)"
+        
+        affirmDescrLbl.text = model.affiramtionsRepeatCount > 1 ? "Times_a_day".localized.lowercased() : "Time_a_day".localized.lowercased()
+        breathDescrLbl.text = model.breathRepeatCount > 1 ? "Times_a_day".localized.lowercased() : "Time_a_day".localized.lowercased()
     }
     
     @IBAction func growNewAction(_ sender: Any) {
@@ -162,8 +165,7 @@ extension TaskDetailsViewController {
     func configureLbls() {
         affirmLbl.text = "Affirmations".localized
         breathLbl.text = "Breath".localized
-        affirmDescrLbl.text = "Times_a_day".localized.lowercased()
-        breathDescrLbl.text = "Times_a_day".localized.lowercased()
+       
         
         affirmLbl.textColor = .titleTextColor
         breathLbl.textColor = .titleTextColor

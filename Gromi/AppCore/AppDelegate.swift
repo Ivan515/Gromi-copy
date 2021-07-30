@@ -135,7 +135,8 @@ extension AppDelegate {
         
 
         let tabBarVC = MainTabBarController()
-        tabBarVC.viewControllers = [mainVCNavig, progressNavig, profileNavig]
+//        tabBarVC.viewControllers = [mainVCNavig, progressNavig, profileNavig]
+        tabBarVC.viewControllers = [mainVCNavig, profileNavig]
         tabBarVC.selectedIndex = 0
         tabBarVC.tabBar.tintColor = .selectedTabBarColor
         tabBarVC.tabBar.unselectedItemTintColor = .unSelectedTabColor
