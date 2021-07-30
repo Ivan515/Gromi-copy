@@ -38,7 +38,8 @@ extension AppDelegate {
     }
     
     func configureLanguage() {
-//        UserDefaults.standard.save(value: "ru", key: .appLanguage)
+        if let _  = UserDefaults.standard.get(key: .appLanguage) {return}
+        UserDefaults.standard.save(value: "en", key: .appLanguage)
     }
     
     func configureLocalNotifications(type: PushType, date: Date) {

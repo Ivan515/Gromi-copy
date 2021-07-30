@@ -14,7 +14,7 @@ let REALM_SCHEME_NUMBER = 1
 let PUSH_SEEDS_COLLECTION_TIME_LAG = 24
 let PUSH_NEW_TREE_TIME_LAG = 23
 
-let MINUTES_TO_UNLOCK_TASKS = 2 // for 24 hours use 1440
+let MINUTES_TO_UNLOCK_TASKS = 1440 // for 24 hours use 1440
 
 func BUILD_INFO() -> String {
     let dictionary = Bundle.main.infoDictionary!

@@ -219,5 +219,5 @@
 "Voice" = "Voice";
 
 "Af_unavailable" = "Get some rest";
-"Af_unavailable_text" = "You can return to this task in an hour";
+"Af_unavailable_text" = "You can return to this task in %@ %@";
 

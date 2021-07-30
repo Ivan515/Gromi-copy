@@ -223,7 +223,9 @@ extension MainViewController: MainActivityDelegate {
               let progressTask = DatabaseManager.shared.getInProgressTask() else {return}
 
         if progressTask.checkAfTasksBlocked() {
-            router.openAFUnavailable()
+            let blockMinutes = progressTask.getAfBlockTime()
+            let hours = blockMinutes/60
+            router.openAFUnavailable(time: hours)
             return
         }
         
@@ -232,7 +234,9 @@ extension MainViewController: MainActivityDelegate {
     
     func openBreathTask(isOnboard: Bool) {
         if progressTask?.checkBreathTasksBlocked() ?? false {
-            router.openBreathUnavailable()
+            let blockMinutes = progressTask?.getBreathBlockTime() ?? 0
+            let hours = blockMinutes/60
+            router.openBreathUnavailable(time: hours)
             return
         }
         router.seeAll(state: .breath, isTask: true, isOnboard: isOnboard)

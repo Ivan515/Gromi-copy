@@ -105,16 +105,40 @@ extension MainVcRouter {
         present(vc: vc)
     }
     
-    func openAFUnavailable() {
-        let alert = viewController.alert(title: "Af_unavailable".localized, message: "Af_unavailable_text".localized)
+    func openAFUnavailable(time: Int) {
+//        "Listened_affirmation".localized(arguments: [model.title.name.localized])
+        let alert = viewController.alert(title: "Af_unavailable".localized,
+                                         message: "Af_unavailable_text".localized(arguments: ["\(time)", "\(makeHoursString(value: time))"]))
         alert.addAction(UIAlertAction(title: "Ok".localized, style: .default, handler: nil))
         viewController.present(alert, animated: true, completion: nil)
     }
     
-    func openBreathUnavailable() {
-        let alert = viewController.alert(title: "Af_unavailable".localized, message: "Af_unavailable_text".localized)
+    func openBreathUnavailable(time: Int) {
+        let alert = viewController.alert(title: "Af_unavailable".localized,
+                                         message: "Af_unavailable_text".localized(arguments: ["\(time)", "\(makeHoursString(value: time))"]))
         alert.addAction(UIAlertAction(title: "Ok".localized, style: .default, handler: nil))
         viewController.present(alert, animated: true, completion: nil)
+    }
+    
+    func makeHoursString(value: Int) -> String {
+        var res = "Hour"
+        if UserDefaults.standard.get(key: .appLanguage) as? String == "en" {
+            if value > 1 {
+                return res.lowercased()
+            }
+            return "hours"
+        }
+        
+        res = "часов"
+        if (value >= 2 && value <= 4) || value > 21 {
+            return "часа"
+        }
+        
+        if value == 21 {
+            res = "час"
+        }
+        
+        return res
     }
 }
 

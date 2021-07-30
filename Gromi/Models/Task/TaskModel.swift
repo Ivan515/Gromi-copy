@@ -107,6 +107,15 @@ extension TaskModel {
         return true
     }
     
+    func getAfBlockTime() -> Int {
+        guard let blockDate = UserDefaults.standard.get(key: .affiramationTaskBlockDate) as? Date else {
+            return 0
+        }
+        let dif = Calendar.current.dateComponents([.minute], from: blockDate, to: Date()) //need to use .hour in production
+        let res = MINUTES_TO_UNLOCK_TASKS - (dif.minute ?? 0)
+        return res
+    }
+    
     func checkBreathTasksBlocked() -> Bool {
         guard let blockDate = UserDefaults.standard.get(key: .breathTaskBlockDate) as? Date else {
 //            UserDefaults.standard.save(value: availableAffirmationsPerDay, key: .availableAffirmationsTaskCount)
@@ -120,6 +129,15 @@ extension TaskModel {
         }
         UserDefaults.standard.save(value: 0, key: .availableBreathTaskCount)
         return true
+    }
+    
+    func getBreathBlockTime() -> Int {
+        guard let blockDate = UserDefaults.standard.get(key: .breathTaskBlockDate) as? Date else {
+            return 0
+        }
+        let dif = Calendar.current.dateComponents([.minute], from: blockDate, to: Date()) //need to use .hour in production
+        let res = MINUTES_TO_UNLOCK_TASKS - (dif.minute ?? 0)
+        return res
     }
 }
 
