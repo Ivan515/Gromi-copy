@@ -151,8 +151,9 @@ extension YourTableCell: UICollectionViewDelegate {
     
     func updatePushReminder() {
         let date = Date()
-        let notificationDate = Calendar.current.date(byAdding: .minute, value: 2, to: date)!
+        let notificationDate = Calendar.current.date(byAdding: .minute, value: PUSH_SEEDS_COLLECTION_TIME_LAG, to: date)!
         let appDelegate = UIApplication.shared.delegate as! AppDelegate
+        appDelegate.removePendingNotification(type: .seedsCollection)
         appDelegate.configureLocalNotifications(type: .seedsCollection, date: notificationDate)
         UserDefaults.standard.save(value: date, key: .seedsCollectionPushDate)
     }

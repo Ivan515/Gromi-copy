@@ -83,7 +83,7 @@ class MainViewController: UIViewController {
         if taskCount <= (affirmCount + breathCount) {
             let isOnboard = UserDefaults.standard.get(key: .firstCongratulations) as? Bool ?? true
             router.openCongratulations(model: localTask, isOnboard: isOnboard)
-            addNewNotification()
+            addGrowNewTreeNotification()
         }
     }
     
@@ -105,7 +105,7 @@ class MainViewController: UIViewController {
         counterLbl.text = "\(seedsCount)"
     }
     
-    func addNewNotification() {
+    func addGrowNewTreeNotification() {
         let date = Date()
         let notificationDate = Calendar.current.date(byAdding: .minute, value: PUSH_NEW_TREE_TIME_LAG, to: date)!
         let appDelegate = UIApplication.shared.delegate as! AppDelegate
