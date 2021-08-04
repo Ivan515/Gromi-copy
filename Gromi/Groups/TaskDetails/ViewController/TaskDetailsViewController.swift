@@ -106,7 +106,7 @@ class TaskDetailsViewController: UIViewController {
             showNoSeedsAlert()
             return
         }
-        
+        AnalyticsManager.shared.logEvent(name: "Trees", properties: [model.treeModel?.name: "Started"])
         DatabaseManager.shared.saveInpProgress(task: model)
         
         //сбрасываем текущий прогресс

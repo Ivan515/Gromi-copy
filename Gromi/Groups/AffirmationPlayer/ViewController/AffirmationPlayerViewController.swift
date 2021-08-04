@@ -46,6 +46,7 @@ class AffirmationPlayerViewController: UIViewController {
         navigationController?.setNavigationBarHidden(true, animated: false)
         configure()
         timer = Timer.scheduledTimer(timeInterval: 2, target: self, selector: #selector(timerAction), userInfo: nil, repeats: true)
+        AnalyticsManager.shared.logEvent(name: "Affirmations", properties: [model.title.name: "Push play"])
     }
     
     @objc func timerAction() {
@@ -173,6 +174,7 @@ extension AffirmationPlayerViewController: PlayerDelegate {
         playerView.finishPlaing()
         openWellDone()
         if isTask {
+            if isOnboard { AnalyticsManager.shared.logEvent(name: "Tutorial", properties: ["Affirmation task":"Finished"])}
             isNeedUpdateWithTaskComplete = true
             let savedTaskSeconds = UserDefaults.standard.get(key: .affirmationsTaskSeconds) as? Int ?? 0
             let seconsDuration = Int(player?.getTimeDuration(fileName: fileName) ?? 0)
@@ -182,7 +184,7 @@ extension AffirmationPlayerViewController: PlayerDelegate {
             if availableAfCount - 1 <= 0 {
                 UserDefaults.standard.save(value: Date(), key: .affiramationTaskBlockDate)
             }
-//            dismiss(animated: true, completion: nil)
+            return
         }
     }
     

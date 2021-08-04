@@ -8,6 +8,7 @@
 import UIKit
 import RealmSwift
 import UserNotifications
+import Amplitude
 
 @main
 class AppDelegate: UIResponder, UIApplicationDelegate {
@@ -48,6 +49,14 @@ extension AppDelegate {
         configureTab()
         configureViewControllers()
         configureReader()
+        configureAnalytics()
+    }
+    
+    func configureAnalytics() {
+        Amplitude.instance().trackingSessionEvents = true
+        Amplitude.instance().initializeApiKey("f94716678961bf9dc2cfb48ba4b36214")
+//        Amplitude.instance().setUserId("userId")
+//        Amplitude.instance().logEvent("app_start")
     }
     
     func configureLanguage() {
@@ -95,6 +104,7 @@ extension AppDelegate {
          let options: UNAuthorizationOptions = [.alert, .sound, .badge]
          notificationCenter.requestAuthorization(options: options) { (didAllow, error) in
             print("User allow notification = \(didAllow)")
+            AnalyticsManager.shared.logEvent(name: "Notification", properties: ["Allow": didAllow])
 //            if didAllow {
 //                self.configureLocalNotifications()
 //            }
@@ -194,6 +204,7 @@ extension AppDelegate: UNUserNotificationCenterDelegate {
     func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse, withCompletionHandler completionHandler: @escaping () -> Void) {
         let id = response.notification.request.identifier
         if id == "SeedsCollectionId" {
+            AnalyticsManager.shared.logEvent(name: "Notification", properties: ["Open": "Profile"])
             if let tab = UIApplication.topViewController()?.tabBarController {
                 tab.selectedIndex = 1
                 return
@@ -208,9 +219,9 @@ extension AppDelegate: UNUserNotificationCenterDelegate {
                 openProfile()
                 return
             }
-
+            return
         }
-        
+        AnalyticsManager.shared.logEvent(name: "Notification", properties: ["Open": "Main"])
         completionHandler()
     }
     

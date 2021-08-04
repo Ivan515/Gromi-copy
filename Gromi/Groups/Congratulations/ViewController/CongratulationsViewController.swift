@@ -25,6 +25,7 @@ class CongratulationsViewController: UIViewController {
     @IBOutlet weak var actionBtn: UIButton!
     
     private var model: TaskModel!
+    var isOnboard = true
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -41,6 +42,12 @@ class CongratulationsViewController: UIViewController {
     }
     
     @IBAction func profileAction(_ sender: Any) {
+        if isOnboard {
+            UserDefaults.standard.save(value: false, key: .firstCongratulations)
+            AnalyticsManager.shared.logEvent(name: "Tutorial", properties: ["Congratulations": "Ok"])
+        } else {
+            AnalyticsManager.shared.logEvent(name: "Trees", properties: [model.treeModel?.name: "Finished"])
+        }
         dismiss(animated: true) {
             UIApplication.topViewController()?.tabBarController?.selectedIndex = 2
         }

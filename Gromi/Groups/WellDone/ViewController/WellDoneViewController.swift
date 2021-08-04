@@ -27,6 +27,14 @@ class WellDoneViewController: UIViewController {
     
     @IBAction func doneAction(_ sender: Any) {
         self.view.window!.rootViewController?.dismiss(animated: true, completion: nil)
+        if isTask { return }
+        if let model = affirmationModel {
+            AnalyticsManager.shared.logEvent(name: "Affirmations", properties: [model.title.name: "Done"])
+        }
+        if let model = breathModel {
+            AnalyticsManager.shared.logEvent(name: "Breath", properties: [model.name: "Done"])
+        }
+        
     }
 }
 

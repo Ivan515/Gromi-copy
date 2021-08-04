@@ -1,4 +1,5 @@
 PODS:
+  - Amplitude (8.3.0)
   - CHIPageControl (0.2):
     - CHIPageControl/Aji (= 0.2)
     - CHIPageControl/Aleppo (= 0.2)
@@ -28,6 +29,7 @@ PODS:
   - SwiftGifOrigin (1.7.0)
 
 DEPENDENCIES:
+  - Amplitude (~> 8.3.0)
   - CHIPageControl
   - CHIPageControl/Chimayo
   - KDCircularProgress
@@ -37,6 +39,7 @@ DEPENDENCIES:
 
 SPEC REPOS:
   trunk:
+    - Amplitude
     - CHIPageControl
     - KDCircularProgress
     - R.swift
@@ -46,6 +49,7 @@ SPEC REPOS:
     - SwiftGifOrigin
 
 SPEC CHECKSUMS:
+  Amplitude: 5627b4574e36d789a75c1656ba39b3278edf1ade
   CHIPageControl: a787bf7205c9b7e7fbfc412be36c5e8636b68f86
   KDCircularProgress: 98200c6b8e85d22bc04eb644721d3b1e12b0686b
   R.swift: c533450b0f7dc494e0993f5f1a1db925d84c3006
@@ -54,6 +58,6 @@ SPEC CHECKSUMS:
   RealmSwift: 91246183b772e0ea1bf777116c4b8d9939f983b3
   SwiftGifOrigin: fbd6cf37afcfcf97a5c3db996ddc0492e5c5c145
 
-PODFILE CHECKSUM: 3c12524227a530e2e985afe49adb765321104a3e
+PODFILE CHECKSUM: 63cf75df2a0535debc814d9aafe65cfa28aa5006
 
 COCOAPODS: 1.10.1

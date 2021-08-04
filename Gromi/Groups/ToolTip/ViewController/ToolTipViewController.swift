@@ -55,7 +55,7 @@ class ToolTipViewController: UIViewController {
     
     @IBAction func affirmationAction(_ sender: Any) {
 //        set(state: .breath)
-        
+        AnalyticsManager.shared.logEvent(name: "Tutorial", properties: ["Affirmation task": "Open"])
         dismiss(animated: true) {
             self.delegate?.affirmationTooltipAction()
         }
@@ -64,6 +64,7 @@ class ToolTipViewController: UIViewController {
     
     @IBAction func breathAction(_ sender: Any) {
 //        set(state: .affirm)
+        AnalyticsManager.shared.logEvent(name: "Tutorial", properties: ["Breath task": "Open"])
         delegate?.breathToolTipAction()
         dismiss(animated: true, completion: nil)
     }

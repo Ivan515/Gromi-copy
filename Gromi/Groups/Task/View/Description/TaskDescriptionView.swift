@@ -37,6 +37,7 @@ class TaskDescriptionView: BaseNibView {
         window!.rootViewController?.dismiss(animated: true, completion: {
 //            NotificationCenter.default.post(name: .progressChanged, object: nil)
             NotificationCenter.default.post(name: .onboardEnded, object: nil)
+            AnalyticsManager.shared.logEvent(name: "Onboarding", properties: ["finished":"1"])
         })
         
     }

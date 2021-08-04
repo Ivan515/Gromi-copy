@@ -81,7 +81,8 @@ class MainViewController: UIViewController {
         let affirmCount: Int = UserDefaults.standard.get(key: .taskCountAffirmations) as? Int ?? 0
         let breathCount: Int  = UserDefaults.standard.get(key: .taskCountBreath) as? Int ?? 0
         if taskCount <= (affirmCount + breathCount) {
-            router.openCongratulations(model: localTask)
+            let isOnboard = UserDefaults.standard.get(key: .firstCongratulations) as? Bool ?? true
+            router.openCongratulations(model: localTask, isOnboard: isOnboard)
             addNewNotification()
         }
     }

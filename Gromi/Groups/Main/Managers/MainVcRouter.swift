@@ -36,9 +36,10 @@ extension MainVcRouter {
         present(vc: vc)
     }
     
-    func openCongratulations(model: TaskModel) {
+    func openCongratulations(model: TaskModel, isOnboard: Bool) {
         let vc = CongratulationsViewController.loadFromNib()
         vc.set(model: model)
+        vc.isOnboard = UserDefaults.standard.get(key: .firstCongratulations) as? Bool ?? true
         vc.modalPresentationStyle = .overFullScreen
         vc.modalTransitionStyle = .crossDissolve
         present(vc: vc)

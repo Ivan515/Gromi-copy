@@ -109,6 +109,7 @@ extension BreathViewController {
     func finishBreathSet() {
         openWellDone()
         if isTask == false { return }
+        if isOnboard { AnalyticsManager.shared.logEvent(name: "Tutorial", properties: ["Breath task":"Finished"])}
         let savedTaskSeconds = UserDefaults.standard.get(key: .breathTaskSeconds) as? Int ?? 0
         let seconsDuration = Int(player?.getTimeDuration(fileName: model.soundFileName) ?? 0)
         UserDefaults.standard.save(value: savedTaskSeconds + seconsDuration, key: .breathTaskSeconds)
@@ -167,6 +168,8 @@ extension BreathViewController: ChangeBreathModelDelegate {
         player?.playSound(fileName: model.soundFileName, breathSetsCount: currentNumberOfSets)
 //        animationView.startAnimate(inhaleDuration: model.actionsArr.first?.duration ?? 1, exhaleDuration: model.actionsArr.last?.duration ?? 1)
         animationView.startAnimate(model: model)
+        
+        AnalyticsManager.shared.logEvent(name: "Breath", properties: [model.name: "Push play"])
     }
     
     @objc func timerAction() {
