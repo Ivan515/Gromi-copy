@@ -124,6 +124,8 @@ class TaskDetailsViewController: UIViewController {
         
         NotificationCenter.default.post(name: .seedsUpdate, object: nil)
         
+        TaskManager.shared.configureNewTreeReminderPush()
+        
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
             let mainVC = self.tabBarController?.children.first?.children.first as? MainViewController
             mainVC?.isNeedToCheckProgress = true

@@ -66,26 +66,26 @@ extension AppDelegate {
         UserDefaults.standard.save(value: "en", key: .appLanguage)
     }
     
-    func configureLocalNotifications(type: PushType, date: Date) {
+    func configureLocalNotifications(type: PushType, date: Date, repeats: Bool) {
         UNUserNotificationCenter.current().getNotificationSettings { (settings) in
             if settings.authorizationStatus == UNAuthorizationStatus.authorized {
-                self.planNotifiaction(type: type, date: date)
+                self.planNotifiaction(type: type, date: date, repeats: repeats)
                 return
             }
             self.requestAuthForLocalNotifications { isAllow in
                 if isAllow {
-                    self.planNotifiaction(type: type, date: date)
+                    self.planNotifiaction(type: type, date: date, repeats: repeats)
                 }
             }
         }
     }
     
-    func planNotifiaction(type: PushType, date: Date) {
+    func planNotifiaction(type: PushType, date: Date, repeats: Bool) {
         if notificationCenter.delegate == nil {
             notificationCenter.delegate = self
         }
-        let dateInfo = Calendar.current.dateComponents([.year,.month,.day,.hour,.minute], from: date)
-        let trigger = UNCalendarNotificationTrigger(dateMatching: dateInfo, repeats: false)
+        let dateInfo = Calendar.current.dateComponents([.hour, .minute], from: date)
+        let trigger = UNCalendarNotificationTrigger(dateMatching: dateInfo, repeats: repeats)
         
         let content = UNMutableNotificationContent()
         content.title = type.title
@@ -196,8 +196,8 @@ extension AppDelegate {
     }
     
     func configureTreeReminder() {
-        guard let date = Calendar.current.date(byAdding: .minute, value: PUSH_TREE_REMINDER_TIMELAG, to: Date()) else {return}
-        planNotifiaction(type: .treeReminders, date: date)
+//        guard let date = Calendar.current.date(byAdding: .minute, value: PUSH_TREE_REMINDER_TIMELAG, to: Date()) else {return}
+//        planNotifiaction(type: .treeReminders, date: date, repeats: false)
     }
 
 }

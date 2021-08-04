@@ -45,6 +45,7 @@ class CongratulationsViewController: UIViewController {
         if isOnboard {
             UserDefaults.standard.save(value: false, key: .firstCongratulations)
             AnalyticsManager.shared.logEvent(name: "Tutorial", properties: ["Congratulations": "Ok"])
+            TaskManager.shared.configureFirstSeedCollectionPush()
         } else {
             AnalyticsManager.shared.logEvent(name: "Trees", properties: [model.treeModel?.name: "Finished"])
         }

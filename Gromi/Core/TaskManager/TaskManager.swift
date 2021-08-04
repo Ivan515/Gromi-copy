@@ -67,6 +67,7 @@ extension TaskManager {
     
     func affrmationLissened() {
         guard let currentTask = DatabaseManager.shared.getInProgressTask() else {return}
+        configureTreeReminderPushAfterTask()
         let affirmationsListenedCount = UserDefaults.standard.get(key: .taskCountAffirmations) as? Int ?? 0
         if currentTask.affiramtionsRepeatCount > affirmationsListenedCount {
             print("\n\n\n\n Affirmation count UPDATE")
@@ -78,6 +79,7 @@ extension TaskManager {
     
     func breathTaskDone() {
         guard let currentTask = DatabaseManager.shared.getInProgressTask() else {return}
+        configureTreeReminderPushAfterTask()
         let breathDoneCount = UserDefaults.standard.get(key: .taskCountBreath) as? Int ?? 0
         if currentTask.breathRepeatCount > breathDoneCount {
             print("\n\n\n\n Breath count UPDATE")
@@ -85,6 +87,46 @@ extension TaskManager {
             print("\n\n\n\n")
             UserDefaults.standard.save(value: breathDoneCount + 1, key: .taskCountBreath)
         }
+    }
+    
+    func configureTreeReminderPushAfterTask() {
+        guard let date = Calendar.current.date(byAdding: .minute, value: PUSH_TREE_REMINDER_AFTER_TASK_TIMELAG, to: Date()),
+              let appDel = UIApplication.shared.delegate as? AppDelegate else {return}
+        // Убираем нотификацию при любом раскладе
+        appDel.removePendingNotification(type: .treeReminders)
+
+        // Проверка - если задания на день закончились - нотификация не нужна
+        let progressTask = DatabaseManager.shared.getInProgressTask()
+        let completedAf = UserDefaults.standard.get(key: .taskCountAffirmations) as? Int ?? 0
+        let completedBreath = UserDefaults.standard.get(key: .taskCountBreath) as? Int ?? 0
+        if completedAf == progressTask?.affiramtionsRepeatCount, completedBreath == progressTask?.breathRepeatCount {
+            return
+        }
+        appDel.configureLocalNotifications(type: .treeReminders, date: date, repeats: false)
+    }
+    
+    func configureNewTreeReminderPush() {
+        guard let date = Calendar.current.date(byAdding: .minute, value: PUSH_TREE_REMINDER_TIMELAG, to: Date()),
+              let appDel = UIApplication.shared.delegate as? AppDelegate else {return}
+        // Убираем нотификацию при любом раскладе
+        appDel.removePendingNotification(type: .treeReminders)
+        appDel.configureLocalNotifications(type: .treeReminders, date: date, repeats: true)
+    }
+    
+    func configureFirstSeedCollectionPush() {
+        guard let date = Calendar.current.date(byAdding: .minute, value: PUSH_FIRST_SEED_COLLECTION, to: Date()),
+              let appDel = UIApplication.shared.delegate as? AppDelegate else {return}
+        
+        appDel.configureLocalNotifications(type: .seedsCollection, date: date, repeats: false)
+    }
+    
+    func updateSeedCollectionReminder() {
+        let date = Date()
+        let notificationDate = Calendar.current.date(byAdding: .minute, value: PUSH_SEEDS_COLLECTION_TIME_LAG, to: date)!
+        let appDelegate = UIApplication.shared.delegate as! AppDelegate
+        appDelegate.removePendingNotification(type: .seedsCollection)
+        appDelegate.configureLocalNotifications(type: .seedsCollection, date: notificationDate, repeats: false)
+        UserDefaults.standard.save(value: date, key: .seedsCollectionPushDate)
     }
 }
 

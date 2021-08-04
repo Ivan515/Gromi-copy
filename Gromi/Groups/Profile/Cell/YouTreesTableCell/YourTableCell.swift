@@ -143,20 +143,13 @@ extension YourTableCell: UICollectionViewDelegate {
         AnalyticsManager.shared.logEvent(name: "Collect seeds", properties: ["Collect" : 1])
         
         // проверка первого дерева (обновлять дату пуша нужно только у 1го дерева)
-        if let firstCompletedDate = UserDefaults.standard.get(key: .firstCompletedTreeDate) as? Date,
-           firstCompletedDate.minutes(from: model.completeDate ?? Date()) == 0 {
-            updatePushReminder()
-        }
+//        if let firstCompletedDate = UserDefaults.standard.get(key: .firstCompletedTreeDate) as? Date,
+//           firstCompletedDate.minutes(from: model.completeDate ?? Date()) == 0 {
+        TaskManager.shared.updateSeedCollectionReminder()
+//        }
     }
     
-    func updatePushReminder() {
-        let date = Date()
-        let notificationDate = Calendar.current.date(byAdding: .minute, value: PUSH_SEEDS_COLLECTION_TIME_LAG, to: date)!
-        let appDelegate = UIApplication.shared.delegate as! AppDelegate
-        appDelegate.removePendingNotification(type: .seedsCollection)
-        appDelegate.configureLocalNotifications(type: .seedsCollection, date: notificationDate)
-        UserDefaults.standard.save(value: date, key: .seedsCollectionPushDate)
-    }
+    
 }
 
 
