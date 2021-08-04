@@ -14,5 +14,7 @@ pod 'RealmSwift'
 pod 'CHIPageControl'
 pod 'CHIPageControl/Chimayo'
 pod 'Amplitude', '~> 8.3.0'
+pod 'Firebase/Crashlytics'
+pod 'Firebase/Analytics'
 
 end

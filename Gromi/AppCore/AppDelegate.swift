@@ -9,6 +9,7 @@ import UIKit
 import RealmSwift
 import UserNotifications
 import Amplitude
+import Firebase
 
 @main
 class AppDelegate: UIResponder, UIApplicationDelegate {
@@ -25,6 +26,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         #endif
         
         configure()
+        FirebaseApp.configure()
 //        window?.layer.speed = 0.1
 //        application.windows.first?.layer.speed = 0.1
         return true

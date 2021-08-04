@@ -179,6 +179,7 @@
 		AB3A251525DFF28F00755EC7 /* AffirmationTableCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB3A251325DFF28F00755EC7 /* AffirmationTableCell.swift */; };
 		AB3A251625DFF28F00755EC7 /* AffirmationTableCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB3A251425DFF28F00755EC7 /* AffirmationTableCell.xib */; };
 		AB3A315626B94FB2002BA697 /* AnalyticsManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB3A315526B94FB2002BA697 /* AnalyticsManager.swift */; };
+		AB3A315826BA805C002BA697 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = AB3A315726BA805C002BA697 /* GoogleService-Info.plist */; };
 		AB3FC8A32604A18A00F0A36B /* OnboardingViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB3FC8A12604A18A00F0A36B /* OnboardingViewController.swift */; };
 		AB3FC8A42604A18A00F0A36B /* OnboardingViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB3FC8A22604A18A00F0A36B /* OnboardingViewController.xib */; };
 		AB3FC8AA2604A97100F0A36B /* OnboardingCollectionCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB3FC8A82604A97100F0A36B /* OnboardingCollectionCell.swift */; };
@@ -507,6 +508,7 @@
 		AB3A251325DFF28F00755EC7 /* AffirmationTableCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AffirmationTableCell.swift; sourceTree = "<group>"; };
 		AB3A251425DFF28F00755EC7 /* AffirmationTableCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = AffirmationTableCell.xib; sourceTree = "<group>"; };
 		AB3A315526B94FB2002BA697 /* AnalyticsManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnalyticsManager.swift; sourceTree = "<group>"; };
+		AB3A315726BA805C002BA697 /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		AB3FC8A12604A18A00F0A36B /* OnboardingViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingViewController.swift; sourceTree = "<group>"; };
 		AB3FC8A22604A18A00F0A36B /* OnboardingViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = OnboardingViewController.xib; sourceTree = "<group>"; };
 		AB3FC8A82604A97100F0A36B /* OnboardingCollectionCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingCollectionCell.swift; sourceTree = "<group>"; };
@@ -1039,6 +1041,7 @@
 		AB3A23DA25DAAE7400755EC7 /* SupportingFiles */ = {
 			isa = PBXGroup;
 			children = (
+				AB3A315726BA805C002BA697 /* GoogleService-Info.plist */,
 				AB3FC91B260B482200F0A36B /* BreathSounds */,
 				ABD8075D25E64A90001989C6 /* Gif */,
 				AB3A23DC25DAAF8E00755EC7 /* Affirmations */,
@@ -1950,6 +1953,7 @@
 				AB3427FF25D53E4900C30B61 /* Frameworks */,
 				AB34280025D53E4900C30B61 /* Resources */,
 				3160ADB2DBF06094C73C4F33 /* [CP] Embed Pods Frameworks */,
+				AB3A315926BA80DA002BA697 /* ShellScript */,
 			);
 			buildRules = (
 			);
@@ -2123,6 +2127,7 @@
 				AB5BA9172698562100026FEA /* Skalinara_idle_02.gif in Resources */,
 				AB3A245E25DAB2F800755EC7 /* af_en2_004_Confidence.mp3 in Resources */,
 				AB3A249F25DAB35200755EC7 /* af_en3_008_Mindfullness.mp3 in Resources */,
+				AB3A315826BA805C002BA697 /* GoogleService-Info.plist in Resources */,
 				AB3A245F25DAB2F800755EC7 /* af_en2_013_Health.mp3 in Resources */,
 				AB5BA8CA2695D28F00026FEA /* Pushista_02.gif in Resources */,
 				AB5BA9102698562100026FEA /* Skalinara_06.gif in Resources */,
@@ -2288,6 +2293,25 @@
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
 			shellScript = "\"$PODS_ROOT/R.swift/rswift\" generate \"$SRCROOT/R.generated.swift\"\n";
+		};
+		AB3A315926BA80DA002BA697 /* ShellScript */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"${DWARF_DSYM_FOLDER_PATH}/${DWARF_DSYM_FILE_NAME}/Contents/Resources/DWARF/${TARGET_NAME}",
+				"$(SRCROOT)/$(BUILT_PRODUCTS_DIR)/$(INFOPLIST_PATH)",
+			);
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/FirebaseCrashlytics/run\"\n";
 		};
 /* End PBXShellScriptBuildPhase section */
 
@@ -2572,6 +2596,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 7;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = ECY5US287K;
 				INFOPLIST_FILE = "$(SRCROOT)/Gromi/AppCore/Info.plist";
 				IPHONEOS_DEPLOYMENT_TARGET = 12.1;
