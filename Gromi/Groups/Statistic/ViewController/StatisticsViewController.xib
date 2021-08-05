@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="17701" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="18122" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
     <device id="retina6_1" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="17703"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="18093"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
@@ -11,9 +11,11 @@
     <objects>
         <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="StatisticsViewController" customModule="Gromi" customModuleProvider="target">
             <connections>
+                <outlet property="blurView" destination="FOb-sX-CGU" id="BoO-hz-xPB"/>
                 <outlet property="bottBackView" destination="Muy-UW-AC4" id="G0O-f2-OCt"/>
                 <outlet property="bottomView" destination="toV-Lc-2nS" id="qoa-RC-6Db"/>
                 <outlet property="breathStatView" destination="7Pu-tX-cg5" id="y64-3g-TPG"/>
+                <outlet property="commingSoon" destination="6Ci-E6-ua5" id="Est-za-T9E"/>
                 <outlet property="dateSelectorView" destination="qnJ-A1-y9j" id="Xjq-gx-Whe"/>
                 <outlet property="segmentView" destination="5jA-5k-gDp" id="FYJ-FF-WCr"/>
                 <outlet property="topStatisticView" destination="qPg-3g-PWk" id="002-wi-ANd"/>
@@ -158,20 +160,6 @@
                         <outlet property="titleLbl" destination="vMM-BU-k2D" id="Vap-Md-1d5"/>
                     </connections>
                 </view>
-                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="qPg-3g-PWk" customClass="StatisticView" customModule="Gromi" customModuleProvider="target">
-                    <rect key="frame" x="18" y="163" width="378" height="145"/>
-                    <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-                    <constraints>
-                        <constraint firstAttribute="height" constant="145" id="o25-uX-EHB"/>
-                    </constraints>
-                </view>
-                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="7Pu-tX-cg5" customClass="StatisticView" customModule="Gromi" customModuleProvider="target">
-                    <rect key="frame" x="18" y="326" width="378" height="145"/>
-                    <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-                    <constraints>
-                        <constraint firstAttribute="height" constant="145" id="vZG-Sd-OyG"/>
-                    </constraints>
-                </view>
                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Muy-UW-AC4">
                     <rect key="frame" x="16" y="487" width="382" height="185"/>
                     <subviews>
@@ -268,15 +256,45 @@
                         <constraint firstAttribute="height" constant="185" id="w2o-T2-SrY"/>
                     </constraints>
                 </view>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="qPg-3g-PWk" customClass="StatisticView" customModule="Gromi" customModuleProvider="target">
+                    <rect key="frame" x="18" y="163" width="378" height="145"/>
+                    <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="145" id="o25-uX-EHB"/>
+                    </constraints>
+                </view>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="7Pu-tX-cg5" customClass="StatisticView" customModule="Gromi" customModuleProvider="target">
+                    <rect key="frame" x="18" y="326" width="378" height="145"/>
+                    <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="145" id="vZG-Sd-OyG"/>
+                    </constraints>
+                </view>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="FOb-sX-CGU">
+                    <rect key="frame" x="0.0" y="0.0" width="414" height="862"/>
+                    <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                </view>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="6Ci-E6-ua5" customClass="CommingSoon" customModule="Gromi" customModuleProvider="target">
+                    <rect key="frame" x="16" y="324.5" width="382" height="257"/>
+                    <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="257" id="DjN-c6-P8l"/>
+                    </constraints>
+                </view>
             </subviews>
             <viewLayoutGuide key="safeArea" id="9Ih-M5-Wvg"/>
             <color key="backgroundColor" red="0.89075595139999997" green="0.92868369819999996" blue="0.96863454579999997" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
             <constraints>
+                <constraint firstItem="FOb-sX-CGU" firstAttribute="leading" secondItem="9Ih-M5-Wvg" secondAttribute="leading" id="01V-Gz-Tkb"/>
                 <constraint firstItem="Muy-UW-AC4" firstAttribute="top" secondItem="7Pu-tX-cg5" secondAttribute="bottom" constant="16" id="2vX-Ee-AOu"/>
                 <constraint firstItem="7Pu-tX-cg5" firstAttribute="top" secondItem="qPg-3g-PWk" secondAttribute="bottom" constant="18" id="3Io-Rk-hFP"/>
                 <constraint firstItem="qnJ-A1-y9j" firstAttribute="leading" secondItem="9Ih-M5-Wvg" secondAttribute="leading" id="7Mc-Et-t5L"/>
+                <constraint firstItem="6Ci-E6-ua5" firstAttribute="centerY" secondItem="9Ih-M5-Wvg" secondAttribute="centerY" id="8ZZ-sQ-r3x"/>
+                <constraint firstItem="6Ci-E6-ua5" firstAttribute="leading" secondItem="9Ih-M5-Wvg" secondAttribute="leading" constant="16" id="BGa-4d-t3c"/>
+                <constraint firstItem="9Ih-M5-Wvg" firstAttribute="trailing" secondItem="FOb-sX-CGU" secondAttribute="trailing" id="Eg1-zv-Rdq"/>
                 <constraint firstItem="Muy-UW-AC4" firstAttribute="leading" secondItem="9Ih-M5-Wvg" secondAttribute="leading" constant="16" id="Ifn-8w-a69"/>
                 <constraint firstItem="9Ih-M5-Wvg" firstAttribute="trailing" secondItem="7Pu-tX-cg5" secondAttribute="trailing" constant="18" id="IgV-LS-PTp"/>
+                <constraint firstItem="FOb-sX-CGU" firstAttribute="top" secondItem="T7p-op-uvG" secondAttribute="top" id="Jkp-am-zu4"/>
                 <constraint firstItem="7Pu-tX-cg5" firstAttribute="leading" secondItem="T7p-op-uvG" secondAttribute="leading" constant="18" id="Qbq-dt-4Qo"/>
                 <constraint firstItem="5jA-5k-gDp" firstAttribute="top" secondItem="9Ih-M5-Wvg" secondAttribute="top" constant="16" id="Tx9-Qt-blf"/>
                 <constraint firstItem="5jA-5k-gDp" firstAttribute="leading" secondItem="9Ih-M5-Wvg" secondAttribute="leading" constant="16" id="UfW-Ci-eM2"/>
@@ -284,7 +302,9 @@
                 <constraint firstItem="9Ih-M5-Wvg" firstAttribute="trailing" secondItem="Muy-UW-AC4" secondAttribute="trailing" constant="16" id="YEb-38-4iK"/>
                 <constraint firstItem="qnJ-A1-y9j" firstAttribute="top" secondItem="5jA-5k-gDp" secondAttribute="bottom" constant="15" id="Ypc-bK-AJe"/>
                 <constraint firstItem="qPg-3g-PWk" firstAttribute="leading" secondItem="9Ih-M5-Wvg" secondAttribute="leading" constant="18" id="YxA-2K-N2S"/>
+                <constraint firstItem="9Ih-M5-Wvg" firstAttribute="bottom" secondItem="FOb-sX-CGU" secondAttribute="bottom" id="Z2s-Uj-f5c"/>
                 <constraint firstItem="9Ih-M5-Wvg" firstAttribute="trailing" secondItem="5jA-5k-gDp" secondAttribute="trailing" constant="16" id="evo-6C-Hfj"/>
+                <constraint firstItem="9Ih-M5-Wvg" firstAttribute="trailing" secondItem="6Ci-E6-ua5" secondAttribute="trailing" constant="16" id="huj-sB-pBu"/>
                 <constraint firstItem="9Ih-M5-Wvg" firstAttribute="trailing" secondItem="qnJ-A1-y9j" secondAttribute="trailing" id="mwK-qp-W2d"/>
                 <constraint firstItem="9Ih-M5-Wvg" firstAttribute="trailing" secondItem="qPg-3g-PWk" secondAttribute="trailing" constant="18" id="wcu-cl-11O"/>
             </constraints>

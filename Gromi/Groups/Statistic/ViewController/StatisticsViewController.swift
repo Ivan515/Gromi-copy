@@ -17,6 +17,9 @@ class StatisticsViewController: UIViewController {
     @IBOutlet weak var bottomView: TotalProgressView!
     @IBOutlet weak var bottBackView: UIView!
     
+    @IBOutlet weak var commingSoon: CommingSoon!
+    @IBOutlet weak var blurView: UIView!
+    
     var affirmationViewModel: AffirmationViewModel!
     var breathViewModel: BreathViewModel!
     
@@ -26,6 +29,8 @@ class StatisticsViewController: UIViewController {
         super.viewDidLoad()
         configure()
         NotificationCenter.default.addObserver(self,selector: #selector(changeLanguage), name: .languageChanged, object: nil)
+        
+        blurView.backgroundColor = UIColor().hex("DEE8F1").withAlphaComponent(0.7)
     }
     
     @objc func changeLanguage() {
@@ -42,6 +47,8 @@ class StatisticsViewController: UIViewController {
         if isFrirstLaunch == false {return}
         bottBackView.baseConfig()
         bottBackView.configureShadow()
+        commingSoon.baseConfig()
+        commingSoon.configureShadow()
         isFrirstLaunch = false
     }
 

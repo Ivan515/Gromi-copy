@@ -50,7 +50,7 @@ class CongratulationsViewController: UIViewController {
             AnalyticsManager.shared.logEvent(name: "Trees", properties: [model.treeModel?.name: "Finished"])
         }
         dismiss(animated: true) {
-            UIApplication.topViewController()?.tabBarController?.selectedIndex = 1
+            UIApplication.topViewController()?.tabBarController?.selectedIndex = 2
         }
     }
     

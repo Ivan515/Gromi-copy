@@ -210,6 +210,8 @@
 		AB3FC927260B483200F0A36B /* Balance.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = AB3FC921260B483200F0A36B /* Balance.mp3 */; };
 		AB40144225D54CE50081D004 /* UIView+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB40144125D54CE50081D004 /* UIView+Extension.swift */; };
 		AB40145625D551700081D004 /* UIColor+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB40145525D551700081D004 /* UIColor+Extension.swift */; };
+		AB53EAED26BC172C005C3614 /* CommingSoon.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB53EAEC26BC172C005C3614 /* CommingSoon.swift */; };
+		AB53EAEF26BC1735005C3614 /* CommingSoon.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB53EAEE26BC1735005C3614 /* CommingSoon.xib */; };
 		AB5BA88D2695C12300026FEA /* Pushildo_idle_06.gif in Resources */ = {isa = PBXBuildFile; fileRef = AB5BA8802695C12300026FEA /* Pushildo_idle_06.gif */; };
 		AB5BA88E2695C12300026FEA /* Pushildo_idle_05.gif in Resources */ = {isa = PBXBuildFile; fileRef = AB5BA8812695C12300026FEA /* Pushildo_idle_05.gif */; };
 		AB5BA88F2695C12300026FEA /* Pushildo_idle_04.gif in Resources */ = {isa = PBXBuildFile; fileRef = AB5BA8822695C12300026FEA /* Pushildo_idle_04.gif */; };
@@ -539,6 +541,8 @@
 		AB3FC921260B483200F0A36B /* Balance.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = Balance.mp3; sourceTree = "<group>"; };
 		AB40144125D54CE50081D004 /* UIView+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIView+Extension.swift"; sourceTree = "<group>"; };
 		AB40145525D551700081D004 /* UIColor+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIColor+Extension.swift"; sourceTree = "<group>"; };
+		AB53EAEC26BC172C005C3614 /* CommingSoon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommingSoon.swift; sourceTree = "<group>"; };
+		AB53EAEE26BC1735005C3614 /* CommingSoon.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = CommingSoon.xib; sourceTree = "<group>"; };
 		AB5BA8802695C12300026FEA /* Pushildo_idle_06.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = Pushildo_idle_06.gif; sourceTree = "<group>"; };
 		AB5BA8812695C12300026FEA /* Pushildo_idle_05.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = Pushildo_idle_05.gif; sourceTree = "<group>"; };
 		AB5BA8822695C12300026FEA /* Pushildo_idle_04.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = Pushildo_idle_04.gif; sourceTree = "<group>"; };
@@ -1219,6 +1223,8 @@
 				AB3A24F425DE78DA00755EC7 /* views */,
 				AB3A24ED25DE783600755EC7 /* StatisticView.swift */,
 				AB3A24F125DE784600755EC7 /* StatisticView.xib */,
+				AB53EAEC26BC172C005C3614 /* CommingSoon.swift */,
+				AB53EAEE26BC1735005C3614 /* CommingSoon.xib */,
 			);
 			path = View;
 			sourceTree = "<group>";
@@ -2181,6 +2187,7 @@
 				AB5BA8E22695D2F000026FEA /* Willowa_03.gif in Resources */,
 				AB3FC922260B483200F0A36B /* Awaking.mp3 in Resources */,
 				AB3A238E25D6CD7200755EC7 /* MainCollectionTableCell.xib in Resources */,
+				AB53EAEF26BC1735005C3614 /* CommingSoon.xib in Resources */,
 				AB20E71025FA670600159F06 /* AffirmationsSettingsViewController.xib in Resources */,
 				AB5BA91B2698562100026FEA /* Skalinara_idle_06.gif in Resources */,
 				AB6D921F261200BD00C9DDB3 /* Tindoel_fin.gif in Resources */,
@@ -2411,6 +2418,7 @@
 				AB3FC8C32604DB0600F0A36B /* TaskDescriptionView.swift in Sources */,
 				AB3FC8CF260899F300F0A36B /* TaskTreeView.swift in Sources */,
 				AB31399C26A59CD200D19412 /* PushType.swift in Sources */,
+				AB53EAED26BC172C005C3614 /* CommingSoon.swift in Sources */,
 				AB3A238D25D6CD7200755EC7 /* MainCollectionTableCell.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
