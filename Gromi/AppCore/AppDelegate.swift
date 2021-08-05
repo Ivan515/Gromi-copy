@@ -62,7 +62,13 @@ extension AppDelegate {
     }
     
     func configureLanguage() {
+        let langStr = Locale.current.languageCode
+
         if let _  = UserDefaults.standard.get(key: .appLanguage) {return}
+        if langStr == "ru" || langStr == "en" {
+            UserDefaults.standard.save(value: langStr, key: .appLanguage)
+            return
+        }
         UserDefaults.standard.save(value: "en", key: .appLanguage)
     }
     
@@ -128,9 +134,14 @@ extension AppDelegate {
 
     
     func configureReader() {
-        if UserDefaults.standard.get(key: .selectedVoiceId) == nil {
-            UserDefaults.standard.save(value: "ru1", key: .selectedVoiceId)
+        let langStr = Locale.current.languageCode ?? ""
+
+        if let _  = UserDefaults.standard.get(key: .selectedVoiceId) {return}
+        if langStr == "ru" || langStr == "en" {
+            UserDefaults.standard.save(value: "\(langStr)1", key: .selectedVoiceId)
+            return
         }
+        UserDefaults.standard.save(value: "en1", key: .selectedVoiceId)
     }
     
     func configureViewControllers() {
