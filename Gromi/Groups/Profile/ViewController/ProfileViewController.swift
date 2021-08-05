@@ -36,7 +36,7 @@ class ProfileViewController: UIViewController {
     @objc func changeLanguage() {
         tabBarItem.title = "Profile".localized
         tableView.reloadData()
-        seedsNameLbl.text = "Seeds".localized.lowercased()
+        seedsNameLbl.text = "Your_Seeds".localized
         tableView.reloadData()
 //        tabBarController?.localizeTabBar()
     }
@@ -62,7 +62,7 @@ extension ProfileViewController {
         view.backgroundColor = .mainColor
         tabBarItem.title = "Profile".localized
  
-        seedsNameLbl.text = "Seeds".localized.lowercased()
+        seedsNameLbl.text = "Your_Seeds".localized
         
         tableView.backgroundColor = .mainColor
         tableView.separatorStyle = .none
