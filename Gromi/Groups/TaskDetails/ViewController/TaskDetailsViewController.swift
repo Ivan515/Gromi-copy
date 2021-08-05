@@ -85,7 +85,7 @@ class TaskDetailsViewController: UIViewController {
         affirmCountLbl.text = "\(model.affiramtionsRepeatCount)"
         breathCountLbl.text = "\(model.breathRepeatCount)"
         countLbl.text = "\(model.seedsRewardCount)"
-        circleImg.image = isCompleted ? R.image.greenCircle() : R.image.circle()
+        circleImg.image = R.image.circleForDetails()//isCompleted ? R.image.greenCircle() : R.image.circle()
         countLbl.textColor = isCompleted ? .white : UIColor().hex("7987A2")
         
         let btnTitle = isCompleted ? "Grow_again".localized : "Growth".localized

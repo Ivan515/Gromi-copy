@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="17701" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="18122" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
     <device id="retina6_1" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="17703"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="18093"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
@@ -19,7 +19,7 @@
                 <autoresizingMask key="autoresizingMask"/>
                 <subviews>
                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="tbs-c4-asT">
-                        <rect key="frame" x="16" y="127" width="343" height="146"/>
+                        <rect key="frame" x="16" y="176" width="343" height="97"/>
                         <subviews>
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="t3D-Ll-WKm" customClass="InfoView" customModule="Gromi" customModuleProvider="target">
                                 <rect key="frame" x="0.0" y="0.0" width="343" height="48"/>
@@ -35,7 +35,7 @@
                                     <constraint firstAttribute="height" constant="48" id="zCv-ar-5ox"/>
                                 </constraints>
                             </view>
-                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="N7g-kd-zaa">
+                            <view hidden="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="N7g-kd-zaa">
                                 <rect key="frame" x="0.0" y="97" width="343" height="1"/>
                                 <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
                                 <constraints>
@@ -63,23 +63,23 @@
                             <constraint firstAttribute="trailing" secondItem="zYW-ry-CgM" secondAttribute="trailing" id="65C-RD-Ief"/>
                             <constraint firstItem="t3D-Ll-WKm" firstAttribute="leading" secondItem="tbs-c4-asT" secondAttribute="leading" id="DAi-cH-Nlv"/>
                             <constraint firstItem="AfH-Sl-pc4" firstAttribute="top" secondItem="zYW-ry-CgM" secondAttribute="bottom" id="Jq1-ct-VeL"/>
-                            <constraint firstAttribute="height" constant="146" id="KKe-wc-dHh"/>
+                            <constraint firstAttribute="height" constant="97" id="KKe-wc-dHh"/>
                             <constraint firstItem="NmH-Mg-hK1" firstAttribute="leading" secondItem="tbs-c4-asT" secondAttribute="leading" id="Q3y-N8-GsO"/>
                             <constraint firstItem="t3D-Ll-WKm" firstAttribute="top" secondItem="tbs-c4-asT" secondAttribute="top" id="RL9-ya-EVv"/>
                             <constraint firstAttribute="trailing" secondItem="NmH-Mg-hK1" secondAttribute="trailing" id="VBo-nj-Cv4"/>
                             <constraint firstAttribute="trailing" secondItem="AfH-Sl-pc4" secondAttribute="trailing" id="WeX-QS-dKo"/>
                             <constraint firstItem="zYW-ry-CgM" firstAttribute="leading" secondItem="tbs-c4-asT" secondAttribute="leading" id="XBm-Vq-CtR"/>
+                            <constraint firstAttribute="bottom" secondItem="AfH-Sl-pc4" secondAttribute="bottom" id="eBz-mU-CDJ"/>
                             <constraint firstItem="N7g-kd-zaa" firstAttribute="top" secondItem="AfH-Sl-pc4" secondAttribute="bottom" id="fvz-R6-JQN"/>
                             <constraint firstItem="AfH-Sl-pc4" firstAttribute="leading" secondItem="tbs-c4-asT" secondAttribute="leading" id="jRH-Fm-5Nz"/>
                             <constraint firstAttribute="trailing" secondItem="t3D-Ll-WKm" secondAttribute="trailing" id="k2H-SD-44R"/>
                             <constraint firstItem="NmH-Mg-hK1" firstAttribute="top" secondItem="N7g-kd-zaa" secondAttribute="bottom" id="m4u-xe-My8"/>
                             <constraint firstItem="N7g-kd-zaa" firstAttribute="leading" secondItem="tbs-c4-asT" secondAttribute="leading" id="p3W-ad-XIP"/>
-                            <constraint firstAttribute="bottom" secondItem="NmH-Mg-hK1" secondAttribute="bottom" id="ud2-Nk-7bd"/>
                             <constraint firstItem="AfH-Sl-pc4" firstAttribute="top" secondItem="zYW-ry-CgM" secondAttribute="bottom" id="ysu-ZM-X1r"/>
                         </constraints>
                     </view>
                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Tic-HR-Rbx">
-                        <rect key="frame" x="34" y="10" width="35.5" height="111"/>
+                        <rect key="frame" x="34" y="10" width="35.5" height="160"/>
                         <fontDescription key="fontDescription" type="system" pointSize="14"/>
                         <color key="textColor" red="0.47580802439999997" green="0.5273324251" blue="0.63530862330000004" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
                         <nil key="highlightedColor"/>

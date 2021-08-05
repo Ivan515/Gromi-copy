@@ -51,7 +51,10 @@ extension SettingsPersonalTableCell {
             self.delegate?.openChangeLanguage()
         }
         
-        topInfoView.customCorners(corners: [.layerMinXMinYCorner, .layerMaxXMinYCorner])
-        botInfoView.customCorners(corners: [.layerMinXMaxYCorner, .layerMaxXMaxYCorner])
+//        topInfoView.customCorners(corners: [.layerMinXMinYCorner, .layerMaxXMinYCorner])
+//        botInfoView.customCorners(corners: [.layerMinXMaxYCorner, .layerMaxXMaxYCorner])
+        botInfoView.makeCorners()
+        
+        topInfoView.isHidden = true
     }
 }

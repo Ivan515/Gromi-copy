@@ -55,13 +55,13 @@
                             <rect key="frame" x="20" y="20" width="252" height="252"/>
                         </imageView>
                         <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="fgs-5b-QgN">
-                            <rect key="frame" x="212" y="186" width="80" height="80"/>
+                            <rect key="frame" x="208" y="8" width="83" height="83"/>
                             <subviews>
-                                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="Circle" translatesAutoresizingMaskIntoConstraints="NO" id="PuI-qE-AlT">
-                                    <rect key="frame" x="0.0" y="0.0" width="80" height="80"/>
+                                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="CircleForDetails" translatesAutoresizingMaskIntoConstraints="NO" id="PuI-qE-AlT">
+                                    <rect key="frame" x="0.0" y="0.0" width="83" height="83"/>
                                 </imageView>
                                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="YPh-fF-eRr">
-                                    <rect key="frame" x="-5.5" y="18.5" width="91.5" height="43"/>
+                                    <rect key="frame" x="-4" y="20" width="91.5" height="43"/>
                                     <fontDescription key="fontDescription" type="boldSystem" pointSize="36"/>
                                     <nil key="textColor"/>
                                     <nil key="highlightedColor"/>
@@ -70,9 +70,9 @@
                             <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                             <constraints>
                                 <constraint firstAttribute="bottom" secondItem="PuI-qE-AlT" secondAttribute="bottom" id="3Hg-3c-xf4"/>
-                                <constraint firstAttribute="height" constant="80" id="Bma-JG-UvD"/>
+                                <constraint firstAttribute="height" constant="83" id="Bma-JG-UvD"/>
                                 <constraint firstAttribute="trailing" secondItem="PuI-qE-AlT" secondAttribute="trailing" id="Bvh-Ir-J2e"/>
-                                <constraint firstAttribute="width" constant="80" id="Fk0-iv-RUm"/>
+                                <constraint firstAttribute="width" constant="83" id="Fk0-iv-RUm"/>
                                 <constraint firstItem="YPh-fF-eRr" firstAttribute="centerY" secondItem="fgs-5b-QgN" secondAttribute="centerY" id="HMs-sx-zCu"/>
                                 <constraint firstItem="YPh-fF-eRr" firstAttribute="centerX" secondItem="fgs-5b-QgN" secondAttribute="centerX" id="iaP-ba-GSL"/>
                                 <constraint firstItem="PuI-qE-AlT" firstAttribute="top" secondItem="fgs-5b-QgN" secondAttribute="top" id="oms-2b-His"/>
@@ -85,14 +85,14 @@
                         <constraint firstItem="gnQ-bp-zne" firstAttribute="leading" secondItem="qvJ-mu-cIE" secondAttribute="leading" id="3QF-Qm-Lgv"/>
                         <constraint firstAttribute="bottom" secondItem="gnQ-bp-zne" secondAttribute="bottom" id="4xc-8N-DRC"/>
                         <constraint firstAttribute="bottom" secondItem="8FI-oG-oUK" secondAttribute="bottom" constant="20" id="7Zb-sq-n5W"/>
+                        <constraint firstItem="fgs-5b-QgN" firstAttribute="top" secondItem="qvJ-mu-cIE" secondAttribute="top" constant="8" id="8Hs-Y7-ENz"/>
                         <constraint firstAttribute="width" constant="292" id="GRf-vZ-h0l"/>
                         <constraint firstItem="8FI-oG-oUK" firstAttribute="leading" secondItem="qvJ-mu-cIE" secondAttribute="leading" constant="20" id="HiU-dl-rvr"/>
                         <constraint firstAttribute="width" secondItem="qvJ-mu-cIE" secondAttribute="height" id="JQg-wn-olS"/>
                         <constraint firstAttribute="trailing" secondItem="8FI-oG-oUK" secondAttribute="trailing" constant="20" id="TVY-jR-Jw5"/>
                         <constraint firstItem="gnQ-bp-zne" firstAttribute="top" secondItem="qvJ-mu-cIE" secondAttribute="top" id="VSi-LI-Ae5"/>
-                        <constraint firstAttribute="bottom" secondItem="fgs-5b-QgN" secondAttribute="bottom" constant="26" id="Xg7-PN-XcS"/>
                         <constraint firstAttribute="trailing" secondItem="gnQ-bp-zne" secondAttribute="trailing" id="d6l-VH-YCY"/>
-                        <constraint firstAttribute="trailing" secondItem="fgs-5b-QgN" secondAttribute="trailing" id="rQ7-aG-hTW"/>
+                        <constraint firstAttribute="trailing" secondItem="fgs-5b-QgN" secondAttribute="trailing" constant="1" id="rQ7-aG-hTW"/>
                         <constraint firstItem="8FI-oG-oUK" firstAttribute="top" secondItem="qvJ-mu-cIE" secondAttribute="top" constant="20" id="uIT-Eb-S0B"/>
                     </constraints>
                 </view>
@@ -313,7 +313,7 @@
     </objects>
     <resources>
         <image name="BigCircle" width="300" height="304"/>
-        <image name="Circle" width="151" height="150"/>
+        <image name="CircleForDetails" width="88" height="90"/>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>

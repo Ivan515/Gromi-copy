@@ -51,8 +51,10 @@ extension SettingsGeneralTableCell {
         }
         
         topView.customCorners(corners: [.layerMinXMinYCorner, .layerMaxXMinYCorner])
-        botView.customCorners(corners: [.layerMinXMaxYCorner, .layerMaxXMaxYCorner])
+//        botView.customCorners(corners: [.layerMinXMaxYCorner, .layerMaxXMaxYCorner])
+        midleView.customCorners(corners: [.layerMinXMaxYCorner, .layerMaxXMaxYCorner])
         
+        botView.isHidden = true
 //        let buildInfo =
         versionLbl.text = BUILD_INFO()
     }
