@@ -141,6 +141,19 @@ extension TaskModel {
         let res = MINUTES_TO_UNLOCK_TASKS - (dif.minute ?? 0)
         return res
     }
+    
+    func daysString() -> String {
+        if minimalDaysCount == 1 {
+            let d = "Day".localized
+            return "\(minimalDaysCount) \(d)"
+        }
+        if minimalDaysCount > 1, minimalDaysCount < 5 {
+            let d = "Dayss".localized
+            return "\(minimalDaysCount) \(d)"
+        }
+        let d = "Days".localized
+        return "\(minimalDaysCount) \(d)"
+    }
 }
 
 // MARK: -

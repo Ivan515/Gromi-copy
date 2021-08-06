@@ -218,10 +218,12 @@ extension AppDelegate: UNUserNotificationCenterDelegate {
         let id = response.notification.request.identifier
         if id == "SeedsCollectionId" {
             AnalyticsManager.shared.logEvent(name: "Notification", properties: ["Open": "Profile"])
+            // здесь не нужна задержка
             if let tab = UIApplication.topViewController()?.tabBarController {
-                tab.selectedIndex = 1
+                tab.selectedIndex = 2
                 return
             }
+            // дальше нужна задержка для анимации закрытия
             if let topNav = UIApplication.topViewController()?.navigationController {
                 topNav.popToRootViewController(animated: true)
                 openProfile()

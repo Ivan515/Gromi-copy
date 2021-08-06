@@ -21,9 +21,7 @@ class TaskDetailsViewController: UIViewController {
     
     @IBOutlet weak var actionBtn: UIButton!
     
-    
     @IBOutlet weak var treeNameLbl: UILabel!
-    @IBOutlet weak var taskDaysLbl: UILabel!
     @IBOutlet weak var affirmDotView: UIView!
     @IBOutlet weak var affirmLbl: UILabel!
     @IBOutlet weak var affirmCountLbl: UILabel!
@@ -33,7 +31,6 @@ class TaskDetailsViewController: UIViewController {
     @IBOutlet weak var breathCountLbl: UILabel!
     @IBOutlet weak var breathDescrLbl: UILabel!
     
-    @IBOutlet weak var countLbl: UILabel!
     @IBOutlet weak var gifImgView: UIImageView!
     
     @IBOutlet weak var circleImg: UIImageView!
@@ -41,9 +38,19 @@ class TaskDetailsViewController: UIViewController {
     @IBOutlet weak var costLbl: UILabel!
     @IBOutlet weak var costCircleView: UIView!
     @IBOutlet weak var costSeedsLbl: UILabel!
-    @IBOutlet weak var costStackView: UIStackView!
+    
+    @IBOutlet weak var daysLbl: UILabel!
+    @IBOutlet weak var inarowLbl: UILabel!
+    
+    @IBOutlet weak var priceTxtLbl: UILabel!
+    @IBOutlet weak var givesTxtLbl: UILabel!
+    @IBOutlet weak var givesValueLbl: UILabel!
+    @IBOutlet weak var givesSeedsLbl: UILabel!
+    @IBOutlet weak var givesRoundView: UIView!
     
     @IBOutlet weak var topViewHeightConstraint: NSLayoutConstraint! // 73 - 97
+    @IBOutlet weak var bigImgWidthConstraint: NSLayoutConstraint! //292 - 202
+    @IBOutlet weak var topConstraint: NSLayoutConstraint! // 15 - 0
     
     private var isFirst = true
     var model: TaskModel!
@@ -81,20 +88,23 @@ class TaskDetailsViewController: UIViewController {
         gifImgView.image = isCompleted ? UIImage(named: model.treeModel?.completedImgName ?? "") :
             UIImage(named: model.treeModel?.mainImgName ?? "")
         treeNameLbl.text = model.treeModel?.name.localized
-        taskDaysLbl.text = "in \(model.minimalDaysCount) days"
+        
+        daysLbl.text = model.daysString()
+        
         affirmCountLbl.text = "\(model.affiramtionsRepeatCount)"
         breathCountLbl.text = "\(model.breathRepeatCount)"
-        countLbl.text = "\(model.seedsRewardCount)"
         circleImg.image = R.image.circleForDetails()//isCompleted ? R.image.greenCircle() : R.image.circle()
-        countLbl.textColor = isCompleted ? .white : UIColor().hex("7987A2")
         
         let btnTitle = isCompleted ? "Grow_again".localized : "Growth".localized
         actionBtn.setTitle(btnTitle, for: .normal)
         
-        topViewHeightConstraint.constant = isCompleted ? 73 : 97
-        costStackView.isHidden = isCompleted
+        topConstraint.constant = SCREEN_SIZE.height > 700 ? 15 : 0
+        bigImgWidthConstraint.constant = SCREEN_SIZE.height > 700 ? 292 : 242
+        gifImgView.layoutIfNeeded()
+        gifImgView.makeRound()
         
         costLbl.text = "\(model.treeCost)"
+        givesValueLbl.text = "\(model.seedsRewardCount)"
         
         affirmDescrLbl.text = model.affiramtionsRepeatCount > 1 ? "Times_a_day".localized.lowercased() : "Time_a_day".localized.lowercased()
         breathDescrLbl.text = model.breathRepeatCount > 1 ? "Times_a_day".localized.lowercased() : "Time_a_day".localized.lowercased()
@@ -168,7 +178,6 @@ extension TaskDetailsViewController {
         affirmLbl.text = "Affirmations".localized
         breathLbl.text = "Breath".localized
        
-        
         affirmLbl.textColor = .titleTextColor
         breathLbl.textColor = .titleTextColor
         
@@ -184,18 +193,39 @@ extension TaskDetailsViewController {
         breathDotView.baseConfig(isRound: true)
         breathDotView.backgroundColor = .breathColor
         
-        countLbl.text = "80"
-        countLbl.textColor = .textMainColor
-        
         gifImgView.makeRound()
         gifImgView.backgroundColor = .white
         
         costLbl.font = UIFont.systemFont(ofSize: 18, weight: .bold)
         costLbl.textColor = UIColor().hex("23314B")
         
-        costSeedsLbl.font = UIFont.systemFont(ofSize: 15, weight: .bold)
+        costSeedsLbl.font = UIFont.systemFont(ofSize: 12, weight: .medium)
         costSeedsLbl.textColor = UIColor().hex("7987A2")
         costSeedsLbl.text = "Seeds".localized.lowercased()
+        
+        inarowLbl.textColor = UIColor().hex("7987A2")
+        
+        inarowLbl.text = "In_a_row".localized.lowercased()
+        
+        priceTxtLbl.font = UIFont.systemFont(ofSize: 15, weight: .medium)
+        priceTxtLbl.textColor = UIColor().hex("7987A2")
+        priceTxtLbl.text = "Price".localized
+        
+        givesTxtLbl.font = UIFont.systemFont(ofSize: 15, weight: .medium)
+        givesTxtLbl.textColor = UIColor().hex("7987A2")
+        givesTxtLbl.text = "Gives".localized
+        
+        givesValueLbl.font = UIFont.systemFont(ofSize: 18, weight: .bold)
+        givesValueLbl.textColor = UIColor().hex("23314B")
+        
+        givesSeedsLbl.font = UIFont.systemFont(ofSize: 12, weight: .medium)
+        givesSeedsLbl.textColor = UIColor().hex("7987A2")
+        givesSeedsLbl.text = "Seeds".localized.lowercased()
+        
+        givesRoundView.makeRound()
+        givesRoundView.backgroundColor = UIColor().hex("34C759")
+        givesRoundView.layer.borderWidth = 1
+        givesRoundView.layer.borderColor = UIColor.white.withAlphaComponent(0.2).cgColor
         
         costCircleView.makeRound()
         costCircleView.backgroundColor = UIColor().hex("34C759")
