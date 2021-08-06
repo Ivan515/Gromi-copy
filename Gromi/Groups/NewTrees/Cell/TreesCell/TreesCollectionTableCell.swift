@@ -34,9 +34,9 @@ class TreesCollectionTableCell: UITableViewCell {
     
     func set(isCompleted: Bool) {
         self.isCompleted = isCompleted
-        allTasks = isCompleted ? DatabaseManager.shared.getAllCompletedTasks(): AllTasksArray
+        allTasks = isCompleted ? DatabaseManager.shared.getAllCompletedTasks(): configureTaskArr()
         if isCompleted == false {
-            allTasks.removeAll(where: {$0.id == 1})
+//            allTasks.removeAll(where: {$0.id == 1})
         }
         collectionView.reloadData()
         
@@ -44,6 +44,19 @@ class TreesCollectionTableCell: UITableViewCell {
         mainViewHeightConstraint.constant = height
         
         layoutIfNeeded()
+    }
+    
+    func configureTaskArr() -> [TaskModel] {
+        let completedTasks = DatabaseManager.shared.getAllCompletedTasks()
+        var res: [TaskModel] = AllTasksArray
+        
+        for task in completedTasks {
+            res.removeAll(where: {$0.id == task.id})
+        }
+        
+        if res.isEmpty {res = AllTasksArray}
+        
+        return res
     }
     
 }

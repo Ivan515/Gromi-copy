@@ -45,8 +45,9 @@ class NewTreesTableCell: UITableViewCell {
         delegate?.seeAllAction(isCompleted: false)
     }
     
-    func set() {
-        
+    func set(arr: [TaskModel]) {
+        taskArr = arr
+        collectionView.reloadData()
     }
     
 }
@@ -64,9 +65,6 @@ extension NewTreesTableCell {
         mainColorView.baseConfig()
         backgroundColor = .mainColor
         
-        taskArr = AllTasksArray
-        taskArr.removeAll(where: {$0.id == 1})
-
         configureLayout()
         collectionView.register(cellClass: TreeCollectionCell.self)
         collectionView.dataSource = self
@@ -87,7 +85,7 @@ extension NewTreesTableCell {
 
 extension NewTreesTableCell: UICollectionViewDataSource {
     func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
-        return 3
+        return taskArr.count > 3 ? 3 : taskArr.count
     }
     
     func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {

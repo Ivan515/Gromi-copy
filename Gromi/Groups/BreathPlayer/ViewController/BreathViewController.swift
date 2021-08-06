@@ -107,6 +107,7 @@ extension BreathViewController {
     }
     
     func finishBreathSet() {
+        animationView.stopAnimate()
         openWellDone()
         if isTask == false { return }
         if isOnboard { AnalyticsManager.shared.logEvent(name: "Tutorial", properties: ["Breath task":"Finished"])}
@@ -166,7 +167,6 @@ extension BreathViewController: ChangeBreathModelDelegate {
         timer = Timer.scheduledTimer(timeInterval: 1, target: self, selector:#selector(timerAction), userInfo: nil, repeats: true)
         
         player?.playSound(fileName: model.soundFileName, breathSetsCount: currentNumberOfSets)
-//        animationView.startAnimate(inhaleDuration: model.actionsArr.first?.duration ?? 1, exhaleDuration: model.actionsArr.last?.duration ?? 1)
         animationView.startAnimate(model: model)
         
         AnalyticsManager.shared.logEvent(name: "Breath", properties: [model.name: "Push play"])
@@ -175,6 +175,8 @@ extension BreathViewController: ChangeBreathModelDelegate {
     @objc func timerAction() {
         currentTime += 1
         currentStepTime += 1
+        let progress: Float = Float(Double(currentTime) / (Double(totalSecondsDuration)))
+        breathPlayerView.update(currentSecond: currentTime, progress: progress)
         actionNameLbl.text = chkeckSetpName()
         if currentTime > totalSecondsDuration {
             timer?.invalidate()
@@ -185,8 +187,8 @@ extension BreathViewController: ChangeBreathModelDelegate {
             finishBreathSet()
             return
         }
-        let progress: Float = Float(Double(currentTime) / (Double(totalSecondsDuration)))
-        breathPlayerView.update(currentSecond: currentTime, progress: progress)
+//        let progress: Float = Float(Double(currentTime) / (Double(totalSecondsDuration)))
+//        breathPlayerView.update(currentSecond: currentTime, progress: progress)
     }
     
     func chkeckSetpName() -> String {
@@ -200,15 +202,6 @@ extension BreathViewController: ChangeBreathModelDelegate {
     func updateTask() {
         if isTask == false { return }
         TaskManager.shared.breathTaskDone()
-//        if isTask, isOnboard {
-//            dismiss(animated: true, completion: nil)
-//        }
-        
-//        let value = UserDefaults.standard.get(key: .taskCountBreath) as? Int ?? 0
-//        UserDefaults.standard.save(value: value + 1, key: .taskCountBreath)
-        
-//        NotificationCenter.default.post(name: .progressBreathChanged, object: nil)
-//        NotificationCenter.default.post(name: .progressChanged, object: nil)
     }
     
     func openWellDone() {

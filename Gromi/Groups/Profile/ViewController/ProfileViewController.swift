@@ -15,6 +15,8 @@ class ProfileViewController: UIViewController {
     
     var data = [TaskModel]()
     
+    var isHaveNewTree = true
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         configure()
@@ -62,6 +64,8 @@ extension ProfileViewController {
         view.backgroundColor = .mainColor
         tabBarItem.title = "Profile".localized
  
+        isHaveNewTree = checkNewTree()
+        
         seedsNameLbl.text = "Your_Seeds".localized
         
         tableView.backgroundColor = .mainColor
@@ -75,15 +79,22 @@ extension ProfileViewController {
 
 extension ProfileViewController: UITableViewDataSource {
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        return 2
+        return isHaveNewTree ? 2 : 1
     }
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         switch indexPath.row {
         case 0:
-            let cell = tableView.dequeueReusableCell(ofType: NewTreesTableCell.self)
+            if isHaveNewTree {
+                let cell = tableView.dequeueReusableCell(ofType: NewTreesTableCell.self)
+                cell.configure()
+                cell.set(arr: newTaskArr())
+                cell.delegate = self
+                return cell
+            }
+            let cell = tableView.dequeueReusableCell(ofType: YourTableCell.self)
+            cell.set(data: data)
             cell.configure()
-            cell.set()
             cell.delegate = self
             return cell
         case 1:
@@ -94,7 +105,20 @@ extension ProfileViewController: UITableViewDataSource {
             return cell
         default: return UITableViewCell()
         }
+    }
+    
+    func checkNewTree() -> Bool {
+        return newTaskArr().count > 0
+    }
+    
+    func newTaskArr() -> [TaskModel] {
+        let completedTasks = DatabaseManager.shared.getAllCompletedTasks()
+        var r = AllTasksArray
         
+        for task in completedTasks {
+            r.removeAll(where: {$0.id == task.id})
+        }
+        return r
     }
 }
 

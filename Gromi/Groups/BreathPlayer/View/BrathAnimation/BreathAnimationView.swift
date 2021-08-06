@@ -130,28 +130,6 @@ extension BreathAnimationView {
 }
 
 extension BreathAnimationView {
-//    func zoomInOutAnimation() {
-//        zoomIn()
-//    }
-//
-//    func zoomIn() {
-//        UIView.animate(withDuration: 3) {
-//            self.blueView.transform = CGAffineTransform(scaleX: 2.5, y: 2.5)
-//            self.grayView.transform = CGAffineTransform(scaleX: 1.2, y: 1.2)
-//        } completion: { (_) in
-//            self.zoomOut()
-//        }
-//    }
-//
-//    func zoomOut() {
-//        UIView.animate(withDuration: 3) {
-//            self.blueView.transform = CGAffineTransform(scaleX: 1, y: 1)
-//            self.grayView.transform = CGAffineTransform(scaleX: 1, y: 1)
-//        } completion: { (_) in
-//            self.zoomIn()
-//        }
-//    }
-    
     func inhale(completion: @escaping(() -> ())) {
         UIView.animate(withDuration: TimeInterval(self.inhaleDuration)) {
             self.blueView.transform = CGAffineTransform(scaleX: 2.5, y: 2.5)

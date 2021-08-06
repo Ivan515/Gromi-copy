@@ -101,7 +101,8 @@ extension YourTableCell {
 
 extension YourTableCell: UICollectionViewDataSource {
     func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
-        return data.count > 6 ? 6 : data.count
+//        return data.count > 6 ? 6 : data.count
+        return data.count
     }
  
     func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
