@@ -121,7 +121,7 @@ let AllTasksArray: [TaskModel] = [
     .init(id: 1, affiramtionsRepeatCount: 1, breathRepeatCount: 1, seedsRewardCount: 30, treeCost: 0, minimalDaysCount: 1,
           availableAffirmationsPerDay: 1, availableBreathPerDay: 1,
           treeModel:
-            .init(name: "Tindoel", mainImgName: R.image.onboardTree3.name, completedImgName: R.image.tindoelCompleted.name, stageCount: 3,
+            .init(name: "Tindoel", mainImgName: R.image.tindoelNotDone.name, completedImgName: R.image.tindoelCompleted.name, stageCount: 3,
                   arrOfURLs: [R.file.tindoel_01Gif()!, R.file.tindoel_idle_01Gif()!,
                               R.file.tindoel_02Gif()!, R.file.tindoel_idle_02Gif()!,
                               R.file.tindoel_03Gif()!, R.file.tindoel_idle_03Gif()!,
