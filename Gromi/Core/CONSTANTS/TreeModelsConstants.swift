@@ -1,0 +1,103 @@
+//
+//  TreeModelsConstants.swift
+//  Gromi
+//
+//  Created by Ivan Apet on 9.08.21.
+//
+
+import Foundation
+
+let AllTasksArray: [TaskModel] = [
+    .init(id: 1, affiramtionsRepeatCount: 1, breathRepeatCount: 1, seedsRewardCount: 30, treeCost: 0, minimalDaysCount: 1,
+          availableAffirmationsPerDay: 1, availableBreathPerDay: 1,
+          treeModel:
+            .init(name: "Tindoel", mainImgName: R.image.tindoelNotDone.name, completedImgName: R.image.tindoelCompleted.name, stageCount: 3,
+                  growDurationsArr: [1.24, 1.24, 1.5, 1.8],
+                  arrOfURLs: [R.file.tindoel_01Gif()!, R.file.tindoel_idle_01Gif()!,
+                              R.file.tindoel_02Gif()!, R.file.tindoel_idle_02Gif()!,
+                              R.file.tindoel_03Gif()!, R.file.tindoel_idle_03Gif()!,
+                              R.file.tindoel_finGif()!])),
+    .init(id: 2, affiramtionsRepeatCount: 10, breathRepeatCount: 5, seedsRewardCount: 50, treeCost: 500, minimalDaysCount: 5,
+          availableAffirmationsPerDay: 2, availableBreathPerDay: 1,
+          treeModel:
+            .init(name: "Willowa", mainImgName: R.image.willowa.name, completedImgName: R.image.willowaCompleted.name, stageCount: 6,
+                  growDurationsArr: [1.2, 0.8, 0.8, 1.0 , 1.3, 1.3, 2.5],
+                  arrOfURLs: [
+                R.file.willowa_01Gif()!, R.file.willowa_idle_01Gif()!,
+                R.file.willowa_02Gif()!, R.file.willowa_idle_02Gif()!,
+                R.file.willowa_03Gif()!, R.file.willowa_idle_03Gif()!,
+                R.file.willowa_04Gif()!, R.file.willowa_idle_04Gif()!,
+                R.file.willowa_05Gif()!, R.file.willowa_idle_05Gif()!,
+                R.file.willowa_06Gif()!, R.file.willowa_idle_06Gif()!,
+                R.file.willowa_finGif()!
+            ])),
+    .init(id: 3, affiramtionsRepeatCount: 2, breathRepeatCount: 2, seedsRewardCount: 30, treeCost: 30, minimalDaysCount: 2,
+          availableAffirmationsPerDay: 1, availableBreathPerDay: 1,
+          treeModel:
+            .init(name: "Pushista", mainImgName: R.image.pushista.name, completedImgName: R.image.pushista_Completed.name, stageCount: 4,
+                  growDurationsArr: [1.0, 1.2, 1.2, 1.4, 2.4],
+                  arrOfURLs: [
+                R.file.pushista_01Gif()!, R.file.pushista_idle_01Gif()!,
+                R.file.pushista_02Gif()!, R.file.pushista_idle_02Gif()!,
+                R.file.pushista_03Gif()!, R.file.pushista_idle_03Gif()!,
+                R.file.pushista_04Gif()!, R.file.pushista_idle_04Gif()!,
+                R.file.pushista_finGif()!
+            ])),
+    .init(id: 4, affiramtionsRepeatCount: 4, breathRepeatCount: 2, seedsRewardCount: 50, treeCost: 200, minimalDaysCount: 2,
+          availableAffirmationsPerDay: 2, availableBreathPerDay: 1,
+          treeModel:
+            .init(name: "Willowost", mainImgName: R.image.willowost.name, completedImgName: R.image.willowostCompleted.name, stageCount: 4,
+                  growDurationsArr: [1.3, 1.3, 1.3, 1.3, 2.5],
+                  arrOfURLs: [
+                R.file.willowost_01Gif()!, R.file.willowost_idle_01Gif()!,
+                R.file.willowost_02Gif()!, R.file.willowost_idle_02Gif()!,
+                R.file.willowost_03Gif()!, R.file.willowost_idle_03Gif()!,
+                R.file.willowost_04Gif()!, R.file.willowost_idle_04Gif()!,
+                R.file.willowost_finGif()!
+            ])),
+    .init(id: 5, affiramtionsRepeatCount: 5, breathRepeatCount: 5, seedsRewardCount: 30, treeCost: 100, minimalDaysCount: 5,
+          availableAffirmationsPerDay: 1, availableBreathPerDay: 1,
+          treeModel:
+            .init(name: "Pushildo", mainImgName: R.image.pushildo.name, completedImgName: R.image.pushildo_completed.name, stageCount: 6,
+                  growDurationsArr: [1.0, 1.0, 1.0, 1.3, 1.3, 1.3, 2.5],
+                  arrOfURLs: [
+                R.file.pushildo_01Gif()!, R.file.pushildo_idle_01Gif()!,
+                R.file.pushildo_02Gif()!, R.file.pushildo_idle_02Gif()!,
+                R.file.pushildo_03Gif()!, R.file.pushildo_idle_03Gif()!,
+                R.file.pushildo_04Gif()!, R.file.pushildo_idle_04Gif()!,
+                R.file.pushildo_05Gif()!, R.file.pushildo_idle_05Gif()!,
+                R.file.pushildo_06Gif()!, R.file.pushildo_idle_06Gif()!,
+                R.file.pushildo_finGif()!
+            ])),
+    .init(id: 6, affiramtionsRepeatCount: 4, breathRepeatCount: 4, seedsRewardCount: 100, treeCost: 1000, minimalDaysCount: 2,
+          availableAffirmationsPerDay: 2, availableBreathPerDay: 2,
+          treeModel:
+            .init(name: "Scalindo", mainImgName: R.image.scalindo.name, completedImgName: R.image.scalindo_completed.name, stageCount: 4,
+                  growDurationsArr: [1.1, 1.3, 1.3, 1.3, 3.6],
+                  arrOfURLs: [
+                R.file.scalindo_01Gif()!, R.file.scalindo_idle_01Gif()!,
+                R.file.scalindo_02Gif()!, R.file.scalindo_idle_02Gif()!,
+                R.file.scalindo_03Gif()!, R.file.scalindo_idle_03Gif()!,
+                R.file.scalindo_04Gif()!, R.file.scalindo_idle_04Gif()!,
+                R.file.scalindo_finGif()!
+            ])),
+    .init(id: 7, affiramtionsRepeatCount: 10, breathRepeatCount: 10, seedsRewardCount: 100, treeCost: 3000, minimalDaysCount: 5,
+          availableAffirmationsPerDay: 2, availableBreathPerDay: 2,
+          treeModel:
+            .init(name: "Skalinara", mainImgName: R.image.skalinara.name, completedImgName: R.image.skalinara_completed.name, stageCount: 6,
+                  growDurationsArr: [1.3, 1.3, 1.3, 1.3, 1.3, 1.3, 3.5],
+                  arrOfURLs: [
+                R.file.skalinara_01Gif()!, R.file.skalinara_idle_01Gif()!,
+                R.file.skalinara_02Gif()!, R.file.skalinara_idle_02Gif()!,
+                R.file.skalinara_03Gif()!, R.file.skalinara_idle_03Gif()!,
+                R.file.skalinara_04Gif()!, R.file.skalinara_idle_04Gif()!,
+                R.file.skalinara_05Gif()!, R.file.skalinara_idle_05Gif()!,
+                R.file.skalinara_06Gif()!, R.file.skalinara_idle_06Gif()!,
+                R.file.skalinara_finGif()!
+            ]))
+]
+
+
+
+
+

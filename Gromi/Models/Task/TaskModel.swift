@@ -188,5 +188,10 @@ extension TaskModel {
     func getStageCount() -> Int {
         return treeModel?.stageCount ?? 1
     }
+    
+    func getGrowGifFor2(stage: Int) -> (URL?, Double?) {
+        let str = treeModel!.arrOfFiles.first(where: {$0.contains("_0\(stage)")})
+        return (URL(string: str!), 1.4)
+    }
 }
 

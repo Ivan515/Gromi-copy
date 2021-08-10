@@ -207,7 +207,6 @@
 		AB3FC924260B483200F0A36B /* Activation.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = AB3FC91E260B483200F0A36B /* Activation.mp3 */; };
 		AB3FC925260B483200F0A36B /* Concentration.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = AB3FC91F260B483200F0A36B /* Concentration.mp3 */; };
 		AB3FC926260B483200F0A36B /* Creation.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = AB3FC920260B483200F0A36B /* Creation.mp3 */; };
-		AB3FC927260B483200F0A36B /* Balance.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = AB3FC921260B483200F0A36B /* Balance.mp3 */; };
 		AB40144225D54CE50081D004 /* UIView+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB40144125D54CE50081D004 /* UIView+Extension.swift */; };
 		AB40145625D551700081D004 /* UIColor+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB40145525D551700081D004 /* UIColor+Extension.swift */; };
 		AB53EAED26BC172C005C3614 /* CommingSoon.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB53EAEC26BC172C005C3614 /* CommingSoon.swift */; };
@@ -295,6 +294,10 @@
 		AB6D92AE261734F000C9DDB3 /* DatabaseManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB6D92AD261734F000C9DDB3 /* DatabaseManager.swift */; };
 		AB7004A525D571C40002D475 /* BaseNibView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB7004A425D571C40002D475 /* BaseNibView.swift */; };
 		AB72709725D5753A00C42871 /* UICollectionView+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB72709625D5753A00C42871 /* UICollectionView+Extension.swift */; };
+		AB7DA5CF26C170EB00F7B34D /* GifModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB7DA5CE26C170EB00F7B34D /* GifModel.swift */; };
+		AB7DA5D226C1717A00F7B34D /* TreeModelsConstants.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB7DA5D126C1717A00F7B34D /* TreeModelsConstants.swift */; };
+		AB7DA5D426C1718400F7B34D /* BreathModelsConstants.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB7DA5D326C1718400F7B34D /* BreathModelsConstants.swift */; };
+		AB7DA5D626C29DAD00F7B34D /* Balance.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = AB7DA5D526C29DAD00F7B34D /* Balance.mp3 */; };
 		AB7EE6CF25E933E700DF26D6 /* MotivationViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB7EE6CD25E933E700DF26D6 /* MotivationViewController.swift */; };
 		AB7EE6D025E933E700DF26D6 /* MotivationViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB7EE6CE25E933E700DF26D6 /* MotivationViewController.xib */; };
 		AB7EE6D425ED1C3400DF26D6 /* UILabel+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB7EE6D325ED1C3400DF26D6 /* UILabel+Extension.swift */; };
@@ -538,7 +541,6 @@
 		AB3FC91E260B483200F0A36B /* Activation.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = Activation.mp3; sourceTree = "<group>"; };
 		AB3FC91F260B483200F0A36B /* Concentration.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = Concentration.mp3; sourceTree = "<group>"; };
 		AB3FC920260B483200F0A36B /* Creation.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = Creation.mp3; sourceTree = "<group>"; };
-		AB3FC921260B483200F0A36B /* Balance.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = Balance.mp3; sourceTree = "<group>"; };
 		AB40144125D54CE50081D004 /* UIView+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIView+Extension.swift"; sourceTree = "<group>"; };
 		AB40145525D551700081D004 /* UIColor+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIColor+Extension.swift"; sourceTree = "<group>"; };
 		AB53EAEC26BC172C005C3614 /* CommingSoon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommingSoon.swift; sourceTree = "<group>"; };
@@ -626,6 +628,10 @@
 		AB6D92AD261734F000C9DDB3 /* DatabaseManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DatabaseManager.swift; sourceTree = "<group>"; };
 		AB7004A425D571C40002D475 /* BaseNibView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BaseNibView.swift; sourceTree = "<group>"; };
 		AB72709625D5753A00C42871 /* UICollectionView+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UICollectionView+Extension.swift"; sourceTree = "<group>"; };
+		AB7DA5CE26C170EB00F7B34D /* GifModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GifModel.swift; sourceTree = "<group>"; };
+		AB7DA5D126C1717A00F7B34D /* TreeModelsConstants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TreeModelsConstants.swift; sourceTree = "<group>"; };
+		AB7DA5D326C1718400F7B34D /* BreathModelsConstants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BreathModelsConstants.swift; sourceTree = "<group>"; };
+		AB7DA5D526C29DAD00F7B34D /* Balance.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; name = Balance.mp3; path = ../../../../../Downloads/Balance.mp3; sourceTree = "<group>"; };
 		AB7EE6CD25E933E700DF26D6 /* MotivationViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MotivationViewController.swift; sourceTree = "<group>"; };
 		AB7EE6CE25E933E700DF26D6 /* MotivationViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = MotivationViewController.xib; sourceTree = "<group>"; };
 		AB7EE6D325ED1C3400DF26D6 /* UILabel+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UILabel+Extension.swift"; sourceTree = "<group>"; };
@@ -1440,8 +1446,8 @@
 			children = (
 				AB3FC91E260B483200F0A36B /* Activation.mp3 */,
 				AB3FC91C260B483200F0A36B /* Awaking.mp3 */,
-				AB3FC921260B483200F0A36B /* Balance.mp3 */,
 				AB3FC91F260B483200F0A36B /* Concentration.mp3 */,
+				AB7DA5D526C29DAD00F7B34D /* Balance.mp3 */,
 				AB3FC920260B483200F0A36B /* Creation.mp3 */,
 				AB3FC91D260B483200F0A36B /* Relax.mp3 */,
 			);
@@ -1490,10 +1496,10 @@
 		AB40144525D54D530081D004 /* Core */ = {
 			isa = PBXGroup;
 			children = (
+				AB7DA5D026C1716300F7B34D /* CONSTANTS */,
 				AB3A315426B94F9F002BA697 /* Analytics */,
 				AB6D92AC261734E000C9DDB3 /* Realm */,
 				AB6D9223261373A900C9DDB3 /* TaskManager */,
-				ABC7459D25D5835D0099E848 /* Constants.swift */,
 				AB40143E25D54CC40081D004 /* Extensions */,
 				AB7004A425D571C40002D475 /* BaseNibView.swift */,
 				AB29C4C325D56F9600E89FCD /* NibLoadableView.swift */,
@@ -1634,6 +1640,7 @@
 			isa = PBXGroup;
 			children = (
 				AB6D92082611DA7B00C9DDB3 /* TreeModel.swift */,
+				AB7DA5CE26C170EB00F7B34D /* GifModel.swift */,
 			);
 			path = Tree;
 			sourceTree = "<group>";
@@ -1676,6 +1683,16 @@
 				AB6D92AD261734F000C9DDB3 /* DatabaseManager.swift */,
 			);
 			path = Realm;
+			sourceTree = "<group>";
+		};
+		AB7DA5D026C1716300F7B34D /* CONSTANTS */ = {
+			isa = PBXGroup;
+			children = (
+				ABC7459D25D5835D0099E848 /* Constants.swift */,
+				AB7DA5D126C1717A00F7B34D /* TreeModelsConstants.swift */,
+				AB7DA5D326C1718400F7B34D /* BreathModelsConstants.swift */,
+			);
+			path = CONSTANTS;
 			sourceTree = "<group>";
 		};
 		AB7EE6CB25E933D000DF26D6 /* Motivation */ = {
@@ -2049,6 +2066,7 @@
 				AB5BA8912695C12300026FEA /* Pushildo_idle_03.gif in Resources */,
 				AB3A245425DAB2F800755EC7 /* af_en2_003_Relieve Anxiety.mp3 in Resources */,
 				AB20E62B25F0D5EB00159F06 /* ChangeLanguageViewController.xib in Resources */,
+				AB7DA5D626C29DAD00F7B34D /* Balance.mp3 in Resources */,
 				AB8D014426035485006D6686 /* AllBreathViewController.xib in Resources */,
 				AB3A244F25DAB2F800755EC7 /* af_en2_016_Daily.mp3 in Resources */,
 				AB5BA91A2698562100026FEA /* Skalinara_idle_04.gif in Resources */,
@@ -2225,7 +2243,6 @@
 				AB3A24AB25DAB35200755EC7 /* af_en3_007_Money.mp3 in Resources */,
 				AB5BA8E72695D2F000026FEA /* Willowa_idle_04.gif in Resources */,
 				AB3A247E25DAB32A00755EC7 /* af_en1_003_Relieve Anxiety.mp3 in Resources */,
-				AB3FC927260B483200F0A36B /* Balance.mp3 in Resources */,
 				AB5BA8E32695D2F000026FEA /* Willowa_01.gif in Resources */,
 				ABD8076E25E66A87001989C6 /* TreesInfoTableCell.xib in Resources */,
 				AB3A245225DAB2F800755EC7 /* af_en2_017_Creator of life.mp3 in Resources */,
@@ -2345,6 +2362,7 @@
 				AB20E69325F7755900159F06 /* BreathViewController.swift in Sources */,
 				AB3A24FD25DEBAA100755EC7 /* TotalProgressView.swift in Sources */,
 				AB20E71625FB67C300159F06 /* AffirmationVoiceCollectionCell.swift in Sources */,
+				AB7DA5CF26C170EB00F7B34D /* GifModel.swift in Sources */,
 				AB5FC00E25E3FFE60065FD27 /* ProfileViewController.swift in Sources */,
 				AB3FC8DF2608CEB700F0A36B /* ToolTipViewController.swift in Sources */,
 				AB3A239425DA806C00755EC7 /* AffirmationModel.swift in Sources */,
@@ -2371,6 +2389,7 @@
 				AB29C4C425D56F9600E89FCD /* NibLoadableView.swift in Sources */,
 				AB3FC8AA2604A97100F0A36B /* OnboardingCollectionCell.swift in Sources */,
 				AB34280A25D53E4900C30B61 /* ViewController.swift in Sources */,
+				AB7DA5D426C1718400F7B34D /* BreathModelsConstants.swift in Sources */,
 				AB3A24FA25DE78FC00755EC7 /* CustomSegmentSelector.swift in Sources */,
 				AB3A250125DEC1C100755EC7 /* BaseViewModel.swift in Sources */,
 				AB5BA920269F453200026FEA /* CompletedTaskModel.swift in Sources */,
@@ -2410,6 +2429,7 @@
 				AB6D92092611DA7B00C9DDB3 /* TreeModel.swift in Sources */,
 				ABD9405225D570D700834E83 /* NSObject+Extension.swift in Sources */,
 				AB20E5EA25EF866100159F06 /* SettingsPersonalTableCell.swift in Sources */,
+				AB7DA5D226C1717A00F7B34D /* TreeModelsConstants.swift in Sources */,
 				AB20E71F25FB9CDB00159F06 /* Int+Extension.swift in Sources */,
 				AB3A250E25DFC6B200755EC7 /* ChangeAffirmationViewController.swift in Sources */,
 				ABC60A8C25D57886000A4323 /* MainViewController.swift in Sources */,

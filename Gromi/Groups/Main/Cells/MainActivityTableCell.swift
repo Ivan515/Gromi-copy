@@ -297,40 +297,43 @@ extension MainActivityTableCell {
     func checkTaskStatus() {
         guard let localTaskObj = AllTasksArray.first(where: {$0.id == taskModel.id}) else {return}
         let gifsArr = taskManager.getGifs(model: localTaskObj)
+        let currentStage = taskManager.getCurrentStage(model: localTaskObj)
         print("\n\n\n\n")
         print(gifsArr)
-        print("\n\n\n\n")
+        print("\n\n\n\n*******\nCURRENT STAGE \(currentStage)\n*******\n\n")
         for (index, m) in gifsArr.enumerated() {
+            // это растущая гифка
             if index == 0 {
                 self.gifImageView.image = UIImage.gif(url: m!.absoluteString)
             }
-            if index == 1 {
-                let ping =  1.2
-                DispatchQueue.main.asyncAfter(deadline: .now() + ping) {
-                    self.gifImageView.image = UIImage.gif(url: m!.absoluteString)
-                }
-            }
-            if index == 2 {
-                let ping = taskModel.treeModel!.stageCount == 3 ? 3.6 : 1.2
-                DispatchQueue.main.asyncAfter(deadline: .now() + ping) {
-                    self.gifImageView.image = UIImage.gif(url: m!.absoluteString)
-                }
-            }
             
-//            if index == taskModel.treeModel!.stageCount - 1 {
-            //3 гифки только после выполения всего задания
-            if gifsArr.count == 3, index == 2 {
-                let ping = 3.6
+            // это растущая гифка или если их 3 в массиве - fin гифка
+            if index == 1 {
+                let ping = localTaskObj.treeModel?.growDurations[currentStage - 1] ?? 1
                 DispatchQueue.main.asyncAfter(deadline: .now() + ping) {
                     self.gifImageView.image = UIImage.gif(url: m!.absoluteString)
-                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
-                        self.completeState()
-                        NotificationCenter.default.post(name: .showTaskComplete, object: nil)
+                    if gifsArr.count != 3 {return}
+                    
+                    //Последняя idle гифка
+                    let lastPing = localTaskObj.treeModel?.growDurations.last ?? 1
+                    DispatchQueue.main.asyncAfter(deadline: .now() + lastPing) {
+                        self.lastImgAction(url: gifsArr.last!!)
                     }
                 }
             }
         }
 
     }
+    
+    func lastImgAction(url: URL) {
+        self.gifImageView.image = UIImage.gif(url: url.absoluteString)
+        
+        //здесь изменения статуса и открытие Congratulations
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+            self.completeState()
+            NotificationCenter.default.post(name: .showTaskComplete, object: nil)
+        }
+    }
 }
+
 

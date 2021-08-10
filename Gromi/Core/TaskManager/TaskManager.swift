@@ -65,6 +65,30 @@ extension TaskManager {
 //        return [model.getLastGrowGif(), model.getLastIdleGif()]
     }
     
+    func getCurrentStage(model: TaskModel) -> Int {
+        var currentStage = 0
+        let affirmCurrentValue = UserDefaults.standard.get(key: .taskCountAffirmations) as? Int ?? 0
+        let breathCurrentValue = UserDefaults.standard.get(key: .taskCountBreath) as? Int ?? 0
+        
+        let allTasksCount = model.breathRepeatCount + model.affiramtionsRepeatCount
+        
+        let completeTasksCount = affirmCurrentValue + breathCurrentValue
+        
+        let taskPercent = Double(completeTasksCount) / Double(allTasksCount)
+        let stageCount = model.getStageCount()
+        
+        currentStage = Int((Double(stageCount) * taskPercent).rounded())
+        if currentStage == 0 { currentStage = 1 }
+        if currentStage == 1, taskPercent > 0 {
+            currentStage = 2
+        }
+        if currentStage == stageCount {
+            currentStage = stageCount - 1
+        }
+        
+        return currentStage
+    }
+    
     func affrmationLissened() {
         guard let currentTask = DatabaseManager.shared.getInProgressTask() else {return}
         configureTreeReminderPushAfterTask()
@@ -129,5 +153,4 @@ extension TaskManager {
         UserDefaults.standard.save(value: date, key: .seedsCollectionPushDate)
     }
 }
-
 
