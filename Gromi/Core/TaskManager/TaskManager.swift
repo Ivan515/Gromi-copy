@@ -148,6 +148,7 @@ extension TaskManager {
         let date = Date()
         let notificationDate = Calendar.current.date(byAdding: .minute, value: PUSH_SEEDS_COLLECTION_TIME_LAG, to: date)!
         let appDelegate = UIApplication.shared.delegate as! AppDelegate
+        
         appDelegate.removePendingNotification(type: .seedsCollection)
         appDelegate.configureLocalNotifications(type: .seedsCollection, date: notificationDate, repeats: false)
         UserDefaults.standard.save(value: date, key: .seedsCollectionPushDate)

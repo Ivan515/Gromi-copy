@@ -27,8 +27,7 @@ class TaskTreeView: BaseNibView {
     }
     
     func configureWith(model: TaskModel) {
-        
-        self.treeImg.image = UIImage(named: model.treeModel!.mainImgName)
+        treeImg.image = UIImage(named: model.treeModel!.completedImgName)
         seedsCountLbl.text = "\(model.seedsRewardCount)"
     }
 

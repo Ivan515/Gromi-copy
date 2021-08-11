@@ -38,6 +38,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     
     func applicationDidEnterBackground(_ application: UIApplication) {
         configureTreeReminder()
+        checkNotifications()
     }
 }
 
@@ -130,6 +131,16 @@ extension AppDelegate {
     
     func removePendingNotification(type: PushType) {
         UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: [type.id])
+    }
+    
+    func checkNotifications() {
+        UNUserNotificationCenter.current().getPendingNotificationRequests { notifArr in
+            print("\n\n\n*****\nPENDING NOTIFICATIONS\n*****\n\n\n")
+            for n in notifArr {
+                print(n.identifier)
+                print(n.trigger)
+            }
+        }
     }
 
     

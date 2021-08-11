@@ -109,6 +109,7 @@ class MainViewController: UIViewController {
         let date = Date()
         let notificationDate = Calendar.current.date(byAdding: .minute, value: PUSH_NEW_TREE_TIME_LAG, to: date)!
         let appDelegate = UIApplication.shared.delegate as! AppDelegate
+        appDelegate.removePendingNotification(type: .treeReminders)
         appDelegate.configureLocalNotifications(type: .newTree, date: notificationDate, repeats: true)
 //        UserDefaults.standard.save(value: date, key: .seedsCollectionPushDate)
     }

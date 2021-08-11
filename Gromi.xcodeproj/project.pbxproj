@@ -297,7 +297,7 @@
 		AB7DA5CF26C170EB00F7B34D /* GifModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB7DA5CE26C170EB00F7B34D /* GifModel.swift */; };
 		AB7DA5D226C1717A00F7B34D /* TreeModelsConstants.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB7DA5D126C1717A00F7B34D /* TreeModelsConstants.swift */; };
 		AB7DA5D426C1718400F7B34D /* BreathModelsConstants.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB7DA5D326C1718400F7B34D /* BreathModelsConstants.swift */; };
-		AB7DA5D626C29DAD00F7B34D /* Balance.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = AB7DA5D526C29DAD00F7B34D /* Balance.mp3 */; };
+		AB7DA5DA26C2F0E100F7B34D /* Balance.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = AB7DA5D926C2F0E100F7B34D /* Balance.mp3 */; };
 		AB7EE6CF25E933E700DF26D6 /* MotivationViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB7EE6CD25E933E700DF26D6 /* MotivationViewController.swift */; };
 		AB7EE6D025E933E700DF26D6 /* MotivationViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB7EE6CE25E933E700DF26D6 /* MotivationViewController.xib */; };
 		AB7EE6D425ED1C3400DF26D6 /* UILabel+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB7EE6D325ED1C3400DF26D6 /* UILabel+Extension.swift */; };
@@ -631,7 +631,7 @@
 		AB7DA5CE26C170EB00F7B34D /* GifModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GifModel.swift; sourceTree = "<group>"; };
 		AB7DA5D126C1717A00F7B34D /* TreeModelsConstants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TreeModelsConstants.swift; sourceTree = "<group>"; };
 		AB7DA5D326C1718400F7B34D /* BreathModelsConstants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BreathModelsConstants.swift; sourceTree = "<group>"; };
-		AB7DA5D526C29DAD00F7B34D /* Balance.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; name = Balance.mp3; path = ../../../../../Downloads/Balance.mp3; sourceTree = "<group>"; };
+		AB7DA5D926C2F0E100F7B34D /* Balance.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; name = Balance.mp3; path = ../../../../../Downloads/Balance.mp3; sourceTree = "<group>"; };
 		AB7EE6CD25E933E700DF26D6 /* MotivationViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MotivationViewController.swift; sourceTree = "<group>"; };
 		AB7EE6CE25E933E700DF26D6 /* MotivationViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = MotivationViewController.xib; sourceTree = "<group>"; };
 		AB7EE6D325ED1C3400DF26D6 /* UILabel+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UILabel+Extension.swift"; sourceTree = "<group>"; };
@@ -1446,8 +1446,8 @@
 			children = (
 				AB3FC91E260B483200F0A36B /* Activation.mp3 */,
 				AB3FC91C260B483200F0A36B /* Awaking.mp3 */,
+				AB7DA5D926C2F0E100F7B34D /* Balance.mp3 */,
 				AB3FC91F260B483200F0A36B /* Concentration.mp3 */,
-				AB7DA5D526C29DAD00F7B34D /* Balance.mp3 */,
 				AB3FC920260B483200F0A36B /* Creation.mp3 */,
 				AB3FC91D260B483200F0A36B /* Relax.mp3 */,
 			);
@@ -2066,7 +2066,7 @@
 				AB5BA8912695C12300026FEA /* Pushildo_idle_03.gif in Resources */,
 				AB3A245425DAB2F800755EC7 /* af_en2_003_Relieve Anxiety.mp3 in Resources */,
 				AB20E62B25F0D5EB00159F06 /* ChangeLanguageViewController.xib in Resources */,
-				AB7DA5D626C29DAD00F7B34D /* Balance.mp3 in Resources */,
+				AB7DA5DA26C2F0E100F7B34D /* Balance.mp3 in Resources */,
 				AB8D014426035485006D6686 /* AllBreathViewController.xib in Resources */,
 				AB3A244F25DAB2F800755EC7 /* af_en2_016_Daily.mp3 in Resources */,
 				AB5BA91A2698562100026FEA /* Skalinara_idle_04.gif in Resources */,
@@ -2537,7 +2537,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 8;
+				CURRENT_PROJECT_VERSION = 9;
 				DEVELOPMENT_TEAM = ECY5US287K;
 				ENABLE_TESTABILITY = YES;
 				INFOPLIST_FILE = "$(SRCROOT)/Gromi/AppCore/Info.plist";
@@ -2623,7 +2623,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 8;
+				CURRENT_PROJECT_VERSION = 9;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = ECY5US287K;
 				INFOPLIST_FILE = "$(SRCROOT)/Gromi/AppCore/Info.plist";
