@@ -68,10 +68,30 @@ func GetReaders(id: String) -> [ReaderModel] {
     return EN_Readers
 }
 
+let privacyEnURL = "https://hypnopedia.site/assets/gromi/privacy_policy_en.pdf"
+let privacyRuURL = "https://hypnopedia.site/assets/gromi/privacy_policy_ru.pdf"
+let termsEnURL = "https://hypnopedia.site/assets/gromi/terms_and_conditions_en.pdf"
+let termsRuURL = "https://hypnopedia.site/assets/gromi/terms_and_conditions_ru.pdf"
 
+enum URL_TYPE {
+    case privacy
+    case terms
+}
 
-
-
+func GET_DOCS_URL(type: URL_TYPE, lang: String) -> URL {
+    switch type {
+    case .privacy:
+        if lang == "ru" {
+            return URL(string: privacyRuURL)!
+        }
+        return URL(string: privacyEnURL)!
+    case .terms:
+        if lang == "ru" {
+            return URL(string: termsRuURL)!
+        }
+        return URL(string: termsEnURL)!
+    }
+}
 
 
 

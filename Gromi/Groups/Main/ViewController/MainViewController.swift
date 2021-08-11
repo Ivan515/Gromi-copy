@@ -165,6 +165,7 @@ extension MainViewController {
             
             if UserDefaults.standard.get(key: .isTooltipDone) == nil {
                 let state: ToolTipViewController.State = UserDefaults.standard.get(key: .taskCountAffirmations) as? Int ?? 0 > 0 ? .breath : .affirm
+                if UIApplication.topViewController() != self {return}
                 router.openToolTips(state: state)
             }
             return
@@ -272,7 +273,8 @@ extension MainViewController: ToolTipDelegate {
 extension MainViewController: OnboardingDelegate {
     func affirmationIsDone() {
         if UserDefaults.standard.get(key: .isTooltipDone) == nil {
-            DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
+                if UIApplication.topViewController() != self {return}
                 self.router.openToolTips(state: .breath)
             }
         }

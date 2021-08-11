@@ -39,11 +39,15 @@ extension SettingsGeneralTableCell {
         titleLbl.text = "General".localized
         
         topView.set(title: "Terms".localized, state: .action) { isOn in
-            print("topview tap")
+            let lang = UserDefaults.standard.get(key: .appLanguage) as? String ?? "en"
+            let url = GET_DOCS_URL(type: .terms, lang: lang)
+            UIApplication.shared.open(url)
         }
         
         midleView.set(title: "Privacy".localized, state: .action) { isOn in
-            
+            let lang = UserDefaults.standard.get(key: .appLanguage) as? String ?? "en"
+            let url = GET_DOCS_URL(type: .privacy, lang: lang)
+            UIApplication.shared.open(url)
         }
         
         botView.set(title: "Faq".localized, state: .action) { isOn in
