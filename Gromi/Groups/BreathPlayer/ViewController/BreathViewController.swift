@@ -24,6 +24,8 @@ class BreathViewController: UIViewController {
     
     @IBOutlet weak var infoViewHeightConstraint: NSLayoutConstraint!
     @IBOutlet weak var animationHeightConstraint: NSLayoutConstraint!
+    
+    @IBOutlet weak var setBotConstraint: NSLayoutConstraint! //50
 
     var model = BreathBalanceModel
     private var currentNumberOfSets = 1
@@ -103,7 +105,9 @@ extension BreathViewController {
         
         infoViewHeightConstraint.constant = SCREEN_SIZE.height > 700 ? 314 : 280
         
-        animationHeightConstraint.constant = SCREEN_SIZE.height > 700 ? 538 : 450
+        animationHeightConstraint.constant = SCREEN_SIZE.height > 700 ? 538 : 420
+        
+        setBotConstraint.constant = SCREEN_SIZE.height > 700 ? 50 : 20
     }
     
     func finishBreathSet() {
