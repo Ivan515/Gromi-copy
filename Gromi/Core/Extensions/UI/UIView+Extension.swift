@@ -129,43 +129,44 @@ extension UIView {
 
 extension UIView {
     func configureShadow() {
-        let shadowPathBlack = UIBezierPath()
-        shadowPathBlack.move(to: CGPoint(x: -2, y: frame.height + 2))
-        shadowPathBlack.addLine(to: CGPoint(x: frame.width + 2, y: -2))
-        shadowPathBlack.addLine(to: CGPoint(x: frame.width + 2, y: frame.height + 2))
-        shadowPathBlack.addLine(to: CGPoint(x: -2, y: frame.height + 2))
-        
-        
-        let firstLayer = CALayer()
-        firstLayer.frame = CGRect(x: 0, y: 0, width: frame.width, height: frame.height)
-        firstLayer.shadowPath = shadowPathBlack.cgPath
-        firstLayer.shadowRadius = 3
-        firstLayer.shadowOffset = .zero
-        firstLayer.shadowOpacity = 1
-        firstLayer.shadowColor = UIColor.darkShadowColor.cgColor
-        
-        
-        layer.insertSublayer(firstLayer, at: 0)
-        
-        let shadowPathWhite = UIBezierPath()
-        shadowPathWhite.move(to: CGPoint(x: -2, y: frame.height + 2))
-        shadowPathWhite.addLine(to: CGPoint(x: -2, y: -2))
-        shadowPathWhite.addLine(to: CGPoint(x: frame.width + 2, y: -2))
-        shadowPathWhite.addLine(to: CGPoint(x: -2, y: frame.height + 2))
-        
-        let secLayer = CALayer()
-        secLayer.frame = CGRect(x: 0, y: 0, width: frame.width, height: frame.height)
-        secLayer.shadowPath = shadowPathWhite.cgPath
-        secLayer.shadowRadius = 3
-        secLayer.shadowOffset = .zero
-        secLayer.shadowOpacity = 1
-        secLayer.shadowColor = UIColor.white.withAlphaComponent(0.9).cgColor
-        
-        
-        layer.insertSublayer(secLayer, at: 1)
+        configureSmallShadow()
+//        let shadowPathBlack = UIBezierPath()
+//        shadowPathBlack.move(to: CGPoint(x: -2, y: frame.height + 2))
+//        shadowPathBlack.addLine(to: CGPoint(x: frame.width + 2, y: -2))
+//        shadowPathBlack.addLine(to: CGPoint(x: frame.width + 2, y: frame.height + 2))
+//        shadowPathBlack.addLine(to: CGPoint(x: -2, y: frame.height + 2))
+//
+//
+//        let firstLayer = CALayer()
+//        firstLayer.frame = CGRect(x: 0, y: 0, width: frame.width, height: frame.height)
+//        firstLayer.shadowPath = shadowPathBlack.cgPath
+//        firstLayer.shadowRadius = 3
+//        firstLayer.shadowOffset = .zero
+//        firstLayer.shadowOpacity = 1
+//        firstLayer.shadowColor = UIColor.darkShadowColor.cgColor
+//
+//
+//        layer.insertSublayer(firstLayer, at: 0)
+//
+//        let shadowPathWhite = UIBezierPath()
+//        shadowPathWhite.move(to: CGPoint(x: -2, y: frame.height + 2))
+//        shadowPathWhite.addLine(to: CGPoint(x: -2, y: -2))
+//        shadowPathWhite.addLine(to: CGPoint(x: frame.width + 2, y: -2))
+//        shadowPathWhite.addLine(to: CGPoint(x: -2, y: frame.height + 2))
+//
+//        let secLayer = CALayer()
+//        secLayer.frame = CGRect(x: 0, y: 0, width: frame.width, height: frame.height)
+//        secLayer.shadowPath = shadowPathWhite.cgPath
+//        secLayer.shadowRadius = 3
+//        secLayer.shadowOffset = .zero
+//        secLayer.shadowOpacity = 1
+//        secLayer.shadowColor = UIColor.white.withAlphaComponent(0.9).cgColor
+//
+//
+//        layer.insertSublayer(secLayer, at: 1)
     }
     
-    func configureSmallShadow() {
+    func configureSmallShadow(shadowRadius: CGFloat = 4, blackOpacity: Float = 1.0) {
         let shadowPathBlack = UIBezierPath()
         shadowPathBlack.move(to: CGPoint(x: -1, y: frame.height + 1))
         shadowPathBlack.addLine(to: CGPoint(x: frame.width + 1, y: -1))
@@ -176,10 +177,11 @@ extension UIView {
         let firstLayer = CALayer()
         firstLayer.frame = CGRect(x: 0, y: 0, width: frame.width, height: frame.height)
         firstLayer.shadowPath = shadowPathBlack.cgPath
-        firstLayer.shadowRadius = 2
+        firstLayer.shadowRadius = shadowRadius
         firstLayer.shadowOffset = .zero
-        firstLayer.shadowOpacity = 1
+        firstLayer.shadowOpacity = blackOpacity
         firstLayer.shadowColor = UIColor.darkShadowColor.cgColor
+//        firstLayer.cornerRadius = 100
         
         
         layer.insertSublayer(firstLayer, at: 0)
@@ -193,7 +195,45 @@ extension UIView {
         let secLayer = CALayer()
         secLayer.frame = CGRect(x: 0, y: 0, width: frame.width, height: frame.height)
         secLayer.shadowPath = shadowPathWhite.cgPath
-        secLayer.shadowRadius = 2
+        secLayer.shadowRadius = 4//2
+        secLayer.shadowOffset = .zero
+        secLayer.shadowOpacity = 1
+        secLayer.shadowColor = UIColor.white.withAlphaComponent(0.9).cgColor
+        
+        
+        layer.insertSublayer(secLayer, at: 1)
+    }
+    
+    func configureBtnShadow(shadowRadius: CGFloat = 4, blackOpacity: Float = 1.0) {
+        let shadowPathBlack = UIBezierPath()
+        shadowPathBlack.move(to: CGPoint(x: -1, y: frame.height + 1))
+        shadowPathBlack.addLine(to: CGPoint(x: frame.width + 1, y: -1))
+        shadowPathBlack.addLine(to: CGPoint(x: frame.width + 1, y: frame.height + 1))
+        shadowPathBlack.addLine(to: CGPoint(x: -1, y: frame.height + 1))
+        
+        
+        let firstLayer = CALayer()
+        firstLayer.frame = CGRect(x: 0, y: 0, width: frame.width + 2, height: frame.height + 2)
+        firstLayer.shadowPath = shadowPathBlack.cgPath
+        firstLayer.shadowRadius = 10
+        firstLayer.shadowOffset = .zero
+        firstLayer.shadowOpacity = 0.8//blackOpacity
+        firstLayer.shadowColor = UIColor.darkShadowColor.cgColor
+//        firstLayer.cornerRadius = 100
+        
+        
+        layer.insertSublayer(firstLayer, at: 0)
+        
+        let shadowPathWhite = UIBezierPath()
+        shadowPathWhite.move(to: CGPoint(x: -1, y: frame.height + 1))
+        shadowPathWhite.addLine(to: CGPoint(x: -1, y: -1))
+        shadowPathWhite.addLine(to: CGPoint(x: frame.width + 1, y: -1))
+        shadowPathWhite.addLine(to: CGPoint(x: -1, y: frame.height + 1))
+        
+        let secLayer = CALayer()
+        secLayer.frame = CGRect(x: 0, y: 0, width: frame.width, height: frame.height)
+        secLayer.shadowPath = shadowPathWhite.cgPath
+        secLayer.shadowRadius = 4//2
         secLayer.shadowOffset = .zero
         secLayer.shadowOpacity = 1
         secLayer.shadowColor = UIColor.white.withAlphaComponent(0.9).cgColor

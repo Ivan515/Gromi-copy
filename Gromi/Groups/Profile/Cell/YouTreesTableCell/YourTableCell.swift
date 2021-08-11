@@ -32,7 +32,7 @@ class YourTableCell: UITableViewCell {
     
     override func draw(_ rect: CGRect) {
         if isFirst == false {return}
-        mainView.configureShadow()
+        mainView.configureSmallShadow(blackOpacity: 0.7)
         isFirst = false
     }
     

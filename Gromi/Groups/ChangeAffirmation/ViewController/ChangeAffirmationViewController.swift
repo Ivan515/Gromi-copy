@@ -31,7 +31,8 @@ class ChangeAffirmationViewController: UIViewController {
     override func viewDidLayoutSubviews() {
         if isFirst == false {return}
         tableBackView.configureShadow()
-        saveBackView.configureShadow()
+        bottomView.configureShadow()
+//        saveBackView.configureShadow()
         isFirst = false
     }
     
@@ -72,8 +73,8 @@ extension ChangeAffirmationViewController {
         saveBtn.baseConfig()
         saveBtn.backgroundColor = .buttonOrange
         saveBtn.titleLabel?.textColor = .white
-        saveBackView.baseConfig()
-        saveBackView.clipsToBounds = true
+//        saveBackView.baseConfig()
+//        saveBackView.clipsToBounds = true
     }
     
     func configureAffirmation() {

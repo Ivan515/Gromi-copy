@@ -70,11 +70,12 @@ class TaskDetailsViewController: UIViewController {
     
     override func viewDidLayoutSubviews() {
         if isFirst == false {return}
-        actionBackView.configureShadow()
+        actionBackView.configureBtnShadow(shadowRadius: 8)
+//        actionBackView.configureShadow()
         
-        taskBackView.configureSmallShadow()
-        affirmBackView.configureSmallShadow()
-        breathBackView.configureSmallShadow()
+        taskBackView.configureSmallShadow(blackOpacity: 0.7)
+        affirmBackView.configureSmallShadow(blackOpacity: 0.7)
+        breathBackView.configureSmallShadow(blackOpacity: 0.7)
         
         view.layoutIfNeeded()
         isFirst = false
