@@ -196,8 +196,8 @@
 "SeedCollectionTitle" = "Time to collect seeds!";
 "SeedsCollectionText" = "Go to your profile page and collect all the seeds from your trees";
 
-"TreeRemindersText" = "";
-"TreeReminderTitle" = "";
+"TreeReminderTitle" = "Time to grow a tree!";
+"TreeRemindersText" = "Find one minute for yourself! Listen affirmation or breath to fell better";
 
 "NewTreePushTitle" = "Grow new tree today!";
 "NewTreePushText" = "Listen affirmation and breath in order to feel better";
@@ -234,3 +234,8 @@
 
 "Price" = "Price";
 "Gives" = "Gives";
+
+"Task_af_done_title" = "Affirmation tasks are completed";
+"Task_af_done_text" = "Breathe to finish growing this tree.";
+"Task_breath_done_title" = "Breath tasks are completed.";
+"Task_breath_done_text" = "Listen to affirmations to finish growing this tree.";

@@ -87,26 +87,7 @@ extension AppDelegate {
         }
     }
     
-    func planNotifiaction(type: PushType, date: Date, repeats: Bool) {
-        if notificationCenter.delegate == nil {
-            notificationCenter.delegate = self
-        }
-        let dateInfo = Calendar.current.dateComponents([.hour, .minute], from: date)
-        let trigger = UNCalendarNotificationTrigger(dateMatching: dateInfo, repeats: repeats)
-        
-        let content = UNMutableNotificationContent()
-        content.title = type.title
-        content.body = type.text
-        content.sound = UNNotificationSound.default
-        
-        let request = UNNotificationRequest(identifier: type.id, content: content, trigger: trigger)
-
-        notificationCenter.add(request) { (error) in
-           if error != nil {
-              print("error in notification!")
-           }
-        }
-    }
+    
     
     func requestAuthForLocalNotifications(completion: @escaping (_ isAllow: Bool) ->()) {
          notificationCenter.delegate = self
@@ -128,21 +109,6 @@ extension AppDelegate {
           }
       }
     }
-    
-    func removePendingNotification(type: PushType) {
-        UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: [type.id])
-    }
-    
-    func checkNotifications() {
-        UNUserNotificationCenter.current().getPendingNotificationRequests { notifArr in
-            print("\n\n\n*****\nPENDING NOTIFICATIONS\n*****\n\n\n")
-            for n in notifArr {
-                print(n.identifier)
-                print(n.trigger)
-            }
-        }
-    }
-
     
     func configureReader() {
         let langStr = Locale.current.languageCode ?? ""
@@ -221,8 +187,52 @@ extension AppDelegate {
 //        guard let date = Calendar.current.date(byAdding: .minute, value: PUSH_TREE_REMINDER_TIMELAG, to: Date()) else {return}
 //        planNotifiaction(type: .treeReminders, date: date, repeats: false)
     }
-
 }
+
+// MARK: -
+// MARK: - про пуши
+
+extension AppDelegate {
+    func planNotifiaction(type: PushType, date: Date, repeats: Bool) {
+        if notificationCenter.delegate == nil {
+            notificationCenter.delegate = self
+        }
+        let dateInfo = Calendar.current.dateComponents([.hour, .minute], from: date)
+        let trigger = UNCalendarNotificationTrigger(dateMatching: dateInfo, repeats: repeats)
+        
+        let content = UNMutableNotificationContent()
+        content.title = type.title
+        content.body = type.text
+        content.sound = UNNotificationSound.default
+        
+        let request = UNNotificationRequest(identifier: type.id, content: content, trigger: trigger)
+
+        notificationCenter.add(request) { (error) in
+           if error != nil {
+              print("error in notification!")
+           }
+        }
+    }
+    
+    func removePendingNotification(type: PushType) {
+        UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: [type.id])
+    }
+    
+    func checkNotifications() {
+        UNUserNotificationCenter.current().getPendingNotificationRequests { notifArr in
+            print("\n\n\n*****\nPENDING NOTIFICATIONS\n*****\n\n\n")
+            for n in notifArr {
+                print(n.identifier)
+                print(n.trigger)
+            }
+        }
+    }
+    
+}
+
+
+// MARK: -
+// MARK: - тап на пуш
 
 extension AppDelegate: UNUserNotificationCenterDelegate {
     func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse, withCompletionHandler completionHandler: @escaping () -> Void) {

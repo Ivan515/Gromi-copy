@@ -137,12 +137,12 @@ extension TaskManager {
         appDel.configureLocalNotifications(type: .treeReminders, date: date, repeats: true)
     }
     
-    func configureFirstSeedCollectionPush() {
-        guard let date = Calendar.current.date(byAdding: .minute, value: PUSH_FIRST_SEED_COLLECTION, to: Date()),
-              let appDel = UIApplication.shared.delegate as? AppDelegate else {return}
-        
-        appDel.configureLocalNotifications(type: .seedsCollection, date: date, repeats: false)
-    }
+//    func configureFirstSeedCollectionPush() { // вызывается на congratulations
+//        guard let date = Calendar.current.date(byAdding: .minute, value: PUSH_FIRST_SEED_COLLECTION, to: Date()),
+//              let appDel = UIApplication.shared.delegate as? AppDelegate else {return}
+//        appDel.removePendingNotification(type: .seedsCollection)
+//        appDel.configureLocalNotifications(type: .seedsCollection, date: date, repeats: false)
+//    }
     
     func updateSeedCollectionReminder() {
         let date = Date()
@@ -151,6 +151,7 @@ extension TaskManager {
         
         appDelegate.removePendingNotification(type: .seedsCollection)
         appDelegate.configureLocalNotifications(type: .seedsCollection, date: notificationDate, repeats: false)
+        UserDefaults.standard.remove(key: .seedsCollectionPushDate)
         UserDefaults.standard.save(value: date, key: .seedsCollectionPushDate)
     }
 }

@@ -29,6 +29,8 @@ class MainViewController: UIViewController {
         NotificationCenter.default.addObserver(self, selector: #selector(reloadWithCompleteTask), name: .taskIsDone, object: nil)
         NotificationCenter.default.addObserver(self, selector: #selector(reloadAffirmationName), name: .affirmationFileChanged, object: nil)
         NotificationCenter.default.addObserver(self, selector: #selector(seedsUpdate), name: .seedsUpdate, object: nil)
+        
+//        UserDefaults.standard.save(value: 1000, key: .seedsCount)
     }
     
     override func viewDidLayoutSubviews() {
@@ -84,6 +86,7 @@ class MainViewController: UIViewController {
             let isOnboard = UserDefaults.standard.get(key: .firstCongratulations) as? Bool ?? true
             router.openCongratulations(model: localTask, isOnboard: isOnboard)
             addGrowNewTreeNotification()
+            TaskManager.shared.updateSeedCollectionReminder()
         }
     }
     
@@ -110,6 +113,7 @@ class MainViewController: UIViewController {
         let notificationDate = Calendar.current.date(byAdding: .minute, value: PUSH_NEW_TREE_TIME_LAG, to: date)!
         let appDelegate = UIApplication.shared.delegate as! AppDelegate
         appDelegate.removePendingNotification(type: .treeReminders)
+        appDelegate.removePendingNotification(type: .newTree)
         appDelegate.configureLocalNotifications(type: .newTree, date: notificationDate, repeats: true)
 //        UserDefaults.standard.save(value: date, key: .seedsCollectionPushDate)
     }
@@ -218,28 +222,45 @@ extension MainViewController: CollectionDelegate {
     }
 }
 
+// MARK: -
+// MARK: - CIRCLE BTNS ACTIONS
 
 extension MainViewController: MainActivityDelegate {
+    // Affirmation circle btn
     func openAffirmationTask(isOnboard: Bool) {
         guard let currentAffirmationFileName = UserDefaults.standard.get(key: .selectedAffirmationFileName) as? String,
               let afModel = Affirmations_Array.first(where: {$0.fileName.rawValue == currentAffirmationFileName}),
               let progressTask = DatabaseManager.shared.getInProgressTask() else {return}
-
+        
+        let affDoneTasks = UserDefaults.standard.get(key: .taskCountAffirmations) as? Int ?? 0
+        if affDoneTasks >= progressTask.affiramtionsRepeatCount {
+            //все задания по афирмации готовы
+            router.openAfTaskDone()
+            return
+        }
+        
         if progressTask.checkAfTasksBlocked() {
+            //перерыв между заданиями
             let blockMinutes = progressTask.getAfBlockTime()
-            let hours = blockMinutes/60
-            router.openAFUnavailable(time: hours)
+            router.openAFUnavailable(time: blockMinutes)
             return
         }
         
         router.openPlayAffirmation(model: afModel, isTask: true, isOnboard: isOnboard)
     } 
     
+    // Breath circle btn
     func openBreathTask(isOnboard: Bool) {
+        let breathDoneTasks = UserDefaults.standard.get(key: .taskCountBreath) as? Int ?? 0
+        if breathDoneTasks >= progressTask?.breathRepeatCount ?? 0 {
+            //все задания по дыханию готовы
+            router.openBreathTaskDone()
+            return
+        }
         if progressTask?.checkBreathTasksBlocked() ?? false {
+            //перерыв между заданиями
             let blockMinutes = progressTask?.getBreathBlockTime() ?? 0
-            let hours = blockMinutes/60
-            router.openBreathUnavailable(time: hours)
+            router.openBreathUnavailable(time: blockMinutes)
             return
         }
         router.seeAll(state: .breath, isTask: true, isOnboard: isOnboard)

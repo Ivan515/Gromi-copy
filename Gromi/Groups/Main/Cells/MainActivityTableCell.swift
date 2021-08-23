@@ -329,7 +329,7 @@ extension MainActivityTableCell {
         self.gifImageView.image = UIImage.gif(url: url.absoluteString)
         
         //здесь изменения статуса и открытие Congratulations
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
             self.completeState()
             NotificationCenter.default.post(name: .showTaskComplete, object: nil)
         }

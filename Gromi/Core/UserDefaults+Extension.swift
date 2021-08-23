@@ -45,4 +45,8 @@ extension UserDefaults {
     func get(key: UserDefaultKeys) -> Any? {
         return UserDefaults.standard.value(forKey: key.key)
     }
+    
+    func remove(key: UserDefaultKeys) {
+        UserDefaults.standard.removeObject(forKey: key.key)
+    }
 }

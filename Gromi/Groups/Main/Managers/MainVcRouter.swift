@@ -107,16 +107,29 @@ extension MainVcRouter {
     }
     
     func openAFUnavailable(time: Int) {
-//        "Listened_affirmation".localized(arguments: [model.title.name.localized])
+        let convertedTime = time.convertMinsTo()
+        var text = ""
+        if convertedTime.hours == 0, convertedTime.minutes > 0 {
+            text = "Af_unavailable_text".localized(arguments: ["\(convertedTime.minutes)", "\("Min".localized)"])
+        } else {
+            text = "Af_unavailable_text".localized(arguments: ["\(convertedTime.hours)", "\(makeHoursString(value: convertedTime.hours))"])
+        }
         let alert = viewController.alert(title: "Af_unavailable".localized,
-                                         message: "Af_unavailable_text".localized(arguments: ["\(time)", "\(makeHoursString(value: time))"]))
+                                         message: text)
         alert.addAction(UIAlertAction(title: "Ok".localized, style: .default, handler: nil))
         viewController.present(alert, animated: true, completion: nil)
     }
     
     func openBreathUnavailable(time: Int) {
+        let convertedTime = time.convertMinsTo()
+        var text = ""
+        if convertedTime.hours == 0, convertedTime.minutes > 0 {
+            text = "Af_unavailable_text".localized(arguments: ["\(convertedTime.minutes)", "\("Min".localized)"])
+        } else {
+            text = "Af_unavailable_text".localized(arguments: ["\(convertedTime.hours)", "\(makeHoursString(value: convertedTime.hours))"])
+        }
         let alert = viewController.alert(title: "Af_unavailable".localized,
-                                         message: "Af_unavailable_text".localized(arguments: ["\(time)", "\(makeHoursString(value: time))"]))
+                                         message: text)
         alert.addAction(UIAlertAction(title: "Ok".localized, style: .default, handler: nil))
         viewController.present(alert, animated: true, completion: nil)
     }
@@ -140,6 +153,18 @@ extension MainVcRouter {
         }
         
         return res
+    }
+    
+    func openAfTaskDone() {
+        let a = viewController.alert(title: "Task_af_done_title".localized, message: "Task_af_done_text".localized)
+        a.addAction(UIAlertAction(title: "Ok".localized, style: .default, handler: nil))
+        present(vc: a)
+    }
+    
+    func openBreathTaskDone() {
+        let a = viewController.alert(title: "Task_breath_done_title".localized, message: "Task_breath_done_text".localized)
+        a.addAction(UIAlertAction(title: "Ok".localized, style: .default, handler: nil))
+        present(vc: a)
     }
 }
 

@@ -70,7 +70,7 @@ extension TaskModel {
         return "\(minimalDaysCount) \(d)"
     }
     
-    func  getDifFromLastCollectDate() -> Int {
+    func getDifFromLastCollectDate() -> Int {
         guard let colDate = lastCollectDate else {return 0}
         let diffComponents = Calendar.current.dateComponents([.minute], from: colDate, to:Date())
         let minutes = diffComponents.minute ?? 0

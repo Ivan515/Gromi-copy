@@ -143,11 +143,8 @@ extension YourTableCell: UICollectionViewDelegate {
         
         AnalyticsManager.shared.logEvent(name: "Collect seeds", properties: ["Collect" : 1])
         
-        // проверка первого дерева (обновлять дату пуша нужно только у 1го дерева)
-//        if let firstCompletedDate = UserDefaults.standard.get(key: .firstCompletedTreeDate) as? Date,
-//           firstCompletedDate.minutes(from: model.completeDate ?? Date()) == 0 {
+    
         TaskManager.shared.updateSeedCollectionReminder()
-//        }
     }
     
     

@@ -32,7 +32,7 @@ enum PushType {
         switch self {
         case .seedsCollection: return "SeedsCollectionId"
         case .treeReminders: return "TreeReminderId"
-        case .newTree: return "NewTreePushId".localized
+        case .newTree: return "NewTreePushId"
         }
     }
 }

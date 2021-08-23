@@ -126,6 +126,9 @@ class TaskDetailsViewController: UIViewController {
         UserDefaults.standard.save(value: 0, key: .affirmationsTaskSeconds)
         UserDefaults.standard.save(value: 0, key: .breathTaskSeconds)
         
+        UserDefaults.standard.remove(key: .affiramationTaskBlockDate)
+        UserDefaults.standard.remove(key: .breathTaskBlockDate)
+        
         //устанавливаем ограничение на задание
         UserDefaults.standard.save(value: model.availableAffirmationsPerDay, key: .availableAffirmationsTaskCount)
         UserDefaults.standard.save(value: model.availableBreathPerDay, key: .availableBreathTaskCount)
