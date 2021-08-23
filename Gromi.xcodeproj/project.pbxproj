@@ -205,10 +205,10 @@
 		AB3FC922260B483200F0A36B /* Awaking.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = AB3FC91C260B483200F0A36B /* Awaking.mp3 */; };
 		AB3FC923260B483200F0A36B /* Relax.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = AB3FC91D260B483200F0A36B /* Relax.mp3 */; };
 		AB3FC924260B483200F0A36B /* Activation.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = AB3FC91E260B483200F0A36B /* Activation.mp3 */; };
-		AB3FC926260B483200F0A36B /* Creation.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = AB3FC920260B483200F0A36B /* Creation.mp3 */; };
 		AB40144225D54CE50081D004 /* UIView+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB40144125D54CE50081D004 /* UIView+Extension.swift */; };
 		AB40145625D551700081D004 /* UIColor+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB40145525D551700081D004 /* UIColor+Extension.swift */; };
 		AB472E1426CFAAB6007FA8A7 /* Concentration.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = AB472E1326CFAAB6007FA8A7 /* Concentration.mp3 */; };
+		AB472E3426D3E21E007FA8A7 /* Creation.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = AB472E3326D3E21E007FA8A7 /* Creation.mp3 */; };
 		AB53EAED26BC172C005C3614 /* CommingSoon.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB53EAEC26BC172C005C3614 /* CommingSoon.swift */; };
 		AB53EAEF26BC1735005C3614 /* CommingSoon.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB53EAEE26BC1735005C3614 /* CommingSoon.xib */; };
 		AB5BA88D2695C12300026FEA /* Pushildo_idle_06.gif in Resources */ = {isa = PBXBuildFile; fileRef = AB5BA8802695C12300026FEA /* Pushildo_idle_06.gif */; };
@@ -539,10 +539,10 @@
 		AB3FC91C260B483200F0A36B /* Awaking.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = Awaking.mp3; sourceTree = "<group>"; };
 		AB3FC91D260B483200F0A36B /* Relax.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = Relax.mp3; sourceTree = "<group>"; };
 		AB3FC91E260B483200F0A36B /* Activation.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = Activation.mp3; sourceTree = "<group>"; };
-		AB3FC920260B483200F0A36B /* Creation.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = Creation.mp3; sourceTree = "<group>"; };
 		AB40144125D54CE50081D004 /* UIView+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIView+Extension.swift"; sourceTree = "<group>"; };
 		AB40145525D551700081D004 /* UIColor+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIColor+Extension.swift"; sourceTree = "<group>"; };
 		AB472E1326CFAAB6007FA8A7 /* Concentration.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = Concentration.mp3; sourceTree = "<group>"; };
+		AB472E3326D3E21E007FA8A7 /* Creation.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = Creation.mp3; sourceTree = "<group>"; };
 		AB53EAEC26BC172C005C3614 /* CommingSoon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommingSoon.swift; sourceTree = "<group>"; };
 		AB53EAEE26BC1735005C3614 /* CommingSoon.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = CommingSoon.xib; sourceTree = "<group>"; };
 		AB5BA8802695C12300026FEA /* Pushildo_idle_06.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = Pushildo_idle_06.gif; sourceTree = "<group>"; };
@@ -1448,7 +1448,7 @@
 				AB3FC91C260B483200F0A36B /* Awaking.mp3 */,
 				AB7DA5D926C2F0E100F7B34D /* Balance.mp3 */,
 				AB472E1326CFAAB6007FA8A7 /* Concentration.mp3 */,
-				AB3FC920260B483200F0A36B /* Creation.mp3 */,
+				AB472E3326D3E21E007FA8A7 /* Creation.mp3 */,
 				AB3FC91D260B483200F0A36B /* Relax.mp3 */,
 			);
 			path = BreathSounds;
@@ -2156,7 +2156,6 @@
 				AB5BA8CA2695D28F00026FEA /* Pushista_02.gif in Resources */,
 				AB5BA9102698562100026FEA /* Skalinara_06.gif in Resources */,
 				AB6D921C261200BD00C9DDB3 /* Tindoel_01.gif in Resources */,
-				AB3FC926260B483200F0A36B /* Creation.mp3 in Resources */,
 				AB5BA8BC2695D24B00026FEA /* Willowost_04.gif in Resources */,
 				AB3A24D725DC0B0C00755EC7 /* af_ru2_019_Ум.mp3 in Resources */,
 				AB3A245825DAB2F800755EC7 /* af_en2_012_I have all that I need.mp3 in Resources */,
@@ -2174,6 +2173,7 @@
 				AB3A24A125DAB35200755EC7 /* af_en3_010_Friends & family.mp3 in Resources */,
 				AB5BA9192698562100026FEA /* Skalinara_idle_05.gif in Resources */,
 				AB5BA9132698562100026FEA /* Skalinara_01.gif in Resources */,
+				AB472E3426D3E21E007FA8A7 /* Creation.mp3 in Resources */,
 				AB3A245D25DAB2F800755EC7 /* af_en2_018_Common.mp3 in Resources */,
 				ABD8077625E66BBC001989C6 /* TreesCollectionTableCell.xib in Resources */,
 				AB3A245525DAB2F800755EC7 /* af_en2_014_Happiness.mp3 in Resources */,
