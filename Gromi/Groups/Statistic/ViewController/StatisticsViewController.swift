@@ -28,13 +28,19 @@ class StatisticsViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         configure()
-        NotificationCenter.default.addObserver(self,selector: #selector(changeLanguage), name: .languageChanged, object: nil)
+        
         
         blurView.backgroundColor = UIColor().hex("DEE8F1").withAlphaComponent(0.7)
     }
     
+    func addNotification() {
+        NotificationCenter.default.addObserver(self,selector: #selector(changeLanguage), name: .languageChanged, object: nil)
+    }
+    
     @objc func changeLanguage() {
         title = "Progress".localized
+        tabBarItem.title = "Progress".localized
+        if isFrirstLaunch {return}
         segmentView.configure()
         topStatisticView.configureTexts()
         breathStatView.configureTexts()

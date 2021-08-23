@@ -129,6 +129,7 @@ extension AppDelegate {
         mainVC.tabBarItem = tabItemBuilder(icon: R.image.mainIc(), selectedIcon: R.image.mainIcFull())
         
         let statisticsVC = StatisticsViewController.loadFromNib()
+        statisticsVC.addNotification()
         let progressNavig = UINavigationController(rootViewController: statisticsVC)
         statisticsVC.tabBarItem = tabItemBuilder(title: "Progress".localized, icon: R.image.progressIc(), selectedIcon: R.image.progressIcFull())
         

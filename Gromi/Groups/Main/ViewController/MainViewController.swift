@@ -49,7 +49,7 @@ class MainViewController: UIViewController {
     }
 
     @objc func changeLanguage() {
-        title = "Mental_activity".localized
+        title = "MainTitle".localized
         tabBarItem.title = "Main".localized
         tableView.reloadData()
     }
@@ -123,7 +123,7 @@ class MainViewController: UIViewController {
 extension MainViewController {
     func configure() {
         router = MainVcRouter(vc: self)
-        title = "Mental_activity".localized
+        title = "MainTitle".localized
         tabBarItem.title = "Main".localized
         view.backgroundColor = .mainColor
         configureCounter()

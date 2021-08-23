@@ -52,6 +52,8 @@ class YourTableCell: UITableViewCell {
 extension YourTableCell {
     func configure() {
 //        mainViewHeightConstraint.constant = 354
+        emptyLbl.text = "No_grown_tree".localized
+        emptyLbl.isHidden = !data.isEmpty
         if collectionView.dataSource != nil {
             collectionView.reloadData()
             return
@@ -81,9 +83,6 @@ extension YourTableCell {
         
         emptyLbl.configure(config: .viewControllerTitle)
         emptyLbl.textColor = #colorLiteral(red: 0.4650049806, green: 0.5415430069, blue: 0.6530135274, alpha: 1)
-        
-        emptyLbl.text = "No_grown_tree".localized
-        emptyLbl.isHidden = !data.isEmpty
     }
 
     private func configureLayout() {
