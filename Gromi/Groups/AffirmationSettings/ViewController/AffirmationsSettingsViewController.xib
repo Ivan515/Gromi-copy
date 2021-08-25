@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="17701" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="18122" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
     <device id="retina6_1" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="17703"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="18093"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
@@ -17,6 +17,7 @@
                 <outlet property="mainView" destination="HzZ-Fj-FzQ" id="392-Kr-aQp"/>
                 <outlet property="slideUpBigView" destination="kik-lB-gFs" id="T2M-uq-KVi"/>
                 <outlet property="slideUpSmallView" destination="Oyj-BJ-BUY" id="GuZ-Zs-CFh"/>
+                <outlet property="tapView" destination="vdA-Wi-V55" id="YrC-zR-uXn"/>
                 <outlet property="view" destination="i5M-Pr-FkT" id="sfx-zR-JGt"/>
                 <outlet property="voiceLbl" destination="tDh-Vi-Apl" id="czb-Mh-9Mq"/>
                 <outlet property="volumeSlider" destination="Zyy-cy-nN5" id="oLn-4f-dyJ"/>
@@ -27,6 +28,10 @@
             <rect key="frame" x="0.0" y="0.0" width="414" height="896"/>
             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
             <subviews>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="vdA-Wi-V55">
+                    <rect key="frame" x="0.0" y="44" width="414" height="442"/>
+                    <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                </view>
                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="HzZ-Fj-FzQ">
                     <rect key="frame" x="0.0" y="486" width="414" height="410"/>
                     <subviews>
@@ -149,7 +154,11 @@
             <constraints>
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="Nyk-EE-62w" secondAttribute="trailing" constant="41" id="3e5-wA-9GA"/>
                 <constraint firstAttribute="bottom" secondItem="HzZ-Fj-FzQ" secondAttribute="bottom" id="BWF-Oz-9NL"/>
+                <constraint firstItem="vdA-Wi-V55" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" id="Dj0-Jp-Y3Z"/>
                 <constraint firstItem="HzZ-Fj-FzQ" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" id="Fts-Gh-nAo"/>
+                <constraint firstItem="vdA-Wi-V55" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" id="LDB-xH-pLq"/>
+                <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="vdA-Wi-V55" secondAttribute="trailing" id="QHz-1j-LLP"/>
+                <constraint firstItem="HzZ-Fj-FzQ" firstAttribute="top" secondItem="vdA-Wi-V55" secondAttribute="bottom" id="cHD-1F-duh"/>
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="HzZ-Fj-FzQ" secondAttribute="trailing" id="gks-7z-vIB"/>
                 <constraint firstItem="Nyk-EE-62w" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="41" id="kcw-jb-aV1"/>
             </constraints>

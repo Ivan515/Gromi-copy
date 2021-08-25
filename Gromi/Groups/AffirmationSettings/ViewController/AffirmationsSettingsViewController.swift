@@ -16,6 +16,7 @@ protocol AffirmationsSettingsDelegate: class {
 
 class AffirmationsSettingsViewController: UIViewController {
 
+    @IBOutlet weak var tapView: UIView!
     @IBOutlet weak var mainView: UIView!
     @IBOutlet weak var collectionView: UICollectionView!
     @IBOutlet weak var actionView: UIView!
@@ -92,14 +93,22 @@ extension AffirmationsSettingsViewController {
         
         volumeSlider.value = currentVol
         voiceLbl.text = "Voice".localized
+        
+        configureTapView()
+    }
+    
+    func configureTapView() {
+        let tap = UITapGestureRecognizer(target: self, action: #selector(close))
+        tapView.addGestureRecognizer(tap)
+        tapView.isUserInteractionEnabled = true
     }
     
     func swipeDown() -> UIPanGestureRecognizer {
-        let swipe = UIPanGestureRecognizer(target: self, action: #selector(close))
+        let swipe = UIPanGestureRecognizer(target: self, action: #selector(swipeToCloseAction))
         return swipe
     }
     
-    @objc func close(recognizer: UIPanGestureRecognizer) {
+    @objc func swipeToCloseAction(recognizer: UIPanGestureRecognizer) {
         let translation = recognizer.translation(in: self.view)
         if translation.y < 0, mainView.frame.minY < mainView.frame.height {return}
         let y = mainView.frame.minY
@@ -107,17 +116,20 @@ extension AffirmationsSettingsViewController {
         recognizer.setTranslation(.zero, in: self.view)
         if recognizer.state == .ended {
             if mainView.frame.minY > 550 {
-                UIView.animate(withDuration: 0.3) {
-                    self.mainView.frame = CGRect(x: 0, y: SCREEN_SIZE.height, width: self.view.frame.width, height: self.mainView.frame.height)
-//                    self.delegate?.readerSelected(model: self.selectedModel!, volume: self.volumeSlider.value)
-                    self.delegate?.showDefState()
-                    self.dismiss(animated: true, completion: nil)
-                }
+                close()
             } else {
                 UIView.animate(withDuration: 0.3) {
                     self.mainView.frame = CGRect(x: 0, y: self.mainView.frame.height, width: self.view.frame.width, height: self.mainView.frame.height)
                 }
             }
+        }
+    }
+    
+    @objc func close() {
+        UIView.animate(withDuration: 0.3) {
+            self.mainView.frame = CGRect(x: 0, y: SCREEN_SIZE.height, width: self.view.frame.width, height: self.mainView.frame.height)
+            self.delegate?.showDefState()
+            self.dismiss(animated: true, completion: nil)
         }
     }
     

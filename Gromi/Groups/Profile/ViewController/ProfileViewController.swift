@@ -35,6 +35,10 @@ class ProfileViewController: UIViewController {
         seedsCountLbl.text = "\(seedsCount)"
     }
     
+    func reload() {
+        tableView.reloadData()
+    }
+    
     @objc func changeLanguage() {
         tabBarItem.title = "Profile".localized
         tableView.reloadData()

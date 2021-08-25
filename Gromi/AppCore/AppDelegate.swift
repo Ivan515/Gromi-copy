@@ -40,6 +40,11 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         configureTreeReminder()
         checkNotifications()
     }
+    
+    func applicationDidBecomeActive(_ application: UIApplication) {
+        guard let profileVc = UIApplication.topViewController() as? ProfileViewController else {return}
+        profileVc.reload()
+    }
 }
 
 
