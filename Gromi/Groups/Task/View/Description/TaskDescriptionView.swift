@@ -44,7 +44,7 @@ class TaskDescriptionView: BaseNibView {
     
     func set(model: TaskModel) { // needModel
         titleLbl.text = model.treeModel!.name.localized
-        descrLbl.text = "\(model.minimalDaysCount) day"
+        descrLbl.text = "\(model.minimalDaysCount) \("Day".localized.lowercased())"
         affirmCountLbl.text = "\(model.affiramtionsRepeatCount)"
         breathCountLbl.text = "\(model.breathRepeatCount )"
         

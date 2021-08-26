@@ -92,8 +92,8 @@ class TaskDetailsViewController: UIViewController {
         
         daysLbl.text = model.daysString()
         
-        affirmCountLbl.text = "\(model.affiramtionsRepeatCount)"
-        breathCountLbl.text = "\(model.breathRepeatCount)"
+        affirmCountLbl.text = "\(model.availableAffirmationsPerDay)"
+        breathCountLbl.text = "\(model.availableBreathPerDay)"
         circleImg.image = R.image.circleForDetails()//isCompleted ? R.image.greenCircle() : R.image.circle()
         
         let btnTitle = isCompleted ? "Grow_again".localized : "Growth".localized
