@@ -80,9 +80,9 @@ extension CongratulationsViewController {
         
         botSeparator.backgroundColor = UIColor().hex("3C3C43").withAlphaComponent(0.36)
         
-        affirmView.set(mode: .affirm, minsCount: 60)
-        breathView.set(mode: .breath, minsCount: 20)
-        seedsView.set(mode: .seeds, minsCount: 14)
+        affirmView.set(mode: .affirm, timesCount: 60)
+        breathView.set(mode: .breath, timesCount: 20)
+        seedsView.set(mode: .seeds, timesCount: 14)
         
         titleLbl.text = "Congratulations".localized
 
@@ -98,14 +98,14 @@ extension CongratulationsViewController {
         let affirmSeconds = UserDefaults.standard.get(key: .affirmationsTaskSeconds) as? Int ?? 0
         var mins = affirmSeconds.secondsToINTMinutesSeconds().0
         mins = mins > 0 ? mins : 1
-        affirmView.set(mode: .affirm, minsCount: mins)
+        affirmView.set(mode: .affirm, timesCount: model.affiramtionsRepeatCount)
             
         let breathSeconds = UserDefaults.standard.get(key: .breathTaskSeconds) as? Int ?? 0
         var bMins = breathSeconds.secondsToINTMinutesSeconds().0
         bMins = bMins > 0 ? bMins : 1
-        breathView.set(mode: .breath, minsCount: bMins)
+        breathView.set(mode: .breath, timesCount: model.breathRepeatCount)
         
-        seedsView.set(mode: .seeds, minsCount: model.seedsRewardCount)
+        seedsView.set(mode: .seeds, timesCount: model.seedsRewardCount)
         
         descrLbl.text = ""
         

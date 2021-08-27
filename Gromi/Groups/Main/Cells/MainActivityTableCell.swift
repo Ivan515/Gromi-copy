@@ -60,6 +60,7 @@ class MainActivityTableCell: UITableViewCell {
     private var currentBreathCount = 0
     
     private let taskManager = TaskManager.shared
+    private var currentImgURL: URL?
     
     override func awakeFromNib() {
         super.awakeFromNib()
@@ -111,8 +112,8 @@ class MainActivityTableCell: UITableViewCell {
         }
 
         taskModel = model
-        affirmationsValueLbl.text = "\(model.affiramtionsRepeatCount)"
-        breathValueLbl.text = "\(model.breathRepeatCount)"
+        affirmationsValueLbl.text = "\(model.availableAffirmationsPerDay)"
+        breathValueLbl.text = "\(model.availableBreathPerDay)"
     
         currentTaskLbl.isHidden = false
         currentTaskDescrLbl.isHidden = true
@@ -241,20 +242,21 @@ extension MainActivityTableCell {
                 progressAffirmation.animate(toAngle: 0, duration: 1, completion: nil)
                 return
             }
-            if affirmValue >= taskModel.affiramtionsRepeatCount {
+            if affirmValue >= taskModel.availableAffirmationsPerDay {
                 affirmationsValueLbl.text = ""
                 progressAffirmation.animate(toAngle: 360, duration: 1) { (_) in
                     self.affirmCheckIcon.isHidden = false
                 }
                 return
             }
-            let progress: Double = Double(affirmValue)/Double(taskModel.affiramtionsRepeatCount)
+            let progress: Double = Double(affirmValue)/Double(taskModel.availableAffirmationsPerDay)
             let value = 360 * progress
             progressAffirmation.animate(toAngle: value, duration: 1) { (_) in
                 //count of left tasks
                 self.affirmCheckIcon.isHidden = true
             }
-            let afTaskValue = taskModel.affiramtionsRepeatCount - affirmValue
+            let a = taskModel.availableAffirmationsPerDay
+            let afTaskValue = a - affirmValue
             affirmationsValueLbl.text = "\(afTaskValue)"
 //            progressAffirmation.progress = progress
             return
@@ -271,21 +273,21 @@ extension MainActivityTableCell {
                 progressBreath.animate(toAngle: 0, duration: 1, completion: nil)
                 return
             }
-            if breathValue >= taskModel.breathRepeatCount {
+            if breathValue >= taskModel.availableBreathPerDay {
                 breathValueLbl.text = ""
                 progressBreath.animate(toAngle: 360, duration: 1) { (_) in
                     self.breathCheckIcon.isHidden = false
                 }
                 return
             }
-            let progress: Double = Double(breathValue) / Double(taskModel.breathRepeatCount)
+            let progress: Double = Double(breathValue) / Double(taskModel.availableBreathPerDay)
             let value = 360 * progress
             progressBreath.animate(toAngle: value, duration: 1) { (_) in
                 //count of left tasks
                 self.breathValueLbl.isHidden = false
                 self.breathCheckIcon.isHidden = true
             }
-            let breathTaskValue = taskModel.breathRepeatCount - breathValue
+            let breathTaskValue = taskModel.availableBreathPerDay - breathValue
             breathValueLbl.text = "\(breathTaskValue)"
 //            progressBreath.progress = progress
             return
@@ -301,7 +303,11 @@ extension MainActivityTableCell {
         print("\n\n\n\n")
         print(gifsArr)
         print("\n\n\n\n*******\nCURRENT STAGE \(currentStage)\n*******\n\n")
+        
+        if gifsArr.last == currentImgURL {return}
+//        if gifsArr.last == gifImageView.image.
         for (index, m) in gifsArr.enumerated() {
+            currentImgURL = m
             // это растущая гифка
             if index == 0 {
                 self.gifImageView.image = UIImage.gif(url: m!.absoluteString)
@@ -309,7 +315,8 @@ extension MainActivityTableCell {
             
             // это растущая гифка или если их 3 в массиве - fin гифка
             if index == 1 {
-                let ping = localTaskObj.treeModel?.growDurations[currentStage - 1] ?? 1
+                let i = currentStage == 0 ? 0 : currentStage - 1
+                let ping = localTaskObj.treeModel?.growDurations[i] ?? 1
                 DispatchQueue.main.asyncAfter(deadline: .now() + ping) {
                     self.gifImageView.image = UIImage.gif(url: m!.absoluteString)
                     if gifsArr.count != 3 {return}

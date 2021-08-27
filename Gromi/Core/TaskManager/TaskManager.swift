@@ -54,9 +54,9 @@ extension TaskManager {
         // оставшиеся стадии
         var currentStage = Int((Double(stageCount) * taskPercent).rounded())
         if currentStage == 0 { currentStage = 1 }
-        if currentStage == 1, taskPercent > 0 {
-            currentStage = 2
-        }
+//        if currentStage == 1, taskPercent > 0 {
+//            currentStage = 2
+//        }
         if currentStage == stageCount {
             currentStage = stageCount - 1
         }

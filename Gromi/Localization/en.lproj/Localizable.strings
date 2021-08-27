@@ -241,3 +241,7 @@
 "Task_af_done_text" = "Breathe to finish growing this tree.";
 "Task_breath_done_title" = "Breath tasks are completed.";
 "Task_breath_done_text" = "Listen to affirmations to finish growing this tree.";
+
+
+"Times" = "Times"; //2,3,4
+"Timess" = "Times"; //1, 5...n

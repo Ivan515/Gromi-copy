@@ -41,11 +41,21 @@ class CongratsStatView: BaseNibView {
         configure()
     }
     
-    func set(mode: Mode, minsCount: Int) {
+    func set(mode: Mode, timesCount: Int) {
         mainView.backgroundColor = mode.color
-        minsCountLbl.text = "\(minsCount)"
+        minsCountLbl.text = "\(timesCount)"
         minsLbl.isHidden = mode == .seeds
         titleLbl.text = mode.title
+        
+        if timesCount > 1, timesCount < 5 {
+            minsLbl.text = "Times".localized.lowercased()
+        } else {
+            minsLbl.text = "Timess".localized.lowercased()
+            let locale = UserDefaults.standard.get(key: .appLanguage) as? String
+            if locale == "en", timesCount == 1 {
+                minsLbl.text = "time"
+            }
+        }
     }
 }
 
@@ -56,8 +66,6 @@ extension CongratsStatView {
         mainView.layer.borderColor = UIColor.white.withAlphaComponent(0.2).cgColor
         
         backgroundColor = .mainColor
-        
-        minsLbl.text = "Min".localized.lowercased()
     }
 }
 

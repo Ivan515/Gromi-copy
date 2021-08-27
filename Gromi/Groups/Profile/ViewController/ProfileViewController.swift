@@ -135,7 +135,8 @@ extension ProfileViewController: NewTreesDelegate {
     
     func openTreeDetails(model: TaskModel, isCompleted: Bool) {
         let vc = TaskDetailsViewController.loadFromNib()
-        vc.set(model: model)
+        let m = AllTasksArray.first(where: {$0.id == model.id}) ?? model
+        vc.set(model: m)
         vc.isCompleted = isCompleted
         navigationController?.pushViewController(vc, animated: true)
     }
