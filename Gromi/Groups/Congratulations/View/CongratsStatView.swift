@@ -48,9 +48,9 @@ class CongratsStatView: BaseNibView {
         titleLbl.text = mode.title
         
         if timesCount > 1, timesCount < 5 {
-            minsLbl.text = "Times".localized.lowercased()
-        } else {
             minsLbl.text = "Timess".localized.lowercased()
+        } else {
+            minsLbl.text = "Times".localized.lowercased()
             let locale = UserDefaults.standard.get(key: .appLanguage) as? String
             if locale == "en", timesCount == 1 {
                 minsLbl.text = "time"

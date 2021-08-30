@@ -20,6 +20,7 @@ class NewTreesTableCell: UITableViewCell {
     
     @IBOutlet weak var titleLbl: UILabel!
     @IBOutlet weak var seeAllLbl: UILabel!
+    @IBOutlet weak var seeAllView: UIView!
     @IBOutlet weak var collectionView: UICollectionView!
     @IBOutlet weak var mainView: UIView!
     @IBOutlet weak var mainColorView: UIView!
@@ -49,6 +50,7 @@ class NewTreesTableCell: UITableViewCell {
     func set(arr: [TaskModel]) {
         taskArr = arr
         collectionView.reloadData()
+        seeAllView.isHidden = arr.count > 3
     }
     
 }

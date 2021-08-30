@@ -113,6 +113,7 @@ extension ChangeAffirmationViewController: UITableViewDelegate {
     }
     
     func changeSelectedAffirmation(indexPath: IndexPath) {
+        //Есть согласие на сброс задания
         tableView.deselectRow(at: indexPath, animated: true)
         selectedAffirmation = data[indexPath.row]
         for cellA in tableView.visibleCells {
@@ -122,8 +123,11 @@ extension ChangeAffirmationViewController: UITableViewDelegate {
         let cell = tableView.cellForRow(at: indexPath) as! AffirmationTableCell
         cell.configureStyle(data[indexPath.row].title == selectedAffirmation?.title ? .selected : .unSelected)
         UserDefaults.standard.save(value: data[indexPath.row].fileName.rawValue, key: .selectedAffirmationFileName)
+        UserDefaults.standard.save(value: 0, key: .completedAffirmationInDay)
         UserDefaults.standard.save(value: 0, key: .taskCountAffirmations)
         UserDefaults.standard.save(value: 0, key: .taskCountBreath)
+        UserDefaults.standard.remove(key: .breathTaskBlockDate)
+        UserDefaults.standard.remove(key: .affiramationTaskBlockDate)
         NotificationCenter.default.post(name: .affirmationFileChanged, object: nil)
         
         dismiss(animated: true, completion: nil)

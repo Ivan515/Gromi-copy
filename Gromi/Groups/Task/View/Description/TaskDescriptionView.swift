@@ -48,8 +48,8 @@ class TaskDescriptionView: BaseNibView {
         affirmCountLbl.text = "\(model.affiramtionsRepeatCount)"
         breathCountLbl.text = "\(model.breathRepeatCount )"
         
-        affirmTimesTextLbl.text = model.affiramtionsRepeatCount > 1 ? "Times_a_day".localized : "Time_a_day".localized
-        breathTimesTextLbl.text = model.breathRepeatCount > 1 ? "Times_a_day".localized : "Time_a_day".localized
+        affirmTimesTextLbl.text = model.affiramtionsRepeatCount > 1 ? "Times_a_day".localized.lowercased() : "Time_a_day".localized.lowercased()
+        breathTimesTextLbl.text = model.breathRepeatCount > 1 ? "Times_a_day".localized.lowercased() : "Time_a_day".localized.lowercased()
     }
 }
 

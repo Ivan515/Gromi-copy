@@ -122,12 +122,23 @@ class MainActivityTableCell: UITableViewCell {
         
         model.isComplete ? completeState() : progressState()
         
+        updateBlockedState()
+        
         checkAffirmationProgress()
         checkBreathProgress()
         
         checkTaskStatus()
         
         checkTaskName()
+    }
+    func updateBlockedState() {
+        if taskModel.checkAfTasksBlocked() == false {
+            UserDefaults.standard.save(value: 0, key: .completedAffirmationInDay)
+            UserDefaults.standard.remove(key: .affiramationTaskBlockDate)
+        }
+        if taskModel.checkBreathTasksBlocked() == false {
+            UserDefaults.standard.remove(key: .breathTaskBlockDate)
+        }
     }
     
     func completeState() {
@@ -235,28 +246,33 @@ extension MainActivityTableCell {
 
 extension MainActivityTableCell {
     func checkAffirmationProgress() {
-        if let affirmValue = UserDefaults.standard.get(key: .taskCountAffirmations) as? Int {
-            currentAffirmationCount = affirmValue
+        if let completedAffirmValue = UserDefaults.standard.get(key: .taskCountAffirmations) as? Int {
+            let completedInDay = UserDefaults.standard.get(key: .completedAffirmationInDay) as? Int ?? 0
+            currentAffirmationCount = completedAffirmValue
             if currentAffirmationCount == 0 {
+                // задание не выполнялось
                 affirmCheckIcon.isHidden = true
                 progressAffirmation.animate(toAngle: 0, duration: 1, completion: nil)
                 return
             }
-            if affirmValue >= taskModel.availableAffirmationsPerDay {
+            
+            let afBlDate = UserDefaults.standard.get(key: .affiramationTaskBlockDate) as? Date ?? nil
+            if currentAffirmationCount >= taskModel.availableAffirmationsPerDay, afBlDate != nil {
+                // задания на день выполненны, круг полный
                 affirmationsValueLbl.text = ""
                 progressAffirmation.animate(toAngle: 360, duration: 1) { (_) in
                     self.affirmCheckIcon.isHidden = false
                 }
                 return
             }
-            let progress: Double = Double(affirmValue)/Double(taskModel.availableAffirmationsPerDay)
+            let progress: Double = Double(completedInDay)/Double(taskModel.availableAffirmationsPerDay)
             let value = 360 * progress
             progressAffirmation.animate(toAngle: value, duration: 1) { (_) in
                 //count of left tasks
                 self.affirmCheckIcon.isHidden = true
             }
             let a = taskModel.availableAffirmationsPerDay
-            let afTaskValue = a - affirmValue
+            let afTaskValue = a - completedInDay
             affirmationsValueLbl.text = "\(afTaskValue)"
 //            progressAffirmation.progress = progress
             return

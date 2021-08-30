@@ -121,6 +121,7 @@ class TaskDetailsViewController: UIViewController {
         DatabaseManager.shared.saveInpProgress(task: model)
         
         //сбрасываем текущий прогресс
+        UserDefaults.standard.save(value: 0, key: .completedAffirmationInDay)
         UserDefaults.standard.save(value: 0, key: .taskCountAffirmations)
         UserDefaults.standard.save(value: 0, key: .taskCountBreath)
         UserDefaults.standard.save(value: 0, key: .affirmationsTaskSeconds)

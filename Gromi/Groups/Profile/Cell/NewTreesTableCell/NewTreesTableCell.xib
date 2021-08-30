@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="17701" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="18122" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
     <device id="retina6_1" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="17703"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="18093"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
@@ -115,6 +115,7 @@
                 <outlet property="mainColorView" destination="jQu-br-oOR" id="Bpa-IE-R5q"/>
                 <outlet property="mainView" destination="v7X-Yr-e5R" id="TJW-U1-gug"/>
                 <outlet property="seeAllLbl" destination="hwC-gG-7uI" id="07d-D8-NHU"/>
+                <outlet property="seeAllView" destination="H6i-Pb-MuE" id="7rf-6Z-bkp"/>
                 <outlet property="titleLbl" destination="Idc-s6-J1T" id="4jO-5F-BJl"/>
             </connections>
             <point key="canvasLocation" x="10.869565217391305" y="208.25892857142856"/>

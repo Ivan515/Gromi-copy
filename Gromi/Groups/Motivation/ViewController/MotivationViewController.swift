@@ -75,7 +75,9 @@ class MotivationViewController: UIViewController {
         let vc = TaskViewController.loadFromNib()
         vc.task = AllTasksArray.first
         vc.isOnboard = true
-        vc.modalPresentationStyle = .overFullScreen
+        vc.modalPresentationStyle = .overCurrentContext
+//        vc.modalTransitionStyle = .crossDissolve
+        
         present(vc, animated: true, completion: nil)
     }
     

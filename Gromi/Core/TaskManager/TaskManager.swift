@@ -93,11 +93,13 @@ extension TaskManager {
         guard let currentTask = DatabaseManager.shared.getInProgressTask() else {return}
         configureTreeReminderPushAfterTask()
         let affirmationsListenedCount = UserDefaults.standard.get(key: .taskCountAffirmations) as? Int ?? 0
+        let completedAfInDay = UserDefaults.standard.get(key: .completedAffirmationInDay) as? Int ?? 0
         if currentTask.affiramtionsRepeatCount > affirmationsListenedCount {
             print("\n\n\n\n Affirmation count UPDATE")
             print(affirmationsListenedCount + 1)
             print("\n\n\n\n")
             UserDefaults.standard.save(value: affirmationsListenedCount + 1, key: .taskCountAffirmations)
+            UserDefaults.standard.save(value: completedAfInDay + 1, key: .completedAffirmationInDay)
         }
     }
     
@@ -114,6 +116,8 @@ extension TaskManager {
     }
     
     func configureTreeReminderPushAfterTask() {
+        // 1. при прослушивании афирмации из задания
+        // 2. при окончании дыхания из задания
         guard let date = Calendar.current.date(byAdding: .minute, value: PUSH_TREE_REMINDER_AFTER_TASK_TIMELAG, to: Date()),
               let appDel = UIApplication.shared.delegate as? AppDelegate else {return}
         // Убираем нотификацию при любом раскладе
@@ -129,7 +133,7 @@ extension TaskManager {
         appDel.configureLocalNotifications(type: .treeReminders, date: date, repeats: false)
     }
     
-    func configureNewTreeReminderPush() {
+    func configureNewTreeReminderPush() { //при выборе нового дерева
         guard let date = Calendar.current.date(byAdding: .minute, value: PUSH_TREE_REMINDER_TIMELAG, to: Date()),
               let appDel = UIApplication.shared.delegate as? AppDelegate else {return}
         // Убираем нотификацию при любом раскладе

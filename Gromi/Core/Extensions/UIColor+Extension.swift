@@ -8,7 +8,7 @@
 import UIKit
 
 extension UIColor {
-    static let mainColor = #colorLiteral(red: 0.883492887, green: 0.9285102487, blue: 0.9727608562, alpha: 1)
+    static let mainColor = #colorLiteral(red: 0.8823529412, green: 0.9294117647, blue: 0.9725490196, alpha: 1)
     static let mainTabBarColor = #colorLiteral(red: 0.8904774785, green: 0.934215486, blue: 0.9682864547, alpha: 1)
     static let darkShadowColor = UIColor().hex("8A9BBD")
     static let selectedTabBarColor = #colorLiteral(red: 0.1235336438, green: 0.1913871765, blue: 0.30323717, alpha: 1)

@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="17701" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="18122" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
     <device id="retina6_1" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="17703"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="18093"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
@@ -32,16 +32,26 @@
                     <rect key="frame" x="0.0" y="44" width="414" height="538"/>
                     <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                 </view>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="JuH-KR-2iN">
+                    <rect key="frame" x="0.0" y="0.0" width="414" height="50"/>
+                    <color key="backgroundColor" red="0.8901960784313725" green="0.92941176470588238" blue="0.96862745098039216" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="50" id="wsq-ur-tXa"/>
+                    </constraints>
+                </view>
             </subviews>
             <viewLayoutGuide key="safeArea" id="fnl-2z-Ty3"/>
             <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
             <constraints>
                 <constraint firstItem="1fV-Tf-a3C" firstAttribute="top" secondItem="Noq-0k-hnb" secondAttribute="bottom" id="23c-Si-cDm"/>
+                <constraint firstItem="JuH-KR-2iN" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" id="8KQ-As-JC7"/>
                 <constraint firstAttribute="bottom" secondItem="1fV-Tf-a3C" secondAttribute="bottom" id="CMF-WE-gK2"/>
                 <constraint firstItem="1fV-Tf-a3C" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" id="CQU-gK-bcC"/>
+                <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="JuH-KR-2iN" secondAttribute="trailing" id="OVA-Vm-e5y"/>
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="1fV-Tf-a3C" secondAttribute="trailing" id="OrI-p0-fZk"/>
                 <constraint firstItem="Noq-0k-hnb" firstAttribute="top" secondItem="i5M-Pr-FkT" secondAttribute="top" constant="44" id="SAh-YL-QN9"/>
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="Noq-0k-hnb" secondAttribute="trailing" id="m8o-6n-Lfq"/>
+                <constraint firstItem="JuH-KR-2iN" firstAttribute="top" secondItem="i5M-Pr-FkT" secondAttribute="top" id="nOd-hD-AW7"/>
                 <constraint firstItem="Noq-0k-hnb" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" id="nah-Du-D9G"/>
             </constraints>
             <point key="canvasLocation" x="139" y="118"/>

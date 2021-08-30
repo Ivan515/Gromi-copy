@@ -39,6 +39,7 @@ class MainCollectionTableCell: UITableViewCell {
     @IBOutlet weak var seeAllLbl: UILabel!
     @IBOutlet weak var collectionView: UICollectionView!
     @IBOutlet weak var colorImage: UIImageView!
+    @IBOutlet weak var colorCircleView: UIView!
     
     var affirmData = Affirmations_Array
     var breathData = GetBreathModels()
@@ -46,6 +47,8 @@ class MainCollectionTableCell: UITableViewCell {
     weak var delegate: CollectionDelegate?
     
     private var state: ContentState!
+    
+    var cicrleColor: UIColor!
     
     override func awakeFromNib() {
         super.awakeFromNib()
@@ -60,10 +63,13 @@ class MainCollectionTableCell: UITableViewCell {
         self.state = state
         
         titleLbl.text = state.title()
-        colorView.backgroundColor = state.color()
+//        colorView.backgroundColor = state.color()
         collectionView.reloadData()
         
-        colorImage.image = state == .affirmations ? R.image.orangeDot()! : R.image.blueDot()!
+//        colorImage.image = state == .affirmations ? R.image.orangeDot()! : R.image.blueDot()!
+        
+
+        cicrleColor = state == .affirmations ? .affirmationsColor : .breathColor
     }
 
 }
@@ -75,9 +81,13 @@ extension MainCollectionTableCell {
         
         titleLbl.textColor = .darkTextColor
         
+        colorCircleView.baseConfig(isRound: true)
+        colorCircleView.backgroundColor = cicrleColor
+        
         seeAllLbl.text = "See_all".localized
         
-        colorView.baseConfig(isRound: true)
+        colorView.baseConfig(isRound: false)
+//        colorImage.isHidden = true
         
         collectionView.register(cellClass: AffirmationCollectionCell.self)
         

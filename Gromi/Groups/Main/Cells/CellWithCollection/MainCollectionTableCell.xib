@@ -21,18 +21,21 @@
                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="AiQ-la-zJp">
                         <rect key="frame" x="16" y="16" width="24" height="24"/>
                         <subviews>
-                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="OrangeDot" translatesAutoresizingMaskIntoConstraints="NO" id="YWW-Q6-bPT">
-                                <rect key="frame" x="0.0" y="0.0" width="24" height="24"/>
-                            </imageView>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Mlc-Mj-rDV">
+                                <rect key="frame" x="6" y="6" width="12" height="12"/>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="12" id="Rxf-B8-475"/>
+                                    <constraint firstAttribute="width" constant="12" id="kqW-f0-LMn"/>
+                                </constraints>
+                            </view>
                         </subviews>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         <constraints>
                             <constraint firstAttribute="height" constant="24" id="4fv-C0-mlG"/>
-                            <constraint firstItem="YWW-Q6-bPT" firstAttribute="top" secondItem="AiQ-la-zJp" secondAttribute="top" id="7Bq-RG-d3U"/>
                             <constraint firstAttribute="width" constant="24" id="AKa-Fu-73d"/>
-                            <constraint firstItem="YWW-Q6-bPT" firstAttribute="leading" secondItem="AiQ-la-zJp" secondAttribute="leading" id="DVK-qf-U3E"/>
-                            <constraint firstAttribute="bottom" secondItem="YWW-Q6-bPT" secondAttribute="bottom" id="RYv-o1-XwS"/>
-                            <constraint firstAttribute="trailing" secondItem="YWW-Q6-bPT" secondAttribute="trailing" id="xI9-Aw-0P8"/>
+                            <constraint firstItem="Mlc-Mj-rDV" firstAttribute="centerX" secondItem="AiQ-la-zJp" secondAttribute="centerX" id="GIF-o7-1ME"/>
+                            <constraint firstItem="Mlc-Mj-rDV" firstAttribute="centerY" secondItem="AiQ-la-zJp" secondAttribute="centerY" id="fSc-JM-DIz"/>
                         </constraints>
                     </view>
                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="YPD-Iw-wba">
@@ -108,7 +111,7 @@
             <viewLayoutGuide key="safeArea" id="njF-e1-oar"/>
             <connections>
                 <outlet property="collectionView" destination="i3N-Ph-gko" id="eib-NN-tzN"/>
-                <outlet property="colorImage" destination="YWW-Q6-bPT" id="riH-WO-geB"/>
+                <outlet property="colorCircleView" destination="Mlc-Mj-rDV" id="PSw-gi-U2f"/>
                 <outlet property="colorView" destination="AiQ-la-zJp" id="DRn-yj-whG"/>
                 <outlet property="seeAllLbl" destination="BZ6-8f-cVI" id="AlP-mf-gxx"/>
                 <outlet property="titleLbl" destination="YPD-Iw-wba" id="oDB-sQ-f3U"/>
@@ -118,7 +121,6 @@
     </objects>
     <resources>
         <image name="ChevronRight" width="7" height="12"/>
-        <image name="OrangeDot" width="32" height="32"/>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>

@@ -31,6 +31,7 @@ enum UserDefaultKeys: String {
     case breathTaskBlockDate = "breathTaskBlockDate"
     case firstCongratulations = "firstCongratulations"
     case fistLaunch = "firstLaunch"
+    case completedAffirmationInDay = "completedAffirmationInDay"
     
     var key: String {
         return rawValue

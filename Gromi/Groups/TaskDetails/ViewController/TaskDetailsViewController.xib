@@ -126,7 +126,7 @@
                                     <nil key="highlightedColor"/>
                                 </label>
                                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="AdM-XH-76E">
-                                    <rect key="frame" x="52" y="49" width="226" height="18"/>
+                                    <rect key="frame" x="52" y="53" width="226" height="18"/>
                                     <subviews>
                                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="THW-LV-eVE">
                                             <rect key="frame" x="129" y="-4" width="41.5" height="20.5"/>
@@ -172,7 +172,7 @@
                                     </constraints>
                                 </view>
                                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="rFF-dn-PTI">
-                                    <rect key="frame" x="52" y="68" width="226" height="18"/>
+                                    <rect key="frame" x="52" y="73" width="226" height="18"/>
                                     <subviews>
                                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="v4I-bw-uRD">
                                             <rect key="frame" x="129" y="-4" width="41.5" height="20.5"/>
@@ -220,12 +220,12 @@
                             </subviews>
                             <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                             <constraints>
-                                <constraint firstItem="AdM-XH-76E" firstAttribute="top" secondItem="ICl-OR-NLK" secondAttribute="bottom" constant="8" id="0bG-MR-1ou"/>
+                                <constraint firstItem="AdM-XH-76E" firstAttribute="top" secondItem="ICl-OR-NLK" secondAttribute="bottom" constant="12" id="0bG-MR-1ou"/>
                                 <constraint firstItem="ICl-OR-NLK" firstAttribute="top" secondItem="iJ2-NE-Hag" secondAttribute="top" constant="12" id="65C-Pe-hiG"/>
                                 <constraint firstItem="rFF-dn-PTI" firstAttribute="centerX" secondItem="iJ2-NE-Hag" secondAttribute="centerX" id="Hrb-8c-Bu7"/>
                                 <constraint firstItem="AdM-XH-76E" firstAttribute="centerX" secondItem="iJ2-NE-Hag" secondAttribute="centerX" id="POI-9u-03A"/>
                                 <constraint firstItem="ICl-OR-NLK" firstAttribute="centerX" secondItem="iJ2-NE-Hag" secondAttribute="centerX" id="ooG-jp-BId"/>
-                                <constraint firstItem="rFF-dn-PTI" firstAttribute="top" secondItem="AdM-XH-76E" secondAttribute="bottom" constant="1" id="rAf-NS-CPQ"/>
+                                <constraint firstItem="rFF-dn-PTI" firstAttribute="top" secondItem="AdM-XH-76E" secondAttribute="bottom" constant="2" id="rAf-NS-CPQ"/>
                             </constraints>
                         </view>
                     </subviews>
