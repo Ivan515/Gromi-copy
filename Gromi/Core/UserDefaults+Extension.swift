@@ -33,6 +33,7 @@ enum UserDefaultKeys: String {
     case fistLaunch = "firstLaunch"
     case completedAffirmationInDay = "completedAffirmationInDay"
     case completedBreathInDay = "completedBreathInDay"
+    case profileOverlayShowed = "profileOverlayShowed"
     
     var key: String {
         return rawValue

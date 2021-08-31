@@ -22,6 +22,10 @@ class ProfileViewController: UIViewController {
         configure()
         NotificationCenter.default.addObserver(self, selector: #selector(seedsUpdate), name: .seedsUpdate, object: nil)
         NotificationCenter.default.addObserver(self, selector: #selector(changeLanguage), name: .languageChanged, object: nil)
+        if UserDefaults.standard.get(key: .profileOverlayShowed) == nil {
+            openOverlay()
+            UserDefaults.standard.save(value: true, key: .profileOverlayShowed)
+        }
     }
     
     override func viewWillAppear(_ animated: Bool) {
@@ -139,5 +143,22 @@ extension ProfileViewController: NewTreesDelegate {
         vc.set(model: m)
         vc.isCompleted = isCompleted
         navigationController?.pushViewController(vc, animated: true)
+    }
+}
+
+extension ProfileViewController {
+    func openOverlay() {
+        let vc = ProfileOverlayViewController.loadFromNib()
+        vc.delegate = self
+        vc.modalTransitionStyle = .crossDissolve
+        vc.modalPresentationStyle = .overFullScreen
+        present(vc, animated: true, completion: nil)
+    }
+}
+
+extension ProfileViewController: ProfileOverlayDelegate {
+    func openTask() {
+        let m = AllTasksArray.first(where: {$0.id == 1}) ?? TaskModel()
+        openTreeDetails(model: m, isCompleted: false)
     }
 }

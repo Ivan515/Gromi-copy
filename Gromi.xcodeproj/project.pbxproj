@@ -8,6 +8,8 @@
 
 /* Begin PBXBuildFile section */
 		1B0A2AAC1E9CBCDC02834812 /* Pods_Gromi.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 74E4E8AE71A161197EB3C974 /* Pods_Gromi.framework */; };
+		AB0F694826DE668000679EBB /* ProfileOverlayViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB0F694626DE668000679EBB /* ProfileOverlayViewController.swift */; };
+		AB0F694926DE668000679EBB /* ProfileOverlayViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB0F694726DE668000679EBB /* ProfileOverlayViewController.xib */; };
 		AB20E5E225EF862100159F06 /* SettingsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB20E5E025EF862100159F06 /* SettingsViewController.swift */; };
 		AB20E5E325EF862100159F06 /* SettingsViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB20E5E125EF862100159F06 /* SettingsViewController.xib */; };
 		AB20E5EA25EF866100159F06 /* SettingsPersonalTableCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB20E5E825EF866100159F06 /* SettingsPersonalTableCell.swift */; };
@@ -339,6 +341,8 @@
 		113EF9D191E05D3FB33E0975 /* Pods-Gromi.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Gromi.release.xcconfig"; path = "Target Support Files/Pods-Gromi/Pods-Gromi.release.xcconfig"; sourceTree = "<group>"; };
 		1C30950AA300C21339BA17E6 /* Pods-Gromi.testflight.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Gromi.testflight.xcconfig"; path = "Target Support Files/Pods-Gromi/Pods-Gromi.testflight.xcconfig"; sourceTree = "<group>"; };
 		74E4E8AE71A161197EB3C974 /* Pods_Gromi.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_Gromi.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		AB0F694626DE668000679EBB /* ProfileOverlayViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileOverlayViewController.swift; sourceTree = "<group>"; };
+		AB0F694726DE668000679EBB /* ProfileOverlayViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = ProfileOverlayViewController.xib; sourceTree = "<group>"; };
 		AB20E5E025EF862100159F06 /* SettingsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsViewController.swift; sourceTree = "<group>"; };
 		AB20E5E125EF862100159F06 /* SettingsViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = SettingsViewController.xib; sourceTree = "<group>"; };
 		AB20E5E825EF866100159F06 /* SettingsPersonalTableCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsPersonalTableCell.swift; sourceTree = "<group>"; };
@@ -688,6 +692,15 @@
 				74E4E8AE71A161197EB3C974 /* Pods_Gromi.framework */,
 			);
 			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		AB0F694526DE666400679EBB /* ProfileOverlay */ = {
+			isa = PBXGroup;
+			children = (
+				AB0F694626DE668000679EBB /* ProfileOverlayViewController.swift */,
+				AB0F694726DE668000679EBB /* ProfileOverlayViewController.xib */,
+			);
+			path = ProfileOverlay;
 			sourceTree = "<group>";
 		};
 		AB20E5DE25EF860E00159F06 /* Settings */ = {
@@ -1621,6 +1634,7 @@
 		AB5FC00A25E3FFD10065FD27 /* Profile */ = {
 			isa = PBXGroup;
 			children = (
+				AB0F694526DE666400679EBB /* ProfileOverlay */,
 				ABD8073925E53254001989C6 /* Cell */,
 				AB5FC00B25E3FFD60065FD27 /* ViewController */,
 			);
@@ -2083,6 +2097,7 @@
 				AB3A247525DAB32A00755EC7 /* af_en1_014_Happiness.mp3 in Resources */,
 				AB3A245025DAB2F800755EC7 /* af_en2_009_Relationships.mp3 in Resources */,
 				AB5BA8BD2695D24B00026FEA /* Willowost_03.gif in Resources */,
+				AB0F694926DE668000679EBB /* ProfileOverlayViewController.xib in Resources */,
 				AB3A245325DAB2F800755EC7 /* af_en2_006_Career.mp3 in Resources */,
 				AB3A248425DAB32A00755EC7 /* af_en1_005_Potential.mp3 in Resources */,
 				AB5BA8FF269855C700026FEA /* Scalindo_03.gif in Resources */,
@@ -2392,6 +2407,7 @@
 				AB7DA5D426C1718400F7B34D /* BreathModelsConstants.swift in Sources */,
 				AB3A24FA25DE78FC00755EC7 /* CustomSegmentSelector.swift in Sources */,
 				AB3A250125DEC1C100755EC7 /* BaseViewModel.swift in Sources */,
+				AB0F694826DE668000679EBB /* ProfileOverlayViewController.swift in Sources */,
 				AB5BA920269F453200026FEA /* CompletedTaskModel.swift in Sources */,
 				AB8D012B2600BAEB006D6686 /* BreathActionBaseModel.swift in Sources */,
 				AB8D012F2600C619006D6686 /* BreathBaseModel.swift in Sources */,

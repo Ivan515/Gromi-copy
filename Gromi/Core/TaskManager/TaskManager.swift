@@ -58,7 +58,7 @@ extension TaskManager {
         print("\n*********")
         print("TASK PERCENT \(taskPercent)")
         print("*********\n")
-        let p = (Double(stageCount) * taskPercent) 
+        let p = (Double(stageCount) * taskPercent)
         var currentStage = Int(p.rounded())
         if currentStage == 0 { currentStage = 1 }
 //        if currentStage == 1, taskPercent > 0 {
