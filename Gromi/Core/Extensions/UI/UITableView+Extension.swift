@@ -24,6 +24,12 @@ extension UITableView {
     func register<T: UITableViewCell>(cellClass: T.Type) {
         self.register(UINib(nibName: T.className, bundle: nil), forCellReuseIdentifier: T.className)
     }
+    
+    func customReload(_ indexPath: IndexPath) {
+        if dataSource != nil {
+            reloadRows(at: [indexPath], with: .automatic)
+        }
+    }
 }
 
 extension UITableView {

@@ -132,11 +132,14 @@ class MainActivityTableCell: UITableViewCell {
         checkTaskName()
     }
     func updateBlockedState() {
-        if taskModel.checkAfTasksBlocked() == false {
+        let completedAf = UserDefaults.standard.get(key: .taskCountAffirmations) as? Int ?? 0
+        if taskModel.checkAfTasksBlocked() == false, completedAf < taskModel.affiramtionsRepeatCount {
             UserDefaults.standard.save(value: 0, key: .completedAffirmationInDay)
             UserDefaults.standard.remove(key: .affiramationTaskBlockDate)
         }
-        if taskModel.checkBreathTasksBlocked() == false {
+        let completedBr = UserDefaults.standard.get(key: .taskCountBreath) as? Int ?? 0
+        if taskModel.checkBreathTasksBlocked() == false, completedBr < taskModel.breathRepeatCount {
+            UserDefaults.standard.save(value: 0, key: .completedBreathInDay)
             UserDefaults.standard.remove(key: .breathTaskBlockDate)
         }
     }
@@ -194,6 +197,16 @@ class MainActivityTableCell: UITableViewCell {
         DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
             self.checkAffirmationProgress()
             self.checkBreathProgress()
+            
+            // если кружки не заполнены - не обновлять гифку
+            if let complAF = UserDefaults.standard.get(key: .completedAffirmationInDay) as? Int,
+               let complBR = UserDefaults.standard.get(key: .completedBreathInDay) as? Int {
+                if complAF < self.taskModel.availableAffirmationsPerDay ||
+                    complBR < self.taskModel.availableBreathPerDay {
+                    return
+                }
+            }
+            
             self.checkTaskStatus()
         }
     }
@@ -257,7 +270,7 @@ extension MainActivityTableCell {
             }
             
             let afBlDate = UserDefaults.standard.get(key: .affiramationTaskBlockDate) as? Date ?? nil
-            if currentAffirmationCount >= taskModel.availableAffirmationsPerDay, afBlDate != nil {
+            if completedInDay >= taskModel.availableAffirmationsPerDay, afBlDate != nil {
                 // задания на день выполненны, круг полный
                 affirmationsValueLbl.text = ""
                 progressAffirmation.animate(toAngle: 360, duration: 1) { (_) in
@@ -265,8 +278,19 @@ extension MainActivityTableCell {
                 }
                 return
             }
+            
+            // когда все выполенно (должна стоять именно на этом месте)
+            if completedAffirmValue >= taskModel.affiramtionsRepeatCount {
+                affirmationsValueLbl.text = ""
+                progressAffirmation.animate(toAngle: 360, duration: 1) { (_) in
+                    self.affirmCheckIcon.isHidden = false
+                }
+                return
+            }
+            
             let progress: Double = Double(completedInDay)/Double(taskModel.availableAffirmationsPerDay)
             let value = 360 * progress
+            affirmCheckIcon.isHidden = value == 0
             progressAffirmation.animate(toAngle: value, duration: 1) { (_) in
                 //count of left tasks
                 self.affirmCheckIcon.isHidden = true
@@ -283,27 +307,41 @@ extension MainActivityTableCell {
     
     func checkBreathProgress() {
         if let breathValue = UserDefaults.standard.get(key: .taskCountBreath) as? Int {
+            let completedBreathInDay = UserDefaults.standard.get(key: .completedBreathInDay) as? Int ?? 0
             currentBreathCount = breathValue
             if currentBreathCount == 0 {
                 breathCheckIcon.isHidden = true
                 progressBreath.animate(toAngle: 0, duration: 1, completion: nil)
                 return
             }
-            if breathValue >= taskModel.availableBreathPerDay {
+            
+            let brBlDate = UserDefaults.standard.get(key: .breathTaskBlockDate) as? Date ?? nil
+            if completedBreathInDay >= taskModel.availableBreathPerDay, brBlDate != nil {
                 breathValueLbl.text = ""
                 progressBreath.animate(toAngle: 360, duration: 1) { (_) in
                     self.breathCheckIcon.isHidden = false
                 }
                 return
             }
-            let progress: Double = Double(breathValue) / Double(taskModel.availableBreathPerDay)
+            
+            // когда все выполенно (должна стоять именно на этом месте)
+            if breathValue >= taskModel.breathRepeatCount {
+                breathValueLbl.text = ""
+                progressBreath.animate(toAngle: 360, duration: 1) { (_) in
+                    self.breathCheckIcon.isHidden = false
+                }
+                return
+            }
+            
+            let progress: Double = Double(completedBreathInDay) / Double(taskModel.availableBreathPerDay)
             let value = 360 * progress
+            breathCheckIcon.isHidden = value == 0
             progressBreath.animate(toAngle: value, duration: 1) { (_) in
                 //count of left tasks
                 self.breathValueLbl.isHidden = false
                 self.breathCheckIcon.isHidden = true
             }
-            let breathTaskValue = taskModel.availableBreathPerDay - breathValue
+            let breathTaskValue = taskModel.availableBreathPerDay - completedBreathInDay
             breathValueLbl.text = "\(breathTaskValue)"
 //            progressBreath.progress = progress
             return

@@ -17,7 +17,7 @@ let AllTasksArray: [TaskModel] = [
                               R.file.tindoel_02Gif()!, R.file.tindoel_idle_02Gif()!,
                               R.file.tindoel_03Gif()!, R.file.tindoel_idle_03Gif()!,
                               R.file.tindoel_finGif()!])),
-    .init(id: 2, affiramtionsRepeatCount: 2, breathRepeatCount: 2, seedsRewardCount: 30, treeCost: 30, minimalDaysCount: 2,
+    .init(id: 2, affiramtionsRepeatCount: 3, breathRepeatCount: 3, seedsRewardCount: 30, treeCost: 30, minimalDaysCount: 3,
           availableAffirmationsPerDay: 1, availableBreathPerDay: 1,
           treeModel:
             .init(name: "Pushista", mainImgName: R.image.pushista.name, completedImgName: R.image.pushista_Completed.name, stageCount: 4,
@@ -29,7 +29,7 @@ let AllTasksArray: [TaskModel] = [
                 R.file.pushista_04Gif()!, R.file.pushista_idle_04Gif()!,
                 R.file.pushista_finGif()!
             ])),
-    .init(id: 3, affiramtionsRepeatCount: 5, breathRepeatCount: 5, seedsRewardCount: 50, treeCost: 50, minimalDaysCount: 5,
+    .init(id: 3, affiramtionsRepeatCount: 5, breathRepeatCount: 5 , seedsRewardCount: 50, treeCost: 100, minimalDaysCount: 5,
           availableAffirmationsPerDay: 1, availableBreathPerDay: 1,
           treeModel:
             .init(name: "Pushildo", mainImgName: R.image.pushildo.name, completedImgName: R.image.pushildo_completed.name, stageCount: 6,
@@ -69,7 +69,7 @@ let AllTasksArray: [TaskModel] = [
 //                R.file.willowa_06Gif()!, R.file.willowa_idle_06Gif()!,
 //                R.file.willowa_finGif()!
 //            ])),
-    .init(id: 6, affiramtionsRepeatCount: 8, breathRepeatCount: 8, seedsRewardCount: 100, treeCost: 200, minimalDaysCount: 4,
+    .init(id: 6, affiramtionsRepeatCount: 6, breathRepeatCount: 6, seedsRewardCount: 100, treeCost: 350, minimalDaysCount: 3,
           availableAffirmationsPerDay: 2, availableBreathPerDay: 2,
           treeModel:
             .init(name: "Scalindo", mainImgName: R.image.scalindo.name, completedImgName: R.image.scalindo_completed.name, stageCount: 4,

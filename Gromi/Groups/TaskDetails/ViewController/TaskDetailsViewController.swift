@@ -122,6 +122,7 @@ class TaskDetailsViewController: UIViewController {
         
         //сбрасываем текущий прогресс
         UserDefaults.standard.save(value: 0, key: .completedAffirmationInDay)
+        UserDefaults.standard.save(value: 0, key: .completedBreathInDay)
         UserDefaults.standard.save(value: 0, key: .taskCountAffirmations)
         UserDefaults.standard.save(value: 0, key: .taskCountBreath)
         UserDefaults.standard.save(value: 0, key: .affirmationsTaskSeconds)

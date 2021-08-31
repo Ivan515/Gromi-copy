@@ -124,6 +124,7 @@ extension ChangeAffirmationViewController: UITableViewDelegate {
         cell.configureStyle(data[indexPath.row].title == selectedAffirmation?.title ? .selected : .unSelected)
         UserDefaults.standard.save(value: data[indexPath.row].fileName.rawValue, key: .selectedAffirmationFileName)
         UserDefaults.standard.save(value: 0, key: .completedAffirmationInDay)
+        UserDefaults.standard.save(value: 0, key: .completedBreathInDay)
         UserDefaults.standard.save(value: 0, key: .taskCountAffirmations)
         UserDefaults.standard.save(value: 0, key: .taskCountBreath)
         UserDefaults.standard.remove(key: .breathTaskBlockDate)

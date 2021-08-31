@@ -43,6 +43,7 @@ class MainViewController: UIViewController {
         progressTask = DatabaseManager.shared.getInProgressTask()
         let seedsCount = UserDefaults.standard.get(key: .seedsCount) as? Int ?? 0
         counterLbl.text = "\(seedsCount)"
+        tableView.customReload([0,0 ])
         if isNeedToCheckProgress == false { return }
         isNeedToCheckProgress = false
         progressChangedAction()

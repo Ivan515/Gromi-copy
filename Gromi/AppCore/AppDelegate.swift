@@ -42,8 +42,25 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     }
     
     func applicationDidBecomeActive(_ application: UIApplication) {
+        appBecomeActive()
+    }
+}
+
+extension AppDelegate {
+    func appBecomeActive() {
+        reloadMain()
+        reloadProfile()
+    }
+    
+    func reloadProfile() {
         guard let profileVc = UIApplication.topViewController() as? ProfileViewController else {return}
         profileVc.reload()
+    }
+    
+    func reloadMain() {
+        guard let mainVC = UIApplication.topViewController() as? MainViewController,
+              let table = mainVC.tableView else {return}
+        table.customReload([0,0])
     }
 }
 
