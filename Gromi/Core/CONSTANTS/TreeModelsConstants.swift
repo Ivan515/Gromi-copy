@@ -16,7 +16,8 @@ let AllTasksArray: [TaskModel] = [
                   arrOfURLs: [R.file.tindoel_01Gif()!, R.file.tindoel_idle_01Gif()!,
                               R.file.tindoel_02Gif()!, R.file.tindoel_idle_02Gif()!,
                               R.file.tindoel_03Gif()!, R.file.tindoel_idle_03Gif()!,
-                              R.file.tindoel_finGif()!])),
+                              R.file.tindoel_finGif()!]),
+          stepForChangeImg: [0,1,2]),
     .init(id: 2, affiramtionsRepeatCount: 3, breathRepeatCount: 3, seedsRewardCount: 30, treeCost: 30, minimalDaysCount: 3,
           availableAffirmationsPerDay: 1, availableBreathPerDay: 1,
           treeModel:
@@ -28,7 +29,8 @@ let AllTasksArray: [TaskModel] = [
                 R.file.pushista_03Gif()!, R.file.pushista_idle_03Gif()!,
                 R.file.pushista_04Gif()!, R.file.pushista_idle_04Gif()!,
                 R.file.pushista_finGif()!
-            ])),
+                  ]),
+          stepForChangeImg: [0,2,4,6]),
     .init(id: 3, affiramtionsRepeatCount: 5, breathRepeatCount: 5 , seedsRewardCount: 50, treeCost: 100, minimalDaysCount: 5,
           availableAffirmationsPerDay: 1, availableBreathPerDay: 1,
           treeModel:
@@ -42,7 +44,8 @@ let AllTasksArray: [TaskModel] = [
                 R.file.pushildo_05Gif()!, R.file.pushildo_idle_05Gif()!,
                 R.file.pushildo_06Gif()!, R.file.pushildo_idle_06Gif()!,
                 R.file.pushildo_finGif()!
-            ])),
+                  ]),
+            stepForChangeImg: [0,2,4,6,8,10]),
 //    .init(id: 4, affiramtionsRepeatCount: 4, breathRepeatCount: 2, seedsRewardCount: 50, treeCost: 200, minimalDaysCount: 2,
 //          availableAffirmationsPerDay: 2, availableBreathPerDay: 1,
 //          treeModel:
@@ -80,7 +83,8 @@ let AllTasksArray: [TaskModel] = [
                 R.file.scalindo_03Gif()!, R.file.scalindo_idle_03Gif()!,
                 R.file.scalindo_04Gif()!, R.file.scalindo_idle_04Gif()!,
                 R.file.scalindo_finGif()!
-            ])),
+                  ]),
+          stepForChangeImg: [0,2,4,6,8]),
 //    .init(id: 7, affiramtionsRepeatCount: 10, breathRepeatCount: 10, seedsRewardCount: 100, treeCost: 3000, minimalDaysCount: 5,
 //          availableAffirmationsPerDay: 2, availableBreathPerDay: 2,
 //          treeModel:

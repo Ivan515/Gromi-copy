@@ -47,6 +47,8 @@ class BreathViewController: UIViewController {
     
     weak var delegate: OnboardingDelegate?
     
+    private var isForceClose = false
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         configure()
@@ -57,7 +59,9 @@ class BreathViewController: UIViewController {
         super.viewWillDisappear(animated)
         player?.stopAction()
         player = nil
-        if isTask {
+        timer?.invalidate()
+        timer = nil
+        if isTask, isForceClose == false {
             delegate?.breathIsDone()
             NotificationCenter.default.post(name: .progressChanged, object: nil)
         }
@@ -67,6 +71,7 @@ class BreathViewController: UIViewController {
         if isTask {
             let alert = alert(title: "Quit_session".localized, message: "")
             alert.addAction(UIAlertAction(title: "Yes".localized, style: .default, handler: { _ in
+                self.isForceClose = true
                 self.dismiss(animated: true, completion: nil)
             }))
             alert.addAction(UIAlertAction(title: "No".localized, style: .default, handler: nil))

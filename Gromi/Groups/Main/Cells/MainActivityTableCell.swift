@@ -367,7 +367,7 @@ extension MainActivityTableCell {
     
     func checkTaskStatus() {
         guard let localTaskObj = AllTasksArray.first(where: {$0.id == taskModel.id}) else {return}
-        let gifsArr = taskManager.getGifs(model: localTaskObj)
+        let gifsArr = taskManager.getGifs2(model: localTaskObj)
         let currentStage = taskManager.getCurrentStage(model: localTaskObj)
         print("\n\n\n\n")
         print(gifsArr)
@@ -375,7 +375,10 @@ extension MainActivityTableCell {
         let percent = (taskManager.getPercentOfTask(model: localTaskObj) * 100).rounded()
         currentTaskDescrLbl.text = "\(Int(percent))%"
         
-        if gifsArr.last == currentImgURL {return}
+        if gifsArr.last == currentImgURL {
+            gifImageView.image = UIImage.gif(url: gifsArr.last!!.absoluteString)
+            return
+        }
 //        if gifsArr.last == gifImageView.image.
         for (index, m) in gifsArr.enumerated() {
             currentImgURL = m

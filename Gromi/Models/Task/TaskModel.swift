@@ -22,6 +22,7 @@ class TaskModel: Object {
     @objc dynamic var availableAffirmationsPerDay: Int = 0
     @objc dynamic var availableBreathPerDay: Int = 0
     @objc dynamic var treeModel: TreeModel? = nil
+    var stepForChangeImg: List<Int> = List<Int>()
     
 //    override class func primaryKey() -> String? {
 //        return "id"
@@ -32,7 +33,7 @@ class TaskModel: Object {
     }
     
     init(id: Int, affiramtionsRepeatCount: Int, breathRepeatCount: Int, seedsRewardCount: Int, treeCost: Int, minimalDaysCount: Int,
-         availableAffirmationsPerDay: Int, availableBreathPerDay: Int ,treeModel: TreeModel) {
+         availableAffirmationsPerDay: Int, availableBreathPerDay: Int ,treeModel: TreeModel, stepForChangeImg: [Int]) {
         self.id = id
         self.affiramtionsRepeatCount = affiramtionsRepeatCount
         self.breathRepeatCount = breathRepeatCount
@@ -44,6 +45,7 @@ class TaskModel: Object {
         self.availableAffirmationsPerDay = availableAffirmationsPerDay
         self.availableBreathPerDay = availableBreathPerDay
         self.treeModel = treeModel
+        self.stepForChangeImg.append(objectsIn: stepForChangeImg)
         
         super.init()
     }

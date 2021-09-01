@@ -130,6 +130,7 @@ class TaskDetailsViewController: UIViewController {
         
         UserDefaults.standard.remove(key: .affiramationTaskBlockDate)
         UserDefaults.standard.remove(key: .breathTaskBlockDate)
+        UserDefaults.standard.remove(key: .currentGifStage)
         
         //устанавливаем ограничение на задание
         UserDefaults.standard.save(value: model.availableAffirmationsPerDay, key: .availableAffirmationsTaskCount)

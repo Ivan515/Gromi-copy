@@ -69,6 +69,50 @@ extension TaskManager {
         return [model.getGrowGifFor(stage: currentStage), model.getIdleGifFor(stage: currentStage)]
     }
     
+    func getGifs2(model: TaskModel) -> [URL?] {
+        let affirmCurrentValue = UserDefaults.standard.get(key: .taskCountAffirmations) as? Int ?? 0
+        let breathCurrentValue = UserDefaults.standard.get(key: .taskCountBreath) as? Int ?? 0
+        let allTasksCount = model.breathRepeatCount + model.affiramtionsRepeatCount
+        let completeTasksCount = affirmCurrentValue + breathCurrentValue
+        
+        let taskPercent = getPercentOfTask(model: model)//Double(completeTasksCount) / Double(allTasksCount)
+        let stageCount = model.getStageCount()
+        
+        print("\n*********")
+        print("COMPLETED TASK COUNT \(completeTasksCount), ALL TASKS \(allTasksCount)")
+        print("*********\n\n\n\n")
+        // first - задание выбрано, начиванием выполнение
+        if completeTasksCount == 0 {
+            UserDefaults.standard.save(value: 1, key: .currentGifStage)
+            return [model.getGrowGifFor(stage: 1), model.getIdleGifFor(stage: 1)]
+        }
+        
+        // last - задание выполенно, показываем 3 гифки
+        if completeTasksCount >= allTasksCount {
+            UserDefaults.standard.save(value: model.treeModel?.stageCount ?? 0, key: .currentGifStage)
+            return [model.getLastGrowGif(), model.getFinGif(), model.getLastIdleGif()]
+        }
+        
+        // оставшиеся стадии
+        print("\n*********")
+        print("TASK PERCENT \(taskPercent)")
+        print("*********\n")
+//        let p = (Double(stageCount) * taskPercent)
+//        var currentStage = Int(p.rounded())
+//        if currentStage == 0 { currentStage = 1 }
+//
+//        if currentStage == stageCount {
+//            currentStage = stageCount - 1
+//        }
+        let curStage = UserDefaults.standard.get(key: .currentGifStage) as? Int ?? 0
+        if let fInd = model.stepForChangeImg.firstIndex(of: completeTasksCount) {
+            UserDefaults.standard.save(value: fInd + 1, key: .currentGifStage)
+            return [model.getGrowGifFor(stage: fInd + 1), model.getIdleGifFor(stage: fInd + 1)]
+        }
+        
+        return [model.getGrowGifFor(stage: curStage), model.getIdleGifFor(stage: curStage)]
+    }
+    
     func getPercentOfTask(model: TaskModel) -> Double {
         let affirmCurrentValue = UserDefaults.standard.get(key: .taskCountAffirmations) as? Int ?? 0
         let breathCurrentValue = UserDefaults.standard.get(key: .taskCountBreath) as? Int ?? 0
