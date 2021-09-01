@@ -107,8 +107,8 @@ class TaskDetailsViewController: UIViewController {
         costLbl.text = "\(model.treeCost)"
         givesValueLbl.text = "\(model.seedsRewardCount)"
         
-        affirmDescrLbl.text = model.affiramtionsRepeatCount > 1 ? "Times_a_day".localized.lowercased() : "Time_a_day".localized.lowercased()
-        breathDescrLbl.text = model.breathRepeatCount > 1 ? "Times_a_day".localized.lowercased() : "Time_a_day".localized.lowercased()
+        affirmDescrLbl.text = model.availableAffirmationsPerDay > 1 ? "Times_a_day".localized.lowercased() : "Time_a_day".localized.lowercased()
+        breathDescrLbl.text = model.availableBreathPerDay > 1 ? "Times_a_day".localized.lowercased() : "Time_a_day".localized.lowercased()
     }
     
     @IBAction func growNewAction(_ sender: Any) {

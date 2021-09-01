@@ -158,7 +158,7 @@ extension ProfileViewController {
 
 extension ProfileViewController: ProfileOverlayDelegate {
     func openTask() {
-        let m = AllTasksArray.first(where: {$0.id == 1}) ?? TaskModel()
+        let m = AllTasksArray.first(where: {$0.id == 2}) ?? TaskModel()
         openTreeDetails(model: m, isCompleted: false)
     }
 }

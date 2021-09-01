@@ -14,7 +14,6 @@ protocol ProfileOverlayDelegate: AnyObject {
 class ProfileOverlayViewController: UIViewController {
     
     @IBOutlet weak var topImgView: UIImageView!
-    @IBOutlet weak var treeNameLbl: UILabel!
     @IBOutlet weak var viewText: UIView!
     @IBOutlet weak var titleLbl: UILabel!
     @IBOutlet weak var descrLbl: UILabel!
@@ -38,10 +37,6 @@ class ProfileOverlayViewController: UIViewController {
 extension ProfileOverlayViewController {
     func configure() {
         view.backgroundColor = .black.withAlphaComponent(0.4)
-        
-        treeNameLbl.font = UIFont.systemFont(ofSize: 16, weight: .bold)
-        treeNameLbl.textColor = .white
-        treeNameLbl.text = "Pushista".localized
         
         viewText.layer.cornerRadius = 14
         viewText.backgroundColor = .mainColor

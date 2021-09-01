@@ -35,6 +35,6 @@ extension OnboardingCollectionCell {
         descrLbl.configure(config: .descr)
         image.makeRound()
         
-        titleTopConstraint.constant = SCREEN_SIZE.height > 700 ? 84 : 44
+        titleTopConstraint.constant = SCREEN_SIZE.height > 800 ? 84 : 44
     }
 }

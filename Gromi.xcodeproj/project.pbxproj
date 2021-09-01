@@ -10,6 +10,7 @@
 		1B0A2AAC1E9CBCDC02834812 /* Pods_Gromi.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 74E4E8AE71A161197EB3C974 /* Pods_Gromi.framework */; };
 		AB0F694826DE668000679EBB /* ProfileOverlayViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB0F694626DE668000679EBB /* ProfileOverlayViewController.swift */; };
 		AB0F694926DE668000679EBB /* ProfileOverlayViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB0F694726DE668000679EBB /* ProfileOverlayViewController.xib */; };
+		AB0F694B26DF873100679EBB /* Activation.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = AB0F694A26DF873100679EBB /* Activation.mp3 */; };
 		AB20E5E225EF862100159F06 /* SettingsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB20E5E025EF862100159F06 /* SettingsViewController.swift */; };
 		AB20E5E325EF862100159F06 /* SettingsViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB20E5E125EF862100159F06 /* SettingsViewController.xib */; };
 		AB20E5EA25EF866100159F06 /* SettingsPersonalTableCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB20E5E825EF866100159F06 /* SettingsPersonalTableCell.swift */; };
@@ -206,7 +207,6 @@
 		AB3FC918260B431E00F0A36B /* NotificationName+Extesnion.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB3FC917260B431E00F0A36B /* NotificationName+Extesnion.swift */; };
 		AB3FC922260B483200F0A36B /* Awaking.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = AB3FC91C260B483200F0A36B /* Awaking.mp3 */; };
 		AB3FC923260B483200F0A36B /* Relax.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = AB3FC91D260B483200F0A36B /* Relax.mp3 */; };
-		AB3FC924260B483200F0A36B /* Activation.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = AB3FC91E260B483200F0A36B /* Activation.mp3 */; };
 		AB40144225D54CE50081D004 /* UIView+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB40144125D54CE50081D004 /* UIView+Extension.swift */; };
 		AB40145625D551700081D004 /* UIColor+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB40145525D551700081D004 /* UIColor+Extension.swift */; };
 		AB472E1426CFAAB6007FA8A7 /* Concentration.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = AB472E1326CFAAB6007FA8A7 /* Concentration.mp3 */; };
@@ -343,6 +343,7 @@
 		74E4E8AE71A161197EB3C974 /* Pods_Gromi.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_Gromi.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		AB0F694626DE668000679EBB /* ProfileOverlayViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileOverlayViewController.swift; sourceTree = "<group>"; };
 		AB0F694726DE668000679EBB /* ProfileOverlayViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = ProfileOverlayViewController.xib; sourceTree = "<group>"; };
+		AB0F694A26DF873100679EBB /* Activation.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = Activation.mp3; sourceTree = "<group>"; };
 		AB20E5E025EF862100159F06 /* SettingsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsViewController.swift; sourceTree = "<group>"; };
 		AB20E5E125EF862100159F06 /* SettingsViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = SettingsViewController.xib; sourceTree = "<group>"; };
 		AB20E5E825EF866100159F06 /* SettingsPersonalTableCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsPersonalTableCell.swift; sourceTree = "<group>"; };
@@ -542,7 +543,6 @@
 		AB3FC917260B431E00F0A36B /* NotificationName+Extesnion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "NotificationName+Extesnion.swift"; sourceTree = "<group>"; };
 		AB3FC91C260B483200F0A36B /* Awaking.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = Awaking.mp3; sourceTree = "<group>"; };
 		AB3FC91D260B483200F0A36B /* Relax.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = Relax.mp3; sourceTree = "<group>"; };
-		AB3FC91E260B483200F0A36B /* Activation.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = Activation.mp3; sourceTree = "<group>"; };
 		AB40144125D54CE50081D004 /* UIView+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIView+Extension.swift"; sourceTree = "<group>"; };
 		AB40145525D551700081D004 /* UIColor+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIColor+Extension.swift"; sourceTree = "<group>"; };
 		AB472E1326CFAAB6007FA8A7 /* Concentration.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = Concentration.mp3; sourceTree = "<group>"; };
@@ -1457,7 +1457,7 @@
 		AB3FC91B260B482200F0A36B /* BreathSounds */ = {
 			isa = PBXGroup;
 			children = (
-				AB3FC91E260B483200F0A36B /* Activation.mp3 */,
+				AB0F694A26DF873100679EBB /* Activation.mp3 */,
 				AB3FC91C260B483200F0A36B /* Awaking.mp3 */,
 				AB7DA5D926C2F0E100F7B34D /* Balance.mp3 */,
 				AB472E1326CFAAB6007FA8A7 /* Concentration.mp3 */,
@@ -2174,7 +2174,6 @@
 				AB5BA8BC2695D24B00026FEA /* Willowost_04.gif in Resources */,
 				AB3A24D725DC0B0C00755EC7 /* af_ru2_019_Ум.mp3 in Resources */,
 				AB3A245825DAB2F800755EC7 /* af_en2_012_I have all that I need.mp3 in Resources */,
-				AB3FC924260B483200F0A36B /* Activation.mp3 in Resources */,
 				AB5BA8FD269855C700026FEA /* Scalindo_fin.gif in Resources */,
 				AB3A249C25DAB35200755EC7 /* af_en3_018_Common.mp3 in Resources */,
 				AB5BA8BE2695D24B00026FEA /* Willowost_02.gif in Resources */,
@@ -2258,6 +2257,7 @@
 				AB3A24AB25DAB35200755EC7 /* af_en3_007_Money.mp3 in Resources */,
 				AB5BA8E72695D2F000026FEA /* Willowa_idle_04.gif in Resources */,
 				AB3A247E25DAB32A00755EC7 /* af_en1_003_Relieve Anxiety.mp3 in Resources */,
+				AB0F694B26DF873100679EBB /* Activation.mp3 in Resources */,
 				AB5BA8E32695D2F000026FEA /* Willowa_01.gif in Resources */,
 				ABD8076E25E66A87001989C6 /* TreesInfoTableCell.xib in Resources */,
 				AB3A245225DAB2F800755EC7 /* af_en2_017_Creator of life.mp3 in Resources */,
@@ -2553,7 +2553,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 14;
+				CURRENT_PROJECT_VERSION = 16;
 				DEVELOPMENT_TEAM = ECY5US287K;
 				ENABLE_TESTABILITY = YES;
 				INFOPLIST_FILE = "$(SRCROOT)/Gromi/AppCore/Info.plist";
@@ -2639,7 +2639,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 14;
+				CURRENT_PROJECT_VERSION = 16;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = ECY5US287K;
 				INFOPLIST_FILE = "$(SRCROOT)/Gromi/AppCore/Info.plist";
