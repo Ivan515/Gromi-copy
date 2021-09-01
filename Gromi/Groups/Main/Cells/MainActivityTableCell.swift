@@ -116,7 +116,7 @@ class MainActivityTableCell: UITableViewCell {
         breathValueLbl.text = "\(model.availableBreathPerDay)"
     
         currentTaskLbl.isHidden = false
-        currentTaskDescrLbl.isHidden = true
+//        currentTaskDescrLbl.isHidden = true
         
         currentTaskLbl.text = model.treeModel!.name.localized
         
@@ -133,14 +133,29 @@ class MainActivityTableCell: UITableViewCell {
     }
     func updateBlockedState() {
         let completedAf = UserDefaults.standard.get(key: .taskCountAffirmations) as? Int ?? 0
-        if taskModel.checkAfTasksBlocked() == false, completedAf < taskModel.affiramtionsRepeatCount {
-            UserDefaults.standard.save(value: 0, key: .completedAffirmationInDay)
-            UserDefaults.standard.remove(key: .affiramationTaskBlockDate)
-        }
         let completedBr = UserDefaults.standard.get(key: .taskCountBreath) as? Int ?? 0
-        if taskModel.checkBreathTasksBlocked() == false, completedBr < taskModel.breathRepeatCount {
-            UserDefaults.standard.save(value: 0, key: .completedBreathInDay)
+        let isAfBlocked = taskModel.checkAfTasksBlocked()
+        let isBreathBlocked = taskModel.checkBreathTasksBlocked()
+        
+        if isAfBlocked == false, completedAf < taskModel.affiramtionsRepeatCount {
+            UserDefaults.standard.remove(key: .affiramationTaskBlockDate)
+            if isBreathBlocked == false, completedBr == 0,
+               let completedAfInDay = UserDefaults.standard.get(key: .completedAffirmationInDay) as? Int,
+                completedAfInDay > 0 {
+                UserDefaults.standard.save(value: completedAf - completedAfInDay, key: .taskCountAffirmations)
+            }
+            UserDefaults.standard.save(value: 0, key: .completedAffirmationInDay)
+        }
+        
+        if isBreathBlocked == false, completedBr < taskModel.breathRepeatCount {
             UserDefaults.standard.remove(key: .breathTaskBlockDate)
+            //проверка на откат: если дыхания выполенны, а афирмации нет - откат дыханий
+            if isAfBlocked == false, completedAf == 0,
+               let completedBrInDay = UserDefaults.standard.get(key: .completedBreathInDay) as? Int,
+               completedBrInDay > 0 {
+                UserDefaults.standard.save(value: completedBr - completedBrInDay, key: .taskCountBreath)
+            }
+            UserDefaults.standard.save(value: 0, key: .completedBreathInDay)
         }
     }
     
@@ -291,9 +306,9 @@ extension MainActivityTableCell {
             let progress: Double = Double(completedInDay)/Double(taskModel.availableAffirmationsPerDay)
             let value = 360 * progress
             affirmCheckIcon.isHidden = value == 0
+            self.affirmCheckIcon.isHidden = true
             progressAffirmation.animate(toAngle: value, duration: 1) { (_) in
                 //count of left tasks
-                self.affirmCheckIcon.isHidden = true
             }
             let a = taskModel.availableAffirmationsPerDay
             let afTaskValue = a - completedInDay
@@ -336,10 +351,10 @@ extension MainActivityTableCell {
             let progress: Double = Double(completedBreathInDay) / Double(taskModel.availableBreathPerDay)
             let value = 360 * progress
             breathCheckIcon.isHidden = value == 0
+            self.breathValueLbl.isHidden = false
+            self.breathCheckIcon.isHidden = true
             progressBreath.animate(toAngle: value, duration: 1) { (_) in
-                //count of left tasks
-                self.breathValueLbl.isHidden = false
-                self.breathCheckIcon.isHidden = true
+                //count of left tasks   
             }
             let breathTaskValue = taskModel.availableBreathPerDay - completedBreathInDay
             breathValueLbl.text = "\(breathTaskValue)"
@@ -357,6 +372,8 @@ extension MainActivityTableCell {
         print("\n\n\n\n")
         print(gifsArr)
         print("\n\n\n\n*******\nCURRENT STAGE \(currentStage)\n*******\n\n")
+        let percent = (taskManager.getPercentOfTask(model: localTaskObj) * 100).rounded()
+        currentTaskDescrLbl.text = "\(Int(percent))%"
         
         if gifsArr.last == currentImgURL {return}
 //        if gifsArr.last == gifImageView.image.

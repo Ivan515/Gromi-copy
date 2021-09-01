@@ -28,12 +28,10 @@ extension TaskManager {
     func getGifs(model: TaskModel) -> [URL?] {
         let affirmCurrentValue = UserDefaults.standard.get(key: .taskCountAffirmations) as? Int ?? 0
         let breathCurrentValue = UserDefaults.standard.get(key: .taskCountBreath) as? Int ?? 0
-        
         let allTasksCount = model.breathRepeatCount + model.affiramtionsRepeatCount
-        
         let completeTasksCount = affirmCurrentValue + breathCurrentValue
         
-        let taskPercent = Double(completeTasksCount) / Double(allTasksCount)
+        let taskPercent = getPercentOfTask(model: model)//Double(completeTasksCount) / Double(allTasksCount)
         let stageCount = model.getStageCount()
         
         print("\n*********")
@@ -69,6 +67,17 @@ extension TaskManager {
         }
         
         return [model.getGrowGifFor(stage: currentStage), model.getIdleGifFor(stage: currentStage)]
+    }
+    
+    func getPercentOfTask(model: TaskModel) -> Double {
+        let affirmCurrentValue = UserDefaults.standard.get(key: .taskCountAffirmations) as? Int ?? 0
+        let breathCurrentValue = UserDefaults.standard.get(key: .taskCountBreath) as? Int ?? 0
+        
+        let allTasksCount = model.breathRepeatCount + model.affiramtionsRepeatCount
+        
+        let completeTasksCount = affirmCurrentValue + breathCurrentValue
+        
+        return Double(completeTasksCount) / Double(allTasksCount)
     }
     
     func getCurrentStage(model: TaskModel) -> Int {
