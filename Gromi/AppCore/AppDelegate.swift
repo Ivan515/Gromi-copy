@@ -264,7 +264,9 @@ extension AppDelegate: UNUserNotificationCenterDelegate {
             AnalyticsManager.shared.logEvent(name: "Notification", properties: ["Open": "Profile"])
             // здесь не нужна задержка
             if let tab = UIApplication.topViewController()?.tabBarController {
-                tab.selectedIndex = 2
+                DispatchQueue.main.async {
+                    tab.selectedIndex = 2
+                }
                 return
             }
             // дальше нужна задержка для анимации закрытия

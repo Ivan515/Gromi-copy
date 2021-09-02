@@ -18,6 +18,8 @@ protocol MainActivityDelegate: class {
 
 class MainActivityTableCell: UITableViewCell {
     
+    @IBOutlet weak var bigCircleImgView: UIImageView!
+    
     @IBOutlet weak var mainBackView: UIView!
     @IBOutlet weak var titleLbl: UILabel!
     
@@ -46,13 +48,15 @@ class MainActivityTableCell: UITableViewCell {
     @IBOutlet weak var grwoNewBtn: UIButton!
     
     @IBOutlet weak var affirmNameView: UIView!
-
+    @IBOutlet weak var progressTask: KDCircularProgress! // start from 120, finish on 300
+    
     private var isFirst = true
     
     var delegate: MainActivityDelegate?
     
     private var progressAffirmation: KDCircularProgress!
     private var progressBreath: KDCircularProgress!
+//    private var progressTask: KDCircularProgress!
     
     private var taskModel: TaskModel!
     
@@ -65,8 +69,7 @@ class MainActivityTableCell: UITableViewCell {
     override func awakeFromNib() {
         super.awakeFromNib()
         configure()
-        
-//        NotificationCenter.default.addObserver(self, selector: #selector(progressChangedAction), name: .progressChanged, object: nil)
+
         
         mainBackView.makeSmallShadowOnBottom(shadowColor: UIColor().hex("8A9BBD").withAlphaComponent(0.38))
     
@@ -79,6 +82,11 @@ class MainActivityTableCell: UITableViewCell {
         progressBreath = KDCircularProgress(frame: CGRect(x: 0, y: 0, width: 100, height: 100))
         progressBreath.addGestureRecognizer(breathTap)
         addSubview(progressBreath)
+        
+//        progressTask = KDCircularProgress(frame: CGRect(x: 0, y: 0, width: 350, height: 350))
+//        bigCircleImgView.addSubview(progressTask)
+        //        insertSubview(progressTask, at: 1)
+//        addSubview(progressTask)
                 
         gifImageView.makeRound()
         titleLbl.isHidden = true
@@ -88,9 +96,18 @@ class MainActivityTableCell: UITableViewCell {
         if isFirst == false {return}
         configureProgressView(progressView: progressAffirmation, centerView: backAffirmationsView, fillColor: #colorLiteral(red: 1, green: 0.434017539, blue: 0, alpha: 1))
         configureProgressView(progressView: progressBreath, centerView: backBreathView, fillColor: #colorLiteral(red: 0, green: 0.4710169435, blue: 1, alpha: 1))
+//        configureProgressView(progressView: progressTask, centerView: bigCircleImgView, fillColor: UIColor().hex("34C759"))
+//        progressTask.frame = CGRect(x: 0, y: 0, width: 350, height: 350)
         
-//        progressAffirmation.progress = 0.0
-//        progressBreath.progress = 0.0
+        progressTask.startAngle = 120
+        progressTask.progressThickness = 0.2
+        progressTask.trackColor = .clear
+        progressTask.progressColors = [UIColor().hex("34C759")]
+        progressTask.progressThickness = 0.2
+        progressTask.glowMode = .noGlow
+        progressTask.roundedCorners = true
+        
+        
         isFirst = false
     }
     
@@ -116,7 +133,6 @@ class MainActivityTableCell: UITableViewCell {
         breathValueLbl.text = "\(model.availableBreathPerDay)"
     
         currentTaskLbl.isHidden = false
-//        currentTaskDescrLbl.isHidden = true
         
         currentTaskLbl.text = model.treeModel!.name.localized
         
@@ -131,6 +147,7 @@ class MainActivityTableCell: UITableViewCell {
         
         checkTaskName()
     }
+    
     func updateBlockedState() {
         let completedAf = UserDefaults.standard.get(key: .taskCountAffirmations) as? Int ?? 0
         let completedBr = UserDefaults.standard.get(key: .taskCountBreath) as? Int ?? 0
@@ -166,6 +183,8 @@ class MainActivityTableCell: UITableViewCell {
         growNewView.isHidden = false
         progressBreath.isHidden = true
         progressAffirmation.isHidden = true
+//        progressTask.startAngle = 90
+//        progressTask.animate(toAngle: 360, duration: 0.3, completion: nil)
     }
     
     func progressState() {
@@ -243,11 +262,10 @@ extension MainActivityTableCell {
         mainBackView.backgroundColor = .mainColor
         selectionStyle = .none
         
-        
         affirmationsLbl.textColor = .textMainColor
         breathLbl.textColor = .textMainColor
        
-        
+
         viewForAnimation.backgroundColor = UIColor.white.withAlphaComponent(0.6)
         viewForAnimation.makeRound()
         viewForAnimation.layer.borderWidth = 1
@@ -372,8 +390,13 @@ extension MainActivityTableCell {
         print("\n\n\n\n")
         print(gifsArr)
         print("\n\n\n\n*******\nCURRENT STAGE \(currentStage)\n*******\n\n")
-        let percent = (taskManager.getPercentOfTask(model: localTaskObj) * 100).rounded()
-        currentTaskDescrLbl.text = "\(Int(percent))%"
+        let percent = taskManager.getPercentOfTask(model: localTaskObj)
+        currentTaskDescrLbl.text = "\(Int((percent * 100).rounded()))%"
+        
+        progressTask.startAngle = percent == 1 ? 90 : 120
+        let ag: Double = percent == 1 ? 360 : 300
+        let angle = ag * percent
+        progressTask.animate(toAngle: angle, duration: 0.3, completion: nil)
         
         if gifsArr.last == currentImgURL {
             gifImageView.image = UIImage.gif(url: gifsArr.last!!.absoluteString)

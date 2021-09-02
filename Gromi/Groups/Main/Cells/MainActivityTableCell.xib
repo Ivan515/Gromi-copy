@@ -27,6 +27,14 @@
                                     <constraint firstAttribute="height" constant="292" id="hil-zX-ruR"/>
                                 </constraints>
                             </imageView>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="jDw-YZ-mgZ" customClass="KDCircularProgress" customModule="KDCircularProgress">
+                                <rect key="frame" x="12.5" y="-29" width="350" height="350"/>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" secondItem="jDw-YZ-mgZ" secondAttribute="height" multiplier="1:1" id="slu-B5-Dvb"/>
+                                    <constraint firstAttribute="height" constant="350" id="tSN-NY-yYB"/>
+                                </constraints>
+                            </view>
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="vZA-gR-NZd">
                                 <rect key="frame" x="62.5" y="21" width="250" height="250"/>
                                 <subviews>
@@ -235,6 +243,7 @@
                             <constraint firstItem="vZA-gR-NZd" firstAttribute="centerX" secondItem="lDb-jL-dtb" secondAttribute="centerX" id="3MO-Dm-oGv"/>
                             <constraint firstItem="vZA-gR-NZd" firstAttribute="centerY" secondItem="lDb-jL-dtb" secondAttribute="centerY" id="3iO-aK-nNA"/>
                             <constraint firstItem="f24-x8-7ey" firstAttribute="top" secondItem="lDb-jL-dtb" secondAttribute="bottom" constant="16" id="5N3-FJ-pZ6"/>
+                            <constraint firstItem="jDw-YZ-mgZ" firstAttribute="centerY" secondItem="lDb-jL-dtb" secondAttribute="centerY" id="7Mh-P7-L83"/>
                             <constraint firstItem="FKx-ob-wJH" firstAttribute="centerX" secondItem="vZA-gR-NZd" secondAttribute="centerX" id="7r7-ov-tnv"/>
                             <constraint firstAttribute="bottom" secondItem="707-4B-r1g" secondAttribute="bottom" constant="5" id="8bl-La-fEm"/>
                             <constraint firstItem="707-4B-r1g" firstAttribute="leading" secondItem="Clf-nZ-v5A" secondAttribute="leading" id="C2g-zx-nzE"/>
@@ -243,6 +252,7 @@
                             <constraint firstItem="lDb-jL-dtb" firstAttribute="leading" secondItem="Clf-nZ-v5A" secondAttribute="leading" constant="42" id="Qai-kP-99J"/>
                             <constraint firstAttribute="bottom" secondItem="5NZ-2k-t4F" secondAttribute="bottom" constant="16" id="Tcb-qh-kYR"/>
                             <constraint firstItem="FKx-ob-wJH" firstAttribute="centerY" secondItem="vZA-gR-NZd" secondAttribute="centerY" id="Tqv-e5-pfW"/>
+                            <constraint firstItem="jDw-YZ-mgZ" firstAttribute="centerX" secondItem="lDb-jL-dtb" secondAttribute="centerX" id="ZLI-S4-e42"/>
                             <constraint firstItem="xfg-le-uId" firstAttribute="centerX" secondItem="Clf-nZ-v5A" secondAttribute="centerX" id="aG9-lk-R82"/>
                             <constraint firstItem="707-4B-r1g" firstAttribute="top" secondItem="lDb-jL-dtb" secondAttribute="bottom" constant="-45" id="szj-ll-Den"/>
                             <constraint firstItem="5NZ-2k-t4F" firstAttribute="centerX" secondItem="Clf-nZ-v5A" secondAttribute="centerX" id="tRw-1Y-OZ6"/>
@@ -270,6 +280,7 @@
                 <outlet property="affirmationsValueLbl" destination="n8A-qg-WvA" id="hwI-rr-3xe"/>
                 <outlet property="backAffirmationsView" destination="707-4B-r1g" id="iMh-8V-zTA"/>
                 <outlet property="backBreathView" destination="lqb-Fp-O2V" id="F5J-Qp-Vqr"/>
+                <outlet property="bigCircleImgView" destination="lDb-jL-dtb" id="HtE-27-aGG"/>
                 <outlet property="breathCheckIcon" destination="iIr-sB-vHe" id="87Y-id-5jq"/>
                 <outlet property="breathLbl" destination="GHJ-fS-bfp" id="NtQ-Pa-cN4"/>
                 <outlet property="breathValueLbl" destination="Jvc-wR-qrS" id="mS8-7l-XxQ"/>
@@ -279,6 +290,7 @@
                 <outlet property="growNewView" destination="5NZ-2k-t4F" id="xHc-eN-nIw"/>
                 <outlet property="grwoNewBtn" destination="5jL-CI-c0E" id="a9M-uB-2WQ"/>
                 <outlet property="mainBackView" destination="Clf-nZ-v5A" id="j7T-Aa-MA5"/>
+                <outlet property="progressTask" destination="jDw-YZ-mgZ" id="bK6-yS-vhL"/>
                 <outlet property="taskNameLbl" destination="B2y-nh-UzZ" id="SKI-ug-fXI"/>
                 <outlet property="titleLbl" destination="FKx-ob-wJH" id="HOF-ED-pF2"/>
                 <outlet property="viewForAnimation" destination="vZA-gR-NZd" id="Zjj-Ry-9Pb"/>
