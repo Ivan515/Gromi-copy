@@ -14,6 +14,7 @@ protocol MainActivityDelegate: class {
     func openTaskDetails(model: TaskModel)
     func openAffirmationTask(isOnboard: Bool)
     func openBreathTask(isOnboard: Bool)
+    func showResetAlert()
 }
 
 class MainActivityTableCell: UITableViewCell {
@@ -153,14 +154,17 @@ class MainActivityTableCell: UITableViewCell {
         let completedBr = UserDefaults.standard.get(key: .taskCountBreath) as? Int ?? 0
         let isAfBlocked = taskModel.checkAfTasksBlocked()
         let isBreathBlocked = taskModel.checkBreathTasksBlocked()
+        var isNeedAlert = false
         
-        if UserDefaults.standard.get(key: .affiramationTaskBlockDate) != nil, // есть дата блокировки
-           completedAf < taskModel.affiramtionsRepeatCount, // выполенны не все задания
-           let completedAfInDay = UserDefaults.standard.get(key: .completedAffirmationInDay) as? Int, // есть выполенные задания
-           completedAfInDay <= taskModel.availableAffirmationsPerDay, // выполенных заданий <= доступных в сутки
-           completedBr == 0 { // дыхания не выполнялись совсем
-            UserDefaults.standard.save(value: completedAf - completedAfInDay, key: .taskCountAffirmations) //минусуем из общей копилки выполенных аф
-            UserDefaults.standard.save(value: 0, key: .completedAffirmationInDay) // сохраняем 0 в выполенные за сутки
+        if taskModel.isNeedToResetProgressFromAffirmations(),
+           let completedAfInDay = UserDefaults.standard.get(key: .completedAffirmationInDay) as? Int,
+           let completedBRD = UserDefaults.standard.get(key: .completedBreathInDay) as? Int,
+           completedBRD < taskModel.availableBreathPerDay {
+            UserDefaults.standard.save(value: 0, key: .completedAffirmationInDay)
+//            UserDefaults.standard.save(value: 0, key: .completedBreathInDay)
+            UserDefaults.standard.save(value: completedAf - completedAfInDay, key: .taskCountAffirmations)
+            UserDefaults.standard.remove(key: .affirmationLastTaskDate)
+            isNeedAlert = true
             print("%%%%%%%%%")
             print("CLEARING AFFIRMATION PROGRESS")
             print("%%%%%%%%%")
@@ -168,29 +172,28 @@ class MainActivityTableCell: UITableViewCell {
         
         if isAfBlocked == false, completedAf < taskModel.affiramtionsRepeatCount {
             UserDefaults.standard.remove(key: .affiramationTaskBlockDate)
-            if UserDefaults.standard.get(key: .completedAffirmationInDay) as? Int == taskModel.availableBreathPerDay {
-                UserDefaults.standard.save(value: 0, key: .completedAffirmationInDay)
-            }
-//            UserDefaults.standard.save(value: 0, key: .completedAffirmationInDay) // сохраняем 0 в выполенные за сутки
         }
         
-        if UserDefaults.standard.get(key: .breathTaskBlockDate) != nil, // есть дата блокировки
-           completedBr < taskModel.breathRepeatCount, // выполенны не все задания
-           let completedBRinDay = UserDefaults.standard.get(key: .completedBreathInDay) as? Int, // есть выполенные задания
-           completedBRinDay <= taskModel.availableBreathPerDay, // выполенных заданий <= доступных в сутки
-           completedAf == 0 { // аф не выполнялись совсем
-            UserDefaults.standard.save(value: completedBr - completedBRinDay, key: .taskCountBreath) //минусуем из общей копилки выполенных дыханий
-            UserDefaults.standard.save(value: 0, key: .completedBreathInDay) // сохраняем 0 в выполенные за сутки
+        if taskModel.isNeedToResetProgressFromBreath(),
+           let completedbrInDay = UserDefaults.standard.get(key: .completedBreathInDay) as? Int,
+           let completedAFD = UserDefaults.standard.get(key: .completedAffirmationInDay) as? Int,
+           completedAFD < taskModel.availableAffirmationsPerDay {
+//            UserDefaults.standard.save(value: 0, key: .completedAffirmationInDay)
+            UserDefaults.standard.save(value: 0, key: .completedBreathInDay)
+            UserDefaults.standard.save(value: completedBr - completedbrInDay, key: .taskCountBreath)
+            UserDefaults.standard.remove(key: .breathLastTaskDate)
+            isNeedAlert = true
             print("%%%%%%%%%")
-            print("CLEARING BREATHING PROGRESS")
+            print("CLEARING BREATH PROGRESS")
             print("%%%%%%%%%")
         }
         
         if isBreathBlocked == false, completedBr < taskModel.breathRepeatCount {
             UserDefaults.standard.remove(key: .breathTaskBlockDate)
-            if UserDefaults.standard.get(key: .completedBreathInDay) as? Int == taskModel.availableBreathPerDay {
-                UserDefaults.standard.save(value: 0, key: .completedBreathInDay)
-            }
+        }
+        
+        if isNeedAlert {
+            delegate?.showResetAlert()
         }
     }
     

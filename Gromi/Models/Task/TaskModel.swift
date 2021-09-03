@@ -67,6 +67,24 @@ class TaskModel: Object {
 }
 
 extension TaskModel {
+    func isNeedToResetProgressFromAffirmations() -> Bool {
+        guard let lastTaskDate = UserDefaults.standard.get(key: .affirmationLastTaskDate) as? Date else {return false}
+        let dif = Calendar.current.dateComponents([.minute], from: lastTaskDate, to: Date()) //need to use .hour in production
+        if dif.minute ?? 0 >= MINUTES_TO_UNLOCK_TASKS {
+            return true
+        }
+        return false
+    }
+    
+    func isNeedToResetProgressFromBreath() -> Bool {
+        guard let lastTaskDate = UserDefaults.standard.get(key: .breathLastTaskDate) as? Date else {return false}
+        let dif = Calendar.current.dateComponents([.minute], from: lastTaskDate, to: Date()) //need to use .hour in production
+        if dif.minute ?? 0 >= MINUTES_TO_UNLOCK_TASKS {
+            return true
+        }
+        return false
+    }
+ 
     func getDaysString() -> String {
         let d = "Days".localized.lowercased()
         return "\(minimalDaysCount) \(d)"

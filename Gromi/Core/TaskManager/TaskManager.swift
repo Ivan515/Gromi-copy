@@ -158,6 +158,7 @@ extension TaskManager {
     
     func affrmationLissened() {
         guard let currentTask = DatabaseManager.shared.getInProgressTask() else {return}
+        UserDefaults.standard.save(value: Date(), key: .affirmationLastTaskDate)
         configureTreeReminderPushAfterTask()
         let affirmationsListenedCount = UserDefaults.standard.get(key: .taskCountAffirmations) as? Int ?? 0
         let completedAfInDay = UserDefaults.standard.get(key: .completedAffirmationInDay) as? Int ?? 0
@@ -173,6 +174,7 @@ extension TaskManager {
     
     func breathTaskDone() {
         guard let currentTask = DatabaseManager.shared.getInProgressTask() else {return}
+        UserDefaults.standard.save(value: Date(), key: .breathLastTaskDate)
         configureTreeReminderPushAfterTask()
         let completedBrInDay = UserDefaults.standard.get(key: .completedBreathInDay) as? Int ?? 0
         let breathDoneCount = UserDefaults.standard.get(key: .taskCountBreath) as? Int ?? 0

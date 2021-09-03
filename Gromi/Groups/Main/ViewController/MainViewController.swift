@@ -30,7 +30,7 @@ class MainViewController: UIViewController {
         NotificationCenter.default.addObserver(self, selector: #selector(reloadAffirmationName), name: .affirmationFileChanged, object: nil)
         NotificationCenter.default.addObserver(self, selector: #selector(seedsUpdate), name: .seedsUpdate, object: nil)
         
-//        UserDefaults.standard.save(value: 1000, key: .seedsCount)
+        UserDefaults.standard.save(value: 1000, key: .seedsCount)
     }
     
     override func viewDidLayoutSubviews() {
@@ -218,6 +218,12 @@ extension MainViewController: CollectionDelegate {
 // MARK: - CIRCLE BTNS ACTIONS
 
 extension MainViewController: MainActivityDelegate {
+    func showResetAlert() {
+        let a = alert(title: "Reset_title".localized, message: "Reset_message".localized)
+        a.addAction(UIAlertAction(title: "Ok".localizedLowercase, style: .default, handler: nil))
+        present(a, animated: true, completion: nil)
+    }
+    
     // Affirmation circle btn
     func openAffirmationTask(isOnboard: Bool) {
         guard let currentAffirmationFileName = UserDefaults.standard.get(key: .selectedAffirmationFileName) as? String,

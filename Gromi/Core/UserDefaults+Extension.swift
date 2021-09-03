@@ -36,6 +36,9 @@ enum UserDefaultKeys: String {
     case profileOverlayShowed = "profileOverlayShowed"
     case currentGifStage = "currentGifStage"
     
+    case affirmationLastTaskDate = "affirmationLastTaskDate"
+    case breathLastTaskDate = "breathLastTaskDate"
+    
     var key: String {
         return rawValue
     }
