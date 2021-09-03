@@ -37,6 +37,11 @@ class SmallTaskDetailsViewController: UIViewController {
     @IBOutlet weak var brTitleLbl: UILabel!
     @IBOutlet weak var brValueLbl: UILabel!
     @IBOutlet weak var brTimeLbl: UILabel!
+    
+    @IBOutlet weak var mainHeightConstraint: NSLayoutConstraint!
+    @IBOutlet weak var imgHeightConstraint: NSLayoutConstraint!
+    @IBOutlet weak var bigCircleHeightConstraint: NSLayoutConstraint!
+    @IBOutlet weak var mainLeadingConstraint: NSLayoutConstraint!
 
     private var isFirst = true
     private var model: TaskModel!
@@ -134,6 +139,11 @@ extension SmallTaskDetailsViewController {
         imgView.backgroundColor = .white
         
         configureLbls()
+        
+        mainHeightConstraint.constant = SCREEN_SIZE.height > 800 ? 620 : 480
+        imgHeightConstraint.constant = SCREEN_SIZE.height > 800 ? 260 : 180
+        bigCircleHeightConstraint.constant = SCREEN_SIZE.height > 800 ? 292 : 202
+        mainLeadingConstraint.constant = SCREEN_SIZE.height > 800 ? 20 : 12
     }
     
     func configureLbls() {

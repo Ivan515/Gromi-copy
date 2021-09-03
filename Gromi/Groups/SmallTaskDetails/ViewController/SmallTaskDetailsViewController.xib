@@ -17,6 +17,7 @@
                 <outlet property="afValueLbl" destination="4Y5-Km-eIX" id="TZ8-1q-8dJ"/>
                 <outlet property="afView" destination="aY7-LX-vWP" id="Bg9-Lr-oX5"/>
                 <outlet property="afViewMain" destination="1wH-oZ-6ws" id="aUm-Fs-Kjn"/>
+                <outlet property="bigCircleHeightConstraint" destination="o4x-4b-Kyi" id="m9j-Qy-yM1"/>
                 <outlet property="brDotView" destination="KFY-lf-wRo" id="4Mr-qu-SKg"/>
                 <outlet property="brTimeLbl" destination="tD3-yI-Lt4" id="ude-dU-fuL"/>
                 <outlet property="brTitleLbl" destination="hI0-3w-gox" id="kmy-zV-c9a"/>
@@ -27,7 +28,10 @@
                 <outlet property="giveDotView" destination="cRk-rQ-uD1" id="RLG-zw-Wlv"/>
                 <outlet property="giveLbl" destination="nHo-6d-wim" id="WVK-Dd-BFb"/>
                 <outlet property="giveValueLbl" destination="OV0-WG-RXf" id="Q6n-C6-kxG"/>
+                <outlet property="imgHeightConstraint" destination="oxb-NY-trd" id="fMb-BS-27v"/>
                 <outlet property="imgView" destination="XpM-dg-jEt" id="K9h-F1-uEn"/>
+                <outlet property="mainHeightConstraint" destination="E2A-9G-6Bg" id="KD4-dj-1ep"/>
+                <outlet property="mainLeadingConstraint" destination="3qi-ZI-6gH" id="gxv-xC-1Kh"/>
                 <outlet property="mainView" destination="oso-wf-Yr4" id="07t-Ep-QOJ"/>
                 <outlet property="priceDotView" destination="IYY-Tb-zCR" id="jNp-qB-X1c"/>
                 <outlet property="priceLbl" destination="Ux8-Xh-fHx" id="aVZ-q6-ejU"/>
