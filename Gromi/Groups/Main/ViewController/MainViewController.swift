@@ -44,9 +44,6 @@ class MainViewController: UIViewController {
         let seedsCount = UserDefaults.standard.get(key: .seedsCount) as? Int ?? 0
         counterLbl.text = "\(seedsCount)"
         tableView.customReload([0,0])
-        if isNeedToCheckProgress == false { return }
-        isNeedToCheckProgress = false
-        progressChangedAction()
     }
 
     @objc func changeLanguage() {
@@ -67,10 +64,7 @@ class MainViewController: UIViewController {
     }
     
     @objc func progressChangedAction() {
-        progressTask = DatabaseManager.shared.getInProgressTask()
-        let cell = tableView.cellForRow(at: [0,0]) as! MainActivityTableCell
-        cell.set(model: progressTask)
-//        cell.progressChangedAction()
+        tableView.customReload([0,0])
     }
     
     @objc func progressBreathChanged() {
@@ -92,8 +86,6 @@ class MainViewController: UIViewController {
     }
     
     @objc func reloadWithCompleteTask() {
-//        let cell = tableView.cellForRow(at: [0,0]) as! MainActivityTableCell
-//        cell.set(model: DatabaseManager.shared.getLastCompletedTask())
         let seedsCount = UserDefaults.standard.get(key: .seedsCount) as? Int ?? 0
         counterLbl.text = "\(seedsCount)"
     }
@@ -116,7 +108,6 @@ class MainViewController: UIViewController {
         appDelegate.removePendingNotification(type: .treeReminders)
         appDelegate.removePendingNotification(type: .newTree)
         appDelegate.configureLocalNotifications(type: .newTree, date: notificationDate, repeats: true)
-//        UserDefaults.standard.save(value: date, key: .seedsCollectionPushDate)
     }
     
 }

@@ -154,25 +154,43 @@ class MainActivityTableCell: UITableViewCell {
         let isAfBlocked = taskModel.checkAfTasksBlocked()
         let isBreathBlocked = taskModel.checkBreathTasksBlocked()
         
+        if UserDefaults.standard.get(key: .affiramationTaskBlockDate) != nil, // есть дата блокировки
+           completedAf < taskModel.affiramtionsRepeatCount, // выполенны не все задания
+           let completedAfInDay = UserDefaults.standard.get(key: .completedAffirmationInDay) as? Int, // есть выполенные задания
+           completedAfInDay <= taskModel.availableAffirmationsPerDay, // выполенных заданий <= доступных в сутки
+           completedBr == 0 { // дыхания не выполнялись совсем
+            UserDefaults.standard.save(value: completedAf - completedAfInDay, key: .taskCountAffirmations) //минусуем из общей копилки выполенных аф
+            UserDefaults.standard.save(value: 0, key: .completedAffirmationInDay) // сохраняем 0 в выполенные за сутки
+            print("%%%%%%%%%")
+            print("CLEARING AFFIRMATION PROGRESS")
+            print("%%%%%%%%%")
+        }
+        
         if isAfBlocked == false, completedAf < taskModel.affiramtionsRepeatCount {
             UserDefaults.standard.remove(key: .affiramationTaskBlockDate)
-            if isBreathBlocked == false, completedBr == 0,
-               let completedAfInDay = UserDefaults.standard.get(key: .completedAffirmationInDay) as? Int,
-                completedAfInDay > 0 {
-                UserDefaults.standard.save(value: completedAf - completedAfInDay, key: .taskCountAffirmations)
+            if UserDefaults.standard.get(key: .completedAffirmationInDay) as? Int == taskModel.availableBreathPerDay {
+                UserDefaults.standard.save(value: 0, key: .completedAffirmationInDay)
             }
-            UserDefaults.standard.save(value: 0, key: .completedAffirmationInDay)
+//            UserDefaults.standard.save(value: 0, key: .completedAffirmationInDay) // сохраняем 0 в выполенные за сутки
+        }
+        
+        if UserDefaults.standard.get(key: .breathTaskBlockDate) != nil, // есть дата блокировки
+           completedBr < taskModel.breathRepeatCount, // выполенны не все задания
+           let completedBRinDay = UserDefaults.standard.get(key: .completedBreathInDay) as? Int, // есть выполенные задания
+           completedBRinDay <= taskModel.availableBreathPerDay, // выполенных заданий <= доступных в сутки
+           completedAf == 0 { // аф не выполнялись совсем
+            UserDefaults.standard.save(value: completedBr - completedBRinDay, key: .taskCountBreath) //минусуем из общей копилки выполенных дыханий
+            UserDefaults.standard.save(value: 0, key: .completedBreathInDay) // сохраняем 0 в выполенные за сутки
+            print("%%%%%%%%%")
+            print("CLEARING BREATHING PROGRESS")
+            print("%%%%%%%%%")
         }
         
         if isBreathBlocked == false, completedBr < taskModel.breathRepeatCount {
             UserDefaults.standard.remove(key: .breathTaskBlockDate)
-            //проверка на откат: если дыхания выполенны, а афирмации нет - откат дыханий
-            if isAfBlocked == false, completedAf == 0,
-               let completedBrInDay = UserDefaults.standard.get(key: .completedBreathInDay) as? Int,
-               completedBrInDay > 0 {
-                UserDefaults.standard.save(value: completedBr - completedBrInDay, key: .taskCountBreath)
+            if UserDefaults.standard.get(key: .completedBreathInDay) as? Int == taskModel.availableBreathPerDay {
+                UserDefaults.standard.save(value: 0, key: .completedBreathInDay)
             }
-            UserDefaults.standard.save(value: 0, key: .completedBreathInDay)
         }
     }
     
@@ -183,8 +201,6 @@ class MainActivityTableCell: UITableViewCell {
         growNewView.isHidden = false
         progressBreath.isHidden = true
         progressAffirmation.isHidden = true
-//        progressTask.startAngle = 90
-//        progressTask.animate(toAngle: 360, duration: 0.3, completion: nil)
     }
     
     func progressState() {

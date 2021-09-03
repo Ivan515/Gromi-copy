@@ -167,6 +167,7 @@ extension TaskManager {
             print("\n\n\n\n")
             UserDefaults.standard.save(value: affirmationsListenedCount + 1, key: .taskCountAffirmations)
             UserDefaults.standard.save(value: completedAfInDay + 1, key: .completedAffirmationInDay)
+            UserDefaults.standard.synchronize()
         }
     }
     

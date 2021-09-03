@@ -61,7 +61,7 @@ class AffirmationPlayerViewController: UIViewController {
         timer = nil
         
         if isNeedUpdateWithTaskComplete {
-            TaskManager.shared.affrmationLissened()
+//            TaskManager.shared.affrmationLissened()
             delegate?.affirmationIsDone()
 //            let value = UserDefaults.standard.get(key: .taskCountAffirmations) as? Int ?? 0
 //            UserDefaults.standard.save(value: value + 1 , key: .taskCountAffirmations)
@@ -173,18 +173,17 @@ extension AffirmationPlayerViewController: PlayerDelegate {
         playerView.setNeedsLayout()
         playerView.finishPlaing()
         openWellDone()
-        if isTask {
-            if isOnboard { AnalyticsManager.shared.logEvent(name: "Tutorial", properties: ["Affirmation task":"Finished"])}
-            isNeedUpdateWithTaskComplete = true
-            let savedTaskSeconds = UserDefaults.standard.get(key: .affirmationsTaskSeconds) as? Int ?? 0
-            let seconsDuration = Int(player?.getTimeDuration(fileName: fileName) ?? 0)
-            UserDefaults.standard.save(value: savedTaskSeconds + seconsDuration, key: .affirmationsTaskSeconds)
-            let availableAfCount = UserDefaults.standard.get(key: .availableAffirmationsTaskCount) as? Int ?? 0
-            UserDefaults.standard.save(value: availableAfCount - 1, key: .availableAffirmationsTaskCount)
-            if availableAfCount - 1 <= 0 {
-                UserDefaults.standard.save(value: Date(), key: .affiramationTaskBlockDate)
-            }
-            return
+        if isTask == false {return}
+        TaskManager.shared.affrmationLissened()
+        if isOnboard { AnalyticsManager.shared.logEvent(name: "Tutorial", properties: ["Affirmation task":"Finished"])}
+        isNeedUpdateWithTaskComplete = true
+        let savedTaskSeconds = UserDefaults.standard.get(key: .affirmationsTaskSeconds) as? Int ?? 0
+        let seconsDuration = Int(player?.getTimeDuration(fileName: fileName) ?? 0)
+        UserDefaults.standard.save(value: savedTaskSeconds + seconsDuration, key: .affirmationsTaskSeconds)
+        let availableAfCount = UserDefaults.standard.get(key: .availableAffirmationsTaskCount) as? Int ?? 1
+        UserDefaults.standard.save(value: availableAfCount - 1, key: .availableAffirmationsTaskCount)
+        if availableAfCount - 1 <= 0 {
+            UserDefaults.standard.save(value: Date(), key: .affiramationTaskBlockDate)
         }
     }
     
