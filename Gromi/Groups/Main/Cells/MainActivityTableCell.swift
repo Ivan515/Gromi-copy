@@ -11,7 +11,7 @@ import SwiftGifOrigin
 
 protocol MainActivityDelegate: class {
     func openTasks()
-    func openTaskDetails()
+    func openTaskDetails(model: TaskModel)
     func openAffirmationTask(isOnboard: Bool)
     func openBreathTask(isOnboard: Bool)
 }
@@ -116,7 +116,7 @@ class MainActivityTableCell: UITableViewCell {
     }
     
     @IBAction func imageTapAction(_ sender: Any) {
-        delegate?.openTaskDetails()
+        delegate?.openTaskDetails(model: taskModel)
     }
     
     @IBAction func growNewAction(_ sender: Any) {

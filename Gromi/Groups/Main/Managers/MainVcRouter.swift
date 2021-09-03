@@ -72,8 +72,10 @@ extension MainVcRouter {
     }
     
     func openTaskDetails(task: TaskModel) {
-        let vc = TaskViewController.loadFromNib()
+        let vc = SmallTaskDetailsViewController.loadFromNib()
         vc.set(model: task)
+        vc.modalPresentationStyle = .overFullScreen
+        vc.modalTransitionStyle = .crossDissolve
         present(vc: vc)
     }
     

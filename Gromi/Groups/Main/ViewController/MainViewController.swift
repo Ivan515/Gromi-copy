@@ -262,8 +262,8 @@ extension MainViewController: MainActivityDelegate {
         router.openTasks()
     }
     
-    func openTaskDetails() {
-//        router.openTaskDetails(task: <#TaskModel#>)
+    func openTaskDetails(model: TaskModel) {
+        router.openTaskDetails(task: model)
     }
 }
 
