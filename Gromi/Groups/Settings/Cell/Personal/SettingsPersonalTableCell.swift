@@ -9,7 +9,7 @@ import UIKit
 
 protocol SettingsPersonalDelegate: class {
     func openProfile()
-    func openChangeLanguage()
+    func openChangeLanguage(isLang: Bool)
 }
 
 class SettingsPersonalTableCell: UITableViewCell {
@@ -33,6 +33,12 @@ class SettingsPersonalTableCell: UITableViewCell {
         isFirst = false
     }
     
+    func devConfig() {
+        titleLbl.text = "DEVELOP".localized
+        botInfoView.set(title: "Copy Info".localized, state: .action) { isOn in
+            self.delegate?.openChangeLanguage(isLang: false)
+        }
+    }
 }
 
 extension SettingsPersonalTableCell {
@@ -48,7 +54,7 @@ extension SettingsPersonalTableCell {
         }
         
         botInfoView.set(title: "Change_language".localized, state: .action) { isOn in
-            self.delegate?.openChangeLanguage()
+            self.delegate?.openChangeLanguage(isLang: true)
         }
         
 //        topInfoView.customCorners(corners: [.layerMinXMinYCorner, .layerMaxXMinYCorner])

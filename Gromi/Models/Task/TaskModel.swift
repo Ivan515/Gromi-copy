@@ -8,6 +8,18 @@
 import Foundation
 import RealmSwift
 
+enum TaskMode {
+    case affirmation
+    case breath
+    
+    func udLastTaskKey() -> UserDefaultKeys {
+        switch self {
+        case .affirmation: return .affirmationLastTaskDate
+        case .breath: return .breathLastTaskDate
+        }
+    }
+}
+
 class TaskModel: Object {
     @objc dynamic var id: Int = 0
     @objc dynamic var affiramtionsRepeatCount: Int = 0
@@ -137,6 +149,26 @@ extension TaskModel {
         let res = MINUTES_TO_UNLOCK_TASKS - (dif.minute ?? 0)
         return res
     }
+    
+    func checkIsBreakTask(mode: TaskMode) -> Bool {
+        guard let lastDate = UserDefaults.standard.get(key: mode.udLastTaskKey()) as? Date else {return false}
+        let dif = Calendar.current.dateComponents([.minute], from: lastDate, to: Date()) //need to use .hour in production
+        if dif.minute ?? 0 >= TASK_BREAK_MINUTES {
+            return false
+        }
+        return true
+    }
+    
+    func getBreakTime(mode: TaskMode) -> Int {
+        guard let blockDate = UserDefaults.standard.get(key: mode.udLastTaskKey()) as? Date else {
+            return 0
+        }
+        let dif = Calendar.current.dateComponents([.minute], from: blockDate, to: Date()) //need to use .hour in production
+        let res = TASK_BREAK_MINUTES - (dif.minute ?? 0)
+        return res
+    }
+    
+    
     
     func checkBreathTasksBlocked() -> Bool {
         guard let blockDate = UserDefaults.standard.get(key: .breathTaskBlockDate) as? Date else {

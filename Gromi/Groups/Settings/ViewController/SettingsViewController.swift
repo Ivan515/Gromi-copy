@@ -62,7 +62,7 @@ extension SettingsViewController {
 
 extension SettingsViewController: UITableViewDataSource {
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        return 3
+        return IS_Production ? 3 : 4
     }
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
@@ -79,6 +79,12 @@ extension SettingsViewController: UITableViewDataSource {
         case 2:
             let cell = tableView.dequeueReusableCell(ofType: SettingsGeneralTableCell.self)
             cell.configure()
+            return cell
+        case 3: //develop
+            let cell = tableView.dequeueReusableCell(ofType: SettingsPersonalTableCell.self)
+            cell.configure()
+            cell.devConfig()
+            cell.delegate = self
             return cell
 //            let cell = tableView.dequeueReusableCell(ofType: SyncTableCell.self)
 //            cell.configure()
@@ -101,8 +107,13 @@ extension SettingsViewController: SettingsPersonalDelegate {
         navigationController?.pushViewController(vc, animated: true)
     }
     
-    func openChangeLanguage() {
-        let vc = ChangeLanguageViewController.loadFromNib()
-        navigationController?.pushViewController(vc, animated: true)
+    func openChangeLanguage(isLang: Bool) {
+        if isLang {
+            let vc = ChangeLanguageViewController.loadFromNib()
+            navigationController?.pushViewController(vc, animated: true)
+            return
+        }
+        let defs = UserDefaults.standard.dictionaryRepresentation()
+        UIPasteboard.general.string = defs.description
     }
 }

@@ -125,6 +125,7 @@
                 <outlet property="mainViewHeightConstraint" destination="VIZ-2E-hu4" id="3wc-fw-5Xa"/>
                 <outlet property="seeAllBtn" destination="pDR-mg-slp" id="D23-R2-OXq"/>
                 <outlet property="seeAllLbl" destination="l2K-Mj-dB8" id="od1-xo-qBr"/>
+                <outlet property="seeAllView" destination="QWh-7M-hYP" id="a9H-bt-QtM"/>
                 <outlet property="titleLbl" destination="9uQ-eO-6Gy" id="8hj-YW-82g"/>
             </connections>
             <point key="canvasLocation" x="262" y="154"/>

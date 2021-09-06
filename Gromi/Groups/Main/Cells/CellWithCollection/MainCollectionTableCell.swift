@@ -86,7 +86,8 @@ extension MainCollectionTableCell {
         
         seeAllLbl.text = "See_all".localized
         
-        colorView.baseConfig(isRound: false)
+        colorView.backgroundColor = .clear
+//        colorView.baseConfig(isRound: false)
 //        colorImage.isHidden = true
         
         collectionView.register(cellClass: AffirmationCollectionCell.self)

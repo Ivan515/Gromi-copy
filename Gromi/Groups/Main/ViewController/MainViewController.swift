@@ -238,8 +238,15 @@ extension MainViewController: MainActivityDelegate {
         }
         
         if progressTask.checkAfTasksBlocked() {
-            //перерыв между заданиями
+            //перерыв между днями
             let blockMinutes = progressTask.getAfBlockTime()
+            router.openAFUnavailable(time: blockMinutes)
+            return
+        }
+        
+        if progressTask.checkIsBreakTask(mode: .affirmation) {
+            //перерыв между заданиями
+            let blockMinutes = progressTask.getBreakTime(mode: .affirmation)
             router.openAFUnavailable(time: blockMinutes)
             return
         }
@@ -259,6 +266,13 @@ extension MainViewController: MainActivityDelegate {
             //перерыв между заданиями
             let blockMinutes = progressTask?.getBreathBlockTime() ?? 0
             router.openBreathUnavailable(time: blockMinutes)
+            return
+        }
+        
+        if progressTask?.checkIsBreakTask(mode: .breath) ?? false {
+            //перерыв между заданиями
+            let blockMinutes = progressTask?.getBreakTime(mode: .breath) ?? 1
+            router.openAFUnavailable(time: blockMinutes)
             return
         }
         router.seeAll(state: .breath, isTask: true, isOnboard: isOnboard)

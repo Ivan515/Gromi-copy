@@ -50,7 +50,7 @@ class NewTreesTableCell: UITableViewCell {
     func set(arr: [TaskModel]) {
         taskArr = arr
         collectionView.reloadData()
-        seeAllView.isHidden = arr.count > 3
+        seeAllView.isHidden = arr.count <= 3
     }
     
 }

@@ -16,6 +16,7 @@ class YourTableCell: UITableViewCell {
     @IBOutlet weak var emptyLbl: UILabel!
     @IBOutlet weak var seeAllBtn: UIButton!
     @IBOutlet weak var seeAllLbl: UILabel!
+    @IBOutlet weak var seeAllView: UIView!
     
     @IBOutlet weak var mainViewHeightConstraint: NSLayoutConstraint!
     
@@ -41,6 +42,7 @@ class YourTableCell: UITableViewCell {
         collectionView.reloadData()
         titleLbl.text = "Your_trees".localized
         seeAllLbl.text = "See_all".localized
+        seeAllView.isHidden = data.count <= 3
     }
     
     @IBAction func seeAllAction(_ sender: Any) {

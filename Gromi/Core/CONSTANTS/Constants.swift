@@ -20,7 +20,8 @@ let PUSH_TREE_REMINDER_TIMELAG = IS_Production ? 1440: 10//10
 let PUSH_TREE_REMINDER_AFTER_TASK_TIMELAG = IS_Production ? 1440: 10//10
 //let PUSH_FIRST_SEED_COLLECTION = IS_Production ? 180: 2//10
 
-let MINUTES_TO_UNLOCK_TASKS = IS_Production ? 1440 : 10 // for 24 hours use 1440
+let MINUTES_TO_UNLOCK_TASKS = IS_Production ? 1440 : 3 // for 24 hours use 1440
+let TASK_BREAK_MINUTES = IS_Production ? 1 : 1
 
 func BUILD_INFO() -> String {
     let dictionary = Bundle.main.infoDictionary!
