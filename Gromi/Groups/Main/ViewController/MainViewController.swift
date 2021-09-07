@@ -139,7 +139,7 @@ extension MainViewController {
         let img = UIImageView(image: R.image.counterView())
 //        button1.addTarget(self, action: #selector(self.didTapOnRightButton), forControlEvents: UIControlEvents.TouchUpInside)
         counterLbl = UILabel(frame: CGRect(x: 0, y: 0, width: viewFN.frame.width - 24, height: viewFN.frame.height ))
-        counterLbl.textColor = .textMainColor
+        counterLbl.textColor = UIColor().hex("23314B")//.textMainColor
         counterLbl.font = UIFont.systemFont(ofSize: 15, weight: .bold)
         counterLbl.textAlignment = .right
         let seedsCount = UserDefaults.standard.get(key: .seedsCount) as? Int ?? 0

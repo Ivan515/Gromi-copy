@@ -205,7 +205,7 @@
                                 </constraints>
                             </view>
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="5NZ-2k-t4F">
-                                <rect key="frame" x="77.5" y="308" width="220" height="56"/>
+                                <rect key="frame" x="77.5" y="304" width="220" height="56"/>
                                 <subviews>
                                     <imageView userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="RectangleBtn" translatesAutoresizingMaskIntoConstraints="NO" id="QWO-ZC-YXG">
                                         <rect key="frame" x="0.0" y="0.0" width="220" height="56"/>
@@ -250,7 +250,7 @@
                             <constraint firstItem="lqb-Fp-O2V" firstAttribute="width" secondItem="lqb-Fp-O2V" secondAttribute="height" multiplier="1:1" id="Fi1-0K-KR0"/>
                             <constraint firstItem="hqO-IR-4BU" firstAttribute="centerX" secondItem="f24-x8-7ey" secondAttribute="centerX" id="Gza-RY-qiy"/>
                             <constraint firstItem="lDb-jL-dtb" firstAttribute="leading" secondItem="Clf-nZ-v5A" secondAttribute="leading" constant="42" id="Qai-kP-99J"/>
-                            <constraint firstAttribute="bottom" secondItem="5NZ-2k-t4F" secondAttribute="bottom" constant="16" id="Tcb-qh-kYR"/>
+                            <constraint firstAttribute="bottom" secondItem="5NZ-2k-t4F" secondAttribute="bottom" constant="20" symbolic="YES" id="Tcb-qh-kYR"/>
                             <constraint firstItem="FKx-ob-wJH" firstAttribute="centerY" secondItem="vZA-gR-NZd" secondAttribute="centerY" id="Tqv-e5-pfW"/>
                             <constraint firstItem="jDw-YZ-mgZ" firstAttribute="centerX" secondItem="lDb-jL-dtb" secondAttribute="centerX" id="ZLI-S4-e42"/>
                             <constraint firstItem="xfg-le-uId" firstAttribute="centerX" secondItem="Clf-nZ-v5A" secondAttribute="centerX" id="aG9-lk-R82"/>

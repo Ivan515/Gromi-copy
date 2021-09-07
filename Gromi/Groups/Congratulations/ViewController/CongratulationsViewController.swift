@@ -118,6 +118,7 @@ extension CongratulationsViewController {
         attributedString1.append(attributedString2)
         
         descrLbl.attributedText = attributedString1
+        descrLbl.changeFont(ofText: "\(model.treeModel!.name.localized)", with: UIFont.systemFont(ofSize: 15, weight: .bold))
         
         DatabaseManager.shared.saveCompletedTask(model)
         let currentSeeds = UserDefaults.standard.get(key: .seedsCount) as? Int ?? 0

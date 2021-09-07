@@ -300,7 +300,7 @@ extension MainActivityTableCell {
         viewForAnimation.layer.borderWidth = 1
         viewForAnimation.layer.borderColor = UIColor.white.withAlphaComponent(0.2).cgColor
         
-        taskNameLbl.textColor = .textMainColor
+        taskNameLbl.textColor = UIColor().hex("3E4857")//.textMainColor
         
         currentTaskLbl.textColor = .textMainColor
         currentTaskDescrLbl.textColor = .textMainColor
