@@ -107,8 +107,21 @@ class TaskDetailsViewController: UIViewController {
         costLbl.text = "\(model.treeCost)"
         givesValueLbl.text = "\(model.seedsRewardCount)"
         
-        affirmDescrLbl.text = model.availableAffirmationsPerDay > 1 ? "Times_a_day".localized.lowercased() : "Time_a_day".localized.lowercased()
-        breathDescrLbl.text = model.availableBreathPerDay > 1 ? "Times_a_day".localized.lowercased() : "Time_a_day".localized.lowercased()
+        affirmDescrLbl.text = makeTimeString(count: model.availableAffirmationsPerDay)
+        breathDescrLbl.text = makeTimeString(count: model.availableBreathPerDay)
+    }
+    
+    func makeTimeString(count: Int) -> String {
+        var res = ""
+        if count == 1 {
+            res = "Time_a_day".localized.lowercased()
+        }
+        if count > 1, count < 5 {
+            res = "Timess_a_day".localized.lowercased()
+        } else {
+            res = "Times_a_day".localized.lowercased()
+        }
+        return res
     }
     
     @IBAction func growNewAction(_ sender: Any) {
@@ -208,7 +221,7 @@ extension TaskDetailsViewController {
         
         costSeedsLbl.font = UIFont.systemFont(ofSize: 12, weight: .medium)
         costSeedsLbl.textColor = UIColor().hex("7987A2")
-        costSeedsLbl.text = "Seeds".localized.lowercased()
+        costSeedsLbl.text = "Seedss".localized.lowercased()
         
         inarowLbl.textColor = UIColor().hex("7987A2")
         
@@ -227,7 +240,7 @@ extension TaskDetailsViewController {
         
         givesSeedsLbl.font = UIFont.systemFont(ofSize: 12, weight: .medium)
         givesSeedsLbl.textColor = UIColor().hex("7987A2")
-        givesSeedsLbl.text = "Seeds".localized.lowercased()
+        givesSeedsLbl.text = "Seedss".localized.lowercased()
         
         givesRoundView.makeRound()
         givesRoundView.backgroundColor = UIColor().hex("34C759")
