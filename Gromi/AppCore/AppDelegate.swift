@@ -137,7 +137,7 @@ extension AppDelegate {
 
         if let _  = UserDefaults.standard.get(key: .selectedVoiceId) {return}
         if langStr == "ru" || langStr == "en" {
-            UserDefaults.standard.save(value: "\(langStr)1", key: .selectedVoiceId)
+            UserDefaults.standard.save(value: "\(langStr)2", key: .selectedVoiceId)
             return
         }
         UserDefaults.standard.save(value: "en1", key: .selectedVoiceId)

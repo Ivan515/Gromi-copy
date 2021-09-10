@@ -30,7 +30,7 @@ class MainViewController: UIViewController {
         NotificationCenter.default.addObserver(self, selector: #selector(reloadAffirmationName), name: .affirmationFileChanged, object: nil)
         NotificationCenter.default.addObserver(self, selector: #selector(seedsUpdate), name: .seedsUpdate, object: nil)
         
-        UserDefaults.standard.save(value: 1000, key: .seedsCount)
+//        UserDefaults.standard.save(value: 1000, key: .seedsCount)
     }
     
     override func viewDidLayoutSubviews() {
