@@ -203,6 +203,16 @@ extension TaskManager {
             return
         }
         appDel.configureLocalNotifications(type: .treeReminders, date: date, repeats: false)
+        // пуш через час после задания
+        configureBreakPushReminder()
+    }
+    
+    func configureBreakPushReminder() {
+        let appDel = UIApplication.shared.delegate as! AppDelegate
+        appDel.removePendingNotification(type: .taskBreak)
+        
+        let date = Calendar.current.date(byAdding: .minute, value: TASK_BREAK_MINUTES, to: Date())!
+        appDel.configureLocalNotifications(type: .taskBreak, date: date, repeats: false)
     }
     
     func configureNewTreeReminderPush() { //при выборе нового дерева
