@@ -18,8 +18,8 @@ let AllTasksArray: [TaskModel] = [
                               R.file.tindoel_03Gif()!, R.file.tindoel_idle_03Gif()!,
                               R.file.tindoel_finGif()!]),
           stepForChangeImg: [0,1,2]),
-    .init(id: 2, affiramtionsRepeatCount: 3, breathRepeatCount: 3, seedsRewardCount: 30, treeCost: 30, minimalDaysCount: 3,
-          availableAffirmationsPerDay: 1, availableBreathPerDay: 1,
+    .init(id: 2, affiramtionsRepeatCount: 6, breathRepeatCount: 6, seedsRewardCount: 30, treeCost: 30, minimalDaysCount: 3,
+          availableAffirmationsPerDay: 2, availableBreathPerDay: 2,
           treeModel:
             .init(name: "Pushista", mainImgName: R.image.pushista.name, completedImgName: R.image.pushista_Completed.name, stageCount: 4,
                   growDurationsArr: [1.0, 1.2, 1.2, 1.4, 2.4],
@@ -30,7 +30,7 @@ let AllTasksArray: [TaskModel] = [
                 R.file.pushista_04Gif()!, R.file.pushista_idle_04Gif()!,
                 R.file.pushista_finGif()!
                   ]),
-          stepForChangeImg: [0,2,4,6]),
+          stepForChangeImg: [0,4,8,12]),
     .init(id: 3, affiramtionsRepeatCount: 10, breathRepeatCount: 10 , seedsRewardCount: 50, treeCost: 50, minimalDaysCount: 5,
           availableAffirmationsPerDay: 2, availableBreathPerDay: 2,
           treeModel:
