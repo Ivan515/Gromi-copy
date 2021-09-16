@@ -19,6 +19,8 @@ class TaskDescriptionView: BaseNibView {
     @IBOutlet weak var breathTimesTextLbl: UILabel!
     @IBOutlet weak var actionView: UIView!
     @IBOutlet weak var actionBtn: UIButton!
+    
+    @IBOutlet weak var btnTopConstraint: NSLayoutConstraint!
 
     private var isFirst = true
     
@@ -70,5 +72,7 @@ extension TaskDescriptionView {
         actionBtn.isEnabled = true
         
         actionBtn.setTitle("Grow_the_tree".localized, for: .normal)
+        
+        btnTopConstraint.constant = SCREEN_SIZE.height > 800 ? 40 : 20
     }
 }

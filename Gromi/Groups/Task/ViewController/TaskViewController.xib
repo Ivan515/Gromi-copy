@@ -11,6 +11,7 @@
     <objects>
         <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="TaskViewController" customModule="Gromi" customModuleProvider="target">
             <connections>
+                <outlet property="botViewHeightConstraint" destination="R5t-by-ZgN" id="Wcs-uv-Xhq"/>
                 <outlet property="taskDecriptionView" destination="1fV-Tf-a3C" id="yLQ-yU-n0W"/>
                 <outlet property="treeTaskView" destination="Noq-0k-hnb" id="hZk-sI-YAn"/>
                 <outlet property="view" destination="i5M-Pr-FkT" id="sfx-zR-JGt"/>

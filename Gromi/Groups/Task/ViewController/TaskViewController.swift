@@ -11,6 +11,8 @@ class TaskViewController: UIViewController {
     
     @IBOutlet weak var treeTaskView: TaskTreeView!
     @IBOutlet weak var taskDecriptionView: TaskDescriptionView!
+    
+    @IBOutlet weak var botViewHeightConstraint: NSLayoutConstraint! //314
 
     var task: TaskModel!
     var isOnboard = false
@@ -34,6 +36,9 @@ class TaskViewController: UIViewController {
 extension TaskViewController {
     func configure() {
         view.backgroundColor = .mainColor
+        
+        botViewHeightConstraint.constant = SCREEN_SIZE.height > 800 ? 314 : 260
+        
         treeTaskView.set(title: "First_tree_title".localized, descr: "First_tree_descr".localized)
         set(model: task)
         DatabaseManager.shared.saveInpProgress(task: task)

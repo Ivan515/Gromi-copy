@@ -1,19 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="17701" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="18122" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
     <device id="retina6_1" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="17703"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="18093"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <objects>
         <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="TaskTreeView" customModule="Gromi" customModuleProvider="target">
             <connections>
+                <outlet property="betweenConstraint" destination="Ni6-zB-3Hw" id="qYx-c7-C4y"/>
                 <outlet property="descrLbl" destination="IzX-G2-09V" id="eht-Br-FY2"/>
+                <outlet property="imgHeightConstraint" destination="ZfY-MT-NRt" id="ut0-hh-3D2"/>
+                <outlet property="imgLeadingConstraint" destination="aMZ-93-tsW" id="87G-RS-Tat"/>
+                <outlet property="imgTopConstraint" destination="dnY-h2-qzc" id="LVH-Il-7FN"/>
                 <outlet property="seedsCountLbl" destination="Zej-7f-RTM" id="kbV-gk-bfa"/>
                 <outlet property="seedsView" destination="jqR-zO-wTW" id="WbG-OR-Cte"/>
                 <outlet property="titleLbl" destination="igY-T8-BoZ" id="dsf-Of-jIR"/>
+                <outlet property="topConstraint" destination="rnY-Xc-Zwr" id="dK2-Au-QLq"/>
                 <outlet property="treeImg" destination="VLp-7z-tW5" id="YHu-QE-8Ao"/>
             </connections>
         </placeholder>
@@ -64,10 +69,11 @@
                     </subviews>
                     <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                     <constraints>
-                        <constraint firstAttribute="width" constant="292" id="4d8-Oc-tut"/>
+                        <constraint firstItem="VLp-7z-tW5" firstAttribute="centerY" secondItem="DqE-gF-PaM" secondAttribute="centerY" id="5Nh-1e-F5t"/>
                         <constraint firstItem="Zej-7f-RTM" firstAttribute="centerX" secondItem="jqR-zO-wTW" secondAttribute="centerX" id="7ZZ-Vf-5GO"/>
                         <constraint firstItem="DqE-gF-PaM" firstAttribute="leading" secondItem="2xI-Vd-3ju" secondAttribute="leading" id="8j6-ri-aJX"/>
                         <constraint firstAttribute="bottom" secondItem="jqR-zO-wTW" secondAttribute="bottom" constant="23" id="9GN-9d-kTx"/>
+                        <constraint firstItem="VLp-7z-tW5" firstAttribute="centerX" secondItem="DqE-gF-PaM" secondAttribute="centerX" id="IjY-HV-NcO"/>
                         <constraint firstItem="DqE-gF-PaM" firstAttribute="top" secondItem="2xI-Vd-3ju" secondAttribute="top" id="MJN-wI-0Tc"/>
                         <constraint firstAttribute="trailing" secondItem="jqR-zO-wTW" secondAttribute="trailing" id="P7X-ju-1N0"/>
                         <constraint firstAttribute="bottom" secondItem="DqE-gF-PaM" secondAttribute="bottom" id="U8I-1n-Fgu"/>
@@ -76,8 +82,7 @@
                         <constraint firstAttribute="trailing" secondItem="DqE-gF-PaM" secondAttribute="trailing" id="b6a-PF-PEb"/>
                         <constraint firstItem="VLp-7z-tW5" firstAttribute="top" secondItem="2xI-Vd-3ju" secondAttribute="top" constant="20" id="dnY-h2-qzc"/>
                         <constraint firstItem="Zej-7f-RTM" firstAttribute="centerY" secondItem="jqR-zO-wTW" secondAttribute="centerY" id="jzu-E3-S6M"/>
-                        <constraint firstAttribute="bottom" secondItem="VLp-7z-tW5" secondAttribute="bottom" constant="20" id="uaW-nL-O57"/>
-                        <constraint firstAttribute="trailing" secondItem="VLp-7z-tW5" secondAttribute="trailing" constant="20" id="zXx-pH-pOV"/>
+                        <constraint firstAttribute="width" secondItem="2xI-Vd-3ju" secondAttribute="height" multiplier="1:1" id="okW-Fq-KSA"/>
                     </constraints>
                 </view>
             </subviews>

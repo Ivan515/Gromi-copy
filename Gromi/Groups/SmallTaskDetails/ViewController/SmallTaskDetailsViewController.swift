@@ -140,7 +140,7 @@ extension SmallTaskDetailsViewController {
         
         configureLbls()
         
-        mainHeightConstraint.constant = SCREEN_SIZE.height > 800 ? 620 : 480
+        mainHeightConstraint.constant = SCREEN_SIZE.height > 800 ? 620 : 540
         imgHeightConstraint.constant = SCREEN_SIZE.height > 800 ? 260 : 180
         bigCircleHeightConstraint.constant = SCREEN_SIZE.height > 800 ? 292 : 202
         mainLeadingConstraint.constant = SCREEN_SIZE.height > 800 ? 20 : 12

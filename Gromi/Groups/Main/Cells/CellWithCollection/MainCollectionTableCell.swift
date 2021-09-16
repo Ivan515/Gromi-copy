@@ -63,13 +63,8 @@ class MainCollectionTableCell: UITableViewCell {
         self.state = state
         
         titleLbl.text = state.title()
-//        colorView.backgroundColor = state.color()
         collectionView.reloadData()
-        
-//        colorImage.image = state == .affirmations ? R.image.orangeDot()! : R.image.blueDot()!
-        
-
-        cicrleColor = state == .affirmations ? .affirmationsColor : .breathColor
+        cicrleColor = state.color()// == .affirmations ? .affirmationsColor : .breathColor
     }
 
 }

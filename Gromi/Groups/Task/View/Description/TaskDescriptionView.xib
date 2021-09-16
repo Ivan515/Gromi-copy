@@ -19,6 +19,7 @@
                 <outlet property="breathCountLbl" destination="aci-1T-Mpp" id="egg-3s-hGc"/>
                 <outlet property="breathTimesTextLbl" destination="kmR-E5-eOq" id="LVl-HW-gX3"/>
                 <outlet property="breathTitleLbl" destination="1AW-eQ-Gdc" id="Uvm-iX-rgN"/>
+                <outlet property="btnTopConstraint" destination="Tjp-6L-lU8" id="USe-Wo-jl4"/>
                 <outlet property="descrLbl" destination="Ofk-j8-BDx" id="N4n-Bt-DEo"/>
                 <outlet property="titleLbl" destination="oSR-r9-roe" id="hbW-Ly-zdi"/>
             </connections>

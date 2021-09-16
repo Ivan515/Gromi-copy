@@ -16,6 +16,13 @@ class TaskTreeView: BaseNibView {
     @IBOutlet weak var seedsView: UIView!
     @IBOutlet weak var seedsCountLbl: UILabel!
     
+    @IBOutlet weak var topConstraint: NSLayoutConstraint!
+    @IBOutlet weak var betweenConstraint: NSLayoutConstraint!
+    @IBOutlet weak var imgHeightConstraint: NSLayoutConstraint!
+    
+    @IBOutlet weak var imgTopConstraint: NSLayoutConstraint!
+    @IBOutlet weak var imgLeadingConstraint: NSLayoutConstraint!
+    
     override func awakeFromNib() {
         super.awakeFromNib()
         configure()
@@ -39,7 +46,7 @@ extension TaskTreeView {
         titleLbl.configure(config: .viewControllerTitle)
         descrLbl.configure(config: .descr)
         
-        treeImg.makeRound()
+        
         
         makeSmallShadowOnBottom(shadowColor: UIColor().hex("8A9BBD").withAlphaComponent(0.38))
         
@@ -49,5 +56,13 @@ extension TaskTreeView {
         seedsView.backgroundColor = UIColor().hex("34C759")
         
         seedsView.makeSmallShadowOnBottomRight(shadowColor: UIColor().hex("050505").withAlphaComponent(0.25))
+        
+        topConstraint.constant = SCREEN_SIZE.height > 800 ? 40 : 10
+        betweenConstraint.constant = SCREEN_SIZE.height > 800 ? 13 : 6
+        imgHeightConstraint.constant = SCREEN_SIZE.height > 800 ? 292 : 260
+        imgTopConstraint.constant = SCREEN_SIZE.height > 800 ? 20 : 10
+        imgLeadingConstraint.constant = SCREEN_SIZE.height > 800 ? 20 : 10
+        treeImg.makeRound()
+        treeImg.layoutSubviews()
     }
 }
