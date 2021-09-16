@@ -139,10 +139,7 @@ extension MainVcRouter {
     func makeHoursString(value: Int) -> String {
         var res = "Hour"
         if UserDefaults.standard.get(key: .appLanguage) as? String == "en" {
-            if value > 1 {
-                return res.lowercased()
-            }
-            return "hours"
+            return value == 1 ? res.lowercased() : "hours"
         }
         
         res = "часов"

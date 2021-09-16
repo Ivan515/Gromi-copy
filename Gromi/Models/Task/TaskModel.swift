@@ -98,7 +98,8 @@ extension TaskModel {
     }
  
     func getDaysString() -> String {
-        let d = "Days".localized.lowercased()
+        var d = ""
+        d = minimalDaysCount > 1 ? "Days".localized.lowercased() : "Day".localized.lowercased()
         return "\(minimalDaysCount) \(d)"
     }
     

@@ -114,7 +114,7 @@ class TaskDetailsViewController: UIViewController {
     func makeTimeString(count: Int) -> String {
         var res = ""
         if count == 1 {
-            res = "Time_a_day".localized.lowercased()
+            return "Time_a_day".localized.lowercased()
         }
         if count > 1, count < 5 {
             res = "Timess_a_day".localized.lowercased()
