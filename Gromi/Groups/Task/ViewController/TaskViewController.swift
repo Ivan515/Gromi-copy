@@ -25,6 +25,7 @@ class TaskViewController: UIViewController {
     override func viewDidDisappear(_ animated: Bool) {
         super.viewDidDisappear(animated)
         if isOnboard {
+            AnalyticsManager.shared.logEvent(name: "Trees", properties: [task.treeModel?.name: "Started"])
             UserDefaults.standard.save(value: true, key: .isOnboardingDone)
             UserDefaults.standard.save(value: task.availableAffirmationsPerDay, key: .availableAffirmationsTaskCount)
             UserDefaults.standard.save(value: task.availableBreathPerDay, key: .availableBreathTaskCount)

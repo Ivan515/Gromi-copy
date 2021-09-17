@@ -30,6 +30,7 @@ class CongratulationsViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         configure()
+        AnalyticsManager.shared.logEvent(name: "Trees", properties: [model.treeModel?.name: "Finished"])
     }
     
     override func viewWillDisappear(_ animated: Bool) {
@@ -45,8 +46,6 @@ class CongratulationsViewController: UIViewController {
         if isOnboard {
             UserDefaults.standard.save(value: false, key: .firstCongratulations)
             AnalyticsManager.shared.logEvent(name: "Tutorial", properties: ["Congratulations": "Ok"])
-        } else {
-            AnalyticsManager.shared.logEvent(name: "Trees", properties: [model.treeModel?.name: "Finished"])
         }
         dismiss(animated: true) {
             UIApplication.topViewController()?.tabBarController?.selectedIndex = 2
