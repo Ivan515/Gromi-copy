@@ -37,7 +37,7 @@ class ProfileViewController: UIViewController {
         
         let completed = DatabaseManager.shared.getAllCompletedTasks()
         if UserDefaults.standard.get(key: .profileOverlayShowed) == nil, completed.count > 0 {
-            openOverlay()
+            openOverlay(mode: .seeds)
             UserDefaults.standard.save(value: true, key: .profileOverlayShowed)
         }
     }
@@ -150,9 +150,10 @@ extension ProfileViewController: NewTreesDelegate {
 }
 
 extension ProfileViewController {
-    func openOverlay() {
+    func openOverlay(mode: ProfileOverlayViewController.Mode) {
         let vc = ProfileOverlayViewController.loadFromNib()
         vc.delegate = self
+        vc.setMode(mode: mode)
         vc.modalTransitionStyle = .crossDissolve
         vc.modalPresentationStyle = .overFullScreen
         present(vc, animated: true, completion: nil)
@@ -160,6 +161,14 @@ extension ProfileViewController {
 }
 
 extension ProfileViewController: ProfileOverlayDelegate {
+    func seedCollection() {
+        let tc = tableView.cellForRow(at: [0,1]) as! YourTableCell
+        tc.collectSeeds(indexPath: [0,0], seeds: data.first?.seedsRewardCount ?? 0)
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.7) {
+            self.openOverlay(mode: .newTree)
+        }
+    }
+    
     func openTask() {
         let m = AllTasksArray.first(where: {$0.id == 2}) ?? TaskModel()
         openTreeDetails(model: m, isCompleted: false)
