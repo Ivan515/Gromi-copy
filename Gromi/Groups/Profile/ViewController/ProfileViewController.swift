@@ -22,10 +22,7 @@ class ProfileViewController: UIViewController {
         configure()
         NotificationCenter.default.addObserver(self, selector: #selector(seedsUpdate), name: .seedsUpdate, object: nil)
         NotificationCenter.default.addObserver(self, selector: #selector(changeLanguage), name: .languageChanged, object: nil)
-        if UserDefaults.standard.get(key: .profileOverlayShowed) == nil {
-            openOverlay()
-            UserDefaults.standard.save(value: true, key: .profileOverlayShowed)
-        }
+        
     }
     
     override func viewWillAppear(_ animated: Bool) {
@@ -37,6 +34,12 @@ class ProfileViewController: UIViewController {
         
         let seedsCount = UserDefaults.standard.get(key: .seedsCount) as? Int ?? 0
         seedsCountLbl.text = "\(seedsCount)"
+        
+        let completed = DatabaseManager.shared.getAllCompletedTasks()
+        if UserDefaults.standard.get(key: .profileOverlayShowed) == nil, completed.count > 0 {
+            openOverlay()
+            UserDefaults.standard.save(value: true, key: .profileOverlayShowed)
+        }
     }
     
     func reload() {

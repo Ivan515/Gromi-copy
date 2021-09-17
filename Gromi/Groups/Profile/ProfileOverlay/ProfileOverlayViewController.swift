@@ -17,7 +17,15 @@ class ProfileOverlayViewController: UIViewController {
     @IBOutlet weak var viewText: UIView!
     @IBOutlet weak var titleLbl: UILabel!
     @IBOutlet weak var descrLbl: UILabel!
+    @IBOutlet weak var topArrow: UIImageView!
     @IBOutlet weak var dotView: UIView!
+    
+    @IBOutlet weak var seedView: UIView!
+    @IBOutlet weak var seedArrowImg: UIImageView!
+    @IBOutlet weak var seedTitle: UILabel!
+    @IBOutlet weak var seedDot: UIView!
+    @IBOutlet weak var seedDescr: UILabel!
+    @IBOutlet weak var seedImgView: UIImageView!
     
     @IBOutlet weak var topConstraint: NSLayoutConstraint!
     
@@ -38,6 +46,11 @@ extension ProfileOverlayViewController {
     func configure() {
         view.backgroundColor = .black.withAlphaComponent(0.4)
         
+        configureNewTreeTip()
+        configureSeedTip()
+    }
+    
+    func configureNewTreeTip() {
         viewText.layer.cornerRadius = 14
         viewText.backgroundColor = .mainColor
         
@@ -52,6 +65,49 @@ extension ProfileOverlayViewController {
         descrLbl.textColor = UIColor().hex("23314B")
         descrLbl.text = "Tap_description".localized
         
+        self.viewText.alpha = 0
+        self.topImgView.alpha = 0
+        self.topArrow.alpha = 0
+        
         topConstraint.constant = SCREEN_SIZE.height > 800 ? 166 : 190
+    }
+    
+    func configureSeedTip() {
+        seedView.layer.cornerRadius = 14
+        seedView.backgroundColor = .mainColor
+        
+        seedTitle.font = UIFont.systemFont(ofSize: 17, weight: .semibold)
+        seedTitle.textColor = UIColor().hex("23314B")
+        seedTitle.text = "Tap".localized
+        
+        seedDescr.font = UIFont.systemFont(ofSize: 13)
+        seedDescr.textColor = UIColor().hex("23314B")
+        seedDescr.text = "Tap_description".localized
+        
+        seedDot.baseConfig(isRound: true)
+        seedDot.backgroundColor = UIColor().hex("34C759")
+        
+        let tap = UITapGestureRecognizer(target: self, action: #selector(seedTap))
+        seedImgView.addGestureRecognizer(tap)
+        seedImgView.isUserInteractionEnabled = true
+    }
+    
+    @objc func seedTap() {
+        showTopTip()
+    }
+    
+    func showTopTip() {
+        UIView.animate(withDuration: 0.3) {
+            self.seedView.alpha = 0
+            self.seedArrowImg.alpha = 0
+            self.seedImgView.alpha = 0
+        } completion: { e in
+            UIView.animate(withDuration: 0.3) {
+                self.viewText.alpha = 1
+                self.topImgView.alpha = 1
+                self.topArrow.alpha = 1
+            }
+        }
+
     }
 }
