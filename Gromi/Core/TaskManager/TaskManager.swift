@@ -194,13 +194,13 @@ extension TaskManager {
               let appDel = UIApplication.shared.delegate as? AppDelegate else {return}
         // Убираем нотификацию при любом раскладе
         appDel.removePendingNotification(type: .treeReminders)
+        appDel.removePendingNotification(type: .taskBreak)
 
         // Проверка - если задания на день закончились - нотификация не нужна
         let progressTask = DatabaseManager.shared.getInProgressTask()
         let completedAf = UserDefaults.standard.get(key: .taskCountAffirmations) as? Int ?? 0
         let completedBreath = UserDefaults.standard.get(key: .taskCountBreath) as? Int ?? 0
         if completedAf == progressTask?.affiramtionsRepeatCount, completedBreath == progressTask?.breathRepeatCount {
-            appDel.removePendingNotification(type: .taskBreak)
             return
         }
         appDel.configureLocalNotifications(type: .treeReminders, date: date, repeats: false)
