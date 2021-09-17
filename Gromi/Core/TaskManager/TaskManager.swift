@@ -200,6 +200,7 @@ extension TaskManager {
         let completedAf = UserDefaults.standard.get(key: .taskCountAffirmations) as? Int ?? 0
         let completedBreath = UserDefaults.standard.get(key: .taskCountBreath) as? Int ?? 0
         if completedAf == progressTask?.affiramtionsRepeatCount, completedBreath == progressTask?.breathRepeatCount {
+            appDel.removePendingNotification(type: .taskBreak)
             return
         }
         appDel.configureLocalNotifications(type: .treeReminders, date: date, repeats: false)
