@@ -159,7 +159,6 @@ extension TaskManager {
     func affrmationLissened() {
         guard let currentTask = DatabaseManager.shared.getInProgressTask() else {return}
         UserDefaults.standard.save(value: Date(), key: .affirmationLastTaskDate)
-        configureTreeReminderPushAfterTask()
         let affirmationsListenedCount = UserDefaults.standard.get(key: .taskCountAffirmations) as? Int ?? 0
         let completedAfInDay = UserDefaults.standard.get(key: .completedAffirmationInDay) as? Int ?? 0
         if currentTask.affiramtionsRepeatCount > affirmationsListenedCount {
@@ -170,12 +169,12 @@ extension TaskManager {
             UserDefaults.standard.save(value: completedAfInDay + 1, key: .completedAffirmationInDay)
             UserDefaults.standard.synchronize()
         }
+        configureTreeReminderPushAfterTask()
     }
     
     func breathTaskDone() {
         guard let currentTask = DatabaseManager.shared.getInProgressTask() else {return}
         UserDefaults.standard.save(value: Date(), key: .breathLastTaskDate)
-        configureTreeReminderPushAfterTask()
         let completedBrInDay = UserDefaults.standard.get(key: .completedBreathInDay) as? Int ?? 0
         let breathDoneCount = UserDefaults.standard.get(key: .taskCountBreath) as? Int ?? 0
         if currentTask.breathRepeatCount > breathDoneCount {
@@ -185,6 +184,7 @@ extension TaskManager {
             UserDefaults.standard.save(value: breathDoneCount + 1, key: .taskCountBreath)
             UserDefaults.standard.save(value: completedBrInDay + 1, key: .completedBreathInDay)
         }
+        configureTreeReminderPushAfterTask()
     }
     
     func configureTreeReminderPushAfterTask() {
@@ -206,6 +206,7 @@ extension TaskManager {
         appDel.configureLocalNotifications(type: .treeReminders, date: date, repeats: false)
         // пуш через час после задания
         configureBreakPushReminder()
+        
     }
     
     func configureBreakPushReminder() {
