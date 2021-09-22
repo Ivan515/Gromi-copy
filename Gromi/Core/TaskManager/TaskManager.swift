@@ -183,8 +183,8 @@ extension TaskManager {
             print("\n\n\n\n")
             UserDefaults.standard.save(value: breathDoneCount + 1, key: .taskCountBreath)
             UserDefaults.standard.save(value: completedBrInDay + 1, key: .completedBreathInDay)
+            configureTreeReminderPushAfterTask()
         }
-        configureTreeReminderPushAfterTask()
     }
     
     func configureTreeReminderPushAfterTask() {
@@ -196,7 +196,7 @@ extension TaskManager {
         appDel.removePendingNotification(type: .treeReminders)
         appDel.removePendingNotification(type: .taskBreak)
 
-        // Проверка - если задания на день закончились - нотификация не нужна
+        // Проверка - если задания на дерево закончились - нотификация не нужна
         let progressTask = DatabaseManager.shared.getInProgressTask()
         let completedAf = UserDefaults.standard.get(key: .taskCountAffirmations) as? Int ?? 0
         let completedBreath = UserDefaults.standard.get(key: .taskCountBreath) as? Int ?? 0
@@ -204,6 +204,14 @@ extension TaskManager {
             return
         }
         appDel.configureLocalNotifications(type: .treeReminders, date: date, repeats: false)
+
+        // проверка на количество выполенных в день
+        let completedDayAF = UserDefaults.standard.get(key: .completedAffirmationInDay) as? Int ?? 0
+        let completedDayBR = UserDefaults.standard.get(key: .completedBreathInDay) as? Int ?? 0
+        if completedDayAF == progressTask?.availableAffirmationsPerDay,
+           completedDayBR == progressTask?.availableBreathPerDay {
+            return
+        }
         // пуш через час после задания
         configureBreakPushReminder()
         

@@ -29,8 +29,6 @@ class MainViewController: UIViewController {
         NotificationCenter.default.addObserver(self, selector: #selector(reloadWithCompleteTask), name: .taskIsDone, object: nil)
         NotificationCenter.default.addObserver(self, selector: #selector(reloadAffirmationName), name: .affirmationFileChanged, object: nil)
         NotificationCenter.default.addObserver(self, selector: #selector(seedsUpdate), name: .seedsUpdate, object: nil)
-        
-//        UserDefaults.standard.save(value: 1000, key: .seedsCount)
     }
     
     override func viewDidLayoutSubviews() {
@@ -263,7 +261,7 @@ extension MainViewController: MainActivityDelegate {
             return
         }
         if progressTask?.checkBreathTasksBlocked() ?? false {
-            //перерыв между заданиями
+            //перерыв между заданиями дневной
             let blockMinutes = progressTask?.getBreathBlockTime() ?? 0
             router.openBreathUnavailable(time: blockMinutes)
             return

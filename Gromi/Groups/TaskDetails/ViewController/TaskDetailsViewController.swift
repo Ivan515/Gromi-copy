@@ -141,6 +141,8 @@ class TaskDetailsViewController: UIViewController {
         UserDefaults.standard.save(value: 0, key: .affirmationsTaskSeconds)
         UserDefaults.standard.save(value: 0, key: .breathTaskSeconds)
         
+        UserDefaults.standard.remove(key: .affirmationLastTaskDate)
+        UserDefaults.standard.remove(key: .breathLastTaskDate)
         UserDefaults.standard.remove(key: .affiramationTaskBlockDate)
         UserDefaults.standard.remove(key: .breathTaskBlockDate)
         UserDefaults.standard.remove(key: .currentGifStage)

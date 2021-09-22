@@ -21,6 +21,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         #if TESTFLIGHT
         IS_Production = false
+        UserDefaults.standard.save(value: 1000, key: .seedsCount)
         #else
         IS_Production = true
         #endif
