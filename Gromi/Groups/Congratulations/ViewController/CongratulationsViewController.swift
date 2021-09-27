@@ -30,7 +30,7 @@ class CongratulationsViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         configure()
-        AnalyticsManager.shared.logEvent(name: "Trees", properties: [model.treeModel?.name: "Finished"])
+        AnalyticsManager.shared.logEvent(name: "Trees", properties: ["\(model.treeModel?.name ?? "")": "Finished"])
     }
     
     override func viewWillDisappear(_ animated: Bool) {

@@ -28,8 +28,13 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         
         configure()
         FirebaseApp.configure()
+        //замедление анимаций
 //        window?.layer.speed = 0.1
 //        application.windows.first?.layer.speed = 0.1
+        if UserDefaults.standard.get(key: .fistLaunch) == nil {
+            UserDefaults.standard.save(value: false, key: .fistLaunch)
+            AnalyticsManager.shared.logEvent(name: "Launch first time", properties: ["Open": 1])
+        }
         return true
     }
     
