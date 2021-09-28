@@ -39,6 +39,8 @@ enum UserDefaultKeys: String {
     case affirmationLastTaskDate = "affirmationLastTaskDate"
     case breathLastTaskDate = "breathLastTaskDate"
     
+    case lastTaskDate = "lastTaskDate"
+    
     var key: String {
         return rawValue
     }

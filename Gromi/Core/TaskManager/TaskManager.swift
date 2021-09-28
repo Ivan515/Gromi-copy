@@ -39,50 +39,6 @@ extension TaskManager {
         print("*********\n\n\n\n")
         // first - задание выбрано, начиванием выполнение
         if completeTasksCount == 0 {
-            return [model.getGrowGifFor(stage: 1), model.getIdleGifFor(stage: 1)]
-        }
-        
-        // last - задание выполенно, показываем 3 гифки
-        if completeTasksCount >= allTasksCount {
-            return [model.getLastGrowGif(), model.getFinGif(), model.getLastIdleGif()]
-        }
-        
-//        // половина задания выполенна
-//        if taskPercent == 0.5 {
-//            return [model.getGrowGifFor(stage: stageCount / 2), model.getIdleGifFor(stage: stageCount / 2)]
-//        }
-        
-        // оставшиеся стадии
-        print("\n*********")
-        print("TASK PERCENT \(taskPercent)")
-        print("*********\n")
-        let p = (Double(stageCount) * taskPercent)
-        var currentStage = Int(p.rounded())
-        if currentStage == 0 { currentStage = 1 }
-//        if currentStage == 1, taskPercent > 0 {
-//            currentStage = 2
-//        }
-        if currentStage == stageCount {
-            currentStage = stageCount - 1
-        }
-        
-        return [model.getGrowGifFor(stage: currentStage), model.getIdleGifFor(stage: currentStage)]
-    }
-    
-    func getGifs2(model: TaskModel) -> [URL?] {
-        let affirmCurrentValue = UserDefaults.standard.get(key: .taskCountAffirmations) as? Int ?? 0
-        let breathCurrentValue = UserDefaults.standard.get(key: .taskCountBreath) as? Int ?? 0
-        let allTasksCount = model.breathRepeatCount + model.affiramtionsRepeatCount
-        let completeTasksCount = affirmCurrentValue + breathCurrentValue
-        
-        let taskPercent = getPercentOfTask(model: model)//Double(completeTasksCount) / Double(allTasksCount)
-        let stageCount = model.getStageCount()
-        
-        print("\n*********")
-        print("COMPLETED TASK COUNT \(completeTasksCount), ALL TASKS \(allTasksCount)")
-        print("*********\n\n\n\n")
-        // first - задание выбрано, начиванием выполнение
-        if completeTasksCount == 0 {
             UserDefaults.standard.save(value: 1, key: .currentGifStage)
             return [model.getGrowGifFor(stage: 1), model.getIdleGifFor(stage: 1)]
         }
@@ -97,13 +53,7 @@ extension TaskManager {
         print("\n*********")
         print("TASK PERCENT \(taskPercent)")
         print("*********\n")
-//        let p = (Double(stageCount) * taskPercent)
-//        var currentStage = Int(p.rounded())
-//        if currentStage == 0 { currentStage = 1 }
-//
-//        if currentStage == stageCount {
-//            currentStage = stageCount - 1
-//        }
+
         let curStage = UserDefaults.standard.get(key: .currentGifStage) as? Int ?? 0
         if let fInd = model.stepForChangeImg.firstIndex(of: completeTasksCount) {
             UserDefaults.standard.save(value: fInd + 1, key: .currentGifStage)
@@ -137,18 +87,10 @@ extension TaskManager {
         let stageCount = model.getStageCount()
         
         currentStage = Int((Double(stageCount) * taskPercent).rounded())
-//        if currentStage == 0 { currentStage = 1 }
-//        if currentStage == 1, taskPercent > 0 {
-//            currentStage = 2
-//        }
-//        if currentStage == stageCount {
-//            currentStage = stageCount - 1
-//        }
+
         
         if currentStage == 0 { currentStage = 1 }
-//        if currentStage == 1, taskPercent > 0 {
-//            currentStage = 2
-//        }
+
         if currentStage == stageCount {
             currentStage = stageCount - 1
         } 
@@ -158,7 +100,8 @@ extension TaskManager {
     
     func affrmationLissened() {
         guard let currentTask = DatabaseManager.shared.getInProgressTask() else {return}
-        UserDefaults.standard.save(value: Date(), key: .affirmationLastTaskDate)
+        UserDefaults.standard.save(value: Date(), key: .affirmationLastTaskDate) // для блокировки между заданиями
+        UserDefaults.standard.save(value: Date(), key: .lastTaskDate) // для засыхания
         let affirmationsListenedCount = UserDefaults.standard.get(key: .taskCountAffirmations) as? Int ?? 0
         let completedAfInDay = UserDefaults.standard.get(key: .completedAffirmationInDay) as? Int ?? 0
         if currentTask.affiramtionsRepeatCount > affirmationsListenedCount {
@@ -168,13 +111,15 @@ extension TaskManager {
             UserDefaults.standard.save(value: affirmationsListenedCount + 1, key: .taskCountAffirmations)
             UserDefaults.standard.save(value: completedAfInDay + 1, key: .completedAffirmationInDay)
             UserDefaults.standard.synchronize()
+            configureDeadTreeTime()
         }
         configureTreeReminderPushAfterTask()
     }
     
     func breathTaskDone() {
         guard let currentTask = DatabaseManager.shared.getInProgressTask() else {return}
-        UserDefaults.standard.save(value: Date(), key: .breathLastTaskDate)
+        UserDefaults.standard.save(value: Date(), key: .breathLastTaskDate) // для блокировки между заданиями
+        UserDefaults.standard.save(value: Date(), key: .lastTaskDate) // для засыхания
         let completedBrInDay = UserDefaults.standard.get(key: .completedBreathInDay) as? Int ?? 0
         let breathDoneCount = UserDefaults.standard.get(key: .taskCountBreath) as? Int ?? 0
         if currentTask.breathRepeatCount > breathDoneCount {
@@ -184,6 +129,23 @@ extension TaskManager {
             UserDefaults.standard.save(value: breathDoneCount + 1, key: .taskCountBreath)
             UserDefaults.standard.save(value: completedBrInDay + 1, key: .completedBreathInDay)
             configureTreeReminderPushAfterTask()
+            configureDeadTreeTime()
+        }
+    }
+    
+    func configureDeadTreeTime() {
+        guard let model = DatabaseManager.shared.getInProgressTask() else {return}
+        if model.isComplete {
+            UserDefaults.standard.remove(key: .lastTaskDate)
+            return
+        }
+        let brDayCount = UserDefaults.standard.get(key: .completedBreathInDay) as? Int ?? 0
+        let afDayCount = UserDefaults.standard.get(key: .completedAffirmationInDay) as? Int ?? 0
+
+        if afDayCount == model.availableAffirmationsPerDay, brDayCount == model.availableBreathPerDay {
+            TIME_TO_TREE_DEAD = TIME_TO_DEAD_AFTER_DAYLI_TASK
+        } else {
+            TIME_TO_TREE_DEAD = TIME_TO_DEAD_AFTER_TASK
         }
     }
     

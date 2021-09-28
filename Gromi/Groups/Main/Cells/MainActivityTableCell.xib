@@ -235,6 +235,12 @@
                                     <constraint firstAttribute="trailing" secondItem="QWO-ZC-YXG" secondAttribute="trailing" id="wpL-o4-syL"/>
                                 </constraints>
                             </view>
+                            <label hidden="YES" opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="pxL-wM-FdT">
+                                <rect key="frame" x="167" y="234.5" width="41.5" height="20.5"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
                         </subviews>
                         <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                         <constraints>
@@ -254,6 +260,8 @@
                             <constraint firstItem="FKx-ob-wJH" firstAttribute="centerY" secondItem="vZA-gR-NZd" secondAttribute="centerY" id="Tqv-e5-pfW"/>
                             <constraint firstItem="jDw-YZ-mgZ" firstAttribute="centerX" secondItem="lDb-jL-dtb" secondAttribute="centerX" id="ZLI-S4-e42"/>
                             <constraint firstItem="xfg-le-uId" firstAttribute="centerX" secondItem="Clf-nZ-v5A" secondAttribute="centerX" id="aG9-lk-R82"/>
+                            <constraint firstItem="xfg-le-uId" firstAttribute="top" secondItem="pxL-wM-FdT" secondAttribute="bottom" constant="4" id="bRZ-3c-ilL"/>
+                            <constraint firstItem="pxL-wM-FdT" firstAttribute="centerX" secondItem="i0d-A2-6pv" secondAttribute="centerX" id="kPX-2W-J0u"/>
                             <constraint firstItem="707-4B-r1g" firstAttribute="top" secondItem="lDb-jL-dtb" secondAttribute="bottom" constant="-45" id="szj-ll-Den"/>
                             <constraint firstItem="5NZ-2k-t4F" firstAttribute="centerX" secondItem="Clf-nZ-v5A" secondAttribute="centerX" id="tRw-1Y-OZ6"/>
                             <constraint firstAttribute="trailing" secondItem="lqb-Fp-O2V" secondAttribute="trailing" id="vD0-rG-0o3"/>
@@ -286,6 +294,7 @@
                 <outlet property="breathValueLbl" destination="Jvc-wR-qrS" id="mS8-7l-XxQ"/>
                 <outlet property="currentTaskDescrLbl" destination="hqO-IR-4BU" id="sp2-hM-j6n"/>
                 <outlet property="currentTaskLbl" destination="f24-x8-7ey" id="6mr-Qn-pFB"/>
+                <outlet property="deadTreeLbl" destination="pxL-wM-FdT" id="rz5-wR-Fvh"/>
                 <outlet property="gifImageView" destination="euO-k1-vBd" id="iPV-dM-XUK"/>
                 <outlet property="growNewView" destination="5NZ-2k-t4F" id="xHc-eN-nIw"/>
                 <outlet property="grwoNewBtn" destination="5jL-CI-c0E" id="a9M-uB-2WQ"/>

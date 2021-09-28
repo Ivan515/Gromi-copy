@@ -51,6 +51,8 @@ class MainActivityTableCell: UITableViewCell {
     @IBOutlet weak var affirmNameView: UIView!
     @IBOutlet weak var progressTask: KDCircularProgress! // start from 120, finish on 300
     
+    @IBOutlet weak var deadTreeLbl: UILabel!
+    
     private var isFirst = true
     
     var delegate: MainActivityDelegate?
@@ -130,23 +132,30 @@ class MainActivityTableCell: UITableViewCell {
         }
 
         taskModel = model
+        
+        let isComplete = model.isComplete
+        
+        if isComplete {
+            UserDefaults.standard.remove(key: .lastTaskDate)
+        }
+        
         affirmationsValueLbl.text = "\(model.availableAffirmationsPerDay)"
         breathValueLbl.text = "\(model.availableBreathPerDay)"
-    
         currentTaskLbl.isHidden = false
-        
         currentTaskLbl.text = model.treeModel!.name.localized
         
-        model.isComplete ? completeState() : progressState()
+        isComplete ? completeState() : progressState()
         
         updateBlockedState()
-        
         checkAffirmationProgress()
         checkBreathProgress()
         
-        checkTaskStatus()
-        
         checkTaskName()
+        if model.isTreeDead() {
+            deadState()
+            return
+        }
+        checkTaskStatus()
     }
     
     func updateBlockedState() {
@@ -207,6 +216,9 @@ class MainActivityTableCell: UITableViewCell {
 //        }
     }
     
+    // MARK: -
+    // MARK: - States
+
     func completeState() {
         backBreathView.isHidden = true
         backAffirmationsView.isHidden = true
@@ -214,6 +226,23 @@ class MainActivityTableCell: UITableViewCell {
         growNewView.isHidden = false
         progressBreath.isHidden = true
         progressAffirmation.isHidden = true
+        deadTreeLbl.isHidden = true
+        
+        UserDefaults.standard.remove(key: .lastTaskDate)
+    }
+    
+    func deadState() {
+        backBreathView.isHidden = true
+        backAffirmationsView.isHidden = true
+        affirmNameView.isHidden = true
+        growNewView.isHidden = false
+        progressBreath.isHidden = true
+        progressAffirmation.isHidden = true
+        deadTreeLbl.isHidden = false
+        
+        gifImageView.image = R.image.deadTree()
+        grwoNewBtn.setTitle("GowNewTree".localized, for: .normal)
+        progressTask.progress = 0
     }
     
     func progressState() {
@@ -223,7 +252,11 @@ class MainActivityTableCell: UITableViewCell {
         growNewView.isHidden = true
         progressBreath.isHidden = false
         progressAffirmation.isHidden = false
+        deadTreeLbl.isHidden = true
     }
+    
+    // MARK: -
+    // MARK: -
     
     func checkTaskName() {
         let affirmFileName = UserDefaults.standard.get(key: .selectedAffirmationFileName) as? String
@@ -308,6 +341,9 @@ extension MainActivityTableCell {
         affirmCheckIcon.isHidden = true
         breathCheckIcon.isHidden = true
         
+        deadTreeLbl.font = UIFont.systemFont(ofSize: 22, weight: .bold)
+        deadTreeLbl.textColor = .textMainColor
+        
         grwoNewBtn.setTitle("Grow_new".localized, for: .normal)
     }
     
@@ -315,6 +351,7 @@ extension MainActivityTableCell {
         affirmationsLbl.text = "Affirmations".localized
         breathLbl.text = "Breath".localized
         titleLbl.text = "Choose_a_tree".localized
+        deadTreeLbl.text = "Tree_is_dead".localized
     }
 }
 
@@ -414,7 +451,7 @@ extension MainActivityTableCell {
     
     func checkTaskStatus() {
         guard let localTaskObj = AllTasksArray.first(where: {$0.id == taskModel.id}) else {return}
-        let gifsArr = taskManager.getGifs2(model: localTaskObj)
+        let gifsArr = taskManager.getGifs(model: localTaskObj)
         let currentStage = taskManager.getCurrentStage(model: localTaskObj)
         print("\n\n\n\n")
         print(gifsArr)

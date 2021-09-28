@@ -154,6 +154,8 @@ class TaskDetailsViewController: UIViewController {
         //тратим семки
         UserDefaults.standard.save(value: currentSeeds - model.treeCost, key: .seedsCount)
         
+        UserDefaults.standard.save(value: Date(), key: .lastTaskDate)
+        
         NotificationCenter.default.post(name: .seedsUpdate, object: nil)
         
         TaskManager.shared.configureNewTreeReminderPush()
