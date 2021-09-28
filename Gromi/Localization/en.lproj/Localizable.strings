@@ -257,3 +257,6 @@
 "Tap_seeds" = "to collect your seeds\neveryday";
 
 "Tree_is_dead" = "Tree is\nwithered";
+"Tree_is_dead_one_line" = "Tree is withered";
+
+"Dead_tree_descr" = "to find out why your\ntree died";

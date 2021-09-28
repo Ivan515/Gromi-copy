@@ -82,10 +82,7 @@ extension TaskModel {
     func isTreeDead() -> Bool {
         guard let date = UserDefaults.standard.get(key: .lastTaskDate) as? Date else {return false}
         let dif = Calendar.current.dateComponents([.minute], from: date, to: Date())
-        // если просто перерыв между заданиями - 24, если между днями 48
-        let isBlocked = (checkAfTasksBlocked() && checkBreathTasksBlocked()) ? true : false
-        let timeLag = isBlocked ? TIME_TO_DEAD_AFTER_DAYLI_TASK : TIME_TO_DEAD_AFTER_TASK
-        print("\n\n\n####\n\(isBlocked)\n\n\n")
+        print("\n\n#####\nTime to DEAD \(TIME_TO_TREE_DEAD - dif.minute!)\n#####\n\n\n")
         if TIME_TO_TREE_DEAD == 0 {return false}
         if dif.minute ?? 0 < TIME_TO_TREE_DEAD {
             return false

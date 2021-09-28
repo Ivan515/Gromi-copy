@@ -144,8 +144,10 @@ extension TaskManager {
 
         if afDayCount == model.availableAffirmationsPerDay, brDayCount == model.availableBreathPerDay {
             TIME_TO_TREE_DEAD = TIME_TO_DEAD_AFTER_DAYLI_TASK
+            UserDefaults.standard.save(value: TIME_TO_DEAD_AFTER_DAYLI_TASK, key: .minutesToDeaadTree)
         } else {
             TIME_TO_TREE_DEAD = TIME_TO_DEAD_AFTER_TASK
+            UserDefaults.standard.save(value: TIME_TO_DEAD_AFTER_TASK, key: .minutesToDeaadTree)
         }
     }
     

@@ -41,6 +41,8 @@ enum UserDefaultKeys: String {
     
     case lastTaskDate = "lastTaskDate"
     
+    case minutesToDeaadTree = "minutesToDeaadTree"
+    
     var key: String {
         return rawValue
     }

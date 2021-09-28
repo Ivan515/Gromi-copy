@@ -25,7 +25,7 @@ let TASK_BREAK_MINUTES = IS_Production ? 60 : 1
 
 let TIME_TO_DEAD_AFTER_TASK = IS_Production ? 1440 : 10 // 24 h
 let TIME_TO_DEAD_AFTER_DAYLI_TASK = IS_Production ? 2880 : 20 // 48 hour
-var TIME_TO_TREE_DEAD = 0
+var TIME_TO_TREE_DEAD = UserDefaults.standard.get(key: .minutesToDeaadTree) as? Int ?? 0
 
 func BUILD_INFO() -> String {
     let dictionary = Bundle.main.infoDictionary!

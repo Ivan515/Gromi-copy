@@ -11,6 +11,8 @@
 		AB0F694826DE668000679EBB /* ProfileOverlayViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB0F694626DE668000679EBB /* ProfileOverlayViewController.swift */; };
 		AB0F694926DE668000679EBB /* ProfileOverlayViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB0F694726DE668000679EBB /* ProfileOverlayViewController.xib */; };
 		AB0F694B26DF873100679EBB /* Activation.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = AB0F694A26DF873100679EBB /* Activation.mp3 */; };
+		AB1B9D4C27030A1100DA27A0 /* DeadTreeOverlayViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB1B9D4A27030A1000DA27A0 /* DeadTreeOverlayViewController.swift */; };
+		AB1B9D4D27030A1100DA27A0 /* DeadTreeOverlayViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB1B9D4B27030A1000DA27A0 /* DeadTreeOverlayViewController.xib */; };
 		AB20E5E225EF862100159F06 /* SettingsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB20E5E025EF862100159F06 /* SettingsViewController.swift */; };
 		AB20E5E325EF862100159F06 /* SettingsViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB20E5E125EF862100159F06 /* SettingsViewController.xib */; };
 		AB20E5EA25EF866100159F06 /* SettingsPersonalTableCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB20E5E825EF866100159F06 /* SettingsPersonalTableCell.swift */; };
@@ -346,6 +348,8 @@
 		AB0F694626DE668000679EBB /* ProfileOverlayViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileOverlayViewController.swift; sourceTree = "<group>"; };
 		AB0F694726DE668000679EBB /* ProfileOverlayViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = ProfileOverlayViewController.xib; sourceTree = "<group>"; };
 		AB0F694A26DF873100679EBB /* Activation.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = Activation.mp3; sourceTree = "<group>"; };
+		AB1B9D4A27030A1000DA27A0 /* DeadTreeOverlayViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeadTreeOverlayViewController.swift; sourceTree = "<group>"; };
+		AB1B9D4B27030A1000DA27A0 /* DeadTreeOverlayViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = DeadTreeOverlayViewController.xib; sourceTree = "<group>"; };
 		AB20E5E025EF862100159F06 /* SettingsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsViewController.swift; sourceTree = "<group>"; };
 		AB20E5E125EF862100159F06 /* SettingsViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = SettingsViewController.xib; sourceTree = "<group>"; };
 		AB20E5E825EF866100159F06 /* SettingsPersonalTableCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsPersonalTableCell.swift; sourceTree = "<group>"; };
@@ -705,6 +709,23 @@
 				AB0F694726DE668000679EBB /* ProfileOverlayViewController.xib */,
 			);
 			path = ProfileOverlay;
+			sourceTree = "<group>";
+		};
+		AB1B9D48270309F000DA27A0 /* DeadTreeOverlay */ = {
+			isa = PBXGroup;
+			children = (
+				AB1B9D49270309F800DA27A0 /* ViewController */,
+			);
+			path = DeadTreeOverlay;
+			sourceTree = "<group>";
+		};
+		AB1B9D49270309F800DA27A0 /* ViewController */ = {
+			isa = PBXGroup;
+			children = (
+				AB1B9D4A27030A1000DA27A0 /* DeadTreeOverlayViewController.swift */,
+				AB1B9D4B27030A1000DA27A0 /* DeadTreeOverlayViewController.xib */,
+			);
+			path = ViewController;
 			sourceTree = "<group>";
 		};
 		AB20E5DE25EF860E00159F06 /* Settings */ = {
@@ -1810,6 +1831,7 @@
 		ABC60A8525D57681000A4323 /* Groups */ = {
 			isa = PBXGroup;
 			children = (
+				AB1B9D48270309F000DA27A0 /* DeadTreeOverlay */,
 				AB4B1F5326E212110039DBEF /* SmallTaskDetails */,
 				AB31399F26A8239B00D19412 /* WellDone */,
 				AB3FC902260A349800F0A36B /* NotificationPermissions */,
@@ -2240,6 +2262,7 @@
 				AB20E6BA25F8C9F100159F06 /* BreathAnimationView.xib in Resources */,
 				AB3A248025DAB32A00755EC7 /* af_en1_016_Daily.mp3 in Resources */,
 				AB5BA8E22695D2F000026FEA /* Willowa_03.gif in Resources */,
+				AB1B9D4D27030A1100DA27A0 /* DeadTreeOverlayViewController.xib in Resources */,
 				AB3FC922260B483200F0A36B /* Awaking.mp3 in Resources */,
 				AB3A238E25D6CD7200755EC7 /* MainCollectionTableCell.xib in Resources */,
 				AB53EAEF26BC1735005C3614 /* CommingSoon.xib in Resources */,
@@ -2412,6 +2435,7 @@
 				AB3FC906260A34B700F0A36B /* NotificationsPermissionViewController.swift in Sources */,
 				AB3A237625D6881B00755EC7 /* MainTabBarController.swift in Sources */,
 				ABD8076D25E66A87001989C6 /* TreesInfoTableCell.swift in Sources */,
+				AB1B9D4C27030A1100DA27A0 /* DeadTreeOverlayViewController.swift in Sources */,
 				AB3FC918260B431E00F0A36B /* NotificationName+Extesnion.swift in Sources */,
 				ABC745A125D585320099E848 /* UIViewController+Extension.swift in Sources */,
 				AB20E70525FA210300159F06 /* PlayerView.swift in Sources */,

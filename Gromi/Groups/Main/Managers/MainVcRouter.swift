@@ -165,6 +165,13 @@ extension MainVcRouter {
         a.addAction(UIAlertAction(title: "Ok".localized, style: .default, handler: nil))
         present(vc: a)
     }
+    
+    func openTreeDeadOverlay() {
+        let vc = DeadTreeOverlayViewController.loadFromNib()
+        vc.modalTransitionStyle = .crossDissolve
+        vc.modalPresentationStyle = .overFullScreen
+        present(vc: vc)
+    }
 }
 
 // MARK: -
