@@ -72,6 +72,10 @@ extension MainVcRouter {
     }
     
     func openTaskDetails(task: TaskModel) {
+        if task.isTreeDead() {
+            openDeadTreeDetails(model: task)
+            return
+        }
         let vc = SmallTaskDetailsViewController.loadFromNib()
         vc.set(model: task)
         vc.modalPresentationStyle = .overFullScreen
@@ -170,6 +174,14 @@ extension MainVcRouter {
         let vc = DeadTreeOverlayViewController.loadFromNib()
         vc.modalTransitionStyle = .crossDissolve
         vc.modalPresentationStyle = .overFullScreen
+        present(vc: vc)
+    }
+    
+    func openDeadTreeDetails(model: TaskModel) {
+        let vc = DeadTreeDetailsViewController.loadFromNib()
+        vc.set(model: model)
+        vc.modalPresentationStyle = .overFullScreen
+        vc.modalTransitionStyle = .crossDissolve
         present(vc: vc)
     }
 }

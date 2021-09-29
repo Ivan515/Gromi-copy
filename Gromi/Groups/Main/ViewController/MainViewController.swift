@@ -42,7 +42,6 @@ class MainViewController: UIViewController {
         let seedsCount = UserDefaults.standard.get(key: .seedsCount) as? Int ?? 0
         counterLbl.text = "\(seedsCount)"
         tableView.customReload([0,0])
-        router.openTreeDeadOverlay()
     }
 
     @objc func changeLanguage() {

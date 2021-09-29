@@ -260,3 +260,5 @@
 "Tree_is_dead_one_line" = "Tree is withered";
 
 "Dead_tree_descr" = "to find out why your\ntree died";
+
+"Dead_tree_details_desr" = "Your tree withered because you didn't complete all the tasks. Don't miss the days!";
