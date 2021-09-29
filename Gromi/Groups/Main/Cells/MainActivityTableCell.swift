@@ -137,6 +137,8 @@ class MainActivityTableCell: UITableViewCell {
         
         if isComplete {
             UserDefaults.standard.remove(key: .lastTaskDate)
+            let appDelegate = UIApplication.shared.delegate as! AppDelegate
+            appDelegate.removePendingNotification(type: .deadReminder)
         }
         
         affirmationsValueLbl.text = "\(model.availableAffirmationsPerDay)"
@@ -179,7 +181,8 @@ class MainActivityTableCell: UITableViewCell {
 //            print("%%%%%%%%%")
 //        }
         
-        if isAfBlocked == false, completedAf < taskModel.affiramtionsRepeatCount {             UserDefaults.standard.remove(key: .affiramationTaskBlockDate)
+        if isAfBlocked == false, completedAf < taskModel.affiramtionsRepeatCount {
+            UserDefaults.standard.remove(key: .affiramationTaskBlockDate)
             //когда задание разблокированно, ставим 0 на дневные задания (сбрасываем дневной прогресс)
             
             if let avAF = UserDefaults.standard.get(key: .availableAffirmationsTaskCount) as? Int,
@@ -229,6 +232,8 @@ class MainActivityTableCell: UITableViewCell {
         deadTreeLbl.isHidden = true
         
         UserDefaults.standard.remove(key: .lastTaskDate)
+        let appDelegate = UIApplication.shared.delegate as! AppDelegate
+        appDelegate.removePendingNotification(type: .deadReminder)
     }
     
     func deadState() {

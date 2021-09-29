@@ -143,9 +143,9 @@ extension TaskModel {
 //            UserDefaults.standard.save(value: availableAffirmationsPerDay, key: .availableAffirmationsTaskCount)
             return false
         }
-        let dif = Calendar.current.dateComponents([.minute], from: blockDate, to: Date()) //need to use .hour in production
+        let dif = Calendar.current.dateComponents([.minute], from: blockDate, to: Date())
         if dif.minute ?? 0 >= MINUTES_TO_UNLOCK_TASKS {
-            UserDefaults.standard.removeObject(forKey: "affiramationTaskBlockDate")
+            UserDefaults.standard.remove(key: .affiramationTaskBlockDate)
             UserDefaults.standard.save(value: availableAffirmationsPerDay, key: .availableAffirmationsTaskCount)
             return false
         }
@@ -157,14 +157,14 @@ extension TaskModel {
         guard let blockDate = UserDefaults.standard.get(key: .affiramationTaskBlockDate) as? Date else {
             return 0
         }
-        let dif = Calendar.current.dateComponents([.minute], from: blockDate, to: Date()) //need to use .hour in production
+        let dif = Calendar.current.dateComponents([.minute], from: blockDate, to: Date())
         let res = MINUTES_TO_UNLOCK_TASKS - (dif.minute ?? 0)
         return res
     }
     
     func checkIsBreakTask(mode: TaskMode) -> Bool {
         guard let lastDate = UserDefaults.standard.get(key: mode.udLastTaskKey()) as? Date else {return false}
-        let dif = Calendar.current.dateComponents([.minute], from: lastDate, to: Date()) //need to use .hour in production
+        let dif = Calendar.current.dateComponents([.minute], from: lastDate, to: Date())
         if dif.minute ?? 0 >= TASK_BREAK_MINUTES {
             return false
         }
@@ -175,7 +175,7 @@ extension TaskModel {
         guard let blockDate = UserDefaults.standard.get(key: mode.udLastTaskKey()) as? Date else {
             return 0
         }
-        let dif = Calendar.current.dateComponents([.minute], from: blockDate, to: Date()) //need to use .hour in production
+        let dif = Calendar.current.dateComponents([.minute], from: blockDate, to: Date())
         let res = TASK_BREAK_MINUTES - (dif.minute ?? 0)
         return res
     }
@@ -189,7 +189,7 @@ extension TaskModel {
         }
         let dif = Calendar.current.dateComponents([.minute], from: blockDate, to: Date()) //need to use .hour in production
         if dif.minute ?? 0 >= MINUTES_TO_UNLOCK_TASKS {
-            UserDefaults.standard.removeObject(forKey: "breathTaskBlockDate")
+            UserDefaults.standard.remove(key: .breathTaskBlockDate)
             UserDefaults.standard.save(value: availableBreathPerDay, key: .availableBreathTaskCount)
             return false
         }

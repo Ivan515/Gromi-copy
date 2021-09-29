@@ -102,6 +102,7 @@ extension TaskManager {
         guard let currentTask = DatabaseManager.shared.getInProgressTask() else {return}
         UserDefaults.standard.save(value: Date(), key: .affirmationLastTaskDate) // для блокировки между заданиями
         UserDefaults.standard.save(value: Date(), key: .lastTaskDate) // для засыхания
+        configureDeadTreeReminder() // пуш про засыхание
         let affirmationsListenedCount = UserDefaults.standard.get(key: .taskCountAffirmations) as? Int ?? 0
         let completedAfInDay = UserDefaults.standard.get(key: .completedAffirmationInDay) as? Int ?? 0
         if currentTask.affiramtionsRepeatCount > affirmationsListenedCount {
@@ -120,6 +121,7 @@ extension TaskManager {
         guard let currentTask = DatabaseManager.shared.getInProgressTask() else {return}
         UserDefaults.standard.save(value: Date(), key: .breathLastTaskDate) // для блокировки между заданиями
         UserDefaults.standard.save(value: Date(), key: .lastTaskDate) // для засыхания
+        configureDeadTreeReminder() // пуш про засыхание
         let completedBrInDay = UserDefaults.standard.get(key: .completedBreathInDay) as? Int ?? 0
         let breathDoneCount = UserDefaults.standard.get(key: .taskCountBreath) as? Int ?? 0
         if currentTask.breathRepeatCount > breathDoneCount {
@@ -137,6 +139,8 @@ extension TaskManager {
         guard let model = DatabaseManager.shared.getInProgressTask() else {return}
         if model.isComplete {
             UserDefaults.standard.remove(key: .lastTaskDate)
+            let appDelegate = UIApplication.shared.delegate as! AppDelegate
+            appDelegate.removePendingNotification(type: .deadReminder)
             return
         }
         let brDayCount = UserDefaults.standard.get(key: .completedBreathInDay) as? Int ?? 0
@@ -213,6 +217,17 @@ extension TaskManager {
         appDelegate.configureLocalNotifications(type: .seedsCollection, date: notificationDate, repeats: false)
         UserDefaults.standard.remove(key: .seedsCollectionPushDate)
         UserDefaults.standard.save(value: date, key: .seedsCollectionPushDate)
+    }
+    
+    func configureDeadTreeReminder() {
+        let m = IS_Production ? 240 : 0 // 4 часа до того как дерево умрет
+        let value = TIME_TO_TREE_DEAD - m
+        let date = Calendar.current.date(byAdding: .minute, value: value, to: Date())!
+        
+        let appDelegate = UIApplication.shared.delegate as! AppDelegate
+        
+        appDelegate.removePendingNotification(type: .deadReminder)
+        appDelegate.configureLocalNotifications(type: .deadReminder, date: date, repeats: false)
     }
 }
 

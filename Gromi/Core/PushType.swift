@@ -12,12 +12,14 @@ enum PushType {
     case treeReminders
     case newTree
     case taskBreak
+    case deadReminder
     
     var title: String {
         switch self {
         case .seedsCollection: return "SeedCollectionTitle".localized
         case .treeReminders, .taskBreak: return "TreeReminderTitle".localized
         case .newTree: return "NewTreePushTitle".localized
+        case .deadReminder: return "DeadTreeTitle".localized
         }
     }
     
@@ -26,6 +28,7 @@ enum PushType {
         case .seedsCollection: return "SeedsCollectionText".localized
         case .treeReminders, .taskBreak: return "TreeRemindersText".localized
         case .newTree: return "NewTreePushText".localized
+        case .deadReminder: return "DeadTreeText".localized
         }
     }
     
@@ -35,6 +38,7 @@ enum PushType {
         case .treeReminders: return "TreeReminderId"
         case .newTree: return "NewTreePushId"
         case .taskBreak: return "TaskBreak"
+        case .deadReminder: return "DeadReminder"
         }
     }
 }
