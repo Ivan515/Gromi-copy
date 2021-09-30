@@ -43,6 +43,8 @@ enum UserDefaultKeys: String {
     
     case minutesToDeaadTree = "minutesToDeaadTree"
     
+    case deadOverlayShowed = "deadOverlayShowed"
+    
     var key: String {
         return rawValue
     }

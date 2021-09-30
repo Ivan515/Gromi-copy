@@ -15,6 +15,7 @@ protocol MainActivityDelegate: class {
     func openAffirmationTask(isOnboard: Bool)
     func openBreathTask(isOnboard: Bool)
     func showResetAlert()
+    func treeIsDead()
 }
 
 class MainActivityTableCell: UITableViewCell {
@@ -246,10 +247,10 @@ class MainActivityTableCell: UITableViewCell {
         deadTreeLbl.isHidden = false
         
         gifImageView.image = R.image.deadTree()
-        grwoNewBtn.setTitle("GowNewTree".localized, for: .normal)
+        grwoNewBtn.setTitle("GrowNewTree".localized, for: .normal)
         progressTask.progress = 0
         
-        AnalyticsManager.shared.logEvent(name: "Dead_Tree", properties: ["Shown": true])
+        delegate?.treeIsDead()
     }
     
     func progressState() {

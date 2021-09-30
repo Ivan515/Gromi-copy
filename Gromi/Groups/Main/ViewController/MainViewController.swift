@@ -171,6 +171,10 @@ extension MainViewController {
         }
         router.openOnboard()
     }
+    
+    func deadTreeOverlayAction() {
+        router.openDeadTreeDetails(model: progressTask!)
+    }
 }
 
 // MARK: -
@@ -185,8 +189,8 @@ extension MainViewController: UITableViewDataSource {
         if indexPath.row == 0 {
             let cell = tableView.dequeueReusableCell(ofType: MainActivityTableCell.self)
             let task: TaskModel? = progressTask ?? DatabaseManager.shared.getLastCompletedTask()
-            cell.set(model: task)
             cell.delegate = self
+            cell.set(model: task)
             cell.configureTexts()
             return cell
         }
@@ -221,6 +225,12 @@ extension MainViewController: CollectionDelegate {
 // MARK: - CIRCLE BTNS ACTIONS
 
 extension MainViewController: MainActivityDelegate {
+    func treeIsDead() {
+        AnalyticsManager.shared.logEvent(name: "Dead_Tree", properties: ["Shown": true])
+        if let _ = UserDefaults.standard.get(key: .deadOverlayShowed) { return }
+        router.openTreeDeadOverlay()
+    }
+    
     func showResetAlert() {
         let a = alert(title: "Reset_title".localized, message: "Reset_message".localized)
         a.addAction(UIAlertAction(title: "Ok".localizedLowercase, style: .default, handler: nil))

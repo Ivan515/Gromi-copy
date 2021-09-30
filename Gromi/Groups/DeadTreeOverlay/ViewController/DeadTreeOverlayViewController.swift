@@ -19,10 +19,14 @@ class DeadTreeOverlayViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         configure()
+        UserDefaults.standard.save(value: true, key: .deadOverlayShowed)
     }
     
     @IBAction func tapAction(_ sender: Any) {
-        dismiss(animated: true, completion: nil)
+        dismiss(animated: true) {
+            let mainVC = UIApplication.topViewController() as? MainViewController
+            mainVC?.deadTreeOverlayAction()
+        }
     }
     
 }
