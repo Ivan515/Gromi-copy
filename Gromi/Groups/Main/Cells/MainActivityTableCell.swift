@@ -248,6 +248,8 @@ class MainActivityTableCell: UITableViewCell {
         gifImageView.image = R.image.deadTree()
         grwoNewBtn.setTitle("GowNewTree".localized, for: .normal)
         progressTask.progress = 0
+        
+        AnalyticsManager.shared.logEvent(name: "Dead_Tree", properties: ["Shown": true])
     }
     
     func progressState() {

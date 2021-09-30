@@ -32,8 +32,18 @@ class ProfileViewController: UIViewController {
         data = DatabaseManager.shared.getAllCompletedTasks()
         tableView.reloadData()
         
+        let animation: CATransition = CATransition()
+        animation.duration = 1.0
+        animation.type = CATransitionType.fade
+        animation.timingFunction = CAMediaTimingFunction(name: CAMediaTimingFunctionName.easeInEaseOut)
+        seedsCountLbl.layer.add(animation, forKey: "changeTextTransition")
+        
         let seedsCount = UserDefaults.standard.get(key: .seedsCount) as? Int ?? 0
-        seedsCountLbl.text = "\(seedsCount)"
+//        seedsCountLbl.text = "\(seedsCount)"
+        if let aLabel = seedsCountLbl {
+            aLabel.pushTransition(0.4) // Invoke before changing content
+            aLabel.text = "\(seedsCount)"
+        }
         
         let completed = DatabaseManager.shared.getAllCompletedTasks()
         if UserDefaults.standard.get(key: .profileOverlayShowed) == nil, completed.count > 0 {
@@ -56,7 +66,11 @@ class ProfileViewController: UIViewController {
     
     @objc func seedsUpdate() {
         let seedsCount = UserDefaults.standard.get(key: .seedsCount) as? Int ?? 0
-        seedsCountLbl.text = "\(seedsCount)"
+//        seedsCountLbl.text = "\(seedsCount)"
+        if let aLabel = seedsCountLbl {
+            aLabel.pushTransition(0.4) // Invoke before changing content
+            aLabel.text = "\(seedsCount)"
+        }
     }
 
     

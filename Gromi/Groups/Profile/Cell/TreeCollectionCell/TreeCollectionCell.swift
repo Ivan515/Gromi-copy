@@ -63,12 +63,19 @@ extension TreeCollectionCell {
         collectProgressView.animate(toAngle: 360, duration: 2) { _ in
             self.collectProgressView.removeFromSuperview()
             self.shake()
-            
-//            DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
-//                self.collectProgressView.removeFromSuperview()
-//            }
         }
-        
+    }
+    
+    func collectSeeds(completion: @escaping(_ isEnd: Bool) -> ()) {
+        collectProgressView = KDCircularProgress(frame: CGRect(x: 0, y: 0, width: 110, height: 110))
+        configureProgressView(progressView: collectProgressView, centerView: imageView, fillColor: #colorLiteral(red: 0, green: 0.7987864017, blue: 0.2793552876, alpha: 1))
+        addSubview(collectProgressView)
+        counterView.isHidden = true
+        collectProgressView.animate(toAngle: 360, duration: 2) { _ in
+            self.collectProgressView.removeFromSuperview()
+            self.shake()
+            completion(true)
+        }
     }
     
     private func configureProgressView(progressView: KDCircularProgress, centerView: UIView, fillColor: UIColor) {

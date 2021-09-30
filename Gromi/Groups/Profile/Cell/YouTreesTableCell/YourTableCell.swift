@@ -133,19 +133,21 @@ extension YourTableCell: UICollectionViewDelegate {
     
     func collectSeeds(indexPath: IndexPath, seeds: Int) {
         let cell = collectionView.cellForItem(at: indexPath) as! TreeCollectionCell
-        cell.collectSeeds()
+        cell.collectSeeds { end in
+            let model = self.data[indexPath.row]
+            DatabaseManager.shared.updateCollectDate(model: model)
+            
+            let currentSeeds = UserDefaults.standard.get(key: .seedsCount) as? Int ?? 0
+            let newValue = currentSeeds + seeds
+            UserDefaults.standard.save(value: currentSeeds + seeds, key: .seedsCount)
+            NotificationCenter.default.post(name: .seedsUpdate, object: nil)
+            
+            AnalyticsManager.shared.logEvent(name: "Collect seeds", properties: ["Collect" : 1])
+            AnalyticsManager.shared.logEvent(name: "Collect seeds", properties: ["Collect": "\(currentSeeds)-\(newValue)"])
         
-        let model = data[indexPath.row]
-        DatabaseManager.shared.updateCollectDate(model: model)
+            TaskManager.shared.updateSeedCollectionReminder()
+        }
         
-        let currentSeeds = UserDefaults.standard.get(key: .seedsCount) as? Int ?? 0
-        UserDefaults.standard.save(value: currentSeeds + seeds, key: .seedsCount)
-        NotificationCenter.default.post(name: .seedsUpdate, object: nil)
-        
-        AnalyticsManager.shared.logEvent(name: "Collect seeds", properties: ["Collect" : 1])
-        
-    
-        TaskManager.shared.updateSeedCollectionReminder()
     }
     
     

@@ -46,7 +46,8 @@ class AffirmationPlayerViewController: UIViewController {
         navigationController?.setNavigationBarHidden(true, animated: false)
         configure()
         timer = Timer.scheduledTimer(timeInterval: 2, target: self, selector: #selector(timerAction), userInfo: nil, repeats: true)
-        AnalyticsManager.shared.logEvent(name: "Affirmations", properties: [model.title.name: "Push play"])
+        AnalyticsManager.shared.logEvent(name: "Affirmations", properties: ["\(model.title.name)": "Push play"])
+        AnalyticsManager.shared.logEvent(name: "Affirmations", properties: ["Task": isTask])
     }
     
     @objc func timerAction() {

@@ -135,7 +135,7 @@ extension MainViewController {
         viewFN.backgroundColor = .clear
         let button1 = UIButton(frame: viewFN.frame)
         let img = UIImageView(image: R.image.counterView())
-//        button1.addTarget(self, action: #selector(self.didTapOnRightButton), forControlEvents: UIControlEvents.TouchUpInside)
+        button1.addTarget(self, action: #selector(self.didTapOnRightButton), for: .touchUpInside)
         counterLbl = UILabel(frame: CGRect(x: 0, y: 0, width: viewFN.frame.width - 24, height: viewFN.frame.height ))
         counterLbl.textColor = UIColor().hex("23314B")//.textMainColor
         counterLbl.font = UIFont.systemFont(ofSize: 15, weight: .bold)
@@ -145,9 +145,14 @@ extension MainViewController {
         
         viewFN.addSubview(img)
         viewFN.addSubview(counterLbl)
+        viewFN.addSubview(button1)
         
         let rightBarButton = UIBarButtonItem(customView: viewFN)
         navigationItem.rightBarButtonItem = rightBarButton
+    }
+    
+    @objc func didTapOnRightButton() {
+        tabBarController?.selectedIndex = 2
     }
     
     func checkForOnboarding() {

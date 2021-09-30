@@ -8,6 +8,15 @@
 import UIKit
 
 extension UIView {
+    func pushTransition(_ duration:CFTimeInterval) {
+        let animation:CATransition = CATransition()
+        animation.timingFunction = CAMediaTimingFunction(name: .easeOut)
+        animation.type = .reveal
+        animation.subtype = .fromBottom
+        animation.duration = duration
+        layer.add(animation, forKey: "CATransitionPush")
+    }
+
     func pulse(scale: CGFloat) {
         UIView.animate(withDuration: 2, animations:{
             self.transform = CGAffineTransform(scaleX: scale, y: scale)
