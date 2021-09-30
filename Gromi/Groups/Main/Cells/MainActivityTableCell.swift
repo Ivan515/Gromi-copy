@@ -231,6 +231,7 @@ class MainActivityTableCell: UITableViewCell {
         progressBreath.isHidden = true
         progressAffirmation.isHidden = true
         deadTreeLbl.isHidden = true
+        grwoNewBtn.titleLabel?.font = UIFont.systemFont(ofSize: 18)
         
         UserDefaults.standard.remove(key: .lastTaskDate)
         let appDelegate = UIApplication.shared.delegate as! AppDelegate
@@ -248,6 +249,7 @@ class MainActivityTableCell: UITableViewCell {
         
         gifImageView.image = R.image.deadTree()
         grwoNewBtn.setTitle("GrowNewTree".localized, for: .normal)
+        grwoNewBtn.titleLabel?.font = UIFont.systemFont(ofSize: 16)
         progressTask.progress = 0
         
         delegate?.treeIsDead()

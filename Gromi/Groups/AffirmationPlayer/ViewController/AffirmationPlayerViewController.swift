@@ -211,7 +211,7 @@ extension AffirmationPlayerViewController: PlayerViewDelegate {
     }
     
     func play() {
-        addCircless()
+//        addCircless()
         timer = Timer.scheduledTimer(timeInterval: 2, target: self, selector: #selector(timerAction), userInfo: nil, repeats: true)
     }
 }
@@ -230,7 +230,6 @@ extension AffirmationPlayerViewController: AffirmationsSettingsDelegate {
         player?.setVolume(value: volume)
         let readerId = UserDefaults.standard.get(key: .selectedVoiceId) as! String
         if readerId == model.id.rawValue {
-            player?.play()
             return
         }
         UserDefaults.standard.save(value: model.id.rawValue, key: .selectedVoiceId)
