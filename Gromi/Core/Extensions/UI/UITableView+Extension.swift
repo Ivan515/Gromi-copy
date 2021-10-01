@@ -26,7 +26,7 @@ extension UITableView {
     }
     
     func customReload(_ indexPath: IndexPath) {
-        if dataSource != nil {
+        if dataSource != nil, cellForRow(at: indexPath) != nil {
             reloadRows(at: [indexPath], with: .automatic)
         }
     }

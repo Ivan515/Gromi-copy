@@ -66,7 +66,8 @@ extension AppDelegate {
     func reloadMain() {
         guard let mainVC = UIApplication.topViewController() as? MainViewController,
               let table = mainVC.tableView else {return}
-        table.customReload([0,0])
+//        table.customReload([0,0])
+        table.reloadData()
     }
 }
 

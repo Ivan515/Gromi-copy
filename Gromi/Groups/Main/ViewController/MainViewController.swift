@@ -62,7 +62,8 @@ class MainViewController: UIViewController {
     }
     
     @objc func progressChangedAction() {
-        tableView.customReload([0,0])
+//        tableView.customReload([0,0])
+        tableView.reloadData()
     }
     
     @objc func progressBreathChanged() {

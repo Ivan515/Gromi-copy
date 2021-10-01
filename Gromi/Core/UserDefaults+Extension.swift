@@ -8,6 +8,43 @@
 import Foundation
 
 enum UserDefaultKeys: String {
+    static var allCases: [UserDefaultKeys] {
+        return [
+            .appLanguage,
+            .selectedVoiceId,
+            .isOnboardingDone,
+            .selectedAffirmationFileName,
+            .taskCountAffirmations,
+            .taskCountBreath,
+            .seedsCount,
+            .affirmationsTaskSeconds,
+            .breathTaskSeconds,
+            .isTooltipDone,
+            .seedsCollectionPushDate,
+            .treeReminderPushDate,
+            .firstCompletedTreeDate,
+            .treeReminderPushIsOn,
+            .seedsReminderPushIsOn,
+            .pushPermissionShowed,
+            .pushIsEnabled,
+            .availableAffirmationsTaskCount,
+            .availableBreathTaskCount,
+            .affiramationTaskBlockDate,
+            .breathTaskBlockDate,
+            .firstCongratulations,
+            .fistLaunch,
+            .completedAffirmationInDay,
+            .completedBreathInDay,
+            .profileOverlayShowed,
+            .currentGifStage,
+            .affirmationLastTaskDate,
+            .breathLastTaskDate,
+            .lastTaskDate,
+            .minutesToDeaadTree,
+            .deadOverlayShowed
+        ]
+    }
+    
     case appLanguage = "appLanguage"
     case selectedVoiceId = "selectedVoiceId"
     case isOnboardingDone = "isOnboardingDone"
@@ -35,14 +72,10 @@ enum UserDefaultKeys: String {
     case completedBreathInDay = "completedBreathInDay"
     case profileOverlayShowed = "profileOverlayShowed"
     case currentGifStage = "currentGifStage"
-    
     case affirmationLastTaskDate = "affirmationLastTaskDate"
     case breathLastTaskDate = "breathLastTaskDate"
-    
     case lastTaskDate = "lastTaskDate"
-    
     case minutesToDeaadTree = "minutesToDeaadTree"
-    
     case deadOverlayShowed = "deadOverlayShowed"
     
     var key: String {

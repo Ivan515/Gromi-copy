@@ -62,7 +62,8 @@ extension SettingsViewController {
 
 extension SettingsViewController: UITableViewDataSource {
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        return IS_Production ? 3 : 4
+//        return IS_Production ? 3 : 4
+        return  4
     }
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
@@ -114,6 +115,35 @@ extension SettingsViewController: SettingsPersonalDelegate {
             return
         }
         let defs = UserDefaults.standard.dictionaryRepresentation()
-        UIPasteboard.general.string = defs.description
+        var res = ""
+        
+        for a in UserDefaultKeys.allCases {
+            res.append("\(a.key): \(UserDefaults.standard.get(key: a) ?? "")\n")
+        }
+        
+        UNUserNotificationCenter.current().getPendingNotificationRequests { notifArr in
+            print("\n\n\n*****\nPENDING NOTIFICATIONS\n*****\n\n\n")
+            for n in notifArr {
+                print(n.identifier)
+                print(n.trigger)
+                res.append(n.identifier.description)
+                res.append(n.trigger?.description ?? "")
+                res.append("\n")
+//                d[n.identifier] = n.trigger
+            }
+            res.append("\n\n\n\n\n")
+        }
+        
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
+            if let p = DatabaseManager.shared.getInProgressTask() {
+                res.append(p.description)
+            } else {
+                res.append(DatabaseManager.shared.getLastCompletedTask()?.description ?? "")
+            }
+            
+            UIPasteboard.general.string = res
+        }
+        
     }
 }
+
