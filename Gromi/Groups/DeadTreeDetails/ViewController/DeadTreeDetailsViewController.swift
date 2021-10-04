@@ -96,6 +96,7 @@ extension DeadTreeDetailsViewController {
         titleLbl.configure(config: .viewControllerTitle)
         descrLbl.configure(config: .descr)
         descrLbl.text = "Dead_tree_details_desr".localized
+        descrLbl.changeFont(ofText: "Dead_tree_deatils_selected".localized, with: UIFont.systemFont(ofSize: 14, weight: .bold))
         
         afCircle.baseConfig(isRound: true)
         afCircle.backgroundColor = .affirmationsColor

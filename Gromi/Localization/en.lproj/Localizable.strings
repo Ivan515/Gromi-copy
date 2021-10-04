@@ -261,7 +261,8 @@
 
 "Dead_tree_descr" = "to find out why your\ntree died";
 
-"Dead_tree_details_desr" = "Your tree withered because you didn't complete all the tasks. Don't miss the days!";
+"Dead_tree_details_desr" = "Your tree withered\nbecause you didn't complete all the tasks.\nDon't miss the days!";
+"Dead_tree_deatils_selected" = "Don't miss the days!";
 
 "DeadTreeTitle" = "Warning!";
 "DeadTreeText" = "Continue to grow your tree or it will be gone.";

@@ -174,7 +174,7 @@ extension AppDelegate {
         tabBarVC.tabBar.tintColor = .selectedTabBarColor
         tabBarVC.tabBar.unselectedItemTintColor = .unSelectedTabColor
                 
-
+        
         window?.makeKeyAndVisible()
         window?.rootViewController = tabBarVC
     }
@@ -189,7 +189,7 @@ extension AppDelegate {
         UIBarButtonItem.appearance().setTitleTextAttributes([NSAttributedString.Key.foregroundColor: UIColor.clear], for: .selected)
         UIBarButtonItem.appearance().setTitleTextAttributes([NSAttributedString.Key.foregroundColor: UIColor.clear], for: .highlighted)
         UINavigationBar.appearance().tintColor = .black
-        
+         
         let font = UIFont.systemFont(ofSize: 24, weight: .bold)
         UINavigationBar.appearance().titleTextAttributes = [NSAttributedString.Key.font : font,
                                                             NSAttributedString.Key.foregroundColor : UIColor.titleTextColor]

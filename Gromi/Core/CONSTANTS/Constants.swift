@@ -23,8 +23,8 @@ let PUSH_TREE_REMINDER_AFTER_TASK_TIMELAG = IS_Production ? 1440: 10//10
 let MINUTES_TO_UNLOCK_TASKS = IS_Production ? 1440 : 10 // for 24 hours use 1440
 let TASK_BREAK_MINUTES = IS_Production ? 60 : 1
 
-let TIME_TO_DEAD_AFTER_TASK = IS_Production ? 1440 : 10 // 24 h
-let TIME_TO_DEAD_AFTER_DAYLI_TASK = IS_Production ? 2880 : 20 // 48 hour
+let TIME_TO_DEAD_AFTER_TASK = IS_Production ? 2880 : 10 // 24 h
+let TIME_TO_DEAD_AFTER_DAYLI_TASK = IS_Production ? 4320 : 20 // 48 hour
 var TIME_TO_TREE_DEAD = UserDefaults.standard.get(key: .minutesToDeaadTree) as? Int ?? 0
 
 func BUILD_INFO() -> String {

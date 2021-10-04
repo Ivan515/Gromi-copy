@@ -220,7 +220,7 @@ extension TaskManager {
     }
     
     func configureDeadTreeReminder() {
-        let m = IS_Production ? 240 : 0 // 4 часа до того как дерево умрет
+        let m = IS_Production ? 1380 : 0 // 23 часа до того как дерево умрет или 25 часов после запуска таймера
         let value = TIME_TO_TREE_DEAD - m
         let date = Calendar.current.date(byAdding: .minute, value: value, to: Date())!
         
