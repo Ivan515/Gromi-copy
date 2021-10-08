@@ -19,7 +19,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     let notificationCenter = UNUserNotificationCenter.current()
     
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-        #if TESTFLIGHT
+        #if DEVELOP
         IS_Production = false
         UserDefaults.standard.save(value: 1000, key: .seedsCount)
         #else
@@ -27,6 +27,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         #endif
         
         configure()
+        print(IS_Production)
         FirebaseApp.configure()
         //замедление анимаций
 //        window?.layer.speed = 0.1

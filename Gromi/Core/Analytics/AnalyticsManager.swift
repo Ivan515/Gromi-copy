@@ -22,6 +22,11 @@ class AnalyticsManager {
 
 extension AnalyticsManager {
     func logEvent(name: String, properties: [AnyHashable : Any]?) {
+#if PRODUCTION
         amplitude.logEvent(name, withEventProperties: properties)
+#endif
+#if TESTFLIGHT
+        amplitude.logEvent("\(name)TF", withEventProperties: properties)
+#endif
     }
 }

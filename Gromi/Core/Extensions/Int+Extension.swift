@@ -28,8 +28,6 @@ extension Int {
         return (self / 3600, (self % 3600) / 60, (self % 3600) % 60)
     }
     
-    func convertMinsTo() -> (hours: Int, minutes: Int) {
-        return (self / 60, (self % 60) % 60)
-    }
+     
 }
 
