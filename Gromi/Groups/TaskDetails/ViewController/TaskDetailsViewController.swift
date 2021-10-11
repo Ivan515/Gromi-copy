@@ -259,14 +259,3 @@ extension TaskDetailsViewController {
 }
 
 
-extension UIButton {
-    func activeConfig(title: String) {
-        makeCorners()
-        backgroundColor = .activeBtnColor
-        setTitle(title, for: .normal)
-        setTitleColor(.white, for: .normal)
-        titleLabel?.font = UIFont.systemFont(ofSize: 18, weight: .regular)
-        layer.borderWidth = 1
-        layer.borderColor = UIColor.white.withAlphaComponent(0.2).cgColor
-    }
-}

@@ -25,6 +25,8 @@ extension UIColor {
     
     static let activeBtnColor = #colorLiteral(red: 0, green: 0.7987864017, blue: 0.2793552876, alpha: 1)
     static let disabledColor = UIColor().hex("7987A2").withAlphaComponent(0.45)
+    
+    static let btnTextMainColor = #colorLiteral(red: 0, green: 0.4710169435, blue: 1, alpha: 1)
 }
 
 

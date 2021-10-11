@@ -65,13 +65,11 @@ extension TaskDescriptionView {
         descrLbl.configure(config: .descr)
         
         actionView.baseConfig()
-        actionBtn.baseConfig()
-        actionBtn.setTitleColor(.titleTextColor, for: .normal)
-        actionBtn.setTitleColor(UIColor.textMainColor.withAlphaComponent(0.7), for: .disabled)
         
+        actionBtn.setTitleColor(UIColor.textMainColor.withAlphaComponent(0.7), for: .disabled)
         actionBtn.isEnabled = true
         
-        actionBtn.setTitle("Grow_the_tree".localized, for: .normal)
+        actionBtn.mainConfig(title: "Grow_the_tree".localized)
         
         btnTopConstraint.constant = SCREEN_SIZE.height > 800 ? 40 : 20
     }

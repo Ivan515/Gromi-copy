@@ -66,13 +66,13 @@ extension OnboardingViewController {
         view.backgroundColor = .mainColor
         
         actionView.baseConfig()
-        actionBtn.baseConfig()
-        actionBtn.setTitleColor(.titleTextColor, for: .normal)
-        actionBtn.setTitleColor(UIColor.textMainColor.withAlphaComponent(0.7), for: .disabled)
-        
+//        actionBtn.baseConfig()
+//        actionBtn.setTitleColor(.titleTextColor, for: .normal)
+        actionBtn.setTitleColor(UIColor.btnTextMainColor.withAlphaComponent(0.7), for: .disabled)
+        actionBtn.mainConfig(title: "Continue".localized)
         actionBtn.isEnabled = true
         
-        actionBtn.setTitle("Continue".localized, for: .normal)
+//        actionBtn.setTitle("Continue".localized, for: .normal)
         
         configureCollection()
         collectionView.register(cellClass: OnboardingCollectionCell.self)

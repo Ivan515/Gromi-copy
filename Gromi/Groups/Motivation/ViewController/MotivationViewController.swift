@@ -95,7 +95,6 @@ extension MotivationViewController {
         titleLbl.text = "Morivation_title".localized
         viewCollection.forEach({ $0.baseConfig()})
         backgroundImageCollection.forEach({ $0.image = R.image.rectangleWithSahdow()})
-        actionBtn.baseConfig()
         botActionView.baseConfig()
         
         for (index, obj) in data.enumerated() {
@@ -105,8 +104,7 @@ extension MotivationViewController {
         }
         
         botActionViewConstraint.constant = -100
-        actionBtn.setTitleColor(.titleTextColor, for: .normal)
-        actionBtn.setTitle("Continue".localized, for: .normal)
+        actionBtn.mainConfig(title: "Continue".localized)
         
         topConstraint.constant = SCREEN_SIZE.height > 700 ? 53 : 20
     }
