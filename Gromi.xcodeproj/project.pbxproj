@@ -62,6 +62,12 @@
 		AB3139A326A82B1F00D19412 /* WellDoneViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB3139A126A82B1F00D19412 /* WellDoneViewController.swift */; };
 		AB3139A426A82B1F00D19412 /* WellDoneViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB3139A226A82B1F00D19412 /* WellDoneViewController.xib */; };
 		AB32B78B2710779B00EEF591 /* UIButton+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB32B78A2710779B00EEF591 /* UIButton+Extension.swift */; };
+		AB32B78E27143AD300EEF591 /* OnboardCollectionCellV2.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB32B78C27143AD300EEF591 /* OnboardCollectionCellV2.swift */; };
+		AB32B78F27143AD300EEF591 /* OnboardCollectionCellV2.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB32B78D27143AD300EEF591 /* OnboardCollectionCellV2.xib */; };
+		AB32B7942714834500EEF591 /* NotificationAccessViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB32B7922714834500EEF591 /* NotificationAccessViewController.swift */; };
+		AB32B7952714834500EEF591 /* NotificationAccessViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB32B7932714834500EEF591 /* NotificationAccessViewController.xib */; };
+		AB32B7982714856F00EEF591 /* CircleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB32B7972714856F00EEF591 /* CircleView.swift */; };
+		AB32B79A2714857700EEF591 /* CircleView.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB32B7992714857700EEF591 /* CircleView.xib */; };
 		AB34280625D53E4900C30B61 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB34280525D53E4900C30B61 /* AppDelegate.swift */; };
 		AB34280A25D53E4900C30B61 /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB34280925D53E4900C30B61 /* ViewController.swift */; };
 		AB34280D25D53E4900C30B61 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = AB34280B25D53E4900C30B61 /* Main.storyboard */; };
@@ -402,6 +408,12 @@
 		AB3139A126A82B1F00D19412 /* WellDoneViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WellDoneViewController.swift; sourceTree = "<group>"; };
 		AB3139A226A82B1F00D19412 /* WellDoneViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = WellDoneViewController.xib; sourceTree = "<group>"; };
 		AB32B78A2710779B00EEF591 /* UIButton+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIButton+Extension.swift"; sourceTree = "<group>"; };
+		AB32B78C27143AD300EEF591 /* OnboardCollectionCellV2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardCollectionCellV2.swift; sourceTree = "<group>"; };
+		AB32B78D27143AD300EEF591 /* OnboardCollectionCellV2.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = OnboardCollectionCellV2.xib; sourceTree = "<group>"; };
+		AB32B7922714834500EEF591 /* NotificationAccessViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationAccessViewController.swift; sourceTree = "<group>"; };
+		AB32B7932714834500EEF591 /* NotificationAccessViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = NotificationAccessViewController.xib; sourceTree = "<group>"; };
+		AB32B7972714856F00EEF591 /* CircleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CircleView.swift; sourceTree = "<group>"; };
+		AB32B7992714857700EEF591 /* CircleView.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = CircleView.xib; sourceTree = "<group>"; };
 		AB34280225D53E4900C30B61 /* Gromi.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Gromi.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		AB34280525D53E4900C30B61 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		AB34280925D53E4900C30B61 /* ViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewController.swift; sourceTree = "<group>"; };
@@ -1026,6 +1038,32 @@
 			path = ViewController;
 			sourceTree = "<group>";
 		};
+		AB32B790271482E100EEF591 /* NotificationAccess */ = {
+			isa = PBXGroup;
+			children = (
+				AB32B7912714832E00EEF591 /* ViewController */,
+			);
+			path = NotificationAccess;
+			sourceTree = "<group>";
+		};
+		AB32B7912714832E00EEF591 /* ViewController */ = {
+			isa = PBXGroup;
+			children = (
+				AB32B7922714834500EEF591 /* NotificationAccessViewController.swift */,
+				AB32B7932714834500EEF591 /* NotificationAccessViewController.xib */,
+			);
+			path = ViewController;
+			sourceTree = "<group>";
+		};
+		AB32B7962714855500EEF591 /* View */ = {
+			isa = PBXGroup;
+			children = (
+				AB32B7972714856F00EEF591 /* CircleView.swift */,
+				AB32B7992714857700EEF591 /* CircleView.xib */,
+			);
+			path = View;
+			sourceTree = "<group>";
+		};
 		AB3427F925D53E4900C30B61 = {
 			isa = PBXGroup;
 			children = (
@@ -1374,6 +1412,8 @@
 			children = (
 				AB3FC8A82604A97100F0A36B /* OnboardingCollectionCell.swift */,
 				AB3FC8A92604A97100F0A36B /* OnboardingCollectionCell.xib */,
+				AB32B78C27143AD300EEF591 /* OnboardCollectionCellV2.swift */,
+				AB32B78D27143AD300EEF591 /* OnboardCollectionCellV2.xib */,
 			);
 			path = Cell;
 			sourceTree = "<group>";
@@ -1558,6 +1598,7 @@
 		AB40144525D54D530081D004 /* Core */ = {
 			isa = PBXGroup;
 			children = (
+				AB32B7962714855500EEF591 /* View */,
 				AB7DA5D026C1716300F7B34D /* CONSTANTS */,
 				AB3A315426B94F9F002BA697 /* Analytics */,
 				AB6D92AC261734E000C9DDB3 /* Realm */,
@@ -1855,6 +1896,7 @@
 		ABC60A8525D57681000A4323 /* Groups */ = {
 			isa = PBXGroup;
 			children = (
+				AB32B790271482E100EEF591 /* NotificationAccess */,
 				AB1B9D4E27034DD500DA27A0 /* DeadTreeDetails */,
 				AB1B9D48270309F000DA27A0 /* DeadTreeOverlay */,
 				AB4B1F5326E212110039DBEF /* SmallTaskDetails */,
@@ -2115,6 +2157,7 @@
 				ABD8075F25E64A9F001989C6 /* Tree.gif in Resources */,
 				AB3A24A025DAB35200755EC7 /* af_en3_006_Career.mp3 in Resources */,
 				AB3FC8A42604A18A00F0A36B /* OnboardingViewController.xib in Resources */,
+				AB32B78F27143AD300EEF591 /* OnboardCollectionCellV2.xib in Resources */,
 				AB3A24E925DE77AE00755EC7 /* StatisticsViewController.xib in Resources */,
 				AB3A24A825DAB35200755EC7 /* af_en3_017_Creator of life.mp3 in Resources */,
 				AB3A245725DAB2F800755EC7 /* af_en2_015_Food.mp3 in Resources */,
@@ -2211,6 +2254,7 @@
 				AB5BA8E12695D2F000026FEA /* Willowa_02.gif in Resources */,
 				AB3FC8BF2604DAB700F0A36B /* TaskViewController.xib in Resources */,
 				AB3A247A25DAB32A00755EC7 /* af_en1_006_Career.mp3 in Resources */,
+				AB32B7952714834500EEF591 /* NotificationAccessViewController.xib in Resources */,
 				AB5BA8B72695D24B00026FEA /* Willowost_idle_03.gif in Resources */,
 				ABD8077E25E691A5001989C6 /* TaskDetailsViewController.xib in Resources */,
 				AB5BA8922695C12300026FEA /* Pushildo_idle_02.gif in Resources */,
@@ -2278,6 +2322,7 @@
 				AB20E6A325F77D6200159F06 /* BreathInfoCollectionCell.xib in Resources */,
 				AB3A23F925DAAFFB00755EC7 /* af_ru1_017_Творец жизни.mp3 in Resources */,
 				AB5BA8CC2695D28F00026FEA /* Pushista_idle_04.gif in Resources */,
+				AB32B79A2714857700EEF591 /* CircleView.xib in Resources */,
 				AB3FC8EE2609E28600F0A36B /* CongratulationsViewController.xib in Resources */,
 				AB5FC00F25E3FFE60065FD27 /* ProfileViewController.xib in Resources */,
 				AB5BA8E52695D2F000026FEA /* Willowa_05.gif in Resources */,
@@ -2439,6 +2484,7 @@
 				ABD8077525E66BBC001989C6 /* TreesCollectionTableCell.swift in Sources */,
 				AB5BA91D269ED76400026FEA /* CompletedTasks.swift in Sources */,
 				AB20E6A825F7AC6D00159F06 /* BreathDescriptionView.swift in Sources */,
+				AB32B7982714856F00EEF591 /* CircleView.swift in Sources */,
 				AB6D920E2611E80300C9DDB3 /* TaskModel.swift in Sources */,
 				AB7EE6CF25E933E700DF26D6 /* MotivationViewController.swift in Sources */,
 				AB6D92AE261734F000C9DDB3 /* DatabaseManager.swift in Sources */,
@@ -2493,9 +2539,11 @@
 				AB20E6F825F901FA00159F06 /* AffirmationPlayerViewController.swift in Sources */,
 				AB8D013926023950006D6686 /* BreathSetView.swift in Sources */,
 				ABB325A325E7E66300314830 /* UITabbarController+Extension.swift in Sources */,
+				AB32B7942714834500EEF591 /* NotificationAccessViewController.swift in Sources */,
 				AB20E62A25F0D5EB00159F06 /* ChangeLanguageViewController.swift in Sources */,
 				AB3FC914260B40DD00F0A36B /* MainVcRouter.swift in Sources */,
 				AB3A24B325DAD0F400755EC7 /* UserDefaults+Extension.swift in Sources */,
+				AB32B78E27143AD300EEF591 /* OnboardCollectionCellV2.swift in Sources */,
 				ABD8076625E66A3F001989C6 /* NewTreesViewController.swift in Sources */,
 				AB20E6B625F8C9E100159F06 /* BreathAnimationView.swift in Sources */,
 				AB3A238625D6A08200755EC7 /* MainActivityTableCell.swift in Sources */,

@@ -264,3 +264,21 @@
 "DeadTreeTitle" = "Предупреждение!";
 "DeadTreeText" = "Продолжите выращивать дерево, иначе оно исчезнет.";
 "GrowNewTree" = "Вырасти новое дерево";
+
+// New onboard
+"OnboardTitle1" = "Улучшай свою жизнь и выращивай сад";
+"OnboardBotText" = "Выполняя ежедневно";
+"OnboardTitle2" = "Посади дерево";
+"OnboardDescr2" = "и выполняй ежедневные задания\nчтобы его вырастить";
+"OnboardTitle3" = "Собирай семена";
+"OnboardDescr3" = "с выращенных деревьев\nкаждый день и покупай на них";
+"OnboardSelectedDescr3" = "новые деревья";
+"OnboardTitle4" = "Не пропускай дни";
+"OnboardDescr4" = "дерево погибнет, если ты\nне выполнишь ежедневные задания";
+
+"OnboardNotificationTitle" = "Пользователей\nполучающих напоминания";
+"OnboardNotificationText1" = "не допускают засыхания деревьев";
+"OnboardNotificationText2" = "выращивают деревья быстрее ";
+"OnboardNotificationText3" = "получают больше семян";
+"OnboardNotificationMainBtnText" = "Да, Я хочу!";
+"OnboardNotificationBotBtnText" = "Нет, сделаю это позже";

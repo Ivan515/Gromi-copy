@@ -55,6 +55,7 @@ class TaskDetailsViewController: UIViewController {
     private var isFirst = true
     var model: TaskModel!
     var isCompleted = false
+    var isOnboard = false
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -160,11 +161,21 @@ class TaskDetailsViewController: UIViewController {
         
         TaskManager.shared.configureNewTreeReminderPush()
         
+        if self.isOnboard {
+            UserDefaults.standard.save(value: true, key: .isOnboardingDone)
+            self.view.window!.rootViewController?.dismiss(animated: true, completion: {
+                NotificationCenter.default.post(name: .onboardEnded, object: nil)
+                AnalyticsManager.shared.logEvent(name: "Onboarding", properties: ["finished":"1"])
+            })
+            return
+        }
+        
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
             let mainVC = self.tabBarController?.children.first?.children.first as? MainViewController
             mainVC?.isNeedToCheckProgress = true
             UIApplication.topViewController()?.tabBarController?.setTabBar(hidden: false)
             self.navigationController?.popToRootViewController(animated: true)
+            
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
                 UIApplication.topViewController()?.tabBarController?.selectedIndex = 0
             }

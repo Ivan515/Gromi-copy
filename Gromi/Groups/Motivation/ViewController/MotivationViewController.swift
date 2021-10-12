@@ -72,12 +72,11 @@ class MotivationViewController: UIViewController {
     }
     
     func openTaskDetails() {
-        let vc = TaskViewController.loadFromNib()
-        vc.task = AllTasksArray.first
+        let vc = TaskDetailsViewController.loadFromNib()
+        vc.set(model: AllTasksArray.first!)
+        vc.isCompleted = false
         vc.isOnboard = true
         vc.modalPresentationStyle = .overCurrentContext
-//        vc.modalTransitionStyle = .crossDissolve
-        
         present(vc, animated: true, completion: nil)
     }
     

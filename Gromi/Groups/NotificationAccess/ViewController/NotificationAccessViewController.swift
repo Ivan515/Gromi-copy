@@ -1,0 +1,99 @@
+//
+//  NotificationAccessViewController.swift
+//  Gromi
+//
+//  Created by Ivan Apet on 11.10.21.
+//
+
+import UIKit
+
+class NotificationAccessViewController: UIViewController {
+    
+    @IBOutlet weak var topImg: UIImageView!
+    @IBOutlet weak var backMainView: UIView!
+    @IBOutlet weak var mainView: UIView!
+    @IBOutlet weak var smailImg: UIImageView!
+    @IBOutlet weak var titleLbl: UILabel!
+    @IBOutlet weak var descrLbl: UILabel!
+    @IBOutlet var circles: [CircleView]!
+    @IBOutlet var infoLbls: [UILabel]!
+    @IBOutlet weak var btnView: UIView!
+    @IBOutlet weak var actionBtn: UIButton!
+    @IBOutlet weak var botBtn: UIButton!
+    
+    private var isFirst = true
+    
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        configure()
+    }
+    
+    override func viewDidLayoutSubviews() {
+        super.viewDidLayoutSubviews()
+        if isFirst == false {return}
+        btnView.configureSmallShadow()
+        backMainView.configureSmallShadow()
+        isFirst = false
+    }
+    
+    @IBAction func btnAction(_ sender: Any) {
+        UserDefaults.standard.save(value: true, key: .pushPermissionShowed)
+        let appDel = UIApplication.shared.delegate as! AppDelegate
+        appDel.requestAuthForLocalNotifications { isOn in
+            UserDefaults.standard.save(value: isOn, key: .pushIsEnabled)
+            UserDefaults.standard.save(value: isOn, key: .seedsReminderPushIsOn)
+            UserDefaults.standard.save(value: isOn, key: .treeReminderPushIsOn)
+            DispatchQueue.main.async {
+                self.openMotivationVC()
+            }
+        }
+    }
+    
+    func openMotivationVC() {
+        let motivationVC = MotivationViewController.loadFromNib()
+        motivationVC.modalPresentationStyle = .overFullScreen
+        present(motivationVC, animated: true, completion: nil)
+    }
+    
+}
+
+extension NotificationAccessViewController {
+    func configure() {
+        view.backgroundColor = .mainColor
+        mainView.backgroundColor = .mainColor
+        circles.forEach({$0.set(color: UIColor().hex("007AFF"))})
+        topImg.image = R.image.notificationIcon()
+        smailImg.image = R.image.smile()
+        btnView.baseConfig()
+        actionBtn.setTitleColor(UIColor.btnTextMainColor.withAlphaComponent(0.7), for: .disabled)
+        actionBtn.mainConfig(title: "Continue".localized)
+        
+        titleLbl.font = UIFont.systemFont(ofSize: 54, weight: .heavy)
+        titleLbl.textColor = UIColor().hex("007AFF")
+        titleLbl.text = "95%"
+        
+//        "OnboardNotificationTitle" = "Users\nreceiving reminders";
+//        "OnboardNotificationText1" = "avoid trees to dry out";
+//        "OnboardNotificationText2" = "grow trees faster";
+//        "OnboardNotificationText3" = "get more seeds";
+//        "OnboardNotificationMainBtnText" = "Yes. I want!";
+//        "OnboardNotificationBotBtnText" = "No, I'll do it later";
+        
+        let infoText = ["OnboardNotificationText1".localized,
+                        "OnboardNotificationText2".localized,
+                        "OnboardNotificationText3".localized]
+        descrLbl.text = "OnboardNotificationTitle".localized
+        for (index, lbl) in infoLbls.enumerated() {
+            lbl.text = infoText[index]
+            lbl.font = UIFont.systemFont(ofSize: 14, weight: .medium)
+            lbl.textColor = UIColor().hex("3E4857")
+        }
+        descrLbl.font = UIFont.systemFont(ofSize: 20, weight: .bold)
+        descrLbl.textColor = UIColor().hex("23314B")
+
+        actionBtn.setTitle("OnboardNotificationMainBtnText".localized, for: .normal)
+        botBtn.titleLabel?.font = UIFont.systemFont(ofSize: 14, weight: .medium)
+        botBtn.titleLabel?.textColor = .textMainColor
+        botBtn.setTitle("OnboardNotificationBotBtnText".localized, for: .normal)
+    }
+}

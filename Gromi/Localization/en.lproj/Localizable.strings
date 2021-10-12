@@ -267,3 +267,21 @@
 "DeadTreeTitle" = "Warning!";
 "DeadTreeText" = "Continue to grow your tree or it will be gone.";
 "GrowNewTree" = "Grow new Tree";
+
+// New onboard
+"OnboardTitle1" = "Improve your life and grow a garden";
+"OnboardBotText" = "Carry out our daily";
+"OnboardTitle2" = "Plant a tree";
+"OnboardDescr2" = "and complete daily tasks\nto grow it";
+"OnboardTitle3" = "Collect seeds";
+"OnboardDescr3" = "from grown trees\neveryday and buy";
+"OnboardSelectedDescr3" = "new trees with them";
+"OnboardTitle4" = "Don't skip days";
+"OnboardDescr4" = "the tree will die\nif you don't complete tasks everyday";
+
+"OnboardNotificationTitle" = "Users\nreceiving reminders";
+"OnboardNotificationText1" = "avoid trees to dry out";
+"OnboardNotificationText2" = "grow trees faster";
+"OnboardNotificationText3" = "get more seeds";
+"OnboardNotificationMainBtnText" = "Yes. I want!";
+"OnboardNotificationBotBtnText" = "No, I'll do it later";

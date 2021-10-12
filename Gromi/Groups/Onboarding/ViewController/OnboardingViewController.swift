@@ -35,7 +35,7 @@ class OnboardingViewController: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
-        customPageControll.numberOfPages = 3
+        customPageControll.numberOfPages = 4
 //        customPageControll.progress = 0.5
         configure()
     }
@@ -48,11 +48,12 @@ class OnboardingViewController: UIViewController {
     }
     
     @IBAction func continueAction(_ sender: Any) {
-        if customPageControll.currentPage == 2 {
+        if customPageControll.currentPage == 3 {
 //            UserDefaults.standard.save(value: true, key: .isOnboardingDone)
-            let motivationVC = MotivationViewController.loadFromNib()
-            motivationVC.modalPresentationStyle = .overFullScreen
-            present(motivationVC, animated: true, completion: nil)
+//            let motivationVC = MotivationViewController.loadFromNib()
+            let vc = NotificationAccessViewController.loadFromNib()
+            vc.modalPresentationStyle = .overFullScreen
+            present(vc, animated: true, completion: nil)
             return
         }
         collectionView.scrollToNextItem()
@@ -76,6 +77,7 @@ extension OnboardingViewController {
         
         configureCollection()
         collectionView.register(cellClass: OnboardingCollectionCell.self)
+        collectionView.register(cellClass: OnboardCollectionCellV2.self)
         collectionView.dataSource = self
         collectionView.delegate = self
         
@@ -98,12 +100,15 @@ extension OnboardingViewController {
 
 extension OnboardingViewController: UICollectionViewDataSource {
     func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
-        return 3
+        return 4
     }
     
     func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
-        let cell = collectionView.dequeueReusableCell(ofType: OnboardingCollectionCell.self, indexPath: indexPath)
-        cell.set(model: data[indexPath.row])
+//        let cell = collectionView.dequeueReusableCell(ofType: OnboardingCollectionCell.self, indexPath: indexPath)
+//        cell.set(model: data[indexPath.row])
+//        return cell
+        let cell = collectionView.dequeueReusableCell(ofType: OnboardCollectionCellV2.self, indexPath: indexPath)
+        cell.set(index: indexPath.row)
         return cell
     }
 }
@@ -114,7 +119,7 @@ extension OnboardingViewController: UICollectionViewDelegate {
         let offset = scrollView.contentOffset.x
         let percent = Double(offset / total)
         
-        let progress = percent * Double(3 - 1)
+        let progress = percent * Double(4 - 1)
         
         
         customPageControll.progress = progress
