@@ -21,6 +21,13 @@ class NotificationAccessViewController: UIViewController {
     @IBOutlet weak var actionBtn: UIButton!
     @IBOutlet weak var botBtn: UIButton!
     
+    @IBOutlet weak var mainStackView: UIStackView!
+    
+    @IBOutlet weak var botConstraint: NSLayoutConstraint!
+    @IBOutlet weak var textTopConstraint: NSLayoutConstraint!
+    @IBOutlet weak var textBotConstraint: NSLayoutConstraint!
+    @IBOutlet weak var titleTopConstraint: NSLayoutConstraint!
+    
     private var isFirst = true
     
     override func viewDidLoad() {
@@ -60,6 +67,7 @@ class NotificationAccessViewController: UIViewController {
 
 extension NotificationAccessViewController {
     func configure() {
+        configureConstraint()
         view.backgroundColor = .mainColor
         mainView.backgroundColor = .mainColor
         circles.forEach({$0.set(color: UIColor().hex("007AFF"))})
@@ -94,7 +102,16 @@ extension NotificationAccessViewController {
 
         actionBtn.setTitle("OnboardNotificationMainBtnText".localized, for: .normal)
         botBtn.titleLabel?.font = UIFont.systemFont(ofSize: 14, weight: .medium)
-        botBtn.titleLabel?.textColor = .textMainColor
+//        botBtn.titleLabel?.textColor = .red//.textMainColor
+        botBtn.setTitleColor(.textMainColor, for: .normal)
         botBtn.setTitle("OnboardNotificationBotBtnText".localized, for: .normal)
+    }
+    
+    func configureConstraint() {
+        mainStackView.spacing =  SCREEN_SIZE.height > 800 ? 29 : 19
+        botConstraint.constant = SCREEN_SIZE.height > 800 ? 200 : 140
+        textBotConstraint.constant = SCREEN_SIZE.height > 800 ? 38 : 23
+        textTopConstraint.constant = SCREEN_SIZE.height > 800 ? 32 : 20
+        titleTopConstraint.constant = SCREEN_SIZE.height > 800 ? 26 : 11
     }
 }

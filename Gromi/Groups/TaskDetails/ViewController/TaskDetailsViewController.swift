@@ -101,6 +101,7 @@ class TaskDetailsViewController: UIViewController {
         actionBtn.setTitle(btnTitle, for: .normal)
         
         topConstraint.constant = SCREEN_SIZE.height > 700 ? 15 : 0
+         
         bigImgWidthConstraint.constant = SCREEN_SIZE.height > 700 ? 292 : 242
         gifImgView.layoutIfNeeded()
         gifImgView.makeRound()
@@ -110,6 +111,10 @@ class TaskDetailsViewController: UIViewController {
         
         affirmDescrLbl.text = makeTimeString(count: model.availableAffirmationsPerDay)
         breathDescrLbl.text = makeTimeString(count: model.availableBreathPerDay)
+        
+        if isOnboard, SCREEN_SIZE.height <= 700 {
+            topConstraint.constant = 25
+        }
     }
     
     func makeTimeString(count: Int) -> String {

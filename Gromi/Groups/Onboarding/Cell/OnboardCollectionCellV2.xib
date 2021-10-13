@@ -77,12 +77,14 @@
             </constraints>
             <size key="customSize" width="392" height="235"/>
             <connections>
+                <outlet property="botConstraint" destination="RtG-MA-FrO" id="EQi-3T-Mj5"/>
                 <outlet property="botTextLbl" destination="XQR-Va-Sbp" id="ZcL-gD-sYt"/>
                 <outlet property="descrLbl" destination="UTd-lC-Sb3" id="N6N-Sr-MVL"/>
                 <outlet property="imgView1" destination="WB0-jb-pDC" id="rVp-bX-VSo"/>
                 <outlet property="imgView2" destination="SiN-gg-ncX" id="58r-yn-l2e"/>
                 <outlet property="imgView3" destination="6wb-vW-1kr" id="wUZ-HI-oZG"/>
                 <outlet property="titleLbl" destination="aG2-DA-Gg4" id="02a-TN-g7R"/>
+                <outlet property="topConstraint" destination="0Xu-YC-giz" id="IvV-AC-2lr"/>
             </connections>
             <point key="canvasLocation" x="385.50724637681162" y="171.76339285714286"/>
         </collectionViewCell>

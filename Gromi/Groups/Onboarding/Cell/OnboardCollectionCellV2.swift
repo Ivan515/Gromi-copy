@@ -16,6 +16,9 @@ class OnboardCollectionCellV2: UICollectionViewCell {
     @IBOutlet weak var imgView2: UIImageView!
     @IBOutlet weak var imgView3: UIImageView!
     
+    @IBOutlet weak var topConstraint: NSLayoutConstraint!
+    @IBOutlet weak var botConstraint: NSLayoutConstraint!
+    
     override func awakeFromNib() {
         super.awakeFromNib()
         configure()
@@ -70,8 +73,9 @@ class OnboardCollectionCellV2: UICollectionViewCell {
  
 extension OnboardCollectionCellV2 {
     func configure() {
+        configureConstraint()
         titleLbl.configure(config: .viewControllerTitle)
-        descrLbl.font = UIFont.systemFont(ofSize: 16, weight: .medium)
+         descrLbl.font = UIFont.systemFont(ofSize: 16, weight: .medium)
         descrLbl.textColor = .textMainColor
         botTextLbl.font = UIFont.systemFont(ofSize: 16, weight: .medium)
         botTextLbl.textColor = .textMainColor
@@ -83,5 +87,10 @@ extension OnboardCollectionCellV2 {
         imgView1.isHidden = true
         imgView2.isHidden = true
         imgView3.isHidden = true
+    }
+    
+    func configureConstraint() {
+        topConstraint.constant = SCREEN_SIZE.height > 800 ? 125 : 41
+        botConstraint.constant = SCREEN_SIZE.height > 800 ? 261 : 200
     }
 }
