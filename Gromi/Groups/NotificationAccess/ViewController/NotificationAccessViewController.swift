@@ -52,7 +52,8 @@ class NotificationAccessViewController: UIViewController {
     func openMotivationVC() {
         let motivationVC = MotivationViewController.loadFromNib()
         motivationVC.modalPresentationStyle = .overFullScreen
-        present(motivationVC, animated: true, completion: nil)
+        navigationController?.pushViewController(motivationVC, animated: true)
+//        present(motivationVC, animated: true, completion: nil)
     }
     
 }

@@ -23,8 +23,11 @@ class MainVcRouter: NSObject {
 extension MainVcRouter {
     func openOnboard() {
         let vc = OnboardingViewController.loadFromNib()
-        vc.modalPresentationStyle = .overFullScreen
-        present(vc: vc, animated: false)
+        let navig = UINavigationController(rootViewController: vc)
+        navig.modalPresentationStyle = .overFullScreen
+//        vc.modalPresentationStyle = .overFullScreen
+//        present(vc: vc, animated: false)
+        present(vc: navig, animated: false)
     }
     
     func openToolTips(state: ToolTipViewController.State) {

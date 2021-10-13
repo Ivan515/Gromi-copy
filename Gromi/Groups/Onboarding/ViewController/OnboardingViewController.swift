@@ -53,7 +53,8 @@ class OnboardingViewController: UIViewController {
 //            let motivationVC = MotivationViewController.loadFromNib()
             let vc = NotificationAccessViewController.loadFromNib()
             vc.modalPresentationStyle = .overFullScreen
-            present(vc, animated: true, completion: nil)
+//            present(vc, animated: true, completion: nil)
+            navigationController?.pushViewController(vc, animated: true)
             return
         }
         collectionView.scrollToNextItem()
@@ -64,6 +65,7 @@ class OnboardingViewController: UIViewController {
 
 extension OnboardingViewController {
     func configure() {
+        navigationController?.setNavigationBarHidden(true, animated: false)
         view.backgroundColor = .mainColor
         
         actionView.baseConfig()

@@ -61,7 +61,7 @@ class TaskDetailsViewController: UIViewController {
         super.viewDidLoad()
         configure()
         configureModel()
-        navigationController?.setNavigationBarHidden(false, animated: false)
+        navigationController?.setNavigationBarHidden(isOnboard, animated: false)
     }
     
     override func viewWillAppear(_ animated: Bool) {

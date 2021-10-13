@@ -77,7 +77,8 @@ class MotivationViewController: UIViewController {
         vc.isCompleted = false
         vc.isOnboard = true
         vc.modalPresentationStyle = .overCurrentContext
-        present(vc, animated: true, completion: nil)
+//        present(vc, animated: true, completion: nil)
+        navigationController?.pushViewController(vc, animated: true)
     }
     
     func saveSelectedAffirmationName() {
