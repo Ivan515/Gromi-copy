@@ -36,7 +36,6 @@ class OnboardingViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         customPageControll.numberOfPages = 4
-//        customPageControll.progress = 0.5
         configure()
     }
     
@@ -111,6 +110,7 @@ extension OnboardingViewController: UICollectionViewDataSource {
 //        return cell
         let cell = collectionView.dequeueReusableCell(ofType: OnboardCollectionCellV2.self, indexPath: indexPath)
         cell.set(index: indexPath.row)
+        AnalyticsManager.shared.logEvent(name: "Onboarding", properties: ["open":"\(indexPath.row)"])
         return cell
     }
 }
