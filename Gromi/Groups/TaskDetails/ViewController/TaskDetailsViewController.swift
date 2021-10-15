@@ -115,6 +115,10 @@ class TaskDetailsViewController: UIViewController {
         if isOnboard, SCREEN_SIZE.height <= 700 {
             topConstraint.constant = 25
         }
+        
+        if isOnboard, SCREEN_SIZE.height > 700 {
+            topConstraint.constant = 55
+        }
     }
     
     func makeTimeString(count: Int) -> String {

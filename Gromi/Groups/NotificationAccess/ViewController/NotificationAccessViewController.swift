@@ -97,6 +97,9 @@ extension NotificationAccessViewController {
             lbl.font = UIFont.systemFont(ofSize: 14, weight: .medium)
             lbl.textColor = UIColor().hex("3E4857")
         }
+        
+        
+        
         descrLbl.font = UIFont.systemFont(ofSize: 20, weight: .bold)
         descrLbl.textColor = UIColor().hex("23314B")
 

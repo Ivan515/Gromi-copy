@@ -267,7 +267,7 @@
 
 // New onboard
 "OnboardTitle1" = "Улучшай свою жизнь и выращивай сад";
-"OnboardBotText" = "Выполняя ежедневно";
+"OnboardBotText" = "Выполняя ежедневно\n";
 "OnboardTitle2" = "Посади дерево";
 "OnboardDescr2" = "и выполняй ежедневные задания\nчтобы его вырастить";
 "OnboardTitle3" = "Собирай семена";
