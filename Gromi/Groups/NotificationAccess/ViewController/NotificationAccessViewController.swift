@@ -96,8 +96,9 @@ extension NotificationAccessViewController {
             lbl.text = infoText[index]
             lbl.font = UIFont.systemFont(ofSize: 14, weight: .medium)
             lbl.textColor = UIColor().hex("3E4857")
+            lbl.sizeToFit()
         }
-        
+        mainStackView.distribution = .fill
         
         
         descrLbl.font = UIFont.systemFont(ofSize: 20, weight: .bold)

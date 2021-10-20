@@ -66,10 +66,10 @@
                             <nil key="highlightedColor"/>
                         </label>
                         <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="30" translatesAutoresizingMaskIntoConstraints="NO" id="GCN-jy-DOm">
-                            <rect key="frame" x="50" y="105" width="70" height="105"/>
+                            <rect key="frame" x="50" y="105" width="314" height="105"/>
                             <subviews>
                                 <stackView opaque="NO" contentMode="scaleToFill" spacing="19" translatesAutoresizingMaskIntoConstraints="NO" id="z1h-9P-iah">
-                                    <rect key="frame" x="0.0" y="0.0" width="70" height="15"/>
+                                    <rect key="frame" x="0.0" y="0.0" width="314" height="15"/>
                                     <subviews>
                                         <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="vyw-ww-QbP">
                                             <rect key="frame" x="0.0" y="0.0" width="15" height="15"/>
@@ -91,8 +91,10 @@
                                                 <constraint firstItem="P9n-gd-ldW" firstAttribute="centerX" secondItem="vyw-ww-QbP" secondAttribute="centerX" id="sib-U1-tHo"/>
                                             </constraints>
                                         </view>
-                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" lineBreakMode="characterWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="2Oc-sd-Qb0">
-                                            <rect key="frame" x="34" y="0.0" width="36" height="15"/>
+                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" lineBreakMode="characterWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="2Oc-sd-Qb0">
+                                            <rect key="frame" x="34" y="0.0" width="280" height="15"/>
+                                            <string key="text">Label
+Label</string>
                                             <fontDescription key="fontDescription" type="system" weight="medium" pointSize="14"/>
                                             <nil key="textColor"/>
                                             <nil key="highlightedColor"/>
@@ -100,7 +102,7 @@
                                     </subviews>
                                 </stackView>
                                 <stackView opaque="NO" contentMode="scaleToFill" spacing="19" translatesAutoresizingMaskIntoConstraints="NO" id="TGS-3W-C2R">
-                                    <rect key="frame" x="0.0" y="45" width="70" height="15"/>
+                                    <rect key="frame" x="0.0" y="45" width="314" height="15"/>
                                     <subviews>
                                         <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="icC-On-KZL">
                                             <rect key="frame" x="0.0" y="0.0" width="15" height="15"/>
@@ -123,7 +125,7 @@
                                             </constraints>
                                         </view>
                                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" lineBreakMode="characterWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="UN7-UO-Vfb">
-                                            <rect key="frame" x="34" y="0.0" width="36" height="15"/>
+                                            <rect key="frame" x="34" y="0.0" width="280" height="15"/>
                                             <fontDescription key="fontDescription" type="system" weight="medium" pointSize="14"/>
                                             <nil key="textColor"/>
                                             <nil key="highlightedColor"/>
@@ -131,7 +133,7 @@
                                     </subviews>
                                 </stackView>
                                 <stackView opaque="NO" contentMode="scaleToFill" spacing="19" translatesAutoresizingMaskIntoConstraints="NO" id="bo0-Mu-z6C">
-                                    <rect key="frame" x="0.0" y="90" width="70" height="15"/>
+                                    <rect key="frame" x="0.0" y="90" width="314" height="15"/>
                                     <subviews>
                                         <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="SP9-eF-UmK">
                                             <rect key="frame" x="0.0" y="0.0" width="15" height="15"/>
@@ -154,7 +156,7 @@
                                             </constraints>
                                         </view>
                                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" lineBreakMode="characterWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="y4a-fq-M3V">
-                                            <rect key="frame" x="34" y="0.0" width="36" height="15"/>
+                                            <rect key="frame" x="34" y="0.0" width="280" height="15"/>
                                             <fontDescription key="fontDescription" type="system" weight="medium" pointSize="14"/>
                                             <nil key="textColor"/>
                                             <nil key="highlightedColor"/>
@@ -171,6 +173,7 @@
                         <constraint firstItem="j5d-zf-t1G" firstAttribute="centerX" secondItem="i5Q-Ji-azc" secondAttribute="centerX" id="DUU-sK-fXf"/>
                         <constraint firstItem="QbM-4P-RgO" firstAttribute="centerX" secondItem="i5Q-Ji-azc" secondAttribute="centerX" id="Gv8-J4-eCe"/>
                         <constraint firstItem="QbM-4P-RgO" firstAttribute="top" secondItem="j5d-zf-t1G" secondAttribute="bottom" constant="6" id="OfD-2g-UhJ"/>
+                        <constraint firstAttribute="trailing" secondItem="GCN-jy-DOm" secondAttribute="trailing" constant="50" id="SpI-z2-wFo"/>
                         <constraint firstAttribute="bottom" secondItem="GCN-jy-DOm" secondAttribute="bottom" constant="42" id="YZ6-1R-9rk"/>
                         <constraint firstItem="j5d-zf-t1G" firstAttribute="top" secondItem="i5Q-Ji-azc" secondAttribute="top" constant="26" id="cuB-o2-dUC"/>
                     </constraints>

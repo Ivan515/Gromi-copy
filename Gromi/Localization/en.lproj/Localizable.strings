@@ -270,7 +270,7 @@
 
 // New onboard
 "OnboardTitle1" = "Improve your life and grow a garden";
-"OnboardBotText" = "Carry out our daily";
+"OnboardBotText" = "Carry out our daily\n";
 "OnboardTitle2" = "Plant a tree";
 "OnboardDescr2" = "and complete daily tasks\nto grow it";
 "OnboardTitle3" = "Collect seeds";
