@@ -224,6 +224,9 @@
 		AB472E3426D3E21E007FA8A7 /* Creation.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = AB472E3326D3E21E007FA8A7 /* Creation.mp3 */; };
 		AB4B1F5726E212260039DBEF /* SmallTaskDetailsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB4B1F5526E212260039DBEF /* SmallTaskDetailsViewController.swift */; };
 		AB4B1F5826E212260039DBEF /* SmallTaskDetailsViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB4B1F5626E212260039DBEF /* SmallTaskDetailsViewController.xib */; };
+		AB4BFB8F27206A6600A57919 /* MainTreeView.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB4BFB8E27206A6600A57919 /* MainTreeView.xib */; };
+		AB4BFB9127206A7900A57919 /* MainTreeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB4BFB9027206A7900A57919 /* MainTreeView.swift */; };
+		AB4BFB932721638500A57919 /* OldMainvVCViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB4BFB922721638500A57919 /* OldMainvVCViewController.swift */; };
 		AB53EAED26BC172C005C3614 /* CommingSoon.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB53EAEC26BC172C005C3614 /* CommingSoon.swift */; };
 		AB53EAEF26BC1735005C3614 /* CommingSoon.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB53EAEE26BC1735005C3614 /* CommingSoon.xib */; };
 		AB5BA88D2695C12300026FEA /* Pushildo_idle_06.gif in Resources */ = {isa = PBXBuildFile; fileRef = AB5BA8802695C12300026FEA /* Pushildo_idle_06.gif */; };
@@ -573,6 +576,9 @@
 		AB472E3326D3E21E007FA8A7 /* Creation.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = Creation.mp3; sourceTree = "<group>"; };
 		AB4B1F5526E212260039DBEF /* SmallTaskDetailsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmallTaskDetailsViewController.swift; sourceTree = "<group>"; };
 		AB4B1F5626E212260039DBEF /* SmallTaskDetailsViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = SmallTaskDetailsViewController.xib; sourceTree = "<group>"; };
+		AB4BFB8E27206A6600A57919 /* MainTreeView.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = MainTreeView.xib; sourceTree = "<group>"; };
+		AB4BFB9027206A7900A57919 /* MainTreeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainTreeView.swift; sourceTree = "<group>"; };
+		AB4BFB922721638500A57919 /* OldMainvVCViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OldMainvVCViewController.swift; sourceTree = "<group>"; };
 		AB53EAEC26BC172C005C3614 /* CommingSoon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommingSoon.swift; sourceTree = "<group>"; };
 		AB53EAEE26BC1735005C3614 /* CommingSoon.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = CommingSoon.xib; sourceTree = "<group>"; };
 		AB5BA8802695C12300026FEA /* Pushildo_idle_06.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = Pushildo_idle_06.gif; sourceTree = "<group>"; };
@@ -1630,6 +1636,15 @@
 			path = ViewController;
 			sourceTree = "<group>";
 		};
+		AB4BFB8D27206A5600A57919 /* View */ = {
+			isa = PBXGroup;
+			children = (
+				AB4BFB9027206A7900A57919 /* MainTreeView.swift */,
+				AB4BFB8E27206A6600A57919 /* MainTreeView.xib */,
+			);
+			path = View;
+			sourceTree = "<group>";
+		};
 		AB5BA87F2695C12300026FEA /* Pushildo */ = {
 			isa = PBXGroup;
 			children = (
@@ -1929,6 +1944,7 @@
 		ABC60A8625D5768B000A4323 /* Main */ = {
 			isa = PBXGroup;
 			children = (
+				AB4BFB8D27206A5600A57919 /* View */,
 				AB3FC912260B40CD00F0A36B /* Managers */,
 				AB3A238225D6A05A00755EC7 /* Cells */,
 				ABC60A8925D57878000A4323 /* ViewController */,
@@ -1959,6 +1975,7 @@
 			children = (
 				ABC60A8A25D57886000A4323 /* MainViewController.swift */,
 				ABC60A8B25D57886000A4323 /* MainViewController.xib */,
+				AB4BFB922721638500A57919 /* OldMainvVCViewController.swift */,
 			);
 			path = ViewController;
 			sourceTree = "<group>";
@@ -2178,6 +2195,7 @@
 				AB3A23F825DAAFFB00755EC7 /* af_ru1_013_Здоровье.mp3 in Resources */,
 				AB3FC907260A34B700F0A36B /* NotificationsPermissionViewController.xib in Resources */,
 				AB3A24AA25DAB35200755EC7 /* af_en3_015_Food.mp3 in Resources */,
+				AB4BFB8F27206A6600A57919 /* MainTreeView.xib in Resources */,
 				AB3A24A625DAB35200755EC7 /* af_en3_013_Health.mp3 in Resources */,
 				AB34280F25D53E4B00C30B61 /* Assets.xcassets in Resources */,
 				AB3A248525DAB32A00755EC7 /* af_en1_012_I have all that I need.mp3 in Resources */,
@@ -2571,7 +2589,9 @@
 				AB20E5EA25EF866100159F06 /* SettingsPersonalTableCell.swift in Sources */,
 				AB7DA5D226C1717A00F7B34D /* TreeModelsConstants.swift in Sources */,
 				AB20E71F25FB9CDB00159F06 /* Int+Extension.swift in Sources */,
+				AB4BFB932721638500A57919 /* OldMainvVCViewController.swift in Sources */,
 				AB3A250E25DFC6B200755EC7 /* ChangeAffirmationViewController.swift in Sources */,
+				AB4BFB9127206A7900A57919 /* MainTreeView.swift in Sources */,
 				ABC60A8C25D57886000A4323 /* MainViewController.swift in Sources */,
 				AB3FC8F32609F9C500F0A36B /* CongratsStatView.swift in Sources */,
 				ABC7459E25D5835D0099E848 /* Constants.swift in Sources */,

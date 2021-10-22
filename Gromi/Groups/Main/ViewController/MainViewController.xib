@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="17701" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="19162" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
     <device id="retina6_1" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="17703"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="19144"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
@@ -11,7 +11,7 @@
     <objects>
         <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="MainViewController" customModule="Gromi" customModuleProvider="target">
             <connections>
-                <outlet property="tableView" destination="XEo-DG-Jb0" id="7kf-k9-yxU"/>
+                <outlet property="mainView" destination="xlv-vo-Mo5" id="7UH-21-CQr"/>
                 <outlet property="view" destination="i5M-Pr-FkT" id="sfx-zR-JGt"/>
             </connections>
         </placeholder>
@@ -20,18 +20,18 @@
             <rect key="frame" x="0.0" y="0.0" width="414" height="896"/>
             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
             <subviews>
-                <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="28" sectionFooterHeight="28" translatesAutoresizingMaskIntoConstraints="NO" id="XEo-DG-Jb0">
-                    <rect key="frame" x="0.0" y="44" width="414" height="852"/>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="xlv-vo-Mo5" customClass="MainTreeView" customModule="Gromi" customModuleProvider="target">
+                    <rect key="frame" x="0.0" y="0.0" width="414" height="896"/>
                     <color key="backgroundColor" systemColor="systemBackgroundColor"/>
-                </tableView>
+                </view>
             </subviews>
             <viewLayoutGuide key="safeArea" id="fnl-2z-Ty3"/>
             <color key="backgroundColor" systemColor="systemBackgroundColor"/>
             <constraints>
-                <constraint firstAttribute="bottom" secondItem="XEo-DG-Jb0" secondAttribute="bottom" id="LcC-An-om6"/>
-                <constraint firstItem="XEo-DG-Jb0" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" id="QMH-zL-zWM"/>
-                <constraint firstItem="XEo-DG-Jb0" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" id="Za4-kO-ZNR"/>
-                <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="XEo-DG-Jb0" secondAttribute="trailing" id="wBx-ET-AKu"/>
+                <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="xlv-vo-Mo5" secondAttribute="trailing" id="Ghu-G7-yDD"/>
+                <constraint firstItem="xlv-vo-Mo5" firstAttribute="top" secondItem="i5M-Pr-FkT" secondAttribute="top" id="ZbN-WS-uxC"/>
+                <constraint firstItem="xlv-vo-Mo5" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" id="b5T-Ly-MGv"/>
+                <constraint firstAttribute="bottom" secondItem="xlv-vo-Mo5" secondAttribute="bottom" id="nFQ-fx-hvB"/>
             </constraints>
             <point key="canvasLocation" x="139" y="153"/>
         </view>

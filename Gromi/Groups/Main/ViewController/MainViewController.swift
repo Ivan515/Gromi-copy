@@ -9,7 +9,9 @@ import UIKit
 
 class MainViewController: UIViewController {
 
-    @IBOutlet weak var tableView: UITableView!
+//    @IBOutlet weak var tableView: UITableView!
+    @IBOutlet weak var mainView: MainTreeView!
+    
     
     var router: MainVcRouter!
     private var counterLbl: UILabel!
@@ -33,7 +35,7 @@ class MainViewController: UIViewController {
     
     override func viewDidLayoutSubviews() {
         super.viewDidLayoutSubviews()
-        tableView.dataSource = self
+//        tableView.dataSource = self
     }
     
     override func viewWillAppear(_ animated: Bool) {
@@ -41,19 +43,22 @@ class MainViewController: UIViewController {
         progressTask = DatabaseManager.shared.getInProgressTask()
         let seedsCount = UserDefaults.standard.get(key: .seedsCount) as? Int ?? 0
         counterLbl.text = "\(seedsCount)"
-        tableView.customReload([0,0])
+//        tableView.customReload([0,0])
+        mainView.set(model: progressTask ?? DatabaseManager.shared.getLastCompletedTask())
+        navigationController?.setNavigationBarHidden(true, animated: false)
     }
 
     @objc func changeLanguage() {
         title = "MainTitle".localized
         tabBarItem.title = "Main".localized
-        tableView.reloadData()
+//        tableView.reloadData()
     }
     
     @objc func onboardEndedAction() {
         progressTask = DatabaseManager.shared.getInProgressTask()
-        let cell = tableView.cellForRow(at: [0,0]) as! MainActivityTableCell
-        cell.set(model: progressTask)
+//        let cell = tableView.cellForRow(at: [0,0]) as! MainActivityTableCell
+//        cell.set(model: progressTask)
+        mainView.set(model: progressTask)
         if UserDefaults.standard.get(key: .pushPermissionShowed) == nil {
             router.openPushPermissions()
             return
@@ -63,7 +68,8 @@ class MainViewController: UIViewController {
     
     @objc func progressChangedAction() {
 //        tableView.customReload([0,0])
-        tableView.reloadData()
+//        tableView.reloadData()
+        mainView.set(model: progressTask)
     }
     
     @objc func progressBreathChanged() {
@@ -90,9 +96,11 @@ class MainViewController: UIViewController {
     }
     
     @objc func reloadAffirmationName() {
-        let cell = tableView.cellForRow(at: [0,0]) as! MainActivityTableCell
-        cell.reloadAffirmationName()
-        cell.set(model: DatabaseManager.shared.getInProgressTask())
+//        let cell = tableView.cellForRow(at: [0,0]) as! MainActivityTableCell
+//        cell.reloadAffirmationName()
+//        cell.set(model: DatabaseManager.shared.getInProgressTask())
+        mainView.reloadAffirmationName()
+        mainView.set(model: DatabaseManager.shared.getInProgressTask())
     }
     
     @objc func seedsUpdate() {
@@ -109,6 +117,10 @@ class MainViewController: UIViewController {
         appDelegate.configureLocalNotifications(type: .newTree, date: notificationDate, repeats: true)
     }
     
+    func reload() {
+        mainView.set(model: progressTask)
+    }
+    
 }
 
 extension MainViewController {
@@ -117,27 +129,36 @@ extension MainViewController {
         title = "MainTitle".localized
         tabBarItem.title = "Main".localized
         view.backgroundColor = .mainColor
+        configureView()
         configureCounter()
-        configureTable()
+//        configureTable()
         checkForOnboarding()
+        
     }
     
-    func configureTable() {
-        tableView.register(cellClass: MainActivityTableCell.self)
-        tableView.register(cellClass: MainCollectionTableCell.self)
-        tableView.tableFooterView = UIView()
-        
-        tableView.backgroundColor = .mainColor
-        tableView.separatorStyle = .none
+//    func configureTable() {
+//        tableView.register(cellClass: MainActivityTableCell.self)
+//        tableView.register(cellClass: MainCollectionTableCell.self)
+//        tableView.tableFooterView = UIView()
+//
+//        tableView.backgroundColor = .mainColor
+//        tableView.separatorStyle = .none
+//    }
+    
+    func configureView() {
+        mainView.delegate = self
+        mainView.set(model: progressTask ?? DatabaseManager.shared.getLastCompletedTask())
+        mainView.configureTexts()
     }
     
     func configureCounter() {
-        let viewFN = UIView(frame: CGRect(x: 0, y: 0, width: 73,height: 35))
+//        let viewFN = UIView(frame: CGRect(x: 0, y: 0, width: 73,height: 35))
+        let viewFN = UIView(frame: CGRect(x: SCREEN_SIZE.width - 100, y: 82, width: 73,height: 35))
         viewFN.backgroundColor = .clear
         let button1 = UIButton(frame: viewFN.frame)
         let img = UIImageView(image: R.image.counterView())
         button1.addTarget(self, action: #selector(self.didTapOnRightButton), for: .touchUpInside)
-        counterLbl = UILabel(frame: CGRect(x: 0, y: 0, width: viewFN.frame.width - 24, height: viewFN.frame.height ))
+        counterLbl = UILabel(frame: CGRect(x: 0, y: -2, width: viewFN.frame.width - 24, height: viewFN.frame.height ))
         counterLbl.textColor = UIColor().hex("23314B")//.textMainColor
         counterLbl.font = UIFont.systemFont(ofSize: 15, weight: .bold)
         counterLbl.textAlignment = .right
@@ -148,8 +169,9 @@ extension MainViewController {
         viewFN.addSubview(counterLbl)
         viewFN.addSubview(button1)
         
-        let rightBarButton = UIBarButtonItem(customView: viewFN)
-        navigationItem.rightBarButtonItem = rightBarButton
+//        let rightBarButton = UIBarButtonItem(customView: viewFN)
+//        navigationItem.rightBarButtonItem = rightBarButton
+        mainView.addSubview(viewFN)
     }
     
     @objc func didTapOnRightButton() {
@@ -181,46 +203,46 @@ extension MainViewController {
 // MARK: -
 // MARK: - Table
 
-extension MainViewController: UITableViewDataSource {
-    func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        return 3
-    }
-    
-    func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
-        if indexPath.row == 0 {
-            let cell = tableView.dequeueReusableCell(ofType: MainActivityTableCell.self)
-            let task: TaskModel? = progressTask ?? DatabaseManager.shared.getLastCompletedTask()
-            cell.delegate = self
-            cell.set(model: task)
-            cell.configureTexts()
-            return cell
-        }
-        
-        let cell = tableView.dequeueReusableCell(ofType: MainCollectionTableCell.self)
-        cell.set(state: indexPath.row == 1 ? .affirmations : .breath)
-        cell.delegate = self
-        cell.configure()
-        return cell
-        
-    }
-}
+//extension MainViewController: UITableViewDataSource {
+//    func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
+//        return 3
+//    }
+//
+//    func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
+//        if indexPath.row == 0 {
+//            let cell = tableView.dequeueReusableCell(ofType: MainActivityTableCell.self)
+//            let task: TaskModel? = progressTask ?? DatabaseManager.shared.getLastCompletedTask()
+//            cell.delegate = self
+//            cell.set(model: task)
+//            cell.configureTexts()
+//            return cell
+//        }
+//
+//        let cell = tableView.dequeueReusableCell(ofType: MainCollectionTableCell.self)
+//        cell.set(state: indexPath.row == 1 ? .affirmations : .breath)
+//        cell.delegate = self
+//        cell.configure()
+//        return cell
+//
+//    }
+//}
 
 // MARK: -
 // MARK: - Delegate
 
-extension MainViewController: CollectionDelegate {
-    func seeAllAction(state: ContentState) {
-        router.seeAll(state: state)
-    }
-    
-    func playAffirmation(model: AffirmationModel) {
-        router.openPlayAffirmation(model: model)
-    }
-    
-    func openBreathing(model: BreathBaseModel) {
-        router.openBreathing(model: model)
-    }
-}
+//extension MainViewController: CollectionDelegate {
+//    func seeAllAction(state: ContentState) {
+//        router.seeAll(state: state)
+//    }
+//
+//    func playAffirmation(model: AffirmationModel) {
+//        router.openPlayAffirmation(model: model)
+//    }
+//
+//    func openBreathing(model: BreathBaseModel) {
+//        router.openBreathing(model: model)
+//    }
+//}
 
 // MARK: -
 // MARK: - CIRCLE BTNS ACTIONS

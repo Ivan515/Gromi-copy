@@ -69,9 +69,13 @@ extension MainVcRouter {
     }
     
     func openTasks() {
-        let vc = ChangeAffirmationViewController.loadFromNib()
+//        let vc = ChangeAffirmationViewController.loadFromNib()
+//        vc.modalPresentationStyle = .overFullScreen
+        
+        let vc = AllAffirmationsViewController()
+        vc.isChangingTask = true
         vc.modalPresentationStyle = .overFullScreen
-        present(vc: vc)
+         push(vc: vc)
     }
     
     func openTaskDetails(task: TaskModel) {

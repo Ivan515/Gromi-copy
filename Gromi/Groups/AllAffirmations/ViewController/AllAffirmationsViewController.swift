@@ -12,6 +12,7 @@ class AllAffirmationsViewController: UIViewController {
     @IBOutlet weak var collectionView: UICollectionView!
     
     let data = Affirmations_Array
+    var isChangingTask = false
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -80,11 +81,39 @@ extension AllAffirmationsViewController: UICollectionViewDataSource , UICollecti
 
 extension AllAffirmationsViewController: UICollectionViewDelegate {
     func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
+        
+        if isChangingTask {
+            let alert = alert(title: "Are_you_sure".localized, message: "Change_affirmation_message".localized)
+            alert.addAction(UIAlertAction(title: "Yes".localized, style: .default, handler: { _ in
+                self.changeAF(indexPath: indexPath)
+                AnalyticsManager.shared.logEvent(name: "Change affirmation", properties: ["Change Affirmation": "Yes"])
+            }))
+            alert.addAction(UIAlertAction(title: "Cancel".localized, style: .default, handler: { _ in
+//                tableView.deselectRow(at: indexPath, animated: true)
+                AnalyticsManager.shared.logEvent(name: "Change affirmation", properties: ["Change Affirmation": "No"])
+            }))
+            present(alert, animated: true, completion: nil)
+            return
+        }
+        
         let vc = AffirmationPlayerViewController.loadFromNib()
         vc.set(model: data[indexPath.row])
         let navig = UINavigationController(rootViewController: vc)
         navig.modalPresentationStyle = .overFullScreen
         navig.modalTransitionStyle = .coverVertical
         present(navig, animated: true, completion: nil)
+    }
+    
+    func changeAF(indexPath: IndexPath) {
+        UserDefaults.standard.save(value: data[indexPath.row].fileName.rawValue, key: .selectedAffirmationFileName)
+        UserDefaults.standard.save(value: 0, key: .completedAffirmationInDay)
+        UserDefaults.standard.save(value: 0, key: .completedBreathInDay)
+        UserDefaults.standard.save(value: 0, key: .taskCountAffirmations)
+        UserDefaults.standard.save(value: 0, key: .taskCountBreath)
+        UserDefaults.standard.remove(key: .breathTaskBlockDate)
+        UserDefaults.standard.remove(key: .affiramationTaskBlockDate)
+        UserDefaults.standard.remove(key: .lastTaskDate)
+        NotificationCenter.default.post(name: .affirmationFileChanged, object: nil)
+        navigationController?.popViewController(animated: true)
     }
 }

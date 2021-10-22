@@ -65,12 +65,13 @@ extension AppDelegate {
         guard let profileVc = UIApplication.topViewController() as? ProfileViewController else {return}
         profileVc.reload()
     }
-    
+//
     func reloadMain() {
-        guard let mainVC = UIApplication.topViewController() as? MainViewController,
-              let table = mainVC.tableView else {return}
+        guard let mainVC = UIApplication.topViewController() as? MainViewController else {return}
+//        mainVC.reload()
+//              let table = mainVC.tableView else {return}
 //        table.customReload([0,0])
-        table.reloadData()
+//        table.reloadData()
     }
 }
 
