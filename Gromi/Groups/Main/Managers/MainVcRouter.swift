@@ -96,6 +96,10 @@ extension MainVcRouter {
             (vc as! AllBreathViewController).isTask = isTask
             (vc as! AllBreathViewController).isOnboard = isOnboard
             (vc as! AllBreathViewController).breathPlayerDelegate = viewController
+        } else if vc is AllAffirmationsViewController {
+            (vc as! AllAffirmationsViewController).isTask = isTask
+            (vc as! AllAffirmationsViewController).isOnboard = isOnboard
+            (vc as! AllAffirmationsViewController).delegate = viewController
         }
         push(vc: vc)
     }

@@ -13,6 +13,10 @@ class AllAffirmationsViewController: UIViewController {
     
     let data = Affirmations_Array
     var isChangingTask = false
+    
+    var isTask: Bool = false
+    var isOnboard = false
+    weak var delegate: OnboardingDelegate?
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -23,6 +27,7 @@ class AllAffirmationsViewController: UIViewController {
 
 extension AllAffirmationsViewController {
     func configure() {
+        navigationController?.setNavigationBarHidden(false, animated: false)
         title = "Affirmations".localized
         view.backgroundColor = .mainColor
         collectionView.backgroundColor = .clear
@@ -98,10 +103,15 @@ extension AllAffirmationsViewController: UICollectionViewDelegate {
         
         let vc = AffirmationPlayerViewController.loadFromNib()
         vc.set(model: data[indexPath.row])
+        vc.isTask = isTask
+        vc.delegate = delegate
+        vc.isOnboard = isOnboard
         let navig = UINavigationController(rootViewController: vc)
         navig.modalPresentationStyle = .overFullScreen
         navig.modalTransitionStyle = .coverVertical
-        present(navig, animated: true, completion: nil)
+        present(navig, animated: true) {
+            self.navigationController?.popViewController(animated: false)
+        }
     }
     
     func changeAF(indexPath: IndexPath) {

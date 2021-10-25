@@ -33,7 +33,7 @@ class MainTreeView: BaseNibView {
     
     
     @IBOutlet weak var currentTaskLbl: UILabel!
-    @IBOutlet weak var currentTaskDescrLbl: UILabel!
+//    @IBOutlet weak var currentTaskDescrLbl: UILabel!
     
     @IBOutlet weak var gifImageView: UIImageView!
     
@@ -45,13 +45,19 @@ class MainTreeView: BaseNibView {
     @IBOutlet weak var greenCheck: UIImageView!
     @IBOutlet weak var title: UILabel!
     
+    @IBOutlet weak var progressAffirmation: KDCircularProgress!
+    @IBOutlet weak var progressBreath: KDCircularProgress!
+    
+    
+    @IBOutlet weak var topConstraint: NSLayoutConstraint!
+    @IBOutlet weak var viewTopConstraint: NSLayoutConstraint!
     
     private var isFirst = true
     
     var delegate: MainActivityDelegate?
     
-    private var progressAffirmation: KDCircularProgress!
-    private var progressBreath: KDCircularProgress!
+//    private var progressAffirmation: KDCircularProgress!
+//    private var progressBreath: KDCircularProgress!
 //    private var progressTask: KDCircularProgress!
     
     private var taskModel: TaskModel!
@@ -65,24 +71,12 @@ class MainTreeView: BaseNibView {
     override func awakeFromNib() {
         super.awakeFromNib()
         configure()
-
-        
-//        mainBackView.makeSmallShadowOnBottom(shadowColor: UIColor().hex("8A9BBD").withAlphaComponent(0.38))
     
         let affirmTap = UITapGestureRecognizer(target: self, action: #selector(affirmTapAction))
-        progressAffirmation = KDCircularProgress(frame: CGRect(x: 0, y: 0, width: 100, height: 100))
         progressAffirmation.addGestureRecognizer(affirmTap)
-        addSubview(progressAffirmation)
         
         let breathTap = UITapGestureRecognizer(target: self, action: #selector(breathTapAction))
-        progressBreath = KDCircularProgress(frame: CGRect(x: 0, y: 0, width: 100, height: 100))
         progressBreath.addGestureRecognizer(breathTap)
-        addSubview(progressBreath)
-        
-//        progressTask = KDCircularProgress(frame: CGRect(x: 0, y: 0, width: 350, height: 350))
-//        bigCircleImgView.addSubview(progressTask)
-        //        insertSubview(progressTask, at: 1)
-//        addSubview(progressTask)
                 
         gifImageView.makeRound()
         
@@ -90,10 +84,8 @@ class MainTreeView: BaseNibView {
     
     override func draw(_ rect: CGRect) {
         if isFirst == false {return}
-        configureProgressView(progressView: progressAffirmation, centerView: backAffirmationsView, fillColor: #colorLiteral(red: 1, green: 0.434017539, blue: 0, alpha: 1))
-        configureProgressView(progressView: progressBreath, centerView: backBreathView, fillColor: #colorLiteral(red: 0, green: 0.4710169435, blue: 1, alpha: 1))
-//        configureProgressView(progressView: progressTask, centerView: bigCircleImgView, fillColor: UIColor().hex("34C759"))
-//        progressTask.frame = CGRect(x: 0, y: 0, width: 350, height: 350)
+        configureProgressView(progressView: progressAffirmation, fillColor: #colorLiteral(red: 1, green: 0.434017539, blue: 0, alpha: 1))
+        configureProgressView(progressView: progressBreath, fillColor: #colorLiteral(red: 0, green: 0.4710169435, blue: 1, alpha: 1))
         
         progressTask.startAngle = 90
         progressTask.progressThickness = 0.2
@@ -161,20 +153,6 @@ class MainTreeView: BaseNibView {
         let isBreathBlocked = taskModel.checkBreathTasksBlocked()
         var isNeedAlert = false
         
-//        //reset af progress
-//        if taskModel.isNeedToResetProgressFromAffirmations(),
-//           let completedAfInDay = UserDefaults.standard.get(key: .completedAffirmationInDay) as? Int,
-//           completedAfInDay > 0 {
-//            UserDefaults.standard.save(value: 0, key: .completedAffirmationInDay)
-////            UserDefaults.standard.save(value: 0, key: .completedBreathInDay)
-//            UserDefaults.standard.save(value: completedAf - completedAfInDay, key: .taskCountAffirmations)
-//            UserDefaults.standard.remove(key: .affirmationLastTaskDate)
-//            isNeedAlert = true
-//            print("%%%%%%%%%")
-//            print("CLEARING AFFIRMATION PROGRESS")
-//            print("%%%%%%%%%")
-//        }
-        
         if isAfBlocked == false, completedAf < taskModel.affiramtionsRepeatCount {
             UserDefaults.standard.remove(key: .affiramationTaskBlockDate)
             //когда задание разблокированно, ставим 0 на дневные задания (сбрасываем дневной прогресс)
@@ -185,20 +163,6 @@ class MainTreeView: BaseNibView {
             }
         }
         
-//        //reset br progress
-//        if taskModel.isNeedToResetProgressFromBreath(),
-//           let completedbrInDay = UserDefaults.standard.get(key: .completedBreathInDay) as? Int,
-//           completedbrInDay > 0 {
-////            UserDefaults.standard.save(value: 0, key: .completedAffirmationInDay)
-//            UserDefaults.standard.save(value: 0, key: .completedBreathInDay)
-//            UserDefaults.standard.save(value: completedBr - completedbrInDay, key: .taskCountBreath)
-//            UserDefaults.standard.remove(key: .breathLastTaskDate)
-//            isNeedAlert = true
-//            print("%%%%%%%%%")
-//            print("CLEARING BREATH PROGRESS")
-//            print("%%%%%%%%%")
-//        }
-        
         if isBreathBlocked == false, completedBr < taskModel.breathRepeatCount {
             UserDefaults.standard.remove(key: .breathTaskBlockDate)
             //когда задание разблокированно, ставим 0 на дневные задания (сбрасываем дневной прогресс)
@@ -207,10 +171,6 @@ class MainTreeView: BaseNibView {
                 UserDefaults.standard.save(value: 0, key: .completedBreathInDay)
             }
         }
-        
-//        if isNeedAlert {
-//            delegate?.showResetAlert()
-//        }
     }
     
     // MARK: -
@@ -225,8 +185,8 @@ class MainTreeView: BaseNibView {
         progressBreath.isHidden = true
         progressAffirmation.isHidden = true
         
-//        grwoNewBtn.titleLabel?.font = UIFont.systemFont(ofSize: 18)
         grwoNewBtn.setTitleColor(.darkTextColor, for: .normal)
+        actionBackView.isHidden = false
         
         UserDefaults.standard.remove(key: .lastTaskDate)
         let appDelegate = UIApplication.shared.delegate as! AppDelegate
@@ -247,6 +207,8 @@ class MainTreeView: BaseNibView {
         grwoNewBtn.titleLabel?.font = UIFont.systemFont(ofSize: 16)
         progressTask.progress = 0
         
+        actionBackView.isHidden = false
+        
         delegate?.treeIsDead()
     }
     
@@ -255,7 +217,7 @@ class MainTreeView: BaseNibView {
         backBreathView.isHidden = false
         backAffirmationsView.isHidden = false
         
-        
+        actionBackView.isHidden = true
         progressBreath.isHidden = false
         progressAffirmation.isHidden = false
     }
@@ -270,7 +232,7 @@ class MainTreeView: BaseNibView {
     }
     
 
-    func configureProgressView(progressView: KDCircularProgress, centerView: UIView, fillColor: UIColor) {
+    func configureProgressView(progressView: KDCircularProgress, fillColor: UIColor) {
         progressView.backgroundColor = .clear
         progressView.startAngle = -90
         progressView.progressThickness = 0.4
@@ -282,7 +244,6 @@ class MainTreeView: BaseNibView {
         progressView.glowAmount = 0.0
         progressView.set(colors: fillColor)
         progressView.trackColor = .clear
-        progressView.center = centerView.center
     }
    
     @objc func affirmTapAction() {
@@ -324,8 +285,7 @@ extension MainTreeView {
 //        taskNameLbl.text = "No_tree".localized
         affirmationsValueLbl.text = "-"
         breathValueLbl.text = "-"
-        currentTaskDescrLbl.text = ""
-        currentTaskDescrLbl.text = ""
+//        currentTaskDescrLbl.text = ""
         
         mainBackView.backgroundColor = .mainColor
         
@@ -338,17 +298,12 @@ extension MainTreeView {
         viewForAnimation.layer.borderWidth = 1
         viewForAnimation.layer.borderColor = UIColor.white.withAlphaComponent(0.2).cgColor
         
-//        taskNameLbl.textColor = UIColor().hex("3E4857")//.textMainColor
-        
         currentTaskLbl.textColor = .darkTextColor
         currentTaskLbl.font = UIFont.systemFont(ofSize: 22, weight: .semibold)
-        currentTaskDescrLbl.textColor = .textMainColor
+//        currentTaskDescrLbl.textColor = .textMainColor
         
         affirmCheckIcon.isHidden = true
         breathCheckIcon.isHidden = true
-        
-//        deadTreeLbl.font = UIFont.systemFont(ofSize: 22, weight: .bold)
-//        deadTreeLbl.textColor = .textMainColor
         
         actionBackView.baseConfig()
         grwoNewBtn.mainConfig(title: "Grow_new".localized)
@@ -357,12 +312,15 @@ extension MainTreeView {
         title.textColor = UIColor().hex("23314B")
         title.text = "MainTitle".localized
         
+        actionBackView.isHidden = true
+        
+         topConstraint.constant = SCREEN_SIZE.height > 700 ? 127 : 63
+        viewTopConstraint.constant = SCREEN_SIZE.height > 700 ? 199 : 105
     }
     
     func configureTexts() {
         affirmationsLbl.text = "Affirmations".localized
         breathLbl.text = "Breath".localized
-//        deadTreeLbl.text = "Tree_is_dead".localized
     }
 }
 
@@ -468,7 +426,7 @@ extension MainTreeView {
         print(gifsArr)
         print("\n\n\n\n*******\nCURRENT STAGE \(currentStage)\n*******\n\n")
         let percent = taskManager.getPercentOfTask(model: localTaskObj)
-        currentTaskDescrLbl.text = "\(Int((percent * 100).rounded()))%"
+//        currentTaskDescrLbl.text = "\(Int((percent * 100).rounded()))%"
         
         progressTask.startAngle = 90
         let ag: Double = 360

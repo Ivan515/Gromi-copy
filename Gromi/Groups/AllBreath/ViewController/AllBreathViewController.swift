@@ -28,6 +28,7 @@ class AllBreathViewController: UIViewController {
 
 extension AllBreathViewController {
     func configure() {
+        navigationController?.setNavigationBarHidden(false, animated: false)
         view.backgroundColor = .mainColor
         title = "Breath".localized
         

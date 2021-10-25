@@ -57,12 +57,23 @@ class NotificationAccessViewController: UIViewController {
     }
     
     func openMotivationVC() {
-        let motivationVC = MotivationViewController.loadFromNib()
-        motivationVC.modalPresentationStyle = .overFullScreen
-        navigationController?.pushViewController(motivationVC, animated: true)
+//        let motivationVC = MotivationViewController.loadFromNib()
+//        motivationVC.modalPresentationStyle = .overFullScreen
+//        navigationController?.pushViewController(motivationVC, animated: true)
 //        present(motivationVC, animated: true, completion: nil)
+        openTaskDetails()
     }
     
+    
+    func openTaskDetails() {
+        let vc = TaskDetailsViewController.loadFromNib()
+        vc.set(model: AllTasksArray.first!)
+        vc.isCompleted = false
+        vc.isOnboard = true
+        vc.modalPresentationStyle = .overCurrentContext
+//        present(vc, animated: true, completion: nil)
+        navigationController?.pushViewController(vc, animated: true)
+    }
 }
 
 extension NotificationAccessViewController {

@@ -22,6 +22,7 @@ class MainViewController: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
+        progressTask = DatabaseManager.shared.getInProgressTask()
         configure()
         NotificationCenter.default.addObserver(self, selector: #selector(changeLanguage), name: .languageChanged, object: nil)
         NotificationCenter.default.addObserver(self, selector: #selector(onboardEndedAction), name: .onboardEnded, object: nil)
@@ -40,11 +41,12 @@ class MainViewController: UIViewController {
     
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
-        progressTask = DatabaseManager.shared.getInProgressTask()
+        progressTask = DatabaseManager.shared.getInProgressTask() ?? DatabaseManager.shared.getLastCompletedTask()
+        
         let seedsCount = UserDefaults.standard.get(key: .seedsCount) as? Int ?? 0
         counterLbl.text = "\(seedsCount)"
 //        tableView.customReload([0,0])
-        mainView.set(model: progressTask ?? DatabaseManager.shared.getLastCompletedTask())
+        mainView.set(model: progressTask)
         navigationController?.setNavigationBarHidden(true, animated: false)
     }
 
@@ -147,13 +149,14 @@ extension MainViewController {
     
     func configureView() {
         mainView.delegate = self
-        mainView.set(model: progressTask ?? DatabaseManager.shared.getLastCompletedTask())
+//        mainView.set(model: progressTask)
         mainView.configureTexts()
     }
     
     func configureCounter() {
 //        let viewFN = UIView(frame: CGRect(x: 0, y: 0, width: 73,height: 35))
-        let viewFN = UIView(frame: CGRect(x: SCREEN_SIZE.width - 100, y: 82, width: 73,height: 35))
+        let y: CGFloat = SCREEN_SIZE.height > 700 ? 82 : 30
+        let viewFN = UIView(frame: CGRect(x: SCREEN_SIZE.width - 100, y: y, width: 73,height: 35))
         viewFN.backgroundColor = .clear
         let button1 = UIButton(frame: viewFN.frame)
         let img = UIImageView(image: R.image.counterView())
@@ -279,7 +282,7 @@ extension MainViewController: MainActivityDelegate {
             router.openAFUnavailable(time: blockMinutes)
             return
         }
-        
+
         if progressTask.checkIsBreakTask(mode: .affirmation) {
             //перерыв между заданиями
             let blockMinutes = progressTask.getBreakTime(mode: .affirmation)
@@ -287,7 +290,8 @@ extension MainViewController: MainActivityDelegate {
             return
         }
         
-        router.openPlayAffirmation(model: afModel, isTask: true, isOnboard: isOnboard)
+        router.seeAll(state: .affirmations, isTask: true, isOnboard: isOnboard)
+//        router.openPlayAffirmation(model: afModel, isTask: true, isOnboard: isOnboard)
     } 
     
     // Breath circle btn
