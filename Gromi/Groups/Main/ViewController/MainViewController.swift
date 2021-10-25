@@ -150,7 +150,7 @@ extension MainViewController {
     func configureView() {
         mainView.delegate = self
 //        mainView.set(model: progressTask)
-        mainView.configureTexts()
+         mainView.configureTexts()
     }
     
     func configureCounter() {
@@ -265,9 +265,9 @@ extension MainViewController: MainActivityDelegate {
     
     // Affirmation circle btn
     func openAffirmationTask(isOnboard: Bool) {
-        guard let currentAffirmationFileName = UserDefaults.standard.get(key: .selectedAffirmationFileName) as? String,
-              let afModel = Affirmations_Array.first(where: {$0.fileName.rawValue == currentAffirmationFileName}),
-              let progressTask = DatabaseManager.shared.getInProgressTask() else {return}
+//        let currentAffirmationFileName = UserDefaults.standard.get(key: .selectedAffirmationFileName) as? String
+//        let afModel = Affirmations_Array.first(where: {$0.fileName.rawValue == currentAffirmationFileName})
+        guard let progressTask = DatabaseManager.shared.getInProgressTask() else {return}
         
         let affDoneTasks = UserDefaults.standard.get(key: .taskCountAffirmations) as? Int ?? 0
         if affDoneTasks >= progressTask.affiramtionsRepeatCount {
@@ -334,7 +334,8 @@ extension MainViewController: MainActivityDelegate {
 
 extension MainViewController: ToolTipDelegate {
     func affirmationTooltipAction() {
-        openAffirmationTask(isOnboard: true)
+//        openAffirmationTask(isOnboard: true)
+        router.seeAll(state: .affirmations, isTask: true, isOnboard: true)
     }
     
     func breathToolTipAction() {

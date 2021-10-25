@@ -55,11 +55,7 @@ class MainTreeView: BaseNibView {
     private var isFirst = true
     
     var delegate: MainActivityDelegate?
-    
-//    private var progressAffirmation: KDCircularProgress!
-//    private var progressBreath: KDCircularProgress!
-//    private var progressTask: KDCircularProgress!
-    
+        
     private var taskModel: TaskModel!
     
     private var currentAffirmationCount = 0
@@ -186,6 +182,8 @@ class MainTreeView: BaseNibView {
         progressAffirmation.isHidden = true
         
         grwoNewBtn.setTitleColor(.darkTextColor, for: .normal)
+        grwoNewBtn.backgroundColor = .mainColor
+//        grwoNewBtn.setTitleColor(.white, for: .normal)
         actionBackView.isHidden = false
         
         UserDefaults.standard.remove(key: .lastTaskDate)
@@ -204,7 +202,9 @@ class MainTreeView: BaseNibView {
         
         gifImageView.image = R.image.deadTree()
         grwoNewBtn.setTitle("GrowNewTree".localized, for: .normal)
-        grwoNewBtn.titleLabel?.font = UIFont.systemFont(ofSize: 16)
+        grwoNewBtn.titleLabel?.font = UIFont.systemFont(ofSize: 16, weight: .medium)
+        grwoNewBtn.backgroundColor = UIColor().hex("34C759")
+        grwoNewBtn.setTitleColor(.white, for: .normal)
         progressTask.progress = 0
         
         actionBackView.isHidden = false
@@ -218,6 +218,7 @@ class MainTreeView: BaseNibView {
         backAffirmationsView.isHidden = false
         
         actionBackView.isHidden = true
+         
         progressBreath.isHidden = false
         progressAffirmation.isHidden = false
     }
@@ -282,10 +283,11 @@ extension MainTreeView {
     func configure() {
         backgroundColor = .mainColor
         
-//        taskNameLbl.text = "No_tree".localized
+        currentTaskLbl.text = ""
+        greenCheck.isHidden = true
+
         affirmationsValueLbl.text = "-"
         breathValueLbl.text = "-"
-//        currentTaskDescrLbl.text = ""
         
         mainBackView.backgroundColor = .mainColor
         
@@ -300,7 +302,6 @@ extension MainTreeView {
         
         currentTaskLbl.textColor = .darkTextColor
         currentTaskLbl.font = UIFont.systemFont(ofSize: 22, weight: .semibold)
-//        currentTaskDescrLbl.textColor = .textMainColor
         
         affirmCheckIcon.isHidden = true
         breathCheckIcon.isHidden = true

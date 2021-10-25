@@ -115,7 +115,7 @@ extension AllAffirmationsViewController: UICollectionViewDelegate {
     }
     
     func changeAF(indexPath: IndexPath) {
-        UserDefaults.standard.save(value: data[indexPath.row].fileName.rawValue, key: .selectedAffirmationFileName)
+//        UserDefaults.standard.save(value: data[indexPath.row].fileName.rawValue, key: .selectedAffirmationFileName)
         UserDefaults.standard.save(value: 0, key: .completedAffirmationInDay)
         UserDefaults.standard.save(value: 0, key: .completedBreathInDay)
         UserDefaults.standard.save(value: 0, key: .taskCountAffirmations)

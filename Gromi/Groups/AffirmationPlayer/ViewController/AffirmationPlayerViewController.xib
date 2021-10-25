@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="17701" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="19162" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
     <device id="retina6_1" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="17703"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="19144"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
@@ -59,16 +59,20 @@
                     <rect key="frame" x="0.0" y="44" width="414" height="65"/>
                     <subviews>
                         <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="WaV-sg-0lJ">
-                            <rect key="frame" x="24" y="0.0" width="65" height="65"/>
+                            <rect key="frame" x="24" y="0.0" width="46" height="65"/>
                             <subviews>
                                 <imageView userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="Circle" translatesAutoresizingMaskIntoConstraints="NO" id="MM4-U3-z39">
-                                    <rect key="frame" x="0.0" y="0.0" width="65" height="65"/>
+                                    <rect key="frame" x="0.0" y="0.0" width="46" height="65"/>
                                 </imageView>
-                                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="87u-7l-jZa">
-                                    <rect key="frame" x="5" y="5" width="55" height="55"/>
+                                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="Settings" translatesAutoresizingMaskIntoConstraints="NO" id="87u-7l-jZa">
+                                    <rect key="frame" x="9" y="18.5" width="28" height="28"/>
+                                    <constraints>
+                                        <constraint firstAttribute="height" constant="28" id="9Wl-IU-OLa"/>
+                                        <constraint firstAttribute="width" constant="28" id="jYH-N6-9LV"/>
+                                    </constraints>
                                 </imageView>
                                 <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="qL1-l0-r2y">
-                                    <rect key="frame" x="0.0" y="0.0" width="65" height="65"/>
+                                    <rect key="frame" x="0.0" y="0.0" width="46" height="65"/>
                                     <connections>
                                         <action selector="settingsAction:" destination="-1" eventType="touchUpInside" id="9kw-tn-krJ"/>
                                     </connections>
@@ -76,19 +80,17 @@
                             </subviews>
                             <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                             <constraints>
-                                <constraint firstAttribute="width" constant="65" id="35s-7p-ylb"/>
-                                <constraint firstAttribute="trailing" secondItem="87u-7l-jZa" secondAttribute="trailing" constant="5" id="DQv-3S-qpq"/>
-                                <constraint firstAttribute="bottom" secondItem="87u-7l-jZa" secondAttribute="bottom" constant="5" id="DwJ-Va-sef"/>
+                                <constraint firstAttribute="width" constant="46" id="35s-7p-ylb"/>
+                                <constraint firstItem="87u-7l-jZa" firstAttribute="centerY" secondItem="WaV-sg-0lJ" secondAttribute="centerY" id="El6-XG-So9"/>
                                 <constraint firstAttribute="trailing" secondItem="MM4-U3-z39" secondAttribute="trailing" id="SEg-74-Mp2"/>
                                 <constraint firstItem="MM4-U3-z39" firstAttribute="leading" secondItem="WaV-sg-0lJ" secondAttribute="leading" id="W3m-ff-ybb"/>
                                 <constraint firstItem="qL1-l0-r2y" firstAttribute="leading" secondItem="WaV-sg-0lJ" secondAttribute="leading" id="Wug-Gc-8Z5"/>
-                                <constraint firstItem="87u-7l-jZa" firstAttribute="top" secondItem="WaV-sg-0lJ" secondAttribute="top" constant="5" id="ZRB-bL-MSi"/>
                                 <constraint firstAttribute="trailing" secondItem="qL1-l0-r2y" secondAttribute="trailing" id="eK4-P9-7Pa"/>
                                 <constraint firstAttribute="bottom" secondItem="qL1-l0-r2y" secondAttribute="bottom" id="eho-eE-qkw"/>
                                 <constraint firstItem="MM4-U3-z39" firstAttribute="top" secondItem="WaV-sg-0lJ" secondAttribute="top" id="kv4-sz-42Z"/>
                                 <constraint firstItem="qL1-l0-r2y" firstAttribute="top" secondItem="WaV-sg-0lJ" secondAttribute="top" id="mpR-6U-bIh"/>
-                                <constraint firstItem="87u-7l-jZa" firstAttribute="leading" secondItem="WaV-sg-0lJ" secondAttribute="leading" constant="5" id="nc2-s1-TS5"/>
                                 <constraint firstAttribute="bottom" secondItem="MM4-U3-z39" secondAttribute="bottom" id="ySF-B6-TEV"/>
+                                <constraint firstItem="87u-7l-jZa" firstAttribute="centerX" secondItem="WaV-sg-0lJ" secondAttribute="centerX" id="zQ5-i4-pJr"/>
                             </constraints>
                         </view>
                         <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="61F-od-k6b">
@@ -133,6 +135,7 @@
     <resources>
         <image name="BigCircle" width="300" height="304"/>
         <image name="Circle" width="151" height="150"/>
+        <image name="Settings" width="28" height="28"/>
         <image name="ic_close" width="19" height="19"/>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>

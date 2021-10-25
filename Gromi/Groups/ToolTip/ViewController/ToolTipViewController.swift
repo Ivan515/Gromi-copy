@@ -41,6 +41,9 @@ class ToolTipViewController: UIViewController {
     @IBOutlet weak var breathIc: UIImageView!
     @IBOutlet weak var arrowIc: UIImageView!
     
+    @IBOutlet weak var afLbl: UILabel!
+    @IBOutlet weak var brLbl: UILabel!
+    
     @IBOutlet weak var leadingToolTipConstraint: NSLayoutConstraint!
     @IBOutlet weak var leadingArrowConstraint: NSLayoutConstraint!
     
@@ -77,9 +80,13 @@ class ToolTipViewController: UIViewController {
         affirmIc.isHidden = state != .affirm
         breathIc.isHidden = state != .breath
         
+        afLbl.isHidden = state != .affirm
+        brLbl.isHidden = state != .breath
+        
         if state == .breath {
             leadingToolTipConstraint.constant = SCREEN_SIZE.width - toolTipView.frame.width - 20
             leadingArrowConstraint.constant = toolTipView.frame.width - arrowIc.frame.width - 29
+            
         } else {
             leadingToolTipConstraint.constant = 20
             leadingArrowConstraint.constant = 29
@@ -95,6 +102,14 @@ extension ToolTipViewController {
         
         toolTipView.makeCorners(radius: 14)
         toolTipView.backgroundColor = .mainColor
+        
+        afLbl.font = UIFont.systemFont(ofSize: 14, weight: .medium)
+        afLbl.textColor = .white
+        afLbl.text = "Affirmations".localized
+        
+        brLbl.font = UIFont.systemFont(ofSize: 14, weight: .medium)
+        brLbl.textColor = .white
+        brLbl.text = "Breath".localized
         
         set(state: state)
     }

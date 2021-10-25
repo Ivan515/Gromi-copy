@@ -111,9 +111,11 @@ extension AffirmationPlayerViewController {
         
         player = PlayerManager(mode: .affirmation)
         player?.delegate = self
+        
         affirmationImg.image = model.image
         
         player?.playSound(fileName: model.makeFilePath())
+        player?.setVolume(value: 0.5)
         
         playerView.delegate = self
         let time = player?.getTimeDuration(fileName: model.makeFilePath())
@@ -125,7 +127,7 @@ extension AffirmationPlayerViewController {
         let readerId = UserDefaults.standard.get(key: .selectedVoiceId) as! String
         reader = GetReaders(id: readerId).first(where: {$0.id.rawValue == readerId})
         
-        readerPhotoImg.image = reader.photo
+//        readerPhotoImg.image = reader.photo
     }
     
     
