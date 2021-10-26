@@ -124,6 +124,7 @@ extension BreathViewController {
 //        infoViewHeightConstraint.constant = SCREEN_SIZE.height > 700 ? 255 : 255
         
         animationHeightConstraint.constant = SCREEN_SIZE.height > 700 ? 538 : 420
+        animationHeightConstraint.constant = SCREEN_SIZE.height > 900 ? 700 : animationHeightConstraint.constant
          
         setBotConstraint.constant = SCREEN_SIZE.height > 700 ? 190 : 208
     }

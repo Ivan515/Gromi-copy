@@ -54,7 +54,10 @@ extension AllBreathViewController {
     }
     
     func makeCellSize() -> CGSize {
-        let itemWidth = (SCREEN_SIZE.width - 40 - 38) / 3
+        var itemWidth = (SCREEN_SIZE.width - 40 - 38) / 3
+        if SCREEN_SIZE.width > 400 {
+            itemWidth = 115
+        }
         return CGSize(width: itemWidth, height: 140)
     }
 }

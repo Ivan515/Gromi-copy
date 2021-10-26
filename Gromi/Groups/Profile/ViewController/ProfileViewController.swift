@@ -23,6 +23,12 @@ class ProfileViewController: UIViewController {
         NotificationCenter.default.addObserver(self, selector: #selector(seedsUpdate), name: .seedsUpdate, object: nil)
         NotificationCenter.default.addObserver(self, selector: #selector(changeLanguage), name: .languageChanged, object: nil)
         
+        let animation: CATransition = CATransition()
+        animation.duration = 1.0
+        animation.type = CATransitionType.fade
+        animation.timingFunction = CAMediaTimingFunction(name: CAMediaTimingFunctionName.easeInEaseOut)
+        seedsCountLbl.layer.add(animation, forKey: "changeTextTransition")
+        
     }
     
     override func viewWillAppear(_ animated: Bool) {
@@ -32,15 +38,9 @@ class ProfileViewController: UIViewController {
         data = DatabaseManager.shared.getAllCompletedTasks()
         tableView.reloadData()
         
-        let animation: CATransition = CATransition()
-        animation.duration = 1.0
-        animation.type = CATransitionType.fade
-        animation.timingFunction = CAMediaTimingFunction(name: CAMediaTimingFunctionName.easeInEaseOut)
-        seedsCountLbl.layer.add(animation, forKey: "changeTextTransition")
-        
         let seedsCount = UserDefaults.standard.get(key: .seedsCount) as? Int ?? 0
 //        seedsCountLbl.text = "\(seedsCount)"
-        if let aLabel = seedsCountLbl {
+        if let aLabel = seedsCountLbl, seedsCountLbl.text != "\(seedsCount)" {
             aLabel.pushTransition(0.4) // Invoke before changing content
             aLabel.text = "\(seedsCount)"
         }
@@ -67,7 +67,7 @@ class ProfileViewController: UIViewController {
     @objc func seedsUpdate() {
         let seedsCount = UserDefaults.standard.get(key: .seedsCount) as? Int ?? 0
 //        seedsCountLbl.text = "\(seedsCount)"
-        if let aLabel = seedsCountLbl {
+        if let aLabel = seedsCountLbl, seedsCountLbl.text != "\(seedsCount)" {
             aLabel.pushTransition(0.4) // Invoke before changing content
             aLabel.text = "\(seedsCount)"
         }
