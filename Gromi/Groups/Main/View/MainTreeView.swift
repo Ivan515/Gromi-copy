@@ -421,8 +421,10 @@ extension MainTreeView {
     }
     
     func checkTaskStatus() {
-        guard let localTaskObj = AllTasksArray.first(where: {$0.id == taskModel.id}) else {return}
-        let gifsArr = taskManager.getGifs(model: localTaskObj)
+        guard let localTaskObj = taskModel, // здесь гифки почему то не работают
+        let taskForGifs = AllTasksArray.first(where: {$0.id == taskModel.id}) else {return}
+        
+        let gifsArr = taskManager.getGifs(model: taskForGifs)
         let currentStage = taskManager.getCurrentStage(model: localTaskObj)
         print("\n\n\n\n")
         print(gifsArr)

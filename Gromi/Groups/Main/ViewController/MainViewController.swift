@@ -76,8 +76,8 @@ class MainViewController: UIViewController {
     }
     
     @objc func showTaskComplete() {
-        guard let dbTask = DatabaseManager.shared.getInProgressTask(),
-              let localTask = AllTasksArray.first(where: {$0.id == dbTask.id}) else {return}
+        guard let localTask = DatabaseManager.shared.getInProgressTask() else {return}
+//              let localTask = AllTasksArray.first(where: {$0.id == dbTask.id}) else {return}
         let taskCount = localTask.affiramtionsRepeatCount + localTask.breathRepeatCount
         let affirmCount: Int = UserDefaults.standard.get(key: .taskCountAffirmations) as? Int ?? 0
         let breathCount: Int  = UserDefaults.standard.get(key: .taskCountBreath) as? Int ?? 0
