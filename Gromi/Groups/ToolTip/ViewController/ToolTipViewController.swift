@@ -47,6 +47,8 @@ class ToolTipViewController: UIViewController {
     @IBOutlet weak var leadingToolTipConstraint: NSLayoutConstraint!
     @IBOutlet weak var leadingArrowConstraint: NSLayoutConstraint!
     
+    @IBOutlet weak var mainBotCostraint: NSLayoutConstraint!
+    
     weak var delegate: ToolTipDelegate?
     
     var state: State!
@@ -112,5 +114,10 @@ extension ToolTipViewController {
         brLbl.text = "Breath".localized
         
         set(state: state)
+        
+        mainBotCostraint.constant = SCREEN_SIZE.height >= 844 ? 135 : 105
+        mainBotCostraint.constant = SCREEN_SIZE.height <= 736 ? 63 : mainBotCostraint.constant
+        mainBotCostraint.constant = SCREEN_SIZE.height <= 667 ? 87 : mainBotCostraint.constant
+        mainBotCostraint.constant = SCREEN_SIZE.height >= 900 ? 217 : mainBotCostraint.constant
     }
 }

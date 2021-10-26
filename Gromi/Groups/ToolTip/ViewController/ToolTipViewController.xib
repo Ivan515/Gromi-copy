@@ -20,6 +20,7 @@
                 <outlet property="descrLbl" destination="w14-Rv-8K9" id="Bsq-KQ-Gyk"/>
                 <outlet property="leadingArrowConstraint" destination="jJW-qQ-djr" id="udl-77-Xdp"/>
                 <outlet property="leadingToolTipConstraint" destination="nWD-tn-H2j" id="jeG-HV-1Fh"/>
+                <outlet property="mainBotCostraint" destination="rTV-H2-rgO" id="bkW-BJ-K4c"/>
                 <outlet property="titleLbl" destination="Rrh-WR-Auc" id="Eg1-g8-cCv"/>
                 <outlet property="toolTipView" destination="eoh-9z-k1b" id="G28-fw-XJr"/>
                 <outlet property="view" destination="i5M-Pr-FkT" id="sfx-zR-JGt"/>
@@ -121,13 +122,13 @@
                     </connections>
                 </button>
                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="6VS-7Y-Jnr">
-                    <rect key="frame" x="43" y="737" width="42" height="21"/>
+                    <rect key="frame" x="43" y="736" width="42" height="21"/>
                     <fontDescription key="fontDescription" type="system" pointSize="17"/>
                     <nil key="textColor"/>
                     <nil key="highlightedColor"/>
                 </label>
                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Yzn-1o-pkC">
-                    <rect key="frame" x="329" y="737" width="42" height="21"/>
+                    <rect key="frame" x="329" y="736" width="42" height="21"/>
                     <fontDescription key="fontDescription" type="system" pointSize="17"/>
                     <nil key="textColor"/>
                     <nil key="highlightedColor"/>
@@ -146,10 +147,10 @@
                 <constraint firstItem="0zR-Lc-gbV" firstAttribute="top" secondItem="jdJ-Jb-RHp" secondAttribute="bottom" constant="-10" id="ard-EJ-PNh"/>
                 <constraint firstItem="s8t-ns-pTp" firstAttribute="centerX" secondItem="0zR-Lc-gbV" secondAttribute="centerX" id="gU7-Nm-slT"/>
                 <constraint firstItem="lfe-lS-gOk" firstAttribute="centerY" secondItem="O6b-O9-SlU" secondAttribute="centerY" id="hwL-zc-fkJ"/>
-                <constraint firstItem="Yzn-1o-pkC" firstAttribute="top" secondItem="lfe-lS-gOk" secondAttribute="bottom" constant="-6" id="k4P-xL-FGa"/>
+                <constraint firstItem="Yzn-1o-pkC" firstAttribute="top" secondItem="lfe-lS-gOk" secondAttribute="bottom" constant="-7" id="k4P-xL-FGa"/>
                 <constraint firstItem="jdJ-Jb-RHp" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="20" id="nWD-tn-H2j"/>
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="bottom" secondItem="0zR-Lc-gbV" secondAttribute="bottom" constant="105" id="rTV-H2-rgO"/>
-                <constraint firstItem="6VS-7Y-Jnr" firstAttribute="top" secondItem="s8t-ns-pTp" secondAttribute="bottom" constant="-6" id="vnP-PO-Ct2"/>
+                <constraint firstItem="6VS-7Y-Jnr" firstAttribute="top" secondItem="s8t-ns-pTp" secondAttribute="bottom" constant="-7" id="vnP-PO-Ct2"/>
             </constraints>
             <point key="canvasLocation" x="137.68115942028987" y="117.85714285714285"/>
         </view>

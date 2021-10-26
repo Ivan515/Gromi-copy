@@ -30,7 +30,7 @@
                         <nil key="highlightedColor"/>
                     </label>
                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="XQR-Va-Sbp">
-                        <rect key="frame" x="167" y="518.5" width="41.5" height="20.5"/>
+                        <rect key="frame" x="167" y="444.5" width="41.5" height="20.5"/>
                         <fontDescription key="fontDescription" type="system" pointSize="17"/>
                         <nil key="textColor"/>
                         <nil key="highlightedColor"/>
@@ -61,12 +61,12 @@
             <viewLayoutGuide key="safeArea" id="ZTg-uK-7eu"/>
             <constraints>
                 <constraint firstItem="aG2-DA-Gg4" firstAttribute="top" secondItem="gTV-IL-0wX" secondAttribute="top" constant="125" id="0Xu-YC-giz"/>
+                <constraint firstItem="XQR-Va-Sbp" firstAttribute="top" secondItem="WB0-jb-pDC" secondAttribute="bottom" constant="48" id="2yh-72-FFQ"/>
                 <constraint firstItem="6wb-vW-1kr" firstAttribute="centerX" secondItem="ZTg-uK-7eu" secondAttribute="centerX" id="6ZX-GZ-tuR"/>
                 <constraint firstItem="XQR-Va-Sbp" firstAttribute="centerX" secondItem="ZTg-uK-7eu" secondAttribute="centerX" id="7FM-LB-cvL"/>
                 <constraint firstItem="UTd-lC-Sb3" firstAttribute="top" secondItem="aG2-DA-Gg4" secondAttribute="bottom" constant="13" id="EKU-cm-cmC"/>
                 <constraint firstItem="6wb-vW-1kr" firstAttribute="top" secondItem="UTd-lC-Sb3" secondAttribute="bottom" constant="43" id="GUx-Yd-BYX"/>
                 <constraint firstItem="UTd-lC-Sb3" firstAttribute="leading" secondItem="gTV-IL-0wX" secondAttribute="leading" constant="20" id="JPa-iK-Ik9"/>
-                <constraint firstAttribute="bottom" secondItem="XQR-Va-Sbp" secondAttribute="bottom" constant="261" id="RtG-MA-FrO"/>
                 <constraint firstItem="SiN-gg-ncX" firstAttribute="top" secondItem="UTd-lC-Sb3" secondAttribute="bottom" constant="144" id="YXa-bI-Jr2"/>
                 <constraint firstItem="WB0-jb-pDC" firstAttribute="centerX" secondItem="ZTg-uK-7eu" secondAttribute="centerX" id="kx7-yK-Nrf"/>
                 <constraint firstItem="aG2-DA-Gg4" firstAttribute="leading" secondItem="gTV-IL-0wX" secondAttribute="leading" constant="20" id="lft-j4-jwU"/>
@@ -77,7 +77,6 @@
             </constraints>
             <size key="customSize" width="392" height="235"/>
             <connections>
-                <outlet property="botConstraint" destination="RtG-MA-FrO" id="EQi-3T-Mj5"/>
                 <outlet property="botTextLbl" destination="XQR-Va-Sbp" id="ZcL-gD-sYt"/>
                 <outlet property="descrLbl" destination="UTd-lC-Sb3" id="N6N-Sr-MVL"/>
                 <outlet property="imgView1" destination="WB0-jb-pDC" id="rVp-bX-VSo"/>

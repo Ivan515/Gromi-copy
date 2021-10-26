@@ -15,6 +15,8 @@ class DeadTreeOverlayViewController: UIViewController {
     @IBOutlet weak var textLbl: UILabel!
     
     @IBOutlet weak var titleLbl: UILabel!
+    
+    @IBOutlet weak var topConstraint: NSLayoutConstraint!
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -54,5 +56,7 @@ extension DeadTreeOverlayViewController {
      
         titleLbl.text = "Tree_is_dead_one_line".localized
         
+        topConstraint.constant = SCREEN_SIZE.height <= 667 ? 85 : 180
+        topConstraint.constant = SCREEN_SIZE.height >= 840 ? 151 : topConstraint.constant
     }
 }

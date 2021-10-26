@@ -12,42 +12,26 @@ import SwiftGifOrigin
 class MainTreeView: BaseNibView {
     
     @IBOutlet weak var bigCircleImgView: UIImageView!
-    
     @IBOutlet weak var mainBackView: UIView!
-//    @IBOutlet weak var titleLbl: UILabel!
-    
     @IBOutlet weak var backAffirmationsView: UIView!
     @IBOutlet weak var backBreathView: UIView!
-    
-    
     @IBOutlet weak var affirmationsLbl: UILabel!
     @IBOutlet weak var breathLbl: UILabel!
-    
     @IBOutlet weak var affirmationsValueLbl: UILabel!
     @IBOutlet weak var breathValueLbl: UILabel!
-    
     @IBOutlet weak var affirmCheckIcon: UIImageView!
     @IBOutlet weak var breathCheckIcon: UIImageView!
-    
     @IBOutlet weak var viewForAnimation: UIView!
-    
-    
     @IBOutlet weak var currentTaskLbl: UILabel!
-//    @IBOutlet weak var currentTaskDescrLbl: UILabel!
-    
     @IBOutlet weak var gifImageView: UIImageView!
-    
     @IBOutlet weak var grwoNewBtn: UIButton!
-    
     @IBOutlet weak var progressTask: KDCircularProgress! // start from 120, finish on 300
     @IBOutlet weak var actionBackView: UIView!
-    
     @IBOutlet weak var greenCheck: UIImageView!
     @IBOutlet weak var title: UILabel!
     
     @IBOutlet weak var progressAffirmation: KDCircularProgress!
     @IBOutlet weak var progressBreath: KDCircularProgress!
-    
     
     @IBOutlet weak var topConstraint: NSLayoutConstraint!
     @IBOutlet weak var viewTopConstraint: NSLayoutConstraint!
@@ -291,7 +275,10 @@ extension MainTreeView {
         
         mainBackView.backgroundColor = .mainColor
         
+        affirmationsLbl.font = UIFont.systemFont(ofSize: 14, weight: .medium)
         affirmationsLbl.textColor = .textMainColor
+        
+        breathLbl.font = UIFont.systemFont(ofSize: 14, weight: .medium)
         breathLbl.textColor = .textMainColor
        
 
