@@ -282,3 +282,5 @@
 "OnboardNotificationText3" = "получают больше семян";
 "OnboardNotificationMainBtnText" = "Да, Я хочу!";
 "OnboardNotificationBotBtnText" = "Нет, сделаю это позже";
+
+"BreathingSession" = "Дыхательная сессия";

@@ -14,10 +14,15 @@ protocol ChangeBreathModelDelegate: class {
 
 class BreathInfoView: BaseNibView {
 
-    @IBOutlet weak var collectionView: UICollectionView!
+//    @IBOutlet weak var collectionView: UICollectionView!
     @IBOutlet weak var mainView: UIView!
     @IBOutlet weak var descriptionView: UIView!
     @IBOutlet weak var descriptionLineView: UIView!
+    @IBOutlet weak var timesValueLbl: UILabel!
+    @IBOutlet weak var timesLbl: UILabel!
+    
+    @IBOutlet weak var titleLbl: UILabel!
+    @IBOutlet weak var descrLbl: UILabel!
     
     @IBOutlet weak var heightConstraint: NSLayoutConstraint!
     
@@ -55,20 +60,28 @@ class BreathInfoView: BaseNibView {
 extension BreathInfoView {
     func configure() {
         mainView.backgroundColor = .mainColor
-        mainView.makeSmallShadowOnTop(shadowColor: UIColor.white.withAlphaComponent(0.66))
+        mainView.makeSmallShadowOnBottom(shadowColor: UIColor().hex("8A9BBD").withAlphaComponent(0.38))
         
         
         selectedIndex = data.firstIndex(where: {$0.name == model.name}) ?? 0
-        configureCollection()
-        collectionView.register(cellClass: BreathInfoCollectionCell.self)
-        collectionView.delegate = self
-        collectionView.dataSource = self
         
         descriptionView.backgroundColor = .clear
         
-        collectionView.scrollToItem(at: [0,selectedIndex], at: .centeredHorizontally, animated: false)
+        timesLbl.font = UIFont.systemFont(ofSize: 12)
+        timesLbl.textColor = .textMainColor
+        timesLbl.text = "Times".localized.lowercased()
         
-        heightConstraint.constant = SCREEN_SIZE.height > 700 ? 314 : 280
+        timesValueLbl.font = UIFont.systemFont(ofSize: 18)
+        timesValueLbl.textColor = .textMainColor
+        
+        titleLbl.font = UIFont.systemFont(ofSize: 28, weight: .bold)
+        titleLbl.textColor = UIColor().hex("007AFF")
+        
+        descrLbl.font = UIFont.systemFont(ofSize: 18, weight: .bold)
+        descrLbl.textColor = .darkTextColor
+        descrLbl.text = "BreathingSession".localized
+        
+//        heightConstraint.constant = SCREEN_SIZE.height > 700 ? 314 : 280
     }
     
     func configureCollection() {
@@ -78,14 +91,6 @@ extension BreathInfoView {
         layout.sectionInset = UIEdgeInsets(top: 28, left: 26, bottom: 28, right: 26)
         layout.itemSize = CGSize(width: 140, height: 40)
         layout.scrollDirection = .horizontal
-        collectionView.collectionViewLayout = layout
-        collectionView.backgroundColor = .clear
-        collectionView.showsHorizontalScrollIndicator = false
-    }
-    
-    func configureDescription() {
-//        descriptionView.addSubview(createDesrView(state: .inhale, x: descriptionView.center.x / 2))
-//        descriptionView.addSubview(createDesrView(state: .exhale, x: descriptionView.center.x + descriptionView.center.x / 2))
     }
     
     func createDesrView(state: BreathDescriptionView.State, duration: Int, x: CGFloat) -> UIView {
@@ -96,6 +101,8 @@ extension BreathInfoView {
     
     func makeDescriptionView() {
         descriptionView.subviews.forEach({$0.removeFromSuperview()})
+        timesValueLbl.text = "\(model.oneSetRepeats)"
+        titleLbl.text = model.name
         for obj in model.actionsArr {
             descriptionView.addSubview(createDesrView(state: obj.state, duration: obj.duration, x: descriptionView.frame.width * obj.xPositionOnDescription))
         }

@@ -16,6 +16,8 @@ class BreathSetView: BaseNibView {
     @IBOutlet weak var minusBtn: UIButton!
     @IBOutlet weak var titleLbl: UILabel!
     @IBOutlet weak var plusBtn: UIButton!
+    @IBOutlet weak var countLbl: UILabel!
+    @IBOutlet weak var sessionsLbl: UILabel!
     
     var setCount = 1
     weak var delegate: BreathSetDelegate?
@@ -29,7 +31,7 @@ class BreathSetView: BaseNibView {
     
     @IBAction func minusAction(_ sender: Any) {
         setCount -= 1
-        titleLbl.text = setString(number: setCount)
+        setString(number: setCount)
         minusBtn.isEnabled = setCount > 1
         plusBtn.isEnabled = setCount < 10
         delegate?.setCountChanged(newCount: setCount)
@@ -37,7 +39,7 @@ class BreathSetView: BaseNibView {
     
     @IBAction func plusAction(_ sender: Any) {
         setCount += 1
-        titleLbl.text = setString(number: setCount)
+        setString(number: setCount)
         plusBtn.isEnabled = setCount < 10
         minusBtn.isEnabled = setCount > 1
         delegate?.setCountChanged(newCount: setCount)
@@ -46,9 +48,9 @@ class BreathSetView: BaseNibView {
 
 extension BreathSetView {
     func configure() {
-        titleLbl.font = UIFont.systemFont(ofSize: 24, weight: .bold)
-        titleLbl.textColor = UIColor().hex("7987A2")
-        titleLbl.text = setString(number: setCount)
+//        titleLbl.font = UIFont.systemFont(ofSize: 24, weight: .bold)
+//        titleLbl.textColor = UIColor().hex("7987A2")
+        setString(number: setCount)
         
         minusBtn.setTitleColor(.breathColor, for: .normal)
         minusBtn.setTitleColor(.disabledColor, for: .disabled)
@@ -60,24 +62,20 @@ extension BreathSetView {
         plusBtn.isEnabled = setCount < 10
     }
     
-    func setString(number: Int) -> String {
-        var result = "Set".localized.lowercased()
+    func setString(number: Int) {
+        countLbl.text = "\(number)"
         if UserDefaults.standard.get(key: .appLanguage) as? String == "en" {
             if number == 1 {
-                return "\(number) set"
+                sessionsLbl.text = "Session".lowercased()
+                return
             }
-            return "\(number) sets"
+            sessionsLbl.text = "Sessions".lowercased()
+            return
         }
         if number == 1 {
-            return "\(number) \(result)"
+            sessionsLbl.text = "Сессия".lowercased()
+            return
         }
-        if number > 1, number < 5 {
-            result = "цикла"
-        }
-        if number >= 5 {
-            result = "циклов"
-        }
-        
-        return "\(number) \(result)"
+        sessionsLbl.text = "Сессий".lowercased()
     }
 }

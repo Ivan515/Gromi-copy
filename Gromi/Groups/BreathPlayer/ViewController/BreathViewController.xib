@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="18122" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="19162" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
     <device id="retina6_1" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="18093"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="19144"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
@@ -11,16 +11,18 @@
     <objects>
         <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="BreathViewController" customModule="Gromi" customModuleProvider="target">
             <connections>
+                <outlet property="actionDurationLbl" destination="mJG-7T-NRH" id="nuu-Nb-58W"/>
                 <outlet property="actionNameLbl" destination="0as-x7-Oqg" id="Wgl-me-KdQ"/>
                 <outlet property="animationHeightConstraint" destination="PYH-11-l7Z" id="fwM-XP-vOR"/>
                 <outlet property="animationView" destination="L4n-Iq-VPS" id="qaf-KO-rIs"/>
                 <outlet property="breathPlayerView" destination="Kea-YH-oo8" id="eo5-oW-at6"/>
                 <outlet property="durationLbl" destination="VYU-tB-FhN" id="30E-ds-XZf"/>
-                <outlet property="infoBotConstraint" destination="fmR-0E-097" id="xsO-hx-ofd"/>
+                <outlet property="infoTopConstraint" destination="1Dh-6u-7bl" id="WSu-bM-71p"/>
                 <outlet property="infoView" destination="sB8-53-Ox1" id="uNv-0e-i34"/>
                 <outlet property="infoViewHeightConstraint" destination="eMS-cB-wea" id="3e3-RM-3d2"/>
-                <outlet property="playerBotConstraint" destination="RjW-7t-1er" id="Cop-oD-pTI"/>
-                <outlet property="setBotConstraint" destination="ve2-Hm-pc7" id="ocF-t4-Lxr"/>
+                <outlet property="playBotConstraint" destination="SSY-pN-BeW" id="T3x-y6-DKt"/>
+                <outlet property="playView" destination="NsK-P0-2C1" id="Fq1-Bu-1XS"/>
+                <outlet property="setBotConstraint" destination="kjF-4O-ARo" id="alt-ck-x8r"/>
                 <outlet property="setCountView" destination="rXS-FT-N5w" id="y8e-gz-6VX"/>
                 <outlet property="timeLbl" destination="AEK-4b-g3g" id="L18-yR-1mZ"/>
                 <outlet property="view" destination="i5M-Pr-FkT" id="sfx-zR-JGt"/>
@@ -32,14 +34,14 @@
             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
             <subviews>
                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="L4n-Iq-VPS" customClass="BreathAnimationView" customModule="Gromi" customModuleProvider="target">
-                    <rect key="frame" x="0.0" y="44" width="414" height="538"/>
+                    <rect key="frame" x="0.0" y="358" width="414" height="538"/>
                     <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                     <constraints>
                         <constraint firstAttribute="height" constant="538" id="PYH-11-l7Z"/>
                     </constraints>
                 </view>
                 <stackView opaque="NO" contentMode="scaleToFill" spacing="4" translatesAutoresizingMaskIntoConstraints="NO" id="77Y-Ls-1l6">
-                    <rect key="frame" x="167.5" y="100" width="79.5" height="18"/>
+                    <rect key="frame" x="167.5" y="713" width="79.5" height="18"/>
                     <subviews>
                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="AEK-4b-g3g">
                             <rect key="frame" x="0.0" y="0.0" width="40" height="18"/>
@@ -56,17 +58,17 @@
                     </subviews>
                 </stackView>
                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="rXS-FT-N5w" customClass="BreathSetView" customModule="Gromi" customModuleProvider="target">
-                    <rect key="frame" x="20" y="496" width="374" height="36"/>
+                    <rect key="frame" x="20" y="636" width="374" height="36"/>
                     <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                     <constraints>
                         <constraint firstAttribute="height" constant="36" id="kg1-9v-nhH"/>
                     </constraints>
                 </view>
                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="sB8-53-Ox1" customClass="BreathInfoView" customModule="Gromi" customModuleProvider="target">
-                    <rect key="frame" x="0.0" y="582" width="414" height="314"/>
+                    <rect key="frame" x="0.0" y="0.0" width="414" height="270"/>
                     <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                     <constraints>
-                        <constraint firstAttribute="height" constant="314" id="eMS-cB-wea"/>
+                        <constraint firstAttribute="height" constant="270" id="eMS-cB-wea"/>
                     </constraints>
                 </view>
                 <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="RIM-bC-kpb">
@@ -80,15 +82,49 @@
                         <action selector="closeAction:" destination="-1" eventType="touchUpInside" id="26y-Gp-GW7"/>
                     </connections>
                 </button>
-                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Kea-YH-oo8" customClass="PlayerView" customModule="Gromi" customModuleProvider="target">
-                    <rect key="frame" x="0.0" y="612" width="414" height="250"/>
+                <view hidden="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Kea-YH-oo8" customClass="PlayerView" customModule="Gromi" customModuleProvider="target">
+                    <rect key="frame" x="0.0" y="44" width="414" height="250"/>
                     <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                     <constraints>
                         <constraint firstAttribute="height" constant="250" id="CfL-j7-mJo"/>
                     </constraints>
                 </view>
                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="0as-x7-Oqg">
-                    <rect key="frame" x="186.5" y="98" width="41.5" height="20.5"/>
+                    <rect key="frame" x="186.5" y="191" width="41.5" height="20.5"/>
+                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                    <nil key="textColor"/>
+                    <nil key="highlightedColor"/>
+                </label>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="NsK-P0-2C1">
+                    <rect key="frame" x="172" y="761" width="70" height="70"/>
+                    <subviews>
+                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="CPM-Wm-8Ix">
+                            <rect key="frame" x="0.0" y="0.0" width="70" height="70"/>
+                            <state key="normal" image="PlayBtn"/>
+                        </button>
+                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="txk-Dz-XbC">
+                            <rect key="frame" x="0.0" y="0.0" width="70" height="70"/>
+                            <connections>
+                                <action selector="plAction:" destination="-1" eventType="touchUpInside" id="YkR-1n-ng6"/>
+                            </connections>
+                        </button>
+                    </subviews>
+                    <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    <constraints>
+                        <constraint firstAttribute="bottom" secondItem="txk-Dz-XbC" secondAttribute="bottom" id="7AD-bm-kXv"/>
+                        <constraint firstItem="CPM-Wm-8Ix" firstAttribute="top" secondItem="NsK-P0-2C1" secondAttribute="top" id="VAV-Ip-yLk"/>
+                        <constraint firstAttribute="trailing" secondItem="CPM-Wm-8Ix" secondAttribute="trailing" id="YLR-9r-nTr"/>
+                        <constraint firstAttribute="trailing" secondItem="txk-Dz-XbC" secondAttribute="trailing" id="etE-Ze-7Yc"/>
+                        <constraint firstAttribute="height" constant="70" id="fRm-la-HeN"/>
+                        <constraint firstAttribute="bottom" secondItem="CPM-Wm-8Ix" secondAttribute="bottom" id="nXd-ue-3wz"/>
+                        <constraint firstItem="txk-Dz-XbC" firstAttribute="top" secondItem="NsK-P0-2C1" secondAttribute="top" id="rDh-O8-dYc"/>
+                        <constraint firstItem="CPM-Wm-8Ix" firstAttribute="leading" secondItem="NsK-P0-2C1" secondAttribute="leading" id="uWo-e7-siY"/>
+                        <constraint firstItem="txk-Dz-XbC" firstAttribute="leading" secondItem="NsK-P0-2C1" secondAttribute="leading" id="utc-Vd-6Ik"/>
+                        <constraint firstAttribute="width" constant="70" id="zmS-Qs-SwP"/>
+                    </constraints>
+                </view>
+                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="mJG-7T-NRH">
+                    <rect key="frame" x="186.5" y="217.5" width="41.5" height="20.5"/>
                     <fontDescription key="fontDescription" type="system" pointSize="17"/>
                     <nil key="textColor"/>
                     <nil key="highlightedColor"/>
@@ -97,30 +133,40 @@
             <viewLayoutGuide key="safeArea" id="fnl-2z-Ty3"/>
             <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
             <constraints>
+                <constraint firstItem="sB8-53-Ox1" firstAttribute="top" secondItem="i5M-Pr-FkT" secondAttribute="top" id="1Dh-6u-7bl"/>
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="Kea-YH-oo8" secondAttribute="trailing" id="1GW-v2-d6l"/>
+                <constraint firstAttribute="bottom" secondItem="77Y-Ls-1l6" secondAttribute="bottom" constant="165" id="85c-dd-77D"/>
                 <constraint firstItem="RIM-bC-kpb" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" id="8BH-4B-reS"/>
                 <constraint firstItem="L4n-Iq-VPS" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" id="AOB-yI-IT2"/>
-                <constraint firstItem="L4n-Iq-VPS" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" id="Dcz-jh-zIJ"/>
                 <constraint firstItem="Kea-YH-oo8" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" id="Ng4-kF-XaZ"/>
                 <constraint firstItem="rXS-FT-N5w" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="20" id="RVR-Vc-POx"/>
-                <constraint firstItem="fnl-2z-Ty3" firstAttribute="bottom" secondItem="Kea-YH-oo8" secondAttribute="bottom" id="RjW-7t-1er"/>
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="sB8-53-Ox1" secondAttribute="trailing" id="RqY-9K-gDg"/>
+                <constraint firstAttribute="bottom" secondItem="NsK-P0-2C1" secondAttribute="bottom" constant="65" id="SSY-pN-BeW"/>
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="RIM-bC-kpb" secondAttribute="trailing" id="ThS-hV-rp9"/>
                 <constraint firstItem="rXS-FT-N5w" firstAttribute="centerX" secondItem="fnl-2z-Ty3" secondAttribute="centerX" id="UMY-wU-zHB"/>
-                <constraint firstItem="77Y-Ls-1l6" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" constant="56" id="XFt-E8-qcI"/>
+                <constraint firstItem="Kea-YH-oo8" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" id="X5Z-ro-g7X"/>
                 <constraint firstItem="sB8-53-Ox1" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" id="bXb-9q-mPG"/>
-                <constraint firstAttribute="bottom" secondItem="sB8-53-Ox1" secondAttribute="bottom" id="fmR-0E-097"/>
+                <constraint firstAttribute="bottom" secondItem="L4n-Iq-VPS" secondAttribute="bottom" id="dfQ-gM-W0v"/>
+                <constraint firstItem="mJG-7T-NRH" firstAttribute="centerX" secondItem="i5M-Pr-FkT" secondAttribute="centerX" id="gRz-hb-j17"/>
                 <constraint firstItem="77Y-Ls-1l6" firstAttribute="centerX" secondItem="fnl-2z-Ty3" secondAttribute="centerX" id="kY8-3O-R60"/>
+                <constraint firstItem="fnl-2z-Ty3" firstAttribute="bottom" secondItem="rXS-FT-N5w" secondAttribute="bottom" constant="190" id="kjF-4O-ARo"/>
+                <constraint firstItem="0as-x7-Oqg" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" constant="147" id="ncS-q7-zLb"/>
+                <constraint firstItem="mJG-7T-NRH" firstAttribute="top" secondItem="0as-x7-Oqg" secondAttribute="bottom" constant="6" id="nel-90-Zqb"/>
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="rXS-FT-N5w" secondAttribute="trailing" constant="20" id="pg8-b6-9Kb"/>
+                <constraint firstItem="NsK-P0-2C1" firstAttribute="centerX" secondItem="fnl-2z-Ty3" secondAttribute="centerX" id="sVo-tm-QU7"/>
                 <constraint firstItem="0as-x7-Oqg" firstAttribute="centerX" secondItem="fnl-2z-Ty3" secondAttribute="centerX" id="tXf-Sd-YZb"/>
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="L4n-Iq-VPS" secondAttribute="trailing" id="tde-AF-l41"/>
-                <constraint firstItem="0as-x7-Oqg" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" constant="54" id="u7c-v4-08V"/>
-                <constraint firstItem="sB8-53-Ox1" firstAttribute="top" secondItem="rXS-FT-N5w" secondAttribute="bottom" constant="50" id="ve2-Hm-pc7"/>
             </constraints>
+            <variation key="default">
+                <mask key="subviews">
+                    <exclude reference="Kea-YH-oo8"/>
+                </mask>
+            </variation>
             <point key="canvasLocation" x="-165" y="81"/>
         </view>
     </objects>
     <resources>
+        <image name="PlayBtn" width="74" height="74"/>
         <image name="ic_close" width="19" height="19"/>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>

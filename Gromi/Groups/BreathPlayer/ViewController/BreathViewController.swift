@@ -18,14 +18,16 @@ class BreathViewController: UIViewController {
     @IBOutlet weak var timeLbl: UILabel!
     @IBOutlet weak var durationLbl: UILabel!
     @IBOutlet weak var actionNameLbl: UILabel!
-    
-    @IBOutlet weak var playerBotConstraint: NSLayoutConstraint!
-    @IBOutlet weak var infoBotConstraint: NSLayoutConstraint!
+    @IBOutlet weak var actionDurationLbl: UILabel!
+    @IBOutlet weak var playView: UIView!
     
     @IBOutlet weak var infoViewHeightConstraint: NSLayoutConstraint!
     @IBOutlet weak var animationHeightConstraint: NSLayoutConstraint!
     
+    @IBOutlet weak var infoTopConstraint: NSLayoutConstraint!
+    
     @IBOutlet weak var setBotConstraint: NSLayoutConstraint! //50
+    @IBOutlet weak var playBotConstraint: NSLayoutConstraint!
 
     var model = BreathBalanceModel
     private var currentNumberOfSets = 1
@@ -52,11 +54,12 @@ class BreathViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         configure()
-        playerBotConstraint.constant = -SCREEN_SIZE.height
+//        playerBotConstraint.constant = -SCREEN_SIZE.height
     }
     
     override func viewWillDisappear(_ animated: Bool) {
         super.viewWillDisappear(animated)
+        infoView.isHidden = true
         player?.stopAction()
         player = nil
         timer?.invalidate()
@@ -80,6 +83,11 @@ class BreathViewController: UIViewController {
         }
         dismiss(animated: true, completion: nil)
     }
+    
+    @IBAction func plAction(_ sender: Any) {
+        startBreath()
+    }
+
 }
 
 extension BreathViewController {
@@ -90,9 +98,14 @@ extension BreathViewController {
         
         
         actionNameLbl.font = UIFont.systemFont(ofSize: 24, weight: .bold)
-        actionNameLbl.textColor = #colorLiteral(red: 0.4631550312, green: 0.5294024944, blue: 0.6453489661, alpha: 1)
+        actionNameLbl.textColor = UIColor().hex("007AFF")
         actionNameLbl.isHidden = true
         actionNameLbl.text = ""
+        
+        actionDurationLbl.font = UIFont.systemFont(ofSize: 24, weight: .light)
+        actionDurationLbl.textColor = UIColor().hex("007AFF")
+        actionDurationLbl.isHidden = true
+        actionDurationLbl.text = ""
         
         totalSecondsDuration = model.oneSetDuration
         
@@ -108,11 +121,11 @@ extension BreathViewController {
         player = PlayerManager(mode: .breath)
         player?.delegate = self
         
-        infoViewHeightConstraint.constant = SCREEN_SIZE.height > 700 ? 314 : 280
+//        infoViewHeightConstraint.constant = SCREEN_SIZE.height > 700 ? 255 : 255
         
         animationHeightConstraint.constant = SCREEN_SIZE.height > 700 ? 538 : 420
-        
-        setBotConstraint.constant = SCREEN_SIZE.height > 700 ? 50 : 20
+         
+        setBotConstraint.constant = SCREEN_SIZE.height > 700 ? 190 : 208
     }
     
     func finishBreathSet() {
@@ -165,13 +178,18 @@ extension BreathViewController: ChangeBreathModelDelegate {
     }
     
     func startBreath() {
-        infoBotConstraint.constant = -SCREEN_SIZE.height
-        playerBotConstraint.constant = 0
+//        infoBotConstraint.constant = -SCREEN_SIZE.height
+//        playerBotConstraint.constant = 0
+        infoTopConstraint.constant = -SCREEN_SIZE.height
+        setBotConstraint.constant = -SCREEN_SIZE.height
+        playBotConstraint.constant = -SCREEN_SIZE.height
+        
         view.animate(duration: 1)
         
         actionNameLbl.isHidden = false
-        timeLbl.isHidden = true
-        durationLbl.isHidden = true
+        actionDurationLbl.isHidden = false
+//        timeLbl.isHidden = true
+//        durationLbl.isHidden = true
         
         timer = Timer.scheduledTimer(timeInterval: 1, target: self, selector:#selector(timerAction), userInfo: nil, repeats: true)
         
@@ -185,6 +203,12 @@ extension BreathViewController: ChangeBreathModelDelegate {
     @objc func timerAction() {
         currentTime += 1
         currentStepTime += 1
+        
+        if totalSecondsDuration - currentTime >= 0 {
+            let time = (totalSecondsDuration - currentTime).secondsToMinutesSeconds()
+            durationLbl.text = "\(time.0):\(time.1)"
+        }
+        
         let progress: Float = Float(Double(currentTime) / (Double(totalSecondsDuration)))
         breathPlayerView.update(currentSecond: currentTime, progress: progress)
         actionNameLbl.text = chkeckSetpName()
@@ -206,6 +230,8 @@ extension BreathViewController: ChangeBreathModelDelegate {
             step += 1
             currentStepTime = 0
         }
+//        actionDurationLbl.text = "0\(currentStepTime + 1)" // count up
+        actionDurationLbl.text = "0\(allActionsArr[step].duration - currentStepTime)" // count down
         return allActionsArr[step].name.localized
     }
     

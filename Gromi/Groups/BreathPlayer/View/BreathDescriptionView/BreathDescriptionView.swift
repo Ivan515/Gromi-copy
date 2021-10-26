@@ -16,7 +16,7 @@ class BreathDescriptionView: BaseNibView {
         
         var width: CGFloat {
             switch self {
-            case .inhale: return 32
+            case .inhale: return 12//32
             case .exhale: return 12
             case .hold: return 12
             }
@@ -51,13 +51,13 @@ class BreathDescriptionView: BaseNibView {
         titleLbl.text = state.title
         durationLbl.text = "\(duration) \("Sec".localized.lowercased())"
         
-        if state == .hold {
+//        if state == .hold {
             circleView.makeDasshedBorder(isSmall: true)
             circleView.layer.borderWidth = 0
-            return
-        }
-        circleView.layer.borderWidth = 1
-        circleView.layer.borderColor = UIColor.breathColor.cgColor
+//            return
+//        }
+//        circleView.layer.borderWidth = 1
+//        circleView.layer.borderColor = UIColor.breathColor.cgColor
     }
 }
 
