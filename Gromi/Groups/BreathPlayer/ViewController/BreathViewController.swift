@@ -256,6 +256,7 @@ extension BreathViewController: ChangeBreathModelDelegate {
 extension BreathViewController: BreathSetDelegate {
     func setCountChanged(newCount: Int) {
         currentNumberOfSets = newCount
+        infoView.setCountChange(newCount)
         totalSecondsDuration = model.oneSetDuration * currentNumberOfSets
         durationLbl.text = model.makeDurationString(setCount: currentNumberOfSets)
         breathPlayerView.updateTotalTime(seconds: totalSecondsDuration)

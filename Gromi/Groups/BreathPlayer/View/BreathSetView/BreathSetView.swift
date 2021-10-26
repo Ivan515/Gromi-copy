@@ -76,6 +76,10 @@ extension BreathSetView {
             sessionsLbl.text = "Сессия".lowercased()
             return
         }
+        if number > 1, number < 5 {
+            sessionsLbl.text = "Сессии".lowercased()
+            return
+        }
         sessionsLbl.text = "Сессий".lowercased()
     }
 }

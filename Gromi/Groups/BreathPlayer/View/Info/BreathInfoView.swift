@@ -54,6 +54,10 @@ class BreathInfoView: BaseNibView {
     func set(model: BreathBaseModel) {
         self.model = model
     }
+    
+    func setCountChange(_ newCount: Int) {
+        timesValueLbl.text = "\(model.oneSetRepeats * newCount)"
+    }
 
 }
 
@@ -102,7 +106,7 @@ extension BreathInfoView {
     func makeDescriptionView() {
         descriptionView.subviews.forEach({$0.removeFromSuperview()})
         timesValueLbl.text = "\(model.oneSetRepeats)"
-        titleLbl.text = model.name
+        titleLbl.text = model.name.localized
         for obj in model.actionsArr {
             descriptionView.addSubview(createDesrView(state: obj.state, duration: obj.duration, x: descriptionView.frame.width * obj.xPositionOnDescription))
         }

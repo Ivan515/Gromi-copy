@@ -322,6 +322,7 @@ extension MainTreeView {
     func configureTexts() {
         affirmationsLbl.text = "Affirmations".localized
         breathLbl.text = "Breath".localized
+        title.text = "MainTitle".localized
     }
 }
 

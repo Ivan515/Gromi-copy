@@ -53,13 +53,12 @@ class MainViewController: UIViewController {
     @objc func changeLanguage() {
         title = "MainTitle".localized
         tabBarItem.title = "Main".localized
-//        tableView.reloadData()
+        
+        mainView.configureTexts()
     }
     
     @objc func onboardEndedAction() {
         progressTask = DatabaseManager.shared.getInProgressTask()
-//        let cell = tableView.cellForRow(at: [0,0]) as! MainActivityTableCell
-//        cell.set(model: progressTask)
         mainView.set(model: progressTask)
         if UserDefaults.standard.get(key: .pushPermissionShowed) == nil {
             router.openPushPermissions()
@@ -69,8 +68,6 @@ class MainViewController: UIViewController {
     }
     
     @objc func progressChangedAction() {
-//        tableView.customReload([0,0])
-//        tableView.reloadData()
         mainView.set(model: progressTask)
     }
     
@@ -98,9 +95,6 @@ class MainViewController: UIViewController {
     }
     
     @objc func reloadAffirmationName() {
-//        let cell = tableView.cellForRow(at: [0,0]) as! MainActivityTableCell
-//        cell.reloadAffirmationName()
-//        cell.set(model: DatabaseManager.shared.getInProgressTask())
         mainView.reloadAffirmationName()
         mainView.set(model: DatabaseManager.shared.getInProgressTask())
     }
@@ -133,28 +127,16 @@ extension MainViewController {
         view.backgroundColor = .mainColor
         configureView()
         configureCounter()
-//        configureTable()
         checkForOnboarding()
-        
     }
     
-//    func configureTable() {
-//        tableView.register(cellClass: MainActivityTableCell.self)
-//        tableView.register(cellClass: MainCollectionTableCell.self)
-//        tableView.tableFooterView = UIView()
-//
-//        tableView.backgroundColor = .mainColor
-//        tableView.separatorStyle = .none
-//    }
     
     func configureView() {
         mainView.delegate = self
-//        mainView.set(model: progressTask)
-         mainView.configureTexts()
+        mainView.configureTexts()
     }
     
     func configureCounter() {
-//        let viewFN = UIView(frame: CGRect(x: 0, y: 0, width: 73,height: 35))
         let y: CGFloat = SCREEN_SIZE.height > 700 ? 82 : 30
         let viewFN = UIView(frame: CGRect(x: SCREEN_SIZE.width - 100, y: y, width: 73,height: 35))
         viewFN.backgroundColor = .clear
@@ -172,8 +154,6 @@ extension MainViewController {
         viewFN.addSubview(counterLbl)
         viewFN.addSubview(button1)
         
-//        let rightBarButton = UIBarButtonItem(customView: viewFN)
-//        navigationItem.rightBarButtonItem = rightBarButton
         mainView.addSubview(viewFN)
     }
     
@@ -203,49 +183,6 @@ extension MainViewController {
     }
 }
 
-// MARK: -
-// MARK: - Table
-
-//extension MainViewController: UITableViewDataSource {
-//    func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-//        return 3
-//    }
-//
-//    func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
-//        if indexPath.row == 0 {
-//            let cell = tableView.dequeueReusableCell(ofType: MainActivityTableCell.self)
-//            let task: TaskModel? = progressTask ?? DatabaseManager.shared.getLastCompletedTask()
-//            cell.delegate = self
-//            cell.set(model: task)
-//            cell.configureTexts()
-//            return cell
-//        }
-//
-//        let cell = tableView.dequeueReusableCell(ofType: MainCollectionTableCell.self)
-//        cell.set(state: indexPath.row == 1 ? .affirmations : .breath)
-//        cell.delegate = self
-//        cell.configure()
-//        return cell
-//
-//    }
-//}
-
-// MARK: -
-// MARK: - Delegate
-
-//extension MainViewController: CollectionDelegate {
-//    func seeAllAction(state: ContentState) {
-//        router.seeAll(state: state)
-//    }
-//
-//    func playAffirmation(model: AffirmationModel) {
-//        router.openPlayAffirmation(model: model)
-//    }
-//
-//    func openBreathing(model: BreathBaseModel) {
-//        router.openBreathing(model: model)
-//    }
-//}
 
 // MARK: -
 // MARK: - CIRCLE BTNS ACTIONS
@@ -265,8 +202,6 @@ extension MainViewController: MainActivityDelegate {
     
     // Affirmation circle btn
     func openAffirmationTask(isOnboard: Bool) {
-//        let currentAffirmationFileName = UserDefaults.standard.get(key: .selectedAffirmationFileName) as? String
-//        let afModel = Affirmations_Array.first(where: {$0.fileName.rawValue == currentAffirmationFileName})
         guard let progressTask = DatabaseManager.shared.getInProgressTask() else {return}
         
         let affDoneTasks = UserDefaults.standard.get(key: .taskCountAffirmations) as? Int ?? 0
@@ -291,7 +226,6 @@ extension MainViewController: MainActivityDelegate {
         }
         
         router.seeAll(state: .affirmations, isTask: true, isOnboard: isOnboard)
-//        router.openPlayAffirmation(model: afModel, isTask: true, isOnboard: isOnboard)
     } 
     
     // Breath circle btn
@@ -323,7 +257,6 @@ extension MainViewController: MainActivityDelegate {
     }
     
     func openTaskDetails(model: TaskModel) {
-//        router.openTaskDetails(task: model)
         guard let t = progressTask else {return}
         router.openTaskDetails(task: t)
     }
@@ -334,7 +267,6 @@ extension MainViewController: MainActivityDelegate {
 
 extension MainViewController: ToolTipDelegate {
     func affirmationTooltipAction() {
-//        openAffirmationTask(isOnboard: true)
         router.seeAll(state: .affirmations, isTask: true, isOnboard: true)
     }
     
