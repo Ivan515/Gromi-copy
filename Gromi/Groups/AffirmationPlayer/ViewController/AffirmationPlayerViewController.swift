@@ -95,7 +95,14 @@ class AffirmationPlayerViewController: UIViewController {
     }
     
     @IBAction func closeAction(_ sender: Any) {
-        dismiss(animated: true, completion: nil)
+        let alert = alert(title: "Quit_session".localized, message: "")
+        alert.addAction(UIAlertAction(title: "Yes".localized, style: .default, handler: { _ in
+//            self.isForceClose = true
+            self.dismiss(animated: true, completion: nil)
+        }))
+        alert.addAction(UIAlertAction(title: "No".localized, style: .default, handler: nil))
+        present(alert, animated: true, completion: nil)
+        
     }
 
 }

@@ -29,6 +29,7 @@ class MainTreeView: BaseNibView {
     @IBOutlet weak var actionBackView: UIView!
     @IBOutlet weak var greenCheck: UIImageView!
     @IBOutlet weak var title: UILabel!
+    @IBOutlet weak var descrLbl: UILabel!
     
     @IBOutlet weak var progressAffirmation: KDCircularProgress!
     @IBOutlet weak var progressBreath: KDCircularProgress!
@@ -170,6 +171,8 @@ class MainTreeView: BaseNibView {
 //        grwoNewBtn.setTitleColor(.white, for: .normal)
         actionBackView.isHidden = false
         
+        descrLbl.isHidden = true
+        
         UserDefaults.standard.remove(key: .lastTaskDate)
         let appDelegate = UIApplication.shared.delegate as! AppDelegate
         appDelegate.removePendingNotification(type: .deadReminder)
@@ -192,6 +195,7 @@ class MainTreeView: BaseNibView {
         progressTask.progress = 0
         
         actionBackView.isHidden = false
+        descrLbl.isHidden = true
         
         delegate?.treeIsDead()
     }
@@ -205,6 +209,8 @@ class MainTreeView: BaseNibView {
          
         progressBreath.isHidden = false
         progressAffirmation.isHidden = false
+        
+        descrLbl.isHidden = false
     }
     
     // MARK: -
@@ -301,6 +307,9 @@ extension MainTreeView {
         title.text = "MainTitle".localized
         
         actionBackView.isHidden = true
+        
+        descrLbl.textColor = UIColor().hex("7987A2")
+        descrLbl.text = "MainTreeDesrText".localized
         
          topConstraint.constant = SCREEN_SIZE.height > 700 ? 127 : 63
         viewTopConstraint.constant = SCREEN_SIZE.height > 700 ? 199 : 105

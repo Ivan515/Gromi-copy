@@ -22,6 +22,7 @@
                 <outlet property="breathLbl" destination="hEK-H8-j6f" id="pf8-ro-NJW"/>
                 <outlet property="breathValueLbl" destination="X0d-dx-GKD" id="F55-zL-81L"/>
                 <outlet property="currentTaskLbl" destination="ins-RD-qyS" id="IdK-dL-gU0"/>
+                <outlet property="descrLbl" destination="sdl-rg-HAA" id="0B7-9t-2Un"/>
                 <outlet property="gifImageView" destination="ixT-Ao-b5t" id="Zd5-OP-9f7"/>
                 <outlet property="greenCheck" destination="FKD-V8-vah" id="V0V-PK-hfR"/>
                 <outlet property="grwoNewBtn" destination="V8A-hA-91H" id="AoL-Rd-5Xj"/>
@@ -90,9 +91,9 @@
                             <nil key="textColor"/>
                             <nil key="highlightedColor"/>
                         </label>
-                        <label hidden="YES" opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="sdl-rg-HAA">
-                            <rect key="frame" x="191.5" y="329" width="31.5" height="14.5"/>
-                            <fontDescription key="fontDescription" type="system" weight="medium" pointSize="12"/>
+                        <label hidden="YES" opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="sdl-rg-HAA">
+                            <rect key="frame" x="189.5" y="333" width="35.5" height="17"/>
+                            <fontDescription key="fontDescription" type="system" pointSize="14"/>
                             <nil key="textColor"/>
                             <nil key="highlightedColor"/>
                         </label>
@@ -224,7 +225,7 @@
                         <constraint firstItem="Nhb-uO-ViM" firstAttribute="top" secondItem="YzY-EV-6ni" secondAttribute="bottom" constant="55" id="TP1-uq-PiA"/>
                         <constraint firstItem="ins-RD-qyS" firstAttribute="centerX" secondItem="z9Y-3s-1hE" secondAttribute="centerX" id="Tz0-yn-a9S"/>
                         <constraint firstItem="bhN-Bd-JSQ" firstAttribute="centerX" secondItem="YzY-EV-6ni" secondAttribute="centerX" id="Xs1-0r-pC2"/>
-                        <constraint firstItem="sdl-rg-HAA" firstAttribute="top" secondItem="ins-RD-qyS" secondAttribute="bottom" constant="1" id="ZMH-UM-XDz"/>
+                        <constraint firstItem="sdl-rg-HAA" firstAttribute="top" secondItem="ins-RD-qyS" secondAttribute="bottom" constant="5" id="ZMH-UM-XDz"/>
                         <constraint firstItem="Mbx-gQ-aIV" firstAttribute="width" secondItem="Mbx-gQ-aIV" secondAttribute="height" multiplier="1:1" id="apn-6D-37i"/>
                         <constraint firstAttribute="trailing" secondItem="YzY-EV-6ni" secondAttribute="trailing" constant="42" id="meg-pN-gTh"/>
                         <constraint firstItem="hi6-Zw-tNw" firstAttribute="centerX" secondItem="YzY-EV-6ni" secondAttribute="centerX" id="qRT-Xw-EVH"/>
@@ -272,7 +273,7 @@
                 <constraint firstItem="z9Y-3s-1hE" firstAttribute="leading" secondItem="Jtg-bn-DPi" secondAttribute="leading" id="pyd-o8-W2R"/>
             </constraints>
             <freeformSimulatedSizeMetrics key="simulatedDestinationMetrics"/>
-            <point key="canvasLocation" x="90" y="31"/>
+            <point key="canvasLocation" x="89.855072463768124" y="30.803571428571427"/>
         </view>
     </objects>
     <resources>
