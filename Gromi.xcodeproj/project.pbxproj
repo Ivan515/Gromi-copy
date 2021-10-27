@@ -357,6 +357,7 @@
 		113EF9D191E05D3FB33E0975 /* Pods-Gromi.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Gromi.release.xcconfig"; path = "Target Support Files/Pods-Gromi/Pods-Gromi.release.xcconfig"; sourceTree = "<group>"; };
 		1C30950AA300C21339BA17E6 /* Pods-Gromi.testflight.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Gromi.testflight.xcconfig"; path = "Target Support Files/Pods-Gromi/Pods-Gromi.testflight.xcconfig"; sourceTree = "<group>"; };
 		74E4E8AE71A161197EB3C974 /* Pods_Gromi.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_Gromi.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		8E20F888F55E87FE9B74227E /* Pods-Gromi.develop.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Gromi.develop.xcconfig"; path = "Target Support Files/Pods-Gromi/Pods-Gromi.develop.xcconfig"; sourceTree = "<group>"; };
 		AB0F694626DE668000679EBB /* ProfileOverlayViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileOverlayViewController.swift; sourceTree = "<group>"; };
 		AB0F694726DE668000679EBB /* ProfileOverlayViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = ProfileOverlayViewController.xib; sourceTree = "<group>"; };
 		AB0F694A26DF873100679EBB /* Activation.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = Activation.mp3; sourceTree = "<group>"; };
@@ -687,6 +688,7 @@
 		ABC7459D25D5835D0099E848 /* Constants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Constants.swift; sourceTree = "<group>"; };
 		ABC745A025D585320099E848 /* UIViewController+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIViewController+Extension.swift"; sourceTree = "<group>"; };
 		ABCD94AF25D5761000CDD383 /* UITableView+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UITableView+Extension.swift"; sourceTree = "<group>"; };
+		ABD701AF2729AB7F00B4250A /* AppsFlyerLib.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = AppsFlyerLib.xcframework; path = Pods/AppsFlyerFramework/AppsFlyerLib.xcframework; sourceTree = "<group>"; };
 		ABD8073C25E53278001989C6 /* TreeCollectionCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TreeCollectionCell.swift; sourceTree = "<group>"; };
 		ABD8073D25E53278001989C6 /* TreeCollectionCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = TreeCollectionCell.xib; sourceTree = "<group>"; };
 		ABD8074325E535DF001989C6 /* NewTreesTableCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewTreesTableCell.swift; sourceTree = "<group>"; };
@@ -721,6 +723,7 @@
 		6BE1AF101BE102F828435706 /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
+				ABD701AF2729AB7F00B4250A /* AppsFlyerLib.xcframework */,
 				74E4E8AE71A161197EB3C974 /* Pods_Gromi.framework */,
 			);
 			name = Frameworks;
@@ -2101,6 +2104,7 @@
 				C2B846B7075945774FE7C517 /* Pods-Gromi.debug.xcconfig */,
 				113EF9D191E05D3FB33E0975 /* Pods-Gromi.release.xcconfig */,
 				1C30950AA300C21339BA17E6 /* Pods-Gromi.testflight.xcconfig */,
+				8E20F888F55E87FE9B74227E /* Pods-Gromi.develop.xcconfig */,
 			);
 			path = Pods;
 			sourceTree = "<group>";
@@ -2779,7 +2783,7 @@
 		};
 		AB4A269F270C8E4E00821E44 /* Develop */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 1C30950AA300C21339BA17E6 /* Pods-Gromi.testflight.xcconfig */;
+			baseConfigurationReference = 8E20F888F55E87FE9B74227E /* Pods-Gromi.develop.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;

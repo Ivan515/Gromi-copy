@@ -10,6 +10,7 @@ import RealmSwift
 import UserNotifications
 import Amplitude
 import Firebase
+import AppsFlyerLib
 
 @main
 class AppDelegate: UIResponder, UIApplicationDelegate {
@@ -31,6 +32,11 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         configure()
         print(IS_Production)
         FirebaseApp.configure()
+        
+        AppsFlyerLib.shared().appsFlyerDevKey = "xiKef8kL4oNVbuctccme6e"
+        AppsFlyerLib.shared().appleAppID = "ECY5US287K"
+        AppsFlyerLib.shared().isDebug = true
+//
         //замедление анимаций
 //        window?.layer.speed = 0.1
 //        application.windows.first?.layer.speed = 0.1

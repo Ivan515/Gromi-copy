@@ -16,5 +16,6 @@ pod 'CHIPageControl/Chimayo'
 pod 'Amplitude', '~> 8.3.0'
 pod 'Firebase/Crashlytics'
 pod 'Firebase/Analytics'
+pod 'AppsFlyerFramework'
 
 end
