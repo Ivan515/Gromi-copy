@@ -19,6 +19,9 @@ class BreathSetView: BaseNibView {
     @IBOutlet weak var countLbl: UILabel!
     @IBOutlet weak var sessionsLbl: UILabel!
     
+    @IBOutlet weak var plusIc: UIImageView!
+    @IBOutlet weak var minusIc: UIImageView!
+    
     var setCount = 1
     weak var delegate: BreathSetDelegate?
     
@@ -34,6 +37,10 @@ class BreathSetView: BaseNibView {
         setString(number: setCount)
         minusBtn.isEnabled = setCount > 1
         plusBtn.isEnabled = setCount < 10
+        
+        minusIc.image = setCount > 1 ? R.image.minus() : R.image.grayMinus()
+        plusIc.image = setCount < 10 ? R.image.plus() : R.image.grayPlus()
+        
         delegate?.setCountChanged(newCount: setCount)
     }
     
@@ -42,6 +49,10 @@ class BreathSetView: BaseNibView {
         setString(number: setCount)
         plusBtn.isEnabled = setCount < 10
         minusBtn.isEnabled = setCount > 1
+        
+        minusIc.image = setCount > 1 ? R.image.minus() : R.image.grayMinus()
+        plusIc.image = setCount < 10 ? R.image.plus() : R.image.grayPlus()
+        
         delegate?.setCountChanged(newCount: setCount)
     }
 }

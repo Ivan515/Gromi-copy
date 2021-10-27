@@ -93,6 +93,8 @@ class BreathViewController: UIViewController {
 extension BreathViewController {
     func configure() {
         timeLbl.text = "Time".localized
+        timeLbl.textColor = UIColor().hex("3E4857")
+        durationLbl.textColor = UIColor().hex("007AFF")
         view.backgroundColor = .mainColor
 //        animationView.set(startWidth: 68)
         

@@ -102,7 +102,7 @@ class AffirmationPlayerViewController: UIViewController {
 
 extension AffirmationPlayerViewController {
     func configure() {
-        viewWithImg.baseConfig()
+//        viewWithImg.baseConfig()
         readerPhotoImg.makeRound()
         configureReaderPhoto()
         view.backgroundColor = .mainColor

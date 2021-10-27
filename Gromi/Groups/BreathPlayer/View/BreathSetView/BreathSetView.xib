@@ -12,7 +12,9 @@
             <connections>
                 <outlet property="countLbl" destination="XrF-EW-87I" id="JSZ-5Z-4iM"/>
                 <outlet property="minusBtn" destination="u3r-c0-y51" id="QVw-5t-z3z"/>
+                <outlet property="minusIc" destination="xbL-Kl-Eg1" id="KLV-0g-6UK"/>
                 <outlet property="plusBtn" destination="7Jf-ZY-8u5" id="vD3-Xq-L9p"/>
+                <outlet property="plusIc" destination="6D3-pf-jcV" id="ykr-fr-y8J"/>
                 <outlet property="sessionsLbl" destination="RyQ-IP-DAA" id="kaX-Dr-nZe"/>
             </connections>
         </placeholder>
@@ -30,11 +32,17 @@
                                 <imageView userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="SmallRectangle" translatesAutoresizingMaskIntoConstraints="NO" id="1ex-xw-c0j">
                                     <rect key="frame" x="0.0" y="0.0" width="36" height="36"/>
                                 </imageView>
+                                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="GrayMinus" translatesAutoresizingMaskIntoConstraints="NO" id="xbL-Kl-Eg1">
+                                    <rect key="frame" x="7" y="7" width="22" height="22"/>
+                                    <constraints>
+                                        <constraint firstAttribute="width" constant="22" id="SB1-VS-BNU"/>
+                                        <constraint firstAttribute="width" secondItem="xbL-Kl-Eg1" secondAttribute="height" multiplier="1:1" id="mUr-DG-JRG"/>
+                                    </constraints>
+                                </imageView>
                                 <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="u3r-c0-y51">
                                     <rect key="frame" x="-10" y="-10" width="56" height="56"/>
                                     <fontDescription key="fontDescription" type="system" pointSize="40"/>
                                     <inset key="titleEdgeInsets" minX="0.0" minY="0.0" maxX="0.0" maxY="5"/>
-                                    <state key="normal" title="-"/>
                                     <connections>
                                         <action selector="minusAction:" destination="-1" eventType="touchUpInside" id="8rO-8K-Tfy"/>
                                     </connections>
@@ -42,6 +50,7 @@
                             </subviews>
                             <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                             <constraints>
+                                <constraint firstItem="xbL-Kl-Eg1" firstAttribute="centerX" secondItem="s1y-ch-GtJ" secondAttribute="centerX" id="D0K-wl-oHk"/>
                                 <constraint firstAttribute="bottom" secondItem="1ex-xw-c0j" secondAttribute="bottom" id="GNj-BX-MQa"/>
                                 <constraint firstAttribute="height" constant="36" id="Lx6-2m-U4o"/>
                                 <constraint firstAttribute="trailing" secondItem="u3r-c0-y51" secondAttribute="trailing" constant="-10" id="Q1B-kL-926"/>
@@ -52,6 +61,7 @@
                                 <constraint firstAttribute="trailing" secondItem="1ex-xw-c0j" secondAttribute="trailing" id="m9M-ts-kIW"/>
                                 <constraint firstItem="1ex-xw-c0j" firstAttribute="top" secondItem="s1y-ch-GtJ" secondAttribute="top" id="uve-tt-0Xr"/>
                                 <constraint firstItem="u3r-c0-y51" firstAttribute="leading" secondItem="s1y-ch-GtJ" secondAttribute="leading" constant="-10" id="vlT-Qm-lpy"/>
+                                <constraint firstItem="xbL-Kl-Eg1" firstAttribute="centerY" secondItem="s1y-ch-GtJ" secondAttribute="centerY" id="x3o-2r-3Md"/>
                             </constraints>
                         </view>
                         <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="dej-5d-bNN">
@@ -60,11 +70,17 @@
                                 <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="SmallRectangle" translatesAutoresizingMaskIntoConstraints="NO" id="l3v-DY-cBE">
                                     <rect key="frame" x="0.0" y="0.0" width="36" height="36"/>
                                 </imageView>
+                                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="Plus" translatesAutoresizingMaskIntoConstraints="NO" id="6D3-pf-jcV">
+                                    <rect key="frame" x="7" y="7" width="22" height="22"/>
+                                    <constraints>
+                                        <constraint firstAttribute="width" constant="22" id="6P7-H1-mhH"/>
+                                        <constraint firstAttribute="width" secondItem="6D3-pf-jcV" secondAttribute="height" multiplier="1:1" id="WTq-uN-TB5"/>
+                                    </constraints>
+                                </imageView>
                                 <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="7Jf-ZY-8u5">
                                     <rect key="frame" x="-10" y="-10" width="56" height="56"/>
                                     <fontDescription key="fontDescription" type="system" pointSize="40"/>
                                     <inset key="titleEdgeInsets" minX="0.0" minY="0.0" maxX="0.0" maxY="5"/>
-                                    <state key="normal" title="+"/>
                                     <connections>
                                         <action selector="plusAction:" destination="-1" eventType="touchUpInside" id="Koa-cf-qDk"/>
                                     </connections>
@@ -75,11 +91,14 @@
                                 <constraint firstItem="l3v-DY-cBE" firstAttribute="top" secondItem="dej-5d-bNN" secondAttribute="top" id="0Rf-wq-pap"/>
                                 <constraint firstAttribute="height" constant="36" id="1K7-fU-wwe"/>
                                 <constraint firstAttribute="width" constant="36" id="AzV-Kp-jtc"/>
+                                <constraint firstItem="6D3-pf-jcV" firstAttribute="width" secondItem="6D3-pf-jcV" secondAttribute="height" multiplier="1:1" id="DRK-bp-PMQ"/>
                                 <constraint firstAttribute="bottom" secondItem="7Jf-ZY-8u5" secondAttribute="bottom" constant="-10" id="IM7-CU-9gU"/>
                                 <constraint firstAttribute="trailing" secondItem="7Jf-ZY-8u5" secondAttribute="trailing" constant="-10" id="T2F-C5-jy2"/>
                                 <constraint firstAttribute="trailing" secondItem="l3v-DY-cBE" secondAttribute="trailing" id="UYG-si-xHc"/>
                                 <constraint firstAttribute="bottom" secondItem="l3v-DY-cBE" secondAttribute="bottom" id="Ugn-mH-JUG"/>
+                                <constraint firstItem="6D3-pf-jcV" firstAttribute="centerX" secondItem="dej-5d-bNN" secondAttribute="centerX" id="Xmt-P1-J7F"/>
                                 <constraint firstItem="7Jf-ZY-8u5" firstAttribute="leading" secondItem="dej-5d-bNN" secondAttribute="leading" constant="-10" id="gly-oM-FMZ"/>
+                                <constraint firstItem="6D3-pf-jcV" firstAttribute="centerY" secondItem="dej-5d-bNN" secondAttribute="centerY" id="jeH-be-xAj"/>
                                 <constraint firstItem="7Jf-ZY-8u5" firstAttribute="top" secondItem="dej-5d-bNN" secondAttribute="top" constant="-10" id="yYu-ib-lCW"/>
                                 <constraint firstItem="l3v-DY-cBE" firstAttribute="leading" secondItem="dej-5d-bNN" secondAttribute="leading" id="zgK-VK-OQm"/>
                             </constraints>
@@ -117,6 +136,8 @@
         </view>
     </objects>
     <resources>
+        <image name="GrayMinus" width="22" height="22"/>
+        <image name="Plus" width="22" height="22"/>
         <image name="SmallRectangle" width="36" height="36"/>
     </resources>
 </document>

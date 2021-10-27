@@ -266,15 +266,10 @@ extension TaskDetailsViewController {
         givesSeedsLbl.textColor = UIColor().hex("7987A2")
         givesSeedsLbl.text = "Seedss".localized.lowercased()
         
-        givesRoundView.makeRound()
-        givesRoundView.backgroundColor = UIColor().hex("34C759")
-        givesRoundView.layer.borderWidth = 1
-        givesRoundView.layer.borderColor = UIColor.white.withAlphaComponent(0.2).cgColor
+
+        givesRoundView.backgroundColor = .clear
         
-        costCircleView.makeRound()
-        costCircleView.backgroundColor = UIColor().hex("34C759")
-        costCircleView.layer.borderWidth = 1
-        costCircleView.layer.borderColor = UIColor.white.withAlphaComponent(0.2).cgColor
+        costCircleView.backgroundColor = .clear
     }
 }
 

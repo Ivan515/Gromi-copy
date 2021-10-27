@@ -119,15 +119,9 @@ extension SmallTaskDetailsViewController {
         brView.customCorners(corners: [.layerMaxXMaxYCorner])
         brViewMain.customCorners(corners: [.layerMaxXMaxYCorner])
         
-        giveDotView.makeRound()
-        giveDotView.backgroundColor = UIColor().hex("34C759")
-        giveDotView.layer.borderWidth = 1
-        giveDotView.layer.borderColor = UIColor.white.withAlphaComponent(0.2).cgColor
+        giveDotView.backgroundColor = .clear
         
-        priceDotView.makeRound()
-        priceDotView.backgroundColor = UIColor().hex("34C759")
-        priceDotView.layer.borderWidth = 1
-        priceDotView.layer.borderColor = UIColor.white.withAlphaComponent(0.2).cgColor
+        priceDotView.backgroundColor = .clear
         
         afDotView.baseConfig(isRound: true)
         afDotView.backgroundColor = .affirmationsColor

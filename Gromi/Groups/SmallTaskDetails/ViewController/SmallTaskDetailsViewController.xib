@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="18122" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="19162" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
     <device id="retina6_1" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="18093"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="19144"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
@@ -129,24 +129,33 @@
                                             <nil key="highlightedColor"/>
                                         </label>
                                         <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="i43-Ik-wBS">
-                                            <rect key="frame" x="95.5" y="53" width="135" height="18"/>
+                                            <rect key="frame" x="92.5" y="53" width="141" height="18"/>
                                             <subviews>
                                                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="AKw-OE-ouG">
-                                                    <rect key="frame" x="83.5" y="-4" width="41.5" height="20.5"/>
+                                                    <rect key="frame" x="89.5" y="-1" width="41.5" height="20.5"/>
                                                     <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                                     <nil key="textColor"/>
                                                     <nil key="highlightedColor"/>
                                                 </label>
                                                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="IYY-Tb-zCR">
-                                                    <rect key="frame" x="61.5" y="0.0" width="12" height="12"/>
+                                                    <rect key="frame" x="61.5" y="0.0" width="18" height="18"/>
+                                                    <subviews>
+                                                        <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="Seed" translatesAutoresizingMaskIntoConstraints="NO" id="I4E-gO-mcD">
+                                                            <rect key="frame" x="0.0" y="0.0" width="18" height="18"/>
+                                                        </imageView>
+                                                    </subviews>
                                                     <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                                     <constraints>
-                                                        <constraint firstAttribute="height" constant="12" id="8vA-Bh-eyn"/>
-                                                        <constraint firstAttribute="width" constant="12" id="IVV-1v-sqS"/>
+                                                        <constraint firstAttribute="height" constant="18" id="8vA-Bh-eyn"/>
+                                                        <constraint firstItem="I4E-gO-mcD" firstAttribute="leading" secondItem="IYY-Tb-zCR" secondAttribute="leading" id="9qD-l0-0g5"/>
+                                                        <constraint firstAttribute="trailing" secondItem="I4E-gO-mcD" secondAttribute="trailing" id="D0F-Ot-0Iv"/>
+                                                        <constraint firstAttribute="width" constant="18" id="IVV-1v-sqS"/>
+                                                        <constraint firstItem="I4E-gO-mcD" firstAttribute="top" secondItem="IYY-Tb-zCR" secondAttribute="top" id="XZI-kN-3bx"/>
+                                                        <constraint firstAttribute="bottom" secondItem="I4E-gO-mcD" secondAttribute="bottom" id="Xix-NZ-9rx"/>
                                                     </constraints>
                                                 </view>
                                                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Price" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Ux8-Xh-fHx">
-                                                    <rect key="frame" x="12.5" y="-4" width="39" height="20.5"/>
+                                                    <rect key="frame" x="12.5" y="-1" width="39" height="20.5"/>
                                                     <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                                     <nil key="textColor"/>
                                                     <nil key="highlightedColor"/>
@@ -167,24 +176,33 @@
                                             </constraints>
                                         </view>
                                         <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="1mu-CP-odm">
-                                            <rect key="frame" x="95.5" y="73" width="135" height="18"/>
+                                            <rect key="frame" x="92.5" y="73" width="141" height="18"/>
                                             <subviews>
                                                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="OV0-WG-RXf">
-                                                    <rect key="frame" x="83.5" y="-4" width="41.5" height="20.5"/>
+                                                    <rect key="frame" x="89.5" y="-1" width="41.5" height="20.5"/>
                                                     <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                                     <nil key="textColor"/>
                                                     <nil key="highlightedColor"/>
                                                 </label>
                                                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="cRk-rQ-uD1">
-                                                    <rect key="frame" x="61.5" y="0.0" width="12" height="12"/>
+                                                    <rect key="frame" x="61.5" y="0.0" width="18" height="18"/>
+                                                    <subviews>
+                                                        <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="Seed" translatesAutoresizingMaskIntoConstraints="NO" id="OVu-bj-SFI">
+                                                            <rect key="frame" x="0.0" y="0.0" width="18" height="18"/>
+                                                        </imageView>
+                                                    </subviews>
                                                     <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                                     <constraints>
-                                                        <constraint firstAttribute="width" constant="12" id="BVT-ao-5yt"/>
-                                                        <constraint firstAttribute="height" constant="12" id="MUk-IP-6pC"/>
+                                                        <constraint firstAttribute="width" constant="18" id="BVT-ao-5yt"/>
+                                                        <constraint firstAttribute="trailing" secondItem="OVu-bj-SFI" secondAttribute="trailing" id="IfB-RF-45a"/>
+                                                        <constraint firstAttribute="height" constant="18" id="MUk-IP-6pC"/>
+                                                        <constraint firstAttribute="bottom" secondItem="OVu-bj-SFI" secondAttribute="bottom" id="coV-dd-ufy"/>
+                                                        <constraint firstItem="OVu-bj-SFI" firstAttribute="top" secondItem="cRk-rQ-uD1" secondAttribute="top" id="eky-43-YeA"/>
+                                                        <constraint firstItem="OVu-bj-SFI" firstAttribute="leading" secondItem="cRk-rQ-uD1" secondAttribute="leading" id="kI1-da-Ahp"/>
                                                     </constraints>
                                                 </view>
                                                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Gives" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="nHo-6d-wim">
-                                                    <rect key="frame" x="9" y="-4" width="42.5" height="20.5"/>
+                                                    <rect key="frame" x="9" y="-1" width="42.5" height="20.5"/>
                                                     <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                                     <nil key="textColor"/>
                                                     <nil key="highlightedColor"/>
@@ -380,6 +398,7 @@
     <resources>
         <image name="BigCircle" width="300" height="304"/>
         <image name="CircleForDetails" width="88" height="90"/>
+        <image name="Seed" width="18" height="18"/>
         <image name="ic_close" width="19" height="19"/>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
