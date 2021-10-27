@@ -171,7 +171,7 @@ class MainTreeView: BaseNibView {
 //        grwoNewBtn.setTitleColor(.white, for: .normal)
         actionBackView.isHidden = false
         
-        descrLbl.isHidden = true
+        descrLbl.text = "CompletedDescription".localized
         
         UserDefaults.standard.remove(key: .lastTaskDate)
         let appDelegate = UIApplication.shared.delegate as! AppDelegate
@@ -195,7 +195,7 @@ class MainTreeView: BaseNibView {
         progressTask.progress = 0
         
         actionBackView.isHidden = false
-        descrLbl.isHidden = true
+        descrLbl.text = "DeadDescription".localized
         
         delegate?.treeIsDead()
     }
@@ -210,7 +210,7 @@ class MainTreeView: BaseNibView {
         progressBreath.isHidden = false
         progressAffirmation.isHidden = false
         
-        descrLbl.isHidden = false
+        descrLbl.text = "MainTreeDesrText".localized
     }
     
     // MARK: -

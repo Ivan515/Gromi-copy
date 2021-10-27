@@ -289,3 +289,6 @@
 "BreathingSession" = "Breathing session";
 
 "MainTreeDesrText" = "Listen to affirmations\nDo breathing exercises";
+
+"DeadDescription" = "Tree is gone\nYour tree withered\nbecause you didn't complete all the tasks.\nDon't skip the days!";
+"CompletedDescription" = "Good job! You've grown a tree you can\nchoose a new one in the profile.";
