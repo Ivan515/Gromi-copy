@@ -292,3 +292,5 @@
 
 "DeadDescription" = "Tree is gone\nYour tree withered\nbecause you didn't complete all the tasks.\nDon't skip the days!";
 "CompletedDescription" = "Good job! You've grown a tree you can\nchoose a new one in the profile.";
+
+"Change_tree_desr" = "Your current tree hasn't been grown yet. You will lose progress if change the tree.";

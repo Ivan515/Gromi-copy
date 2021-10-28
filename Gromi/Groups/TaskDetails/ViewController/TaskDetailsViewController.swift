@@ -140,6 +140,21 @@ class TaskDetailsViewController: UIViewController {
             showNoSeedsAlert()
             return
         }
+        if DatabaseManager.shared.getInProgressTask()?.isTreeDead() ?? true {
+            // если нет дерева или он засохло
+            grow()
+            return
+        }
+        let alert = alert(title: "Are_you_sure".localized, message: "Change_tree_desr".localized)
+        alert.addAction(UIAlertAction(title: "No".localized, style: .cancel, handler: nil))
+        alert.addAction(UIAlertAction(title: "Yes".localized, style: .default, handler: { _ in
+            self.grow()
+        }))
+        present(alert, animated: true, completion: nil)
+    }
+    
+    func grow() {
+        let currentSeeds = UserDefaults.standard.get(key: .seedsCount) as? Int ?? 0
         AnalyticsManager.shared.logEvent(name: "Trees", properties: ["\(model.treeModel?.name ?? "")": "Started"])
         DatabaseManager.shared.saveInpProgress(task: model)
         
