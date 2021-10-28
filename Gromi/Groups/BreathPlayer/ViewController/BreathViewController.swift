@@ -199,8 +199,8 @@ extension BreathViewController: ChangeBreathModelDelegate {
         player?.playSound(fileName: model.soundFileName, breathSetsCount: currentNumberOfSets)
         animationView.startAnimate(model: model)
         
-        AnalyticsManager.shared.logEvent(name: "Breath", properties: [model.name: "Push play"])
-        AnalyticsManager.shared.logEvent(name: "Breath", properties: ["Task": isTask])
+//        AnalyticsManager.shared.logEvent(name: "Breath", properties: [model.name: "Push play"])
+        AnalyticsManager.shared.logEvent(name: "Breath", properties: ["Task": "Play"])
     }
     
     @objc func timerAction() {

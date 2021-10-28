@@ -35,7 +35,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         
         AppsFlyerLib.shared().appsFlyerDevKey = "xiKef8kL4oNVbuctccme6e"
         AppsFlyerLib.shared().appleAppID = "ECY5US287K"
-        AppsFlyerLib.shared().isDebug = true
+//        AppsFlyerLib.shared().isDebug = true
 //
         //замедление анимаций
 //        window?.layer.speed = 0.1
