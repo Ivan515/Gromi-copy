@@ -24,23 +24,23 @@
             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
             <subviews>
                 <stackView opaque="NO" contentMode="scaleToFill" spacing="90" translatesAutoresizingMaskIntoConstraints="NO" id="u6F-bO-RDR">
-                    <rect key="frame" x="126" y="415.5" width="162" height="36"/>
+                    <rect key="frame" x="122" y="413.5" width="170" height="40"/>
                     <subviews>
                         <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="s1y-ch-GtJ">
-                            <rect key="frame" x="0.0" y="0.0" width="36" height="36"/>
+                            <rect key="frame" x="0.0" y="0.0" width="40" height="40"/>
                             <subviews>
                                 <imageView userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="SmallRectangle" translatesAutoresizingMaskIntoConstraints="NO" id="1ex-xw-c0j">
-                                    <rect key="frame" x="0.0" y="0.0" width="36" height="36"/>
+                                    <rect key="frame" x="0.0" y="0.0" width="40" height="40"/>
                                 </imageView>
                                 <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="GrayMinus" translatesAutoresizingMaskIntoConstraints="NO" id="xbL-Kl-Eg1">
-                                    <rect key="frame" x="7" y="7" width="22" height="22"/>
+                                    <rect key="frame" x="9" y="9" width="22" height="22"/>
                                     <constraints>
                                         <constraint firstAttribute="width" constant="22" id="SB1-VS-BNU"/>
                                         <constraint firstAttribute="width" secondItem="xbL-Kl-Eg1" secondAttribute="height" multiplier="1:1" id="mUr-DG-JRG"/>
                                     </constraints>
                                 </imageView>
                                 <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="u3r-c0-y51">
-                                    <rect key="frame" x="-10" y="-10" width="56" height="56"/>
+                                    <rect key="frame" x="-10" y="-10" width="60" height="60"/>
                                     <fontDescription key="fontDescription" type="system" pointSize="40"/>
                                     <inset key="titleEdgeInsets" minX="0.0" minY="0.0" maxX="0.0" maxY="5"/>
                                     <connections>
@@ -52,10 +52,10 @@
                             <constraints>
                                 <constraint firstItem="xbL-Kl-Eg1" firstAttribute="centerX" secondItem="s1y-ch-GtJ" secondAttribute="centerX" id="D0K-wl-oHk"/>
                                 <constraint firstAttribute="bottom" secondItem="1ex-xw-c0j" secondAttribute="bottom" id="GNj-BX-MQa"/>
-                                <constraint firstAttribute="height" constant="36" id="Lx6-2m-U4o"/>
+                                <constraint firstAttribute="height" constant="40" id="Lx6-2m-U4o"/>
                                 <constraint firstAttribute="trailing" secondItem="u3r-c0-y51" secondAttribute="trailing" constant="-10" id="Q1B-kL-926"/>
                                 <constraint firstAttribute="bottom" secondItem="u3r-c0-y51" secondAttribute="bottom" constant="-10" id="QcP-8i-hEG"/>
-                                <constraint firstAttribute="width" constant="36" id="UQT-xF-hAL"/>
+                                <constraint firstAttribute="width" constant="40" id="UQT-xF-hAL"/>
                                 <constraint firstItem="u3r-c0-y51" firstAttribute="top" secondItem="s1y-ch-GtJ" secondAttribute="top" constant="-10" id="bkh-oZ-p4E"/>
                                 <constraint firstItem="1ex-xw-c0j" firstAttribute="leading" secondItem="s1y-ch-GtJ" secondAttribute="leading" id="cDE-nQ-Wuv"/>
                                 <constraint firstAttribute="trailing" secondItem="1ex-xw-c0j" secondAttribute="trailing" id="m9M-ts-kIW"/>
@@ -65,20 +65,20 @@
                             </constraints>
                         </view>
                         <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="dej-5d-bNN">
-                            <rect key="frame" x="126" y="0.0" width="36" height="36"/>
+                            <rect key="frame" x="130" y="0.0" width="40" height="40"/>
                             <subviews>
                                 <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="SmallRectangle" translatesAutoresizingMaskIntoConstraints="NO" id="l3v-DY-cBE">
-                                    <rect key="frame" x="0.0" y="0.0" width="36" height="36"/>
+                                    <rect key="frame" x="0.0" y="0.0" width="40" height="40"/>
                                 </imageView>
                                 <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="Plus" translatesAutoresizingMaskIntoConstraints="NO" id="6D3-pf-jcV">
-                                    <rect key="frame" x="7" y="7" width="22" height="22"/>
+                                    <rect key="frame" x="9" y="9" width="22" height="22"/>
                                     <constraints>
                                         <constraint firstAttribute="width" constant="22" id="6P7-H1-mhH"/>
                                         <constraint firstAttribute="width" secondItem="6D3-pf-jcV" secondAttribute="height" multiplier="1:1" id="WTq-uN-TB5"/>
                                     </constraints>
                                 </imageView>
                                 <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="7Jf-ZY-8u5">
-                                    <rect key="frame" x="-10" y="-10" width="56" height="56"/>
+                                    <rect key="frame" x="-10" y="-10" width="60" height="60"/>
                                     <fontDescription key="fontDescription" type="system" pointSize="40"/>
                                     <inset key="titleEdgeInsets" minX="0.0" minY="0.0" maxX="0.0" maxY="5"/>
                                     <connections>
@@ -89,9 +89,8 @@
                             <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                             <constraints>
                                 <constraint firstItem="l3v-DY-cBE" firstAttribute="top" secondItem="dej-5d-bNN" secondAttribute="top" id="0Rf-wq-pap"/>
-                                <constraint firstAttribute="height" constant="36" id="1K7-fU-wwe"/>
-                                <constraint firstAttribute="width" constant="36" id="AzV-Kp-jtc"/>
-                                <constraint firstItem="6D3-pf-jcV" firstAttribute="width" secondItem="6D3-pf-jcV" secondAttribute="height" multiplier="1:1" id="DRK-bp-PMQ"/>
+                                <constraint firstAttribute="height" constant="40" id="1K7-fU-wwe"/>
+                                <constraint firstAttribute="width" constant="40" id="AzV-Kp-jtc"/>
                                 <constraint firstAttribute="bottom" secondItem="7Jf-ZY-8u5" secondAttribute="bottom" constant="-10" id="IM7-CU-9gU"/>
                                 <constraint firstAttribute="trailing" secondItem="7Jf-ZY-8u5" secondAttribute="trailing" constant="-10" id="T2F-C5-jy2"/>
                                 <constraint firstAttribute="trailing" secondItem="l3v-DY-cBE" secondAttribute="trailing" id="UYG-si-xHc"/>
