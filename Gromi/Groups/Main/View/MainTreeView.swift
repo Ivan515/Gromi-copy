@@ -325,6 +325,9 @@ extension MainTreeView {
 
 extension MainTreeView {
     func checkAffirmationProgress() {
+        progressAffirmation.isHidden = false //true - когда заполняется полностью
+        progressAffirmation.isHidden = false //true - когда заполняется полностью
+        
         if let completedAffirmValue = UserDefaults.standard.get(key: .taskCountAffirmations) as? Int {
             let completedInDay = UserDefaults.standard.get(key: .completedAffirmationInDay) as? Int ?? 0
             currentAffirmationCount = completedAffirmValue
@@ -335,21 +338,37 @@ extension MainTreeView {
                 return
             }
             
+            // задания на день выполненны, круг полный
             let afBlDate = UserDefaults.standard.get(key: .affiramationTaskBlockDate) as? Date ?? nil
             if completedInDay >= taskModel.availableAffirmationsPerDay, afBlDate != nil {
-                // задания на день выполненны, круг полный
                 affirmationsValueLbl.text = ""
+                if affirmCheckIcon.isHidden == false {
+                    //чтобы не перерисовываелся
+                    return
+                }
                 progressAffirmation.animate(toAngle: 360, duration: 1) { (_) in
                     self.affirmCheckIcon.isHidden = false
-                }
+                    DispatchQueue.main.async {
+                        self.progressAffirmation.isHidden = true
+                        self.progressAffirmation.animate(toAngle: 0, duration: 0, completion: nil)
+                    }
+                 }
                 return
             }
             
             // когда все выполенно (должна стоять именно на этом месте)
             if completedAffirmValue >= taskModel.affiramtionsRepeatCount {
                 affirmationsValueLbl.text = ""
+                if affirmCheckIcon.isHidden == false {
+                    //чтобы не перерисовываелся
+                    return
+                }
                 progressAffirmation.animate(toAngle: 360, duration: 1) { (_) in
                     self.affirmCheckIcon.isHidden = false
+                    DispatchQueue.main.async {
+                        self.progressAffirmation.isHidden = true
+                        self.progressAffirmation.animate(toAngle: 0, duration: 0, completion: nil)
+                    }
                 }
                 return
             }
@@ -384,8 +403,16 @@ extension MainTreeView {
             let brBlDate = UserDefaults.standard.get(key: .breathTaskBlockDate) as? Date ?? nil
             if completedBreathInDay >= taskModel.availableBreathPerDay, brBlDate != nil {
                 breathValueLbl.text = ""
+                if breathCheckIcon.isHidden == false {
+                    //чтобы не перерисовываелся
+                    return
+                }
                 progressBreath.animate(toAngle: 360, duration: 1) { (_) in
                     self.breathCheckIcon.isHidden = false
+                    DispatchQueue.main.async {
+                        self.progressBreath.isHidden = true
+                        self.progressBreath.animate(toAngle: 0, duration: 0, completion: nil)
+                    }
                 }
                 return
             }
@@ -393,8 +420,16 @@ extension MainTreeView {
             // когда все выполенно (должна стоять именно на этом месте)
             if breathValue >= taskModel.breathRepeatCount {
                 breathValueLbl.text = ""
+                if breathCheckIcon.isHidden == false {
+                    //чтобы не перерисовываелся
+                    return
+                }
                 progressBreath.animate(toAngle: 360, duration: 1) { (_) in
                     self.breathCheckIcon.isHidden = false
+                    DispatchQueue.main.async {
+                        self.progressBreath.isHidden = true
+                        self.progressBreath.animate(toAngle: 0, duration: 0, completion: nil)
+                    }
                 }
                 return
             }
@@ -437,7 +472,7 @@ extension MainTreeView {
             gifImageView.image = UIImage.gif(url: gifsArr.last!!.absoluteString)
             return
         }
-//        if gifsArr.last == gifImageView.image.
+
         for (index, m) in gifsArr.enumerated() {
             currentImgURL = m
             // это растущая гифка
