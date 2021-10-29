@@ -347,7 +347,11 @@ extension MainTreeView {
                     return
                 }
                 progressAffirmation.animate(toAngle: 360, duration: 1) { (_) in
-                    self.affirmCheckIcon.isHidden = false
+                    UIView.transition(with: self.affirmCheckIcon, duration: 0.4,
+                                      options: .transitionFlipFromTop,
+                                      animations: {
+                        self.affirmCheckIcon.isHidden = false
+                    })
                     DispatchQueue.main.async {
                         self.progressAffirmation.isHidden = true
                         self.progressAffirmation.animate(toAngle: 0, duration: 0, completion: nil)
@@ -364,8 +368,13 @@ extension MainTreeView {
                     return
                 }
                 progressAffirmation.animate(toAngle: 360, duration: 1) { (_) in
-                    self.affirmCheckIcon.isHidden = false
-                    DispatchQueue.main.async {
+                    UIView.transition(with: self.affirmCheckIcon, duration: 0.4,
+                                      options: .transitionFlipFromTop,
+                                      animations: {
+                        self.affirmCheckIcon.isHidden = false
+                    })
+                    
+                     DispatchQueue.main.async {
                         self.progressAffirmation.isHidden = true
                         self.progressAffirmation.animate(toAngle: 0, duration: 0, completion: nil)
                     }
@@ -408,7 +417,11 @@ extension MainTreeView {
                     return
                 }
                 progressBreath.animate(toAngle: 360, duration: 1) { (_) in
-                    self.breathCheckIcon.isHidden = false
+                    UIView.transition(with: self.breathCheckIcon, duration: 0.4,
+                                      options: .transitionFlipFromTop,
+                                      animations: {
+                        self.breathCheckIcon.isHidden = false
+                    })
                     DispatchQueue.main.async {
                         self.progressBreath.isHidden = true
                         self.progressBreath.animate(toAngle: 0, duration: 0, completion: nil)
@@ -425,7 +438,11 @@ extension MainTreeView {
                     return
                 }
                 progressBreath.animate(toAngle: 360, duration: 1) { (_) in
-                    self.breathCheckIcon.isHidden = false
+                    UIView.transition(with: self.breathCheckIcon, duration: 0.4,
+                                      options: .transitionFlipFromTop,
+                                      animations: {
+                        self.breathCheckIcon.isHidden = false
+                    })
                     DispatchQueue.main.async {
                         self.progressBreath.isHidden = true
                         self.progressBreath.animate(toAngle: 0, duration: 0, completion: nil)
