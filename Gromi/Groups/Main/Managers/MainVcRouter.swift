@@ -25,8 +25,6 @@ extension MainVcRouter {
         let vc = OnboardingViewController.loadFromNib()
         let navig = UINavigationController(rootViewController: vc)
         navig.modalPresentationStyle = .overFullScreen
-//        vc.modalPresentationStyle = .overFullScreen
-//        present(vc: vc, animated: false)
         present(vc: navig, animated: false)
     }
     
@@ -49,12 +47,6 @@ extension MainVcRouter {
     }
     
     func openPushPermissions() {
-//        let vc = NotificationsPermissionViewController.loadFromNib()
-//        vc.modalPresentationStyle = .overFullScreen
-//        vc.modalTransitionStyle = .crossDissolve
-//        present(vc: vc)
-        
-        
         UserDefaults.standard.save(value: true, key: .pushPermissionShowed)
         let appDel = UIApplication.shared.delegate as! AppDelegate 
         appDel.requestAuthForLocalNotifications { isOn in
@@ -69,13 +61,10 @@ extension MainVcRouter {
     }
     
     func openTasks() {
-//        let vc = ChangeAffirmationViewController.loadFromNib()
-//        vc.modalPresentationStyle = .overFullScreen
-        
         let vc = AllAffirmationsViewController()
         vc.isChangingTask = true
         vc.modalPresentationStyle = .overFullScreen
-         push(vc: vc)
+        push(vc: vc)
     }
     
     func openTaskDetails(task: TaskModel) {

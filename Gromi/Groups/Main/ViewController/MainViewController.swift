@@ -34,18 +34,12 @@ class MainViewController: UIViewController {
         NotificationCenter.default.addObserver(self, selector: #selector(seedsUpdate), name: .seedsUpdate, object: nil)
     }
     
-    override func viewDidLayoutSubviews() {
-        super.viewDidLayoutSubviews()
-//        tableView.dataSource = self
-    }
-    
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         progressTask = DatabaseManager.shared.getInProgressTask() ?? DatabaseManager.shared.getLastCompletedTask()
         
         let seedsCount = UserDefaults.standard.get(key: .seedsCount) as? Int ?? 0
         counterLbl.text = "\(seedsCount)"
-//        tableView.customReload([0,0])
         mainView.set(model: progressTask)
         navigationController?.setNavigationBarHidden(true, animated: false)
     }
@@ -77,7 +71,6 @@ class MainViewController: UIViewController {
     
     @objc func showTaskComplete() {
         guard let localTask = DatabaseManager.shared.getInProgressTask() else {return}
-//              let localTask = AllTasksArray.first(where: {$0.id == dbTask.id}) else {return}
         let taskCount = localTask.affiramtionsRepeatCount + localTask.breathRepeatCount
         let affirmCount: Int = UserDefaults.standard.get(key: .taskCountAffirmations) as? Int ?? 0
         let breathCount: Int  = UserDefaults.standard.get(key: .taskCountBreath) as? Int ?? 0

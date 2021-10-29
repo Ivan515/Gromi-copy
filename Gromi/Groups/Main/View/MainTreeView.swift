@@ -333,7 +333,11 @@ extension MainTreeView {
             currentAffirmationCount = completedAffirmValue
             if currentAffirmationCount == 0 {
                 // задание не выполнялось
-                affirmCheckIcon.isHidden = true
+                UIView.transition(with: self.affirmCheckIcon, duration: 0.4,
+                                  options: .transitionFlipFromTop,
+                                  animations: {
+                    self.affirmCheckIcon.isHidden = true
+                })
                 progressAffirmation.animate(toAngle: 0, duration: 1, completion: nil)
                 return
             }
@@ -404,7 +408,11 @@ extension MainTreeView {
             let completedBreathInDay = UserDefaults.standard.get(key: .completedBreathInDay) as? Int ?? 0
             currentBreathCount = breathValue
             if currentBreathCount == 0 {
-                breathCheckIcon.isHidden = true
+                UIView.transition(with: self.breathCheckIcon, duration: 0.4,
+                                  options: .transitionFlipFromTop,
+                                  animations: {
+                    self.breathCheckIcon.isHidden = true
+                })
                 progressBreath.animate(toAngle: 0, duration: 1, completion: nil)
                 return
             }
@@ -468,6 +476,9 @@ extension MainTreeView {
         progressBreath.progress = 0
     }
     
+    // MARK: -
+    // MARK: - Всё про гифки
+    
     func checkTaskStatus() {
         guard let localTaskObj = taskModel, // здесь гифки почему то не работают
         let taskForGifs = AllTasksArray.first(where: {$0.id == taskModel.id}) else {return}
@@ -513,7 +524,6 @@ extension MainTreeView {
                 }
             }
         }
-
     }
     
     func lastImgAction(url: URL) {
