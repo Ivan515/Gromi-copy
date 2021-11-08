@@ -79,6 +79,10 @@ class TaskModel: Object {
 }
 
 extension TaskModel {
+    func getAllTaskCount() -> Int {
+        return affiramtionsRepeatCount + breathRepeatCount
+    }
+    
     func isTreeDead() -> Bool {
         guard let date = UserDefaults.standard.get(key: .lastTaskDate) as? Date else {return false}
         let dif = Calendar.current.dateComponents([.minute], from: date, to: Date())

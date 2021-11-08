@@ -461,7 +461,7 @@ extension MainActivityTableCell {
     
     func checkTaskStatus() {
         guard let localTaskObj = AllTasksArray.first(where: {$0.id == taskModel.id}) else {return}
-        let gifsArr = taskManager.getGifs(model: localTaskObj)
+        let gifsArr = taskManager.getGifs(model: localTaskObj, allTasksCount: taskModel.getAllTaskCount())
         let currentStage = taskManager.getCurrentStage(model: localTaskObj)
         print("\n\n\n\n")
         print(gifsArr)

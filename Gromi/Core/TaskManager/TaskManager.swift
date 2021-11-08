@@ -25,14 +25,14 @@ extension TaskManager: NSCopying {
 }
 
 extension TaskManager {
-    func getGifs(model: TaskModel) -> [URL?] {
+    // - allTasksCount нужен, когда изменяется количество заданий, а есть прогресс таск
+    // прогресс таск всегда лежит в базе
+    // model - берется статичная модель из констант, только у нее правильные пути к гифкам.
+    func getGifs(model: TaskModel, allTasksCount: Int) -> [URL?] {
         let affirmCurrentValue = UserDefaults.standard.get(key: .taskCountAffirmations) as? Int ?? 0
         let breathCurrentValue = UserDefaults.standard.get(key: .taskCountBreath) as? Int ?? 0
-        let allTasksCount = model.breathRepeatCount + model.affiramtionsRepeatCount
-        let completeTasksCount = affirmCurrentValue + breathCurrentValue
-        
-        let taskPercent = getPercentOfTask(model: model)//Double(completeTasksCount) / Double(allTasksCount)
-        let stageCount = model.getStageCount()
+        let completeTasksCount = affirmCurrentValue + breathCurrentValue        
+        let taskPercent = getPercentOfTask(model: model)
         
         print("\n*********")
         print("COMPLETED TASK COUNT \(completeTasksCount), ALL TASKS \(allTasksCount)")
