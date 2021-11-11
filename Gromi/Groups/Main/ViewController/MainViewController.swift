@@ -211,12 +211,12 @@ extension MainViewController: MainActivityDelegate {
             return
         }
 
-        if progressTask.checkIsBreakTask(mode: .affirmation) {
-            //перерыв между заданиями
-            let blockMinutes = progressTask.getBreakTime(mode: .affirmation)
-            router.openAFUnavailable(time: blockMinutes)
-            return
-        }
+//        if progressTask.checkIsBreakTask(mode: .affirmation) {
+//            //перерыв между заданиями
+//            let blockMinutes = progressTask.getBreakTime(mode: .affirmation)
+//            router.openAFUnavailable(time: blockMinutes)
+//            return
+//        }
         
         router.seeAll(state: .affirmations, isTask: true, isOnboard: isOnboard)
     } 
@@ -236,12 +236,12 @@ extension MainViewController: MainActivityDelegate {
             return
         }
         
-        if progressTask?.checkIsBreakTask(mode: .breath) ?? false {
-            //перерыв между заданиями
-            let blockMinutes = progressTask?.getBreakTime(mode: .breath) ?? 1
-            router.openAFUnavailable(time: blockMinutes)
-            return
-        }
+//        if progressTask?.checkIsBreakTask(mode: .breath) ?? false {
+//            //перерыв между заданиями
+//            let blockMinutes = progressTask?.getBreakTime(mode: .breath) ?? 1
+//            router.openAFUnavailable(time: blockMinutes)
+//            return
+//        }
         router.seeAll(state: .breath, isTask: true, isOnboard: isOnboard)
     }
     
