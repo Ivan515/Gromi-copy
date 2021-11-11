@@ -29,13 +29,17 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         IS_Production = true
         #endif
         
+        #if TESTFLIGHT
+        AppsFlyerLib.shared().isDebug = true
+        #endif
+        
         configure()
         print(IS_Production)
         FirebaseApp.configure()
         
         AppsFlyerLib.shared().appsFlyerDevKey = "xiKef8kL4oNVbuctccme6e"
-        AppsFlyerLib.shared().appleAppID = "ECY5US287K"
-//        AppsFlyerLib.shared().isDebug = true
+        AppsFlyerLib.shared().appleAppID = "1561743713"
+        
 //
         //замедление анимаций
 //        window?.layer.speed = 0.1
@@ -57,6 +61,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     }
     
     func applicationDidBecomeActive(_ application: UIApplication) {
+        AppsFlyerLib.shared().start()
         appBecomeActive()
     }
 }
