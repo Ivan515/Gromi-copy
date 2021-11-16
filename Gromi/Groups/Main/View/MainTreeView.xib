@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="19162" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="19455" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
     <device id="retina6_1" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="19144"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="19454"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
@@ -30,6 +30,8 @@
                 <outlet property="progressAffirmation" destination="ELj-yl-L2o" id="Mdg-da-Gcw"/>
                 <outlet property="progressBreath" destination="BqR-Wf-0xU" id="Bix-z8-zha"/>
                 <outlet property="progressTask" destination="bhN-Bd-JSQ" id="ny4-Hf-Zaq"/>
+                <outlet property="tempAfBtn" destination="OCr-ab-WKw" id="905-Mw-w7I"/>
+                <outlet property="tempBrBtn" destination="eh7-uf-zHr" id="MLR-rf-sle"/>
                 <outlet property="title" destination="AhO-Iq-At6" id="2wY-eq-SPW"/>
                 <outlet property="topConstraint" destination="pyP-Q0-Kix" id="whv-EZ-QGD"/>
                 <outlet property="viewForAnimation" destination="hi6-Zw-tNw" id="ee3-QB-MQJ"/>
@@ -104,6 +106,14 @@
                                     <rect key="frame" x="0.0" y="0.0" width="128" height="128"/>
                                     <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 </imageView>
+                                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="eh7-uf-zHr">
+                                    <rect key="frame" x="0.0" y="0.0" width="128" height="108"/>
+                                    <state key="normal" title="Button"/>
+                                    <buttonConfiguration key="configuration" style="plain"/>
+                                    <connections>
+                                        <action selector="tempBrAction:" destination="-1" eventType="touchUpInside" id="VPs-KR-Ttl"/>
+                                    </connections>
+                                </button>
                                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="BqR-Wf-0xU" customClass="KDCircularProgress" customModule="KDCircularProgress">
                                     <rect key="frame" x="14" y="14" width="100" height="100"/>
                                     <color key="backgroundColor" systemColor="systemBackgroundColor"/>
@@ -139,13 +149,17 @@
                                 <constraint firstAttribute="bottom" secondItem="hEK-H8-j6f" secondAttribute="bottom" constant="4" id="6pO-le-4A1"/>
                                 <constraint firstItem="hEK-H8-j6f" firstAttribute="centerX" secondItem="Mbx-gQ-aIV" secondAttribute="centerX" id="7sR-3K-egz"/>
                                 <constraint firstItem="BqR-Wf-0xU" firstAttribute="centerX" secondItem="vda-nh-5oX" secondAttribute="centerX" id="AVf-5U-jMU"/>
+                                <constraint firstItem="eh7-uf-zHr" firstAttribute="leading" secondItem="Mbx-gQ-aIV" secondAttribute="leading" id="CBo-7z-5jJ"/>
                                 <constraint firstItem="vda-nh-5oX" firstAttribute="leading" secondItem="Mbx-gQ-aIV" secondAttribute="leading" id="Cc2-DS-mbd"/>
                                 <constraint firstItem="X0d-dx-GKD" firstAttribute="centerY" secondItem="vda-nh-5oX" secondAttribute="centerY" id="JF6-MV-Udk"/>
                                 <constraint firstItem="X0d-dx-GKD" firstAttribute="centerX" secondItem="vda-nh-5oX" secondAttribute="centerX" id="NrZ-RM-tnn"/>
+                                <constraint firstItem="hEK-H8-j6f" firstAttribute="top" secondItem="eh7-uf-zHr" secondAttribute="bottom" id="Rs4-wr-X53"/>
+                                <constraint firstAttribute="trailing" secondItem="eh7-uf-zHr" secondAttribute="trailing" id="SQc-Kv-2jO"/>
                                 <constraint firstItem="DJ9-Zh-3yI" firstAttribute="centerX" secondItem="vda-nh-5oX" secondAttribute="centerX" id="ShH-Pf-2gz"/>
                                 <constraint firstAttribute="trailing" secondItem="vda-nh-5oX" secondAttribute="trailing" id="dDd-eC-jWL"/>
                                 <constraint firstItem="BqR-Wf-0xU" firstAttribute="centerY" secondItem="vda-nh-5oX" secondAttribute="centerY" id="eNs-mK-3e8"/>
                                 <constraint firstItem="vda-nh-5oX" firstAttribute="top" secondItem="Mbx-gQ-aIV" secondAttribute="top" id="fmf-sB-OGH"/>
+                                <constraint firstItem="eh7-uf-zHr" firstAttribute="top" secondItem="Mbx-gQ-aIV" secondAttribute="top" id="gXG-17-deI"/>
                                 <constraint firstItem="DJ9-Zh-3yI" firstAttribute="centerY" secondItem="vda-nh-5oX" secondAttribute="centerY" id="h9e-0x-voQ"/>
                             </constraints>
                         </view>
@@ -156,6 +170,14 @@
                                     <rect key="frame" x="0.0" y="0.0" width="128" height="128"/>
                                     <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 </imageView>
+                                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="OCr-ab-WKw">
+                                    <rect key="frame" x="0.0" y="0.0" width="128" height="108"/>
+                                    <state key="normal" title="Button"/>
+                                    <buttonConfiguration key="configuration" style="plain"/>
+                                    <connections>
+                                        <action selector="tempAfAction:" destination="-1" eventType="touchUpInside" id="Ptq-xw-nTZ"/>
+                                    </connections>
+                                </button>
                                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="2" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="TXb-pV-gTi">
                                     <rect key="frame" x="53.5" y="42.5" width="21" height="43"/>
                                     <fontDescription key="fontDescription" type="system" weight="light" pointSize="36"/>
@@ -189,14 +211,18 @@
                                 <constraint firstItem="TXb-pV-gTi" firstAttribute="centerY" secondItem="WMQ-oU-7Ka" secondAttribute="centerY" id="0sP-vG-I18"/>
                                 <constraint firstItem="Rla-MP-ml4" firstAttribute="centerY" secondItem="WMQ-oU-7Ka" secondAttribute="centerY" id="1mI-cj-OF2"/>
                                 <constraint firstItem="Xq3-pJ-VTA" firstAttribute="centerX" secondItem="Nhb-uO-ViM" secondAttribute="centerX" id="A8Q-SV-Rxk"/>
+                                <constraint firstItem="OCr-ab-WKw" firstAttribute="top" secondItem="Nhb-uO-ViM" secondAttribute="top" id="DB5-b8-a3a"/>
                                 <constraint firstAttribute="width" constant="128" id="JhF-09-NMM"/>
                                 <constraint firstAttribute="bottom" secondItem="Xq3-pJ-VTA" secondAttribute="bottom" constant="4" id="KaK-at-HbL"/>
                                 <constraint firstItem="TXb-pV-gTi" firstAttribute="centerX" secondItem="WMQ-oU-7Ka" secondAttribute="centerX" id="N1P-7h-5Et"/>
                                 <constraint firstAttribute="trailing" secondItem="WMQ-oU-7Ka" secondAttribute="trailing" id="PRD-Xq-FUM"/>
                                 <constraint firstItem="ELj-yl-L2o" firstAttribute="centerY" secondItem="Nhb-uO-ViM" secondAttribute="centerY" id="UuG-R6-GIh"/>
+                                <constraint firstItem="OCr-ab-WKw" firstAttribute="leading" secondItem="Nhb-uO-ViM" secondAttribute="leading" id="VRS-n0-Rcp"/>
+                                <constraint firstAttribute="trailing" secondItem="OCr-ab-WKw" secondAttribute="trailing" id="VSm-q1-xUq"/>
                                 <constraint firstItem="WMQ-oU-7Ka" firstAttribute="top" secondItem="Nhb-uO-ViM" secondAttribute="top" id="Y0x-IZ-5wc"/>
                                 <constraint firstAttribute="bottom" secondItem="WMQ-oU-7Ka" secondAttribute="bottom" id="Z9j-se-afb"/>
                                 <constraint firstItem="WMQ-oU-7Ka" firstAttribute="leading" secondItem="Nhb-uO-ViM" secondAttribute="leading" id="bws-Ma-V25"/>
+                                <constraint firstItem="Xq3-pJ-VTA" firstAttribute="top" secondItem="OCr-ab-WKw" secondAttribute="bottom" id="joJ-Ts-vbL"/>
                                 <constraint firstItem="ELj-yl-L2o" firstAttribute="centerX" secondItem="Nhb-uO-ViM" secondAttribute="centerX" id="lGs-4p-nDs"/>
                                 <constraint firstItem="Rla-MP-ml4" firstAttribute="centerX" secondItem="WMQ-oU-7Ka" secondAttribute="centerX" id="t9v-Zq-i33"/>
                                 <constraint firstAttribute="width" secondItem="Nhb-uO-ViM" secondAttribute="height" multiplier="1:1" id="viy-99-mPj"/>

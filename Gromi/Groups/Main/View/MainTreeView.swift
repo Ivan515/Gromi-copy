@@ -31,6 +31,10 @@ class MainTreeView: BaseNibView {
     @IBOutlet weak var title: UILabel!
     @IBOutlet weak var descrLbl: UILabel!
     
+    @IBOutlet weak var tempAfBtn: UIButton!
+    @IBOutlet weak var tempBrBtn: UIButton!
+    
+    
     @IBOutlet weak var progressAffirmation: KDCircularProgress!
     @IBOutlet weak var progressBreath: KDCircularProgress!
     
@@ -91,6 +95,14 @@ class MainTreeView: BaseNibView {
     
     @IBAction func growNewAction(_ sender: Any) {
         UIApplication.topViewController()?.tabBarController?.selectedIndex = 2
+    }
+    
+    @IBAction func tempAfAction(_ sender: Any) {
+        affirmTapAction()
+    }
+    
+    @IBAction func tempBrAction(_ sender: Any) {
+        breathTapAction()
     }
     
     func set(model: TaskModel?) {
@@ -158,6 +170,9 @@ class MainTreeView: BaseNibView {
     // MARK: - States
 
     func completeState() {
+        tempAfBtn.isHidden = true
+        tempBrBtn.isHidden = true
+        
         backBreathView.isHidden = true
         backAffirmationsView.isHidden = true
         
@@ -179,6 +194,9 @@ class MainTreeView: BaseNibView {
     }
     
     func deadState() {
+        tempAfBtn.isHidden = true
+        tempBrBtn.isHidden = true
+        
         backBreathView.isHidden = true
         backAffirmationsView.isHidden = true
         
@@ -201,6 +219,9 @@ class MainTreeView: BaseNibView {
     }
     
     func progressState() {
+        tempAfBtn.isHidden = true
+        tempBrBtn.isHidden = true
+        
         greenCheck.isHidden = true
         backBreathView.isHidden = false
         backAffirmationsView.isHidden = false
@@ -273,6 +294,9 @@ extension MainTreeView {
     func configure() {
         backgroundColor = .mainColor
         
+        tempAfBtn.setTitle("", for: .normal)
+        tempBrBtn.setTitle("", for: .normal)
+        
         currentTaskLbl.text = ""
         greenCheck.isHidden = true
 
@@ -326,7 +350,6 @@ extension MainTreeView {
 extension MainTreeView {
     func checkAffirmationProgress() {
         progressAffirmation.isHidden = false //true - когда заполняется полностью
-        progressAffirmation.isHidden = false //true - когда заполняется полностью
         
         if let completedAffirmValue = UserDefaults.standard.get(key: .taskCountAffirmations) as? Int {
             let completedInDay = UserDefaults.standard.get(key: .completedAffirmationInDay) as? Int ?? 0
@@ -357,6 +380,7 @@ extension MainTreeView {
                         self.affirmCheckIcon.isHidden = false
                     })
                     DispatchQueue.main.async {
+                        self.tempAfBtn.isHidden = false
                         self.progressAffirmation.isHidden = true
                         self.progressAffirmation.animate(toAngle: 0, duration: 0, completion: nil)
                     }
@@ -379,9 +403,10 @@ extension MainTreeView {
                     })
                     
                      DispatchQueue.main.async {
-                        self.progressAffirmation.isHidden = true
-                        self.progressAffirmation.animate(toAngle: 0, duration: 0, completion: nil)
-                    }
+                         self.tempAfBtn.isHidden = false
+                         self.progressAffirmation.isHidden = true
+                         self.progressAffirmation.animate(toAngle: 0, duration: 0, completion: nil)
+                     }
                 }
                 return
             }
@@ -431,6 +456,7 @@ extension MainTreeView {
                         self.breathCheckIcon.isHidden = false
                     })
                     DispatchQueue.main.async {
+                        self.tempBrBtn.isHidden = false
                         self.progressBreath.isHidden = true
                         self.progressBreath.animate(toAngle: 0, duration: 0, completion: nil)
                     }
@@ -452,6 +478,7 @@ extension MainTreeView {
                         self.breathCheckIcon.isHidden = false
                     })
                     DispatchQueue.main.async {
+                        self.tempBrBtn.isHidden = false
                         self.progressBreath.isHidden = true
                         self.progressBreath.animate(toAngle: 0, duration: 0, completion: nil)
                     }
