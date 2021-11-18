@@ -135,7 +135,22 @@ extension BreathViewController {
         animationView.stopAnimate()
         openWellDone()
         if isTask == false { return }
+        analyticsOnEndPlay()
+        updateUDonEndPlay()
+//        dismiss(animated: true, completion: nil)
+    }
+    
+    func analyticsOnEndPlay() {
+        let completedBR = UserDefaults.standard.get(key: .taskCountBreath) ?? 0
+        let task = DatabaseManager.shared.getInProgressTask()
+        let allTaskCount = task?.breathRepeatCount ?? 0
+        print(completedBR)
+        AnalyticsManager.shared.logEvent(name: "Breath", properties: ["\(completedBR)": "\(allTaskCount)"])
+        
         if isOnboard { AnalyticsManager.shared.logEvent(name: "Tutorial", properties: ["Breath task":"Finished"])}
+    }
+    
+    func updateUDonEndPlay() {
         let savedTaskSeconds = UserDefaults.standard.get(key: .breathTaskSeconds) as? Int ?? 0
         let seconsDuration = Int(player?.getTimeDuration(fileName: model.soundFileName) ?? 0)
         UserDefaults.standard.save(value: savedTaskSeconds + seconsDuration, key: .breathTaskSeconds)
@@ -145,7 +160,6 @@ extension BreathViewController {
         if availableBreathTaskCount - 1 <= 0 {
             UserDefaults.standard.save(value: Date(), key: .breathTaskBlockDate)
         }
-//            dismiss(animated: true, completion: nil)
     }
 }
 

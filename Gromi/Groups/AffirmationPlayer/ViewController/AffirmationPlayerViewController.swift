@@ -184,11 +184,25 @@ extension AffirmationPlayerViewController: PlayerDelegate {
         playerView.finishPlaing()
         openWellDone()
         if isTask == false {return}
+        updateUDonEndPlay(fileName: fileName)
+        TaskManager.shared.affrmationLissened()
+        analyticsOnEndPlay()
+        isNeedUpdateWithTaskComplete = true
+    }
+    
+    func analyticsOnEndPlay() {
+        let completedAF = UserDefaults.standard.get(key: .taskCountAffirmations) ?? 0
+        let task = DatabaseManager.shared.getInProgressTask()
+        let allTaskCount = task?.affiramtionsRepeatCount ?? 0
+        AnalyticsManager.shared.logEvent(name: "Affirmations", properties: ["\(completedAF)": "\(allTaskCount)"])
+        
+        if isOnboard { AnalyticsManager.shared.logEvent(name: "Tutorial", properties: ["Affirmation task":"Finished"])}
+    }
+    
+    func updateUDonEndPlay(fileName: String) {
         let availableAfCount = UserDefaults.standard.get(key: .availableAffirmationsTaskCount) as? Int ?? 1
         UserDefaults.standard.save(value: availableAfCount - 1, key: .availableAffirmationsTaskCount)
-        TaskManager.shared.affrmationLissened()
-        if isOnboard { AnalyticsManager.shared.logEvent(name: "Tutorial", properties: ["Affirmation task":"Finished"])}
-        isNeedUpdateWithTaskComplete = true
+        
         let savedTaskSeconds = UserDefaults.standard.get(key: .affirmationsTaskSeconds) as? Int ?? 0
         let seconsDuration = Int(player?.getTimeDuration(fileName: fileName) ?? 0)
         UserDefaults.standard.save(value: savedTaskSeconds + seconsDuration, key: .affirmationsTaskSeconds)

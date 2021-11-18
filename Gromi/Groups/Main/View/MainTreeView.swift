@@ -357,7 +357,8 @@ extension MainTreeView {
         progressAffirmation.isHidden = false //true - когда заполняется полностью
         
         if let completedAffirmValue = UserDefaults.standard.get(key: .taskCountAffirmations) as? Int {
-            let completedInDay = UserDefaults.standard.get(key: .completedAffirmationInDay) as? Int ?? 0
+//            let completedInDay = UserDefaults.standard.get(key: .completedAffirmationInDay) as? Int ?? 0
+            let completedInDay = UserDefaults.standard.get(key: .taskCountAffirmations) as? Int ?? 0
             currentAffirmationCount = completedAffirmValue
             if currentAffirmationCount == 0 {
                 // задание не выполнялось
@@ -440,7 +441,8 @@ extension MainTreeView {
     
     func checkBreathProgress() {
         if let breathValue = UserDefaults.standard.get(key: .taskCountBreath) as? Int {
-            let completedBreathInDay = UserDefaults.standard.get(key: .completedBreathInDay) as? Int ?? 0
+//            let completedBreathInDay = UserDefaults.standard.get(key: .completedBreathInDay) as? Int ?? 0
+            let completedBreathInDay = UserDefaults.standard.get(key: .taskCountBreath) as? Int ?? 0
             currentBreathCount = breathValue
             if currentBreathCount == 0 {
                 UIView.transition(with: self.breathCheckIcon, duration: 0.4,

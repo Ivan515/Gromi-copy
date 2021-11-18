@@ -40,8 +40,13 @@ class MainViewController: UIViewController {
         
         let seedsCount = UserDefaults.standard.get(key: .seedsCount) as? Int ?? 0
         counterLbl.text = "\(seedsCount)"
-        mainView.set(model: progressTask)
+        
         navigationController?.setNavigationBarHidden(true, animated: false)
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
+            if UIApplication.topViewController() == self {
+                self.mainView.set(model: self.progressTask)
+            }
+        }
     }
 
     @objc func changeLanguage() {
