@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="19162" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="19455" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
     <device id="retina6_1" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="19144"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="19454"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
@@ -33,6 +33,7 @@
                 <outlet property="mainHeightConstraint" destination="E2A-9G-6Bg" id="KD4-dj-1ep"/>
                 <outlet property="mainLeadingConstraint" destination="3qi-ZI-6gH" id="gxv-xC-1Kh"/>
                 <outlet property="mainView" destination="oso-wf-Yr4" id="07t-Ep-QOJ"/>
+                <outlet property="perDayMainView" destination="DPk-br-DZU" id="abg-KH-ePc"/>
                 <outlet property="priceDotView" destination="IYY-Tb-zCR" id="jNp-qB-X1c"/>
                 <outlet property="priceLbl" destination="Ux8-Xh-fHx" id="aVZ-q6-ejU"/>
                 <outlet property="priceValueLbl" destination="AKw-OE-ouG" id="481-w5-Hdt"/>

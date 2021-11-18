@@ -48,6 +48,9 @@ class TaskDetailsViewController: UIViewController {
     @IBOutlet weak var givesSeedsLbl: UILabel!
     @IBOutlet weak var givesRoundView: UIView!
     
+    @IBOutlet weak var perDayMainView: UIView!
+    
+    
     @IBOutlet weak var topViewHeightConstraint: NSLayoutConstraint! // 73 - 97
     @IBOutlet weak var bigImgWidthConstraint: NSLayoutConstraint! //292 - 202
     @IBOutlet weak var topConstraint: NSLayoutConstraint! // 15 - 0
@@ -61,12 +64,13 @@ class TaskDetailsViewController: UIViewController {
         super.viewDidLoad()
         configure()
         configureModel()
-        navigationController?.setNavigationBarHidden(isOnboard, animated: false)
+//        navigationController?.setNavigationBarHidden(isOnboard, animated: false)
     }
     
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
-        tabBarController?.setTabBar(hidden: true)
+        tabBarController?.setTabBar(hidden: true) 
+        navigationController?.setNavigationBarHidden(isOnboard, animated: false)
     }
     
     override func viewDidLayoutSubviews() {
@@ -93,8 +97,11 @@ class TaskDetailsViewController: UIViewController {
         
         daysLbl.text = model.daysString()
         
-        affirmCountLbl.text = "\(model.availableAffirmationsPerDay)"
-        breathCountLbl.text = "\(model.availableBreathPerDay)"
+//        affirmCountLbl.text = "\(model.availableAffirmationsPerDay)"
+//        breathCountLbl.text = "\(model.availableBreathPerDay)"
+        affirmCountLbl.text = "\(model.affiramtionsRepeatCount)"
+        breathCountLbl.text = "\(model.breathRepeatCount)"
+        
         circleImg.image = R.image.circleForDetails()//isCompleted ? R.image.greenCircle() : R.image.circle()
         
         let btnTitle = isCompleted ? "Grow_again".localized : "Growth".localized
@@ -109,8 +116,11 @@ class TaskDetailsViewController: UIViewController {
         costLbl.text = "\(model.treeCost)"
         givesValueLbl.text = "\(model.seedsRewardCount)"
         
-        affirmDescrLbl.text = makeTimeString(count: model.availableAffirmationsPerDay)
-        breathDescrLbl.text = makeTimeString(count: model.availableBreathPerDay)
+//        affirmDescrLbl.text = makeTimeString(count: model.availableAffirmationsPerDay)
+//        breathDescrLbl.text = makeTimeString(count: model.availableBreathPerDay)
+        
+        affirmDescrLbl.text = makeTimeString(count: model.affiramtionsRepeatCount)
+        breathDescrLbl.text = makeTimeString(count: model.breathRepeatCount)
         
         if isOnboard, SCREEN_SIZE.height <= 700 {
             topConstraint.constant = 25
@@ -119,6 +129,8 @@ class TaskDetailsViewController: UIViewController {
         if isOnboard, SCREEN_SIZE.height > 700 {
             topConstraint.constant = 55
         }
+        
+        perDayMainView.isHidden = true
     }
     
     func makeTimeString(count: Int) -> String {

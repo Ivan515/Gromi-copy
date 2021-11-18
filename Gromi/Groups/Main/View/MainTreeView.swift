@@ -120,8 +120,13 @@ class MainTreeView: BaseNibView {
             appDelegate.removePendingNotification(type: .deadReminder)
         }
         
-        affirmationsValueLbl.text = "\(model.availableAffirmationsPerDay)"
-        breathValueLbl.text = "\(model.availableBreathPerDay)"
+//        affirmationsValueLbl.text = "\(model.availableAffirmationsPerDay)"
+//        breathValueLbl.text = "\(model.availableBreathPerDay)"
+        
+        //no limits
+        affirmationsValueLbl.text = "\(model.affiramtionsRepeatCount)"
+        breathValueLbl.text = "\(model.breathRepeatCount)"
+        
         currentTaskLbl.isHidden = false
         currentTaskLbl.text = model.treeModel!.name.localized
         
@@ -367,7 +372,9 @@ extension MainTreeView {
             
             // задания на день выполненны, круг полный
             let afBlDate = UserDefaults.standard.get(key: .affiramationTaskBlockDate) as? Date ?? nil
-            if completedInDay >= taskModel.availableAffirmationsPerDay, afBlDate != nil {
+            //            if completedInDay >= taskModel.availableAffirmationsPerDay, afBlDate != nil {
+            if completedInDay >= taskModel.affiramtionsRepeatCount, afBlDate != nil {
+
                 affirmationsValueLbl.text = ""
                 if affirmCheckIcon.isHidden == false {
                     //чтобы не перерисовываелся
@@ -411,14 +418,17 @@ extension MainTreeView {
                 return
             }
             
-            let progress: Double = Double(completedInDay)/Double(taskModel.availableAffirmationsPerDay)
+//            let progress: Double = Double(completedInDay)/Double(taskModel.availableAffirmationsPerDay)
+            let progress: Double = Double(completedInDay)/Double(taskModel.affiramtionsRepeatCount)
+            
             let value = 360 * progress
             affirmCheckIcon.isHidden = value == 0
             self.affirmCheckIcon.isHidden = true
             progressAffirmation.animate(toAngle: value, duration: 1) { (_) in
                 //count of left tasks
             }
-            let a = taskModel.availableAffirmationsPerDay
+//            let a = taskModel.availableAffirmationsPerDay
+            let a = taskModel.affiramtionsRepeatCount
             let afTaskValue = a - completedInDay
             affirmationsValueLbl.text = "\(afTaskValue)"
 //            progressAffirmation.progress = progress
@@ -443,7 +453,8 @@ extension MainTreeView {
             }
             
             let brBlDate = UserDefaults.standard.get(key: .breathTaskBlockDate) as? Date ?? nil
-            if completedBreathInDay >= taskModel.availableBreathPerDay, brBlDate != nil {
+//            if completedBreathInDay >= taskModel.availableBreathPerDay, brBlDate != nil {
+            if completedBreathInDay >= taskModel.breathRepeatCount, brBlDate != nil {
                 breathValueLbl.text = ""
                 if breathCheckIcon.isHidden == false {
                     //чтобы не перерисовываелся
@@ -486,7 +497,8 @@ extension MainTreeView {
                 return
             }
             
-            let progress: Double = Double(completedBreathInDay) / Double(taskModel.availableBreathPerDay)
+//            let progress: Double = Double(completedBreathInDay) / Double(taskModel.availableBreathPerDay)
+            let progress: Double = Double(completedBreathInDay) / Double(taskModel.breathRepeatCount)
             let value = 360 * progress
             breathCheckIcon.isHidden = value == 0
             self.breathValueLbl.isHidden = false
@@ -494,7 +506,8 @@ extension MainTreeView {
             progressBreath.animate(toAngle: value, duration: 1) { (_) in
                 //count of left tasks
             }
-            let breathTaskValue = taskModel.availableBreathPerDay - completedBreathInDay
+//            let breathTaskValue = taskModel.availableBreathPerDay - completedBreathInDay
+            let breathTaskValue = taskModel.breathRepeatCount - completedBreathInDay
             breathValueLbl.text = "\(breathTaskValue)"
 //            progressBreath.progress = progress
             return

@@ -204,12 +204,12 @@ extension MainViewController: MainActivityDelegate {
             return
         }
         
-        if progressTask.checkAfTasksBlocked() {
-            //перерыв между днями
-            let blockMinutes = progressTask.getAfBlockTime()
-            router.openAFUnavailable(time: blockMinutes)
-            return
-        }
+//        if progressTask.checkAfTasksBlocked() {
+//            //перерыв между днями
+//            let blockMinutes = progressTask.getAfBlockTime()
+//            router.openAFUnavailable(time: blockMinutes)
+//            return
+//        }
 
 //        if progressTask.checkIsBreakTask(mode: .affirmation) {
 //            //перерыв между заданиями
@@ -229,12 +229,12 @@ extension MainViewController: MainActivityDelegate {
             router.openBreathTaskDone()
             return
         }
-        if progressTask?.checkBreathTasksBlocked() ?? false {
-            //перерыв между заданиями дневной
-            let blockMinutes = progressTask?.getBreathBlockTime() ?? 0
-            router.openBreathUnavailable(time: blockMinutes)
-            return
-        }
+//        if progressTask?.checkBreathTasksBlocked() ?? false {
+//            //перерыв между заданиями дневной
+//            let blockMinutes = progressTask?.getBreathBlockTime() ?? 0
+//            router.openBreathUnavailable(time: blockMinutes)
+//            return
+//        }
         
 //        if progressTask?.checkIsBreakTask(mode: .breath) ?? false {
 //            //перерыв между заданиями

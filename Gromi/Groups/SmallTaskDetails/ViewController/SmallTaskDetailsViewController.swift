@@ -38,6 +38,9 @@ class SmallTaskDetailsViewController: UIViewController {
     @IBOutlet weak var brValueLbl: UILabel!
     @IBOutlet weak var brTimeLbl: UILabel!
     
+    @IBOutlet weak var perDayMainView: UIView!
+    
+    
     @IBOutlet weak var mainHeightConstraint: NSLayoutConstraint!
     @IBOutlet weak var imgHeightConstraint: NSLayoutConstraint!
     @IBOutlet weak var bigCircleHeightConstraint: NSLayoutConstraint!
@@ -78,12 +81,12 @@ class SmallTaskDetailsViewController: UIViewController {
         
         daysLbl.text = model.daysString()
         
-        afValueLbl.text = "\(model.availableAffirmationsPerDay)"
-        brValueLbl.text = "\(model.availableBreathPerDay)"
-//        circleImg.image = R.image.circleForDetails()//isCompleted ? R.image.greenCircle() : R.image.circle()
+//        afValueLbl.text = "\(model.availableAffirmationsPerDay)"
+//        brValueLbl.text = "\(model.availableBreathPerDay)"
         
-//        topConstraint.constant = SCREEN_SIZE.height > 700 ? 15 : 0
-//        bigImgWidthConstraint.constant = SCREEN_SIZE.height > 700 ? 292 : 242
+        afValueLbl.text = "\(model.affiramtionsRepeatCount)"
+        brValueLbl.text = "\(model.breathRepeatCount)"
+        
         imgView.layoutIfNeeded()
         imgView.makeRound()
         
@@ -96,8 +99,13 @@ class SmallTaskDetailsViewController: UIViewController {
         giveValueLbl.changeFont(ofText: "Seeds".localized.lowercased(), with: UIFont.systemFont(ofSize: 12, weight: .medium))
         giveValueLbl.changeTextColor(ofText: "Seeds".localized.lowercased(), with: UIColor().hex("7987A2"))
         
-        afTimeLbl.text = model.availableAffirmationsPerDay > 1 ? "Times_a_day".localized.lowercased() : "Time_a_day".localized.lowercased()
-        brTimeLbl.text = model.availableBreathPerDay > 1 ? "Times_a_day".localized.lowercased() : "Time_a_day".localized.lowercased()
+//        afTimeLbl.text = model.availableAffirmationsPerDay > 1 ? "Times_a_day".localized.lowercased() : "Time_a_day".localized.lowercased()
+//        brTimeLbl.text = model.availableBreathPerDay > 1 ? "Times_a_day".localized.lowercased() : "Time_a_day".localized.lowercased()
+        
+        afTimeLbl.text = "Times".localized.lowercased()
+        brTimeLbl.text = "Times".localized.lowercased()
+        
+        perDayMainView.isHidden = true
     }
 }
 
