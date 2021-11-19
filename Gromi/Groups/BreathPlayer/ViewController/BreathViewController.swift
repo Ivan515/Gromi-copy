@@ -54,11 +54,13 @@ class BreathViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         configure()
+        UIApplication.shared.isIdleTimerDisabled = true
 //        playerBotConstraint.constant = -SCREEN_SIZE.height
     }
     
     override func viewWillDisappear(_ animated: Bool) {
         super.viewWillDisappear(animated)
+        UIApplication.shared.isIdleTimerDisabled = false
         infoView.isHidden = true
         player?.stopAction()
         player = nil
