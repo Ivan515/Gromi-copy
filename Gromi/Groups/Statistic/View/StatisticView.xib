@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="17701" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="19455" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
     <device id="retina6_1" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="17703"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="19454"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
@@ -44,37 +44,37 @@
                     <nil key="highlightedColor"/>
                 </label>
                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="jNZ-Gq-JTy">
-                    <rect key="frame" x="0.0" y="34" width="375" height="112"/>
+                    <rect key="frame" x="16" y="34" width="343" height="112"/>
                     <subviews>
                         <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="mgQ-YW-bkd">
-                            <rect key="frame" x="0.0" y="0.0" width="375" height="112"/>
+                            <rect key="frame" x="0.0" y="0.0" width="343" height="112"/>
                             <subviews>
                                 <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="Separator" translatesAutoresizingMaskIntoConstraints="NO" id="zuI-B3-b43">
-                                    <rect key="frame" x="180" y="10" width="15" height="92"/>
+                                    <rect key="frame" x="164" y="10" width="15" height="92"/>
                                     <constraints>
                                         <constraint firstAttribute="width" constant="15" id="0bC-re-A1s"/>
                                     </constraints>
                                 </imageView>
                                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="jwD-ac-sHy">
-                                    <rect key="frame" x="0.0" y="10" width="180" height="22"/>
+                                    <rect key="frame" x="0.0" y="10" width="164" height="22"/>
                                     <fontDescription key="fontDescription" type="system" pointSize="18"/>
                                     <nil key="textColor"/>
                                     <nil key="highlightedColor"/>
                                 </label>
                                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="A1t-7B-VyY">
-                                    <rect key="frame" x="195" y="10" width="180" height="22"/>
+                                    <rect key="frame" x="179" y="10" width="164" height="22"/>
                                     <fontDescription key="fontDescription" type="system" pointSize="18"/>
                                     <nil key="textColor"/>
                                     <nil key="highlightedColor"/>
                                 </label>
                                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="dwd-Sf-yuq">
-                                    <rect key="frame" x="0.0" y="42" width="180" height="41"/>
+                                    <rect key="frame" x="0.0" y="42" width="164" height="41"/>
                                     <fontDescription key="fontDescription" type="system" weight="light" pointSize="34"/>
                                     <nil key="textColor"/>
                                     <nil key="highlightedColor"/>
                                 </label>
                                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lgO-QY-GWr">
-                                    <rect key="frame" x="195" y="42" width="180" height="41"/>
+                                    <rect key="frame" x="179" y="42" width="164" height="41"/>
                                     <fontDescription key="fontDescription" type="system" weight="light" pointSize="34"/>
                                     <nil key="textColor"/>
                                     <nil key="highlightedColor"/>
@@ -113,9 +113,9 @@
             <viewLayoutGuide key="safeArea" id="s9N-vH-K3N"/>
             <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
             <constraints>
-                <constraint firstItem="jNZ-Gq-JTy" firstAttribute="leading" secondItem="I2b-NA-1y1" secondAttribute="leading" id="8Nu-vL-EKa"/>
+                <constraint firstItem="jNZ-Gq-JTy" firstAttribute="leading" secondItem="I2b-NA-1y1" secondAttribute="leading" constant="16" id="8Nu-vL-EKa"/>
                 <constraint firstItem="l6W-AQ-fVa" firstAttribute="leading" secondItem="APY-KW-cRc" secondAttribute="trailing" constant="12" id="A6c-VH-J3c"/>
-                <constraint firstAttribute="trailing" secondItem="jNZ-Gq-JTy" secondAttribute="trailing" id="IMo-wR-Z6Z"/>
+                <constraint firstAttribute="trailing" secondItem="jNZ-Gq-JTy" secondAttribute="trailing" constant="16" id="IMo-wR-Z6Z"/>
                 <constraint firstAttribute="bottom" secondItem="jNZ-Gq-JTy" secondAttribute="bottom" id="R9w-Q5-UDz"/>
                 <constraint firstItem="mgQ-YW-bkd" firstAttribute="top" secondItem="l6W-AQ-fVa" secondAttribute="bottom" constant="12" id="dTO-3s-rTF"/>
                 <constraint firstItem="APY-KW-cRc" firstAttribute="centerY" secondItem="l6W-AQ-fVa" secondAttribute="centerY" id="e8R-Yx-DzL"/>

@@ -8,7 +8,7 @@
 import UIKit
 import KDCircularProgress
 
-class TotalProgressView: UIView {
+class TotalProgressView: BaseNibView {
 
     @IBOutlet weak var circleView: UIView!
     @IBOutlet weak var affirmationCircleView: UIView!
@@ -16,39 +16,63 @@ class TotalProgressView: UIView {
     @IBOutlet weak var breathCircleView: UIView!
     @IBOutlet weak var breathValueLbl: UILabel!
     @IBOutlet weak var totalLbl: UILabel!
+    @IBOutlet weak var mainView: UIView!
+    @IBOutlet weak var shadowView: UIView!
+    
+    @IBOutlet weak var progressAffirmation: KDCircularProgress!
+    
     
     private var isfirst = true
     
-    private var progressAffirmation: KDCircularProgress!
-    private var progressBreath: KDCircularProgress!
+    private var afDuration: Int!
+    private var brDuration: Int!
     
     override func awakeFromNib() {
-        super.awakeFromNib()
-        configure()
+        super.awakeFromNib()   
     }
     
+    
     override func draw(_ rect: CGRect) {
+        configureText()
         if isfirst == false { return }
-        progressAffirmation = KDCircularProgress(frame: CGRect(x: -5, y: -5, width: 155, height: 155))
-        configureProgressView(progressView: progressAffirmation, centerView: circleView, fillColor: .affirmationsColor)
-        progressAffirmation.progress = 0.6
-        circleView.addSubview(progressAffirmation)
         isfirst = false
+        configure()
+        shadowView.configureShadow()
+        mainView.baseConfig()
+        configureProgressView(progressView: progressAffirmation, fillColor: .affirmationsColor)
+        update()
+    }
+    
+    func set(afDurationSeconds: Int, brDurationSeconds: Int) {
+        self.afDuration = afDurationSeconds
+        self.brDuration = brDurationSeconds
+        update()
+    }
+    
+    func update() {
+        let totalTime = afDuration + brDuration
+        let totalTimeString = totalTime.convertSecondsForStatistic()
+        totalLbl.text = totalTimeString
+        
+        let afAngle = Double((Double(afDuration) / Double(totalTime)) * 360)
+        if progressAffirmation == nil { return }
+        DispatchQueue.main.async {
+            self.progressAffirmation.animate(toAngle: afAngle, duration: 0.3) { _ in
+            }
+        }
     }
 
 }
 
 extension TotalProgressView {
     func configure() {
-        baseConfig()
         circleView.baseConfig(isRound: true)
-        
         affirmationCircleView.makeRound()
         affirmationCircleView.backgroundColor = .affirmationsColor
         breathCircleView.makeRound()
         breathCircleView.backgroundColor = .breathColor
         configureText()
-
+        mainView.baseConfig()
     }
     
     func configureText() {
@@ -56,7 +80,7 @@ extension TotalProgressView {
         breathValueLbl.text = "Breathing".localized
     }
     
-    func configureProgressView(progressView: KDCircularProgress, centerView: UIView, fillColor: UIColor) {
+    func configureProgressView(progressView: KDCircularProgress, fillColor: UIColor) {
         progressView.backgroundColor = .clear
         progressView.startAngle = -90
         progressView.progressThickness = 0.4
@@ -68,6 +92,5 @@ extension TotalProgressView {
         progressView.glowAmount = 0.0
         progressView.set(colors: fillColor)
         progressView.trackColor = .breathColor
-//        progressView.center = centerView.center
     }
 }

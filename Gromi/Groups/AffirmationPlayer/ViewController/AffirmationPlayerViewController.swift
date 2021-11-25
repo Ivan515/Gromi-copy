@@ -205,9 +205,11 @@ extension AffirmationPlayerViewController: PlayerDelegate {
         let availableAfCount = UserDefaults.standard.get(key: .availableAffirmationsTaskCount) as? Int ?? 1
         UserDefaults.standard.save(value: availableAfCount - 1, key: .availableAffirmationsTaskCount)
         
+        let totalAfSecond = UserDefaults.standard.get(key: .totalAfSeconds) as? Int ?? 0
         let savedTaskSeconds = UserDefaults.standard.get(key: .affirmationsTaskSeconds) as? Int ?? 0
         let seconsDuration = Int(player?.getTimeDuration(fileName: fileName) ?? 0)
         UserDefaults.standard.save(value: savedTaskSeconds + seconsDuration, key: .affirmationsTaskSeconds)
+        UserDefaults.standard.save(value: totalAfSecond + seconsDuration, key: .totalAfSeconds)
         if availableAfCount - 1 <= 0 {
             UserDefaults.standard.save(value: Date(), key: .affiramationTaskBlockDate)
         }

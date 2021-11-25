@@ -29,6 +29,7 @@ class TaskModel: Object {
     @objc dynamic var minimalDaysCount: Int = 0
     @objc dynamic var isInProgress: Bool = false
     @objc dynamic var isComplete: Bool = false
+    @objc dynamic var isDead: Bool = false
     @objc dynamic var completeDate: Date? = nil
     @objc dynamic var lastCollectDate: Date? = nil
     @objc dynamic var availableAffirmationsPerDay: Int = 0
@@ -54,6 +55,7 @@ class TaskModel: Object {
         self.minimalDaysCount = minimalDaysCount
         self.isInProgress = false
         self.isComplete = false
+        self.isDead = false
         self.availableAffirmationsPerDay = availableAffirmationsPerDay
         self.availableBreathPerDay = availableBreathPerDay
         self.treeModel = treeModel
@@ -70,9 +72,26 @@ class TaskModel: Object {
         self.minimalDaysCount = completedTask.minimalDaysCount
         self.isInProgress = completedTask.isInProgress
         self.isComplete = completedTask.isComplete
+        self.isDead = completedTask.isDead
         self.completeDate = completedTask.completeDate
         self.lastCollectDate = completedTask.lastCollectDate
         self.treeModel = completedTask.treeModel
+        
+        super.init()
+    }
+    
+    init(task: DeadTaskModel) {
+        self.id = task.id
+        self.affiramtionsRepeatCount = task.affiramtionsRepeatCount
+        self.breathRepeatCount = task.breathRepeatCount
+        self.seedsRewardCount = task.seedsRewardCount
+        self.minimalDaysCount = task.minimalDaysCount
+        self.isInProgress = task.isInProgress
+        self.isComplete = task.isComplete
+        self.isDead = task.isDead
+        self.completeDate = task.completeDate
+        self.lastCollectDate = task.lastCollectDate
+        self.treeModel = task.treeModel
         
         super.init()
     }
@@ -84,6 +103,9 @@ extension TaskModel {
     }
     
     func isTreeDead() -> Bool {
+        if isDead { //сначала проверяется по дате 
+            return true
+        }
         guard let date = UserDefaults.standard.get(key: .lastTaskDate) as? Date else {return false}
         let dif = Calendar.current.dateComponents([.minute], from: date, to: Date())
         print("\n\n#####\nTime to DEAD \(TIME_TO_TREE_DEAD - dif.minute!)\n#####\n\n\n")

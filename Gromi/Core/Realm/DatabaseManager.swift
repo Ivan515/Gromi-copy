@@ -44,7 +44,6 @@ extension DatabaseManager {
             
             let completedModel = CompletedTaskModel(task: model)
             
-//            completed?.arrayOfModels.append(model)
             completed?.arrayOfModels.append(completedModel)
             realm.add(completed!)
             if let progressTask = getInProgressTask() {
@@ -70,6 +69,42 @@ extension DatabaseManager {
         
     }
     
+    func saveDeadTask(_ model: TaskModel) {
+        try! realm.write {
+            if realm.objects(DeadTreeTasks.self).first == nil {
+                realm.add(DeadTreeTasks())
+            }
+            let allDead = realm.objects(DeadTreeTasks.self).first
+            
+//            model.isInProgress = false
+            model.isDead = true
+            model.completeDate = Date()
+            
+            let deadModel = DeadTaskModel(task: model)
+            
+            allDead?.arrayOfModels.append(deadModel)
+            realm.add(allDead!)
+//            if let progressTask = getInProgressTask() {
+//                realm.delete(progressTask)
+//            }
+        }
+    }
+    
+    func getAllDeadTasks() -> [TaskModel] {
+        if let a = realm.objects(DeadTreeTasks.self).first?.arrayOfModels {
+            let result: [DeadTaskModel] = Array(a)
+            var models: [TaskModel] = []
+            for r in result {
+                let m = TaskModel(task: r)
+                models.append(m)
+            }
+            print("\n\n\n All dead tasks")
+            print(models)
+            return Array(models)
+        }
+        return []
+    }
+    
     func updateTask(_ model: TaskModel) {
         try! realm.write {
             realm.add(model)
@@ -91,6 +126,13 @@ extension DatabaseManager {
             task.completeDate = nil
             task.isComplete = false
             realm.add(task)
+        }
+    }
+    
+    func saveIsDead(m: TaskModel) {
+        try! realm.write {
+            m.isDead = true
+            realm.add(m)
         }
     }
     

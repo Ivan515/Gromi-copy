@@ -128,6 +128,7 @@ PODS:
   - RealmSwift (10.18.0):
     - Realm (= 10.18.0)
   - SwiftGifOrigin (1.7.0)
+  - TPKeyboardAvoiding (1.3.5)
 
 DEPENDENCIES:
   - Amplitude (~> 8.3.0)
@@ -140,6 +141,7 @@ DEPENDENCIES:
   - R.swift
   - RealmSwift
   - SwiftGifOrigin
+  - TPKeyboardAvoiding
 
 SPEC REPOS:
   trunk:
@@ -163,6 +165,7 @@ SPEC REPOS:
     - Realm
     - RealmSwift
     - SwiftGifOrigin
+    - TPKeyboardAvoiding
 
 SPEC CHECKSUMS:
   Amplitude: c25a44ad72b84e684fcf67c478c1fb5c95e286a3
@@ -185,7 +188,8 @@ SPEC CHECKSUMS:
   Realm: b8b0a36bf48c39c50fd8cee7ac34005e6d887ddd
   RealmSwift: fe2f33d731f47aaf4c3618930f9f7cf7b935c33f
   SwiftGifOrigin: fbd6cf37afcfcf97a5c3db996ddc0492e5c5c145
+  TPKeyboardAvoiding: d55b3ea7b362540af8fcf36aa3ed2e87bf210cc6
 
-PODFILE CHECKSUM: 3151f689df89e3716a497f5210553ea1fc823933
+PODFILE CHECKSUM: 8804d90c4bc1ec67f2d5176fb12499c49b5f6837
 
 COCOAPODS: 1.11.2

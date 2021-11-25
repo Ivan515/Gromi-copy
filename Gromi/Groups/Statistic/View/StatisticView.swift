@@ -35,7 +35,7 @@ class StatisticView: BaseNibView {
     override func draw(_ rect: CGRect) {
         if isFirst == false {return}
         isFirst = false
-        
+        configure()
         mainBackView.baseConfig()
         mainBackView.configureShadow()
         
@@ -48,11 +48,15 @@ class StatisticView: BaseNibView {
         self.model = model
         configureTexts()
     }
+    
+    func setData(timeString: String, times: Int) {
+        totalValueLbl.text = timeString
+        sessionsValueLbl.text = "\(times)"
+    }
 }
 
 extension StatisticView {
     func configure() {
-        
         titleLbl.textColor = .titleTextColor
         titleView.makeRound()
         totalLbl.textColor = .titleTextColor

@@ -139,6 +139,10 @@ class MainTreeView: BaseNibView {
         checkTaskName()
         if model.isTreeDead() {
             deadState()
+            if model.isDead == false {
+                DatabaseManager.shared.saveIsDead(m: model)
+                DatabaseManager.shared.saveDeadTask(model)
+            }
             return
         }
         checkTaskStatus()
@@ -215,7 +219,10 @@ class MainTreeView: BaseNibView {
         grwoNewBtn.titleLabel?.font = UIFont.systemFont(ofSize: 16, weight: .medium)
         grwoNewBtn.backgroundColor = UIColor().hex("34C759")
         grwoNewBtn.setTitleColor(.white, for: .normal)
-        progressTask.progress = 0
+        DispatchQueue.main.async {
+            self.progressTask.animate(toAngle: 0, duration: 0.1, completion: nil)
+//            self.progressTask.progress = 0
+        }
         
         actionBackView.isHidden = false
         descrLbl.text = "DeadDescription".localized

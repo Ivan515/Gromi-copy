@@ -12,7 +12,7 @@ var IS_Production = true
 
 let SCREEN_SIZE = UIScreen.main.bounds
 
-let REALM_SCHEME_NUMBER = 5
+let REALM_SCHEME_NUMBER = 6
 
 let PUSH_SEEDS_COLLECTION_TIME_LAG = IS_Production ? 1440 : 9//10
 let PUSH_NEW_TREE_TIME_LAG =  IS_Production ? 1380 : 10//10 // 1380 = 23 hours

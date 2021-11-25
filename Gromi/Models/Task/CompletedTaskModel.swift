@@ -17,6 +17,7 @@ class CompletedTaskModel: Object {
     @objc dynamic var minimalDaysCount: Int = 0
     @objc dynamic var isInProgress: Bool = false
     @objc dynamic var isComplete: Bool = false
+    @objc dynamic var isDead: Bool = false
     @objc dynamic var completeDate: Date? = nil
     @objc dynamic var lastCollectDate: Date? = nil
     @objc dynamic var treeModel: TreeModel? = nil
@@ -38,6 +39,7 @@ class CompletedTaskModel: Object {
         self.minimalDaysCount = task.minimalDaysCount
         self.isInProgress = false
         self.isComplete = true
+        self.isDead = false
         self.completeDate = Date()
         self.lastCollectDate = Date()
         self.treeModel = task.treeModel

@@ -18,6 +18,19 @@ extension Int {
         return (sMins, sSec)
     }
     
+    func secodndsToHHMM() -> String {
+        let values = self.convertToMinSec()
+        return "HH:mm".localized(arguments: ["\(values.0)", "\(values.1)"])
+    }
+    
+    func convertSecondsForStatistic() -> String {
+        let values = self.convertToMinSec()
+        if values.hours == 0 {
+            return "MM:ss".localized(arguments: ["\(values.minutes)", "\(values.seconds)"])
+        }
+        return "HH:mm".localized(arguments: ["\(values.hours)", "\(values.minutes)"])
+    }
+    
     func secondsToINTMinutesSeconds() -> (Int, Int) {
         let mins = ((self % 3600) / 60)        
         let sec = (self % 3600) % 60

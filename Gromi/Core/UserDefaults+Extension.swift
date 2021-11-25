@@ -78,6 +78,11 @@ enum UserDefaultKeys: String {
     case minutesToDeaadTree = "minutesToDeaadTree"
     case deadOverlayShowed = "deadOverlayShowed"
     
+    case totalAfDone = "totalAfDone"
+    case totalBrDone = "totalBrDone"
+    case totalAfSeconds = "totalAfSeconds"
+    case totalBrSeconds = "totalBrSeconds"
+    
     var key: String {
         return rawValue
     }

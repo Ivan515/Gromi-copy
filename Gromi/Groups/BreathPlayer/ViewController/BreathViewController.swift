@@ -153,9 +153,11 @@ extension BreathViewController {
     }
     
     func updateUDonEndPlay() {
+        let totalBrSeconds = UserDefaults.standard.get(key: .totalBrSeconds) as? Int ?? 0
         let savedTaskSeconds = UserDefaults.standard.get(key: .breathTaskSeconds) as? Int ?? 0
         let seconsDuration = Int(player?.getTimeDuration(fileName: model.soundFileName) ?? 0)
         UserDefaults.standard.save(value: savedTaskSeconds + seconsDuration, key: .breathTaskSeconds)
+        UserDefaults.standard.save(value: totalBrSeconds + seconsDuration, key: .totalBrSeconds)
         
         let availableBreathTaskCount = UserDefaults.standard.get(key: .availableBreathTaskCount) as? Int ?? 0
         UserDefaults.standard.save(value: availableBreathTaskCount - 1, key: .availableBreathTaskCount)
