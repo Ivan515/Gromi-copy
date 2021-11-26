@@ -40,7 +40,6 @@ class TotalProgressView: BaseNibView {
         shadowView.configureSmallShadow(blackOpacity: 0.7)
         mainView.baseConfig()
         configureProgressView(progressView: progressAffirmation, fillColor: .affirmationsColor)
-//        update()
     }
     
     func set(afDurationSeconds: Int, brDurationSeconds: Int) {
@@ -52,7 +51,15 @@ class TotalProgressView: BaseNibView {
     func update() {
         let totalTime = afDuration + brDuration
         let totalTimeString = totalTime.convertSecondsForStatistic()
-        totalLbl.text = totalTimeString
+        totalLbl.text = totalTimeString.lowercased()
+        
+        // быстрый костылёк
+        totalLbl.changeFont(ofText: "h", with: UIFont.systemFont(ofSize: 20, weight: .light))
+        totalLbl.changeFont(ofText: "m", with: UIFont.systemFont(ofSize: 20, weight: .light))
+        totalLbl.changeFont(ofText: "s", with: UIFont.systemFont(ofSize: 20, weight: .light))
+        totalLbl.changeFont(ofText: "ч", with: UIFont.systemFont(ofSize: 20, weight: .light))
+        totalLbl.changeFont(ofText: "м", with: UIFont.systemFont(ofSize: 20, weight: .light))
+        totalLbl.changeFont(ofText: "с", with: UIFont.systemFont(ofSize: 20, weight: .light))
         
         let afAngle = totalTime > 0 ? Double((Double(afDuration) / Double(totalTime)) * 360) : 0
         if progressAffirmation == nil || afAngle == 0 { return }
@@ -79,6 +86,8 @@ extension TotalProgressView {
     func configureText() {
         affirmationValueLbl.text = "Affirmations".localized
         breathValueLbl.text = "Breathing".localized
+        
+        totalLbl.font = UIFont.systemFont(ofSize: 26, weight: .light)
     }
     
     func configureProgressView(progressView: KDCircularProgress, fillColor: UIColor) {
@@ -93,12 +102,5 @@ extension TotalProgressView {
         progressView.glowAmount = 0.0
         progressView.set(colors: fillColor)
         progressView.trackColor = .mainColor
-//        progressView.progressLayer.borderWidth = 1
-//        progressView.progressLayer.borderColor = UIColor.affirmationsColor.cgColor
-        progressView.layer.borderWidth = 1
-        progressView.layer.borderColor = UIColor.white.withAlphaComponent(0.2).cgColor
-        progressView.makeRound()
-        
-//        trackColor = .breathColor
     }
 }

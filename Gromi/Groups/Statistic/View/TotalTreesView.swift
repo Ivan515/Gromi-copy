@@ -37,7 +37,9 @@ class TotalTreesView: BaseNibView {
 
 extension TotalTreesView {
     func configure() {
-        mainView.baseConfig()
+//        mainView.baseConfig()
+//        mainView.layer.borderWidth = 0
+        mainView.backgroundColor = .mainColor
         grownTxtLbl.font = UIFont.systemFont(ofSize: 15)
         grownTxtLbl.textColor = UIColor().hex("7987A2")
         grownTxtLbl.text = "GrownTrees".localized.lowercased()

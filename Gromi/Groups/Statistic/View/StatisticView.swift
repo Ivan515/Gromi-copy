@@ -52,6 +52,14 @@ class StatisticView: BaseNibView {
     func setData(timeString: String, times: Int) {
         totalValueLbl.text = timeString
         sessionsValueLbl.text = "\(times)"
+        
+        // быстрый костылёк
+        totalValueLbl.changeFont(ofText: "h", with: UIFont.systemFont(ofSize: 24, weight: .light))
+        totalValueLbl.changeFont(ofText: "m", with: UIFont.systemFont(ofSize: 24, weight: .light))
+        totalValueLbl.changeFont(ofText: "s", with: UIFont.systemFont(ofSize: 24, weight: .light))
+        totalValueLbl.changeFont(ofText: "ч", with: UIFont.systemFont(ofSize: 24, weight: .light))
+        totalValueLbl.changeFont(ofText: "м", with: UIFont.systemFont(ofSize: 24, weight: .light))
+        totalValueLbl.changeFont(ofText: "с", with: UIFont.systemFont(ofSize: 24, weight: .light))
     }
 }
 
