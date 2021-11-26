@@ -15,37 +15,39 @@
                 <outlet property="deadValueLbl" destination="Xw2-3o-TT9" id="hju-Zk-1Zq"/>
                 <outlet property="grownTxtLbl" destination="JlF-Zq-3Wi" id="b99-VA-3cl"/>
                 <outlet property="grownValueLbl" destination="zIA-oj-2Ib" id="Eyw-Jf-Jba"/>
+                <outlet property="heightConstraint" destination="OdB-bd-Cro" id="LQL-rX-nmc"/>
                 <outlet property="mainView" destination="zPH-MQ-k9V" id="yEv-Ao-N0V"/>
+                <outlet property="topConstraint" destination="oPs-Nk-5wM" id="1S2-f3-oJe"/>
             </connections>
         </placeholder>
         <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
         <view contentMode="scaleToFill" id="iN0-l3-epB">
-            <rect key="frame" x="0.0" y="0.0" width="414" height="85"/>
+            <rect key="frame" x="0.0" y="0.0" width="414" height="105"/>
             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
             <subviews>
                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="zPH-MQ-k9V">
-                    <rect key="frame" x="0.0" y="0.0" width="414" height="85"/>
+                    <rect key="frame" x="0.0" y="0.0" width="414" height="105"/>
                     <subviews>
                         <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="Separator" translatesAutoresizingMaskIntoConstraints="NO" id="PET-2f-wA0">
-                            <rect key="frame" x="199.5" y="11" width="15" height="60"/>
+                            <rect key="frame" x="199.5" y="31" width="15" height="60"/>
                             <constraints>
                                 <constraint firstAttribute="width" constant="15" id="qOL-cJ-ZHV"/>
                             </constraints>
                         </imageView>
                         <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="HorizontalLine" translatesAutoresizingMaskIntoConstraints="NO" id="jMS-JP-UFo">
-                            <rect key="frame" x="16" y="0.0" width="382" height="4"/>
+                            <rect key="frame" x="16" y="20" width="382" height="4"/>
                             <constraints>
                                 <constraint firstAttribute="height" constant="4" id="kxm-OV-AM4"/>
                             </constraints>
                         </imageView>
                         <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="HorizontalLine" translatesAutoresizingMaskIntoConstraints="NO" id="6yD-LO-zni">
-                            <rect key="frame" x="20" y="81" width="378" height="4"/>
+                            <rect key="frame" x="20" y="101" width="378" height="4"/>
                             <constraints>
                                 <constraint firstAttribute="height" constant="4" id="jdo-RG-P8d"/>
                             </constraints>
                         </imageView>
                         <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="yeR-FA-qbq">
-                            <rect key="frame" x="20" y="4" width="185.5" height="77"/>
+                            <rect key="frame" x="20" y="24" width="185.5" height="77"/>
                             <subviews>
                                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="JlF-Zq-3Wi">
                                     <rect key="frame" x="72" y="47" width="42" height="21"/>
@@ -69,7 +71,7 @@
                             </constraints>
                         </view>
                         <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="NpG-gb-xiq">
-                            <rect key="frame" x="208.5" y="4" width="185.5" height="77"/>
+                            <rect key="frame" x="208.5" y="24" width="185.5" height="77"/>
                             <subviews>
                                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="CXf-5p-Td5">
                                     <rect key="frame" x="72" y="47" width="42" height="21"/>
@@ -103,14 +105,14 @@
                         <constraint firstItem="6yD-LO-zni" firstAttribute="top" secondItem="NpG-gb-xiq" secondAttribute="bottom" id="GeC-9D-eb8"/>
                         <constraint firstItem="NpG-gb-xiq" firstAttribute="top" secondItem="jMS-JP-UFo" secondAttribute="bottom" id="McI-wn-72e"/>
                         <constraint firstAttribute="trailing" secondItem="jMS-JP-UFo" secondAttribute="trailing" constant="16" id="N88-ld-3yN"/>
-                        <constraint firstAttribute="height" constant="85" id="OdB-bd-Cro"/>
+                        <constraint firstAttribute="height" constant="105" id="OdB-bd-Cro"/>
                         <constraint firstItem="PET-2f-wA0" firstAttribute="centerX" secondItem="zPH-MQ-k9V" secondAttribute="centerX" id="P68-9q-nz2"/>
                         <constraint firstItem="6yD-LO-zni" firstAttribute="leading" secondItem="zPH-MQ-k9V" secondAttribute="leading" constant="20" id="R9w-tc-Iyo"/>
                         <constraint firstItem="yeR-FA-qbq" firstAttribute="top" secondItem="jMS-JP-UFo" secondAttribute="bottom" id="XTS-K8-57v"/>
                         <constraint firstItem="6yD-LO-zni" firstAttribute="top" secondItem="PET-2f-wA0" secondAttribute="bottom" constant="10" id="dlP-9g-RRk"/>
                         <constraint firstItem="yeR-FA-qbq" firstAttribute="leading" secondItem="zPH-MQ-k9V" secondAttribute="leading" constant="20" symbolic="YES" id="dw2-uf-N1r"/>
                         <constraint firstItem="NpG-gb-xiq" firstAttribute="leading" secondItem="PET-2f-wA0" secondAttribute="trailing" constant="-6" id="ggp-9t-hay"/>
-                        <constraint firstItem="jMS-JP-UFo" firstAttribute="top" secondItem="zPH-MQ-k9V" secondAttribute="top" id="oPs-Nk-5wM"/>
+                        <constraint firstItem="jMS-JP-UFo" firstAttribute="top" secondItem="zPH-MQ-k9V" secondAttribute="top" constant="20" id="oPs-Nk-5wM"/>
                         <constraint firstAttribute="trailing" secondItem="NpG-gb-xiq" secondAttribute="trailing" constant="20" id="q1y-Qd-AKA"/>
                     </constraints>
                 </view>
@@ -125,7 +127,7 @@
                 <constraint firstItem="zPH-MQ-k9V" firstAttribute="leading" secondItem="iN0-l3-epB" secondAttribute="leading" id="rZB-gH-JPu"/>
             </constraints>
             <freeformSimulatedSizeMetrics key="simulatedDestinationMetrics"/>
-            <point key="canvasLocation" x="137.68115942028987" y="184.82142857142856"/>
+            <point key="canvasLocation" x="137.68115942028987" y="184.48660714285714"/>
         </view>
     </objects>
     <resources>

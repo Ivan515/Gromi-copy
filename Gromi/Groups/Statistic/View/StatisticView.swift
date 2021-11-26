@@ -37,7 +37,7 @@ class StatisticView: BaseNibView {
         isFirst = false
         configure()
         mainBackView.baseConfig()
-        mainBackView.configureShadow()
+        mainBackView.configureSmallShadow(blackOpacity: 0.7)
         
 //        separatorView.baseConfig()
 //        separatorView.configureShadow()
@@ -59,8 +59,8 @@ extension StatisticView {
     func configure() {
         titleLbl.textColor = .titleTextColor
         titleView.makeRound()
-        totalLbl.textColor = .titleTextColor
-        sessionLbl.textColor = .titleTextColor
+        totalLbl.textColor = UIColor().hex("7987A2")
+        sessionLbl.textColor = UIColor().hex("7987A2")
         totalValueLbl.textColor = .titleTextColor
         sessionsValueLbl.textColor = .titleTextColor
         

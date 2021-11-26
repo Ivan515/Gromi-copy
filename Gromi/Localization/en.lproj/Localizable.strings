@@ -297,6 +297,7 @@
 
 "HH:mm" = "%@h %@m";
 "MM:ss" = "%@m %@s";
+"MM" = "%@m";
 
-"GrownTrees" = "Grown Trees";
-"WitheredTrees" = "Withered Trees";
+"GrownTrees" = "Grown trees";
+"WitheredTrees" = "Withered trees";

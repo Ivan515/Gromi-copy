@@ -75,28 +75,11 @@ extension StatisticsViewController {
         title = "Progress".localized
         view.backgroundColor = .mainColor
         makeViews()
-        
-        
-//        affirmationStatisticView.set(model: affirmationViewModel)
-//        breathStatView.set(model: breathViewModel)
-        
-//        let afTime = UserDefaults.standard.get(key: .affirmationsTaskSeconds) as? Int ?? 0
-//        let brTime = UserDefaults.standard.get(key: .breathTaskSeconds) as? Int ?? 0
-//
-//        configureAF(afTime: afTime)
-//        configureBR(brTime: brTime)
-//
-//        bottomView.set(afDurationSeconds: afTime, brDurationSeconds: brTime)
-
-        //        bottomView.layer.cornerRadius = 20
-//        bottBackView.layer.cornerRadius = 20
-
-//        bottomView.backgroundColor = .red
-//        bottomView.layer.cornerRadius = 20
     }
     
     func makeViews() {
         mainStackView.spacing = 20
+        
         
         totalTreeView = TotalTreesView()
         mainStackView.addArrangedSubview(totalTreeView)
@@ -130,7 +113,9 @@ extension StatisticsViewController {
         let brTimes = UserDefaults.standard.get(key: .totalBrDone) as? Int ?? 0
         brStatView.setData(timeString: brTimeString, times: brTimes)
         
-        totalView.set(afDurationSeconds: afTime, brDurationSeconds: brTime)
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
+            self.totalView.set(afDurationSeconds: afTime, brDurationSeconds: brTime)
+        }
     }
 }
 

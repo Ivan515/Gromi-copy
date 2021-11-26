@@ -15,6 +15,9 @@ class TotalTreesView: BaseNibView {
     @IBOutlet weak var mainView: UIView!
     @IBOutlet weak var deadTxtLbl: UILabel!
     
+    @IBOutlet weak var topConstraint: NSLayoutConstraint!
+    @IBOutlet weak var heightConstraint: NSLayoutConstraint!
+    
     override  func awakeFromNib() {
         super.awakeFromNib()
 //        configure()
@@ -37,16 +40,20 @@ extension TotalTreesView {
         mainView.baseConfig()
         grownTxtLbl.font = UIFont.systemFont(ofSize: 15)
         grownTxtLbl.textColor = UIColor().hex("7987A2")
-        grownTxtLbl.text = "GrownTrees".localized
+        grownTxtLbl.text = "GrownTrees".localized.lowercased()
         
         grownValueLbl.font = UIFont.systemFont(ofSize: 34, weight: .light)
         grownValueLbl.textColor = UIColor().hex("23314B")
         
         deadTxtLbl.font = UIFont.systemFont(ofSize: 15)
         deadTxtLbl.textColor = UIColor().hex("7987A2")
-        deadTxtLbl.text = "WitheredTrees".localized
+        deadTxtLbl.text = "WitheredTrees".localized.lowercased()
         
         deadValueLbl.font = UIFont.systemFont(ofSize: 34, weight: .light)
         deadValueLbl.textColor = UIColor().hex("23314B")
+        
+        topConstraint.constant = SCREEN_SIZE.height > 812 ? 20 : 0
+        heightConstraint.constant = SCREEN_SIZE.height > 812 ? 105 : 85
+        
     }
 }

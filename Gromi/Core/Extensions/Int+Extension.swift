@@ -25,6 +25,9 @@ extension Int {
     
     func convertSecondsForStatistic() -> String {
         let values = self.convertToMinSec()
+        if values.minutes == 0 {
+            return "MM".localized(arguments: ["0"])
+        }
         if values.hours == 0 {
             return "MM:ss".localized(arguments: ["\(values.minutes)", "\(values.seconds)"])
         }
