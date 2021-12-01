@@ -54,12 +54,7 @@ class TotalProgressView: BaseNibView {
         totalLbl.text = totalTimeString.lowercased()
         
         // быстрый костылёк
-        totalLbl.changeFont(ofText: "h", with: UIFont.systemFont(ofSize: 20, weight: .light))
-        totalLbl.changeFont(ofText: "m", with: UIFont.systemFont(ofSize: 20, weight: .light))
-        totalLbl.changeFont(ofText: "s", with: UIFont.systemFont(ofSize: 20, weight: .light))
-        totalLbl.changeFont(ofText: "ч", with: UIFont.systemFont(ofSize: 20, weight: .light))
-        totalLbl.changeFont(ofText: "м", with: UIFont.systemFont(ofSize: 20, weight: .light))
-        totalLbl.changeFont(ofText: "с", with: UIFont.systemFont(ofSize: 20, weight: .light))
+        fixText()
         
         let afAngle = totalTime > 0 ? Double((Double(afDuration) / Double(totalTime)) * 360) : 0
         if progressAffirmation == nil || afAngle == 0 { return }
@@ -87,7 +82,17 @@ extension TotalProgressView {
         affirmationValueLbl.text = "Affirmations".localized
         breathValueLbl.text = "Breathing".localized
         
-        totalLbl.font = UIFont.systemFont(ofSize: 26, weight: .light)
+//        totalLbl.font = UIFont.systemFont(ofSize: 26, weight: .light)
+//        fixText()
+    }
+    
+    func fixText() {
+        totalLbl.changeFont(ofText: "h", with: UIFont.systemFont(ofSize: 20, weight: .light))
+        totalLbl.changeFont(ofText: "m", with: UIFont.systemFont(ofSize: 20, weight: .light))
+        totalLbl.changeFont(ofText: "s", with: UIFont.systemFont(ofSize: 20, weight: .light))
+        totalLbl.changeFont(ofText: "ч", with: UIFont.systemFont(ofSize: 20, weight: .light))
+        totalLbl.changeFont(ofText: "м", with: UIFont.systemFont(ofSize: 20, weight: .light))
+        totalLbl.changeFont(ofText: "с", with: UIFont.systemFont(ofSize: 20, weight: .light))
     }
     
     func configureProgressView(progressView: KDCircularProgress, fillColor: UIColor) {
