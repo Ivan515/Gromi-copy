@@ -31,6 +31,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         
         #if TESTFLIGHT
         AppsFlyerLib.shared().isDebug = true
+//        UserDefaults.standard.save(value: 1000, key: .seedsCount)
         #endif
         
         configure()

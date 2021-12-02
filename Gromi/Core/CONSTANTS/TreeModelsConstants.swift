@@ -46,8 +46,8 @@ let AllTasksArray: [TaskModel] = [
                 R.file.pushildo_finGif()!
                   ]),
             stepForChangeImg: [0,6,12,18,24,30]),
-//    .init(id: 4, affiramtionsRepeatCount: 4, breathRepeatCount: 2, seedsRewardCount: 50, treeCost: 200, minimalDaysCount: 2,
-//          availableAffirmationsPerDay: 2, availableBreathPerDay: 1,
+//    .init(id: 4, affiramtionsRepeatCount: 9, breathRepeatCount: 9, seedsRewardCount: 50, treeCost: 200, minimalDaysCount: 2,
+//          availableAffirmationsPerDay: 3, availableBreathPerDay: 3,
 //          treeModel:
 //            .init(name: "Willowost", mainImgName: R.image.willowost.name, completedImgName: R.image.willowostCompleted.name, stageCount: 4,
 //                  growDurationsArr: [1.3, 1.3, 1.3, 1.3, 2.5],
@@ -57,7 +57,8 @@ let AllTasksArray: [TaskModel] = [
 //                R.file.willowost_03Gif()!, R.file.willowost_idle_03Gif()!,
 //                R.file.willowost_04Gif()!, R.file.willowost_idle_04Gif()!,
 //                R.file.willowost_finGif()!
-//            ])),
+//            ]),
+//          stepForChangeImg: [0,6,12,18]),
 //    .init(id: 5, affiramtionsRepeatCount: 10, breathRepeatCount: 5, seedsRewardCount: 50, treeCost: 500, minimalDaysCount: 5,
 //          availableAffirmationsPerDay: 2, availableBreathPerDay: 1,
 //          treeModel:
@@ -85,20 +86,21 @@ let AllTasksArray: [TaskModel] = [
                 R.file.scalindo_finGif()!
                   ]),
           stepForChangeImg: [0,8,16,24]),
-//    .init(id: 7, affiramtionsRepeatCount: 10, breathRepeatCount: 10, seedsRewardCount: 100, treeCost: 3000, minimalDaysCount: 5,
-//          availableAffirmationsPerDay: 2, availableBreathPerDay: 2,
-//          treeModel:
-//            .init(name: "Skalinara", mainImgName: R.image.skalinara.name, completedImgName: R.image.skalinara_completed.name, stageCount: 6,
-//                  growDurationsArr: [1.3, 1.3, 1.3, 1.3, 1.3, 1.3, 3.5],
-//                  arrOfURLs: [
-//                R.file.skalinara_01Gif()!, R.file.skalinara_idle_01Gif()!,
-//                R.file.skalinara_02Gif()!, R.file.skalinara_idle_02Gif()!,
-//                R.file.skalinara_03Gif()!, R.file.skalinara_idle_03Gif()!,
-//                R.file.skalinara_04Gif()!, R.file.skalinara_idle_04Gif()!,
-//                R.file.skalinara_05Gif()!, R.file.skalinara_idle_05Gif()!,
-//                R.file.skalinara_06Gif()!, R.file.skalinara_idle_06Gif()!,
-//                R.file.skalinara_finGif()!
-//            ]))
+    .init(id: 7, affiramtionsRepeatCount: 20, breathRepeatCount: 20, seedsRewardCount: 90, treeCost: 400, minimalDaysCount: 5,
+          availableAffirmationsPerDay: 2, availableBreathPerDay: 2,
+          treeModel:
+            .init(name: "Skalinara", mainImgName: R.image.skalinara.name, completedImgName: R.image.skalinara_completed.name, stageCount: 6,
+                  growDurationsArr: [1.3, 1.3, 1.3, 1.3, 1.3, 1.3, 3.5],
+                  arrOfURLs: [
+                R.file.skalinara_01Gif()!, R.file.skalinara_idle_01Gif()!,
+                R.file.skalinara_02Gif()!, R.file.skalinara_idle_02Gif()!,
+                R.file.skalinara_03Gif()!, R.file.skalinara_idle_03Gif()!,
+                R.file.skalinara_04Gif()!, R.file.skalinara_idle_04Gif()!,
+                R.file.skalinara_05Gif()!, R.file.skalinara_idle_05Gif()!,
+                R.file.skalinara_06Gif()!, R.file.skalinara_idle_06Gif()!,
+                R.file.skalinara_finGif()!
+            ]),
+          stepForChangeImg: [0,8,16,24,32,40]),
 ]
 
 
