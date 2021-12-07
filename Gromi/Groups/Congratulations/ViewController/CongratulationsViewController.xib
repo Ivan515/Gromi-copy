@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="17701" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="19455" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
     <device id="retina6_1" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="17703"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="19454"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
@@ -16,6 +16,7 @@
                 <outlet property="botSeparator" destination="4uY-MK-Fmz" id="VRM-J1-cHw"/>
                 <outlet property="breathView" destination="dVg-uw-MiK" id="0f5-qU-bjQ"/>
                 <outlet property="daysCountLbl" destination="JRw-lC-Qig" id="u3C-Mu-0nu"/>
+                <outlet property="daysView" destination="Cbh-Ag-mXt" id="5jI-ZA-Utr"/>
                 <outlet property="descrLbl" destination="ni4-Uk-au3" id="daZ-dQ-Wai"/>
                 <outlet property="mainView" destination="RIE-2I-ugk" id="hzY-j6-MIM"/>
                 <outlet property="seedsView" destination="QOt-qL-d6E" id="nnW-Je-RxP"/>
@@ -64,7 +65,7 @@
                             <nil key="textColor"/>
                             <nil key="highlightedColor"/>
                         </label>
-                        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Cbh-Ag-mXt">
+                        <view hidden="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Cbh-Ag-mXt">
                             <rect key="frame" x="264" y="107" width="67" height="25"/>
                             <subviews>
                                 <imageView userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="DaysRectangle" translatesAutoresizingMaskIntoConstraints="NO" id="SAE-wx-oLW">
@@ -81,7 +82,7 @@
                                 <constraint firstItem="SAE-wx-oLW" firstAttribute="top" secondItem="Cbh-Ag-mXt" secondAttribute="top" id="uT3-e7-peK"/>
                             </constraints>
                         </view>
-                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="JRw-lC-Qig">
+                        <label hidden="YES" opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="JRw-lC-Qig">
                             <rect key="frame" x="279.5" y="111.5" width="36" height="16"/>
                             <fontDescription key="fontDescription" type="boldSystem" pointSize="13"/>
                             <color key="textColor" red="0.47580802439999997" green="0.5273324251" blue="0.63530862330000004" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>

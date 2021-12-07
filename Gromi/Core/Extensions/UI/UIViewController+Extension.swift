@@ -45,4 +45,27 @@ extension UIViewController {
         alert.view.subviews.first?.subviews.first?.subviews.first?.backgroundColor = UIColor().hex("E3EDF7")
         return alert
     }
+    
+    func enableTabbarItems() {
+        disableAllTabbarItems()
+        if let arrayOfTabBarItems = tabBarController?.tabBar.items as NSArray? {
+            for i in 0..<arrayOfTabBarItems.count {
+                
+                if let tabBarItem = arrayOfTabBarItems[i] as? UITabBarItem {
+                    tabBarItem.isEnabled = true
+                }
+                
+            }
+        }
+    }
+
+    func disableAllTabbarItems() {
+        if let arrayOfTabBarItems = tabBarController?.tabBar.items as NSArray? {
+            for i in 0..<arrayOfTabBarItems.count {
+                if let tabBarItem = arrayOfTabBarItems[i] as? UITabBarItem {
+                    tabBarItem.isEnabled = false
+                }
+            }
+        }
+    }
 }

@@ -28,6 +28,7 @@ class WellDoneAwardViewController: UIViewController {
     }
     
     @IBAction func doneAction(_ sender: Any) {
+        NotificationCenter.default.post(name: .seedsUpdate, object: nil)
         self.view.window!.rootViewController?.dismiss(animated: true, completion: nil)
         if isTask { return }
         if let model = affirmationModel {
@@ -74,8 +75,8 @@ extension WellDoneAwardViewController {
         descrLbl.configure(config: .descr)
         
         actionBtn.baseConfig()
-//        actionBtn.setTitleColor(.titleTextColor, for: .normal)
         actionBtn.setTitleColor(UIColor.textMainColor.withAlphaComponent(0.7), for: .disabled)
+        actionBtn.titleLabel?.font = UIFont.systemFont(ofSize: 18, weight: .semibold)
         
         actionBtn.isEnabled = true
         

@@ -17,6 +17,7 @@ class CongratulationsViewController: UIViewController {
     @IBOutlet weak var botSeparator: UIView!
     
     @IBOutlet weak var topSeparator: UIView!
+    @IBOutlet weak var daysView: UIView!
     
     @IBOutlet weak var affirmView: CongratsStatView!
     @IBOutlet weak var breathView: CongratsStatView!
@@ -31,6 +32,7 @@ class CongratulationsViewController: UIViewController {
         super.viewDidLoad()
         configure()
         AnalyticsManager.shared.logEvent(name: "Trees", properties: ["\(model.treeModel?.name ?? "")": "Finished"])
+        enableTabbarItems()
     }
     
     override func viewWillDisappear(_ animated: Bool) {

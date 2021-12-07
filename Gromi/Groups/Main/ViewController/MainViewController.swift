@@ -84,6 +84,7 @@ class MainViewController: UIViewController {
             router.openCongratulations(model: localTask, isOnboard: isOnboard)
             addGrowNewTreeNotification()
             TaskManager.shared.updateSeedCollectionReminder()
+            disableAllTabbarItems()
         }
     }
     

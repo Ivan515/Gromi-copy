@@ -171,6 +171,8 @@ extension ProfileViewController {
         vc.modalTransitionStyle = .crossDissolve
         vc.modalPresentationStyle = .overFullScreen
         present(vc, animated: true, completion: nil)
+        view.isUserInteractionEnabled = false
+        disableAllTabbarItems()
     }
 }
 
@@ -186,5 +188,7 @@ extension ProfileViewController: ProfileOverlayDelegate {
     func openTask() {
         let m = AllTasksArray.first(where: {$0.id == 2}) ?? TaskModel()
         openTreeDetails(model: m, isCompleted: false)
+        enableTabbarItems()
     }
 }
+
