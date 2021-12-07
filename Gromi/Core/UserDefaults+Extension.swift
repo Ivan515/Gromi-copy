@@ -83,6 +83,8 @@ enum UserDefaultKeys: String {
     case totalAfSeconds = "totalAfSeconds"
     case totalBrSeconds = "totalBrSeconds"
     
+    case needToUseRemoteConfing = "needToUseRemoteConfing"
+    
     var key: String {
         return rawValue
     }

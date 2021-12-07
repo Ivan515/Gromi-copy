@@ -192,7 +192,9 @@
 
 "Well_done" = "Well done!";
 "Listened_affirmation" = "You listened the affirmation\n\"%@\"";
+"Listened_affirmation2" = "You listened the affirmation\n%@";
 "You_breath_session" = "You breathed the session\n\"%@\"";
+"You_breath_session2" = "You breathed the session\n%@";
 "Simple_breath_text" = "Your breath session is over";
 "Simple_affirmation_text" = "Well done! Your affirmation session is over";
 

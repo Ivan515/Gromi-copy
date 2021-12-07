@@ -19,6 +19,8 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     
     let notificationCenter = UNUserNotificationCenter.current()
     
+    var remoteConfig: RemoteConfig!
+    
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         Thread.sleep(forTimeInterval: 1.0)
 
@@ -34,22 +36,46 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 //        UserDefaults.standard.save(value: 1000, key: .seedsCount)
         #endif
         
-        configure()
-        print(IS_Production)
         FirebaseApp.configure()
+        remoteConfig = RemoteConfig.remoteConfig()
+        let settings = RemoteConfigSettings()
+        settings.minimumFetchInterval = 0
+        remoteConfig.configSettings = settings
+        
+        configure()
+        
         
         AppsFlyerLib.shared().appsFlyerDevKey = "xiKef8kL4oNVbuctccme6e"
         AppsFlyerLib.shared().appleAppID = "1561743713"
         
-//
+        
+//        fetchConfig()
         //замедление анимаций
 //        window?.layer.speed = 0.1
 //        application.windows.first?.layer.speed = 0.1
-        if UserDefaults.standard.get(key: .fistLaunch) == nil {
-            UserDefaults.standard.save(value: false, key: .fistLaunch)
-            AnalyticsManager.shared.logEvent(name: "Launch first time", properties: ["Open": 1])
-        }
+        
+        
         return true
+    }
+    
+    func fetchConfig() {
+        remoteConfig.fetch { (status, error) -> Void in
+            if status == .success {
+                print("Config fetched!")
+                self.remoteConfig.activate { changed, error in
+                    
+                }
+            } else {
+                print("Config not fetched")
+                print("Error: \(error?.localizedDescription ?? "No error available.")")
+            }
+            
+            let a = self.remoteConfig[RemoteConfigKeys.everyActionSeedReward.value].boolValue
+            let b = self.remoteConfig[RemoteConfigKeys.testBoolValue.value].boolValue
+            print("Award available: \(a)")
+            print("test value: \(b)")
+        }
+        
     }
     
     func applicationWillTerminate(_ application: UIApplication) {
@@ -98,6 +124,16 @@ extension AppDelegate {
         configureViewControllers()
         configureReader()
         configureAnalytics()
+        
+        if UserDefaults.standard.get(key: .fistLaunch) == nil {
+            UserDefaults.standard.save(value: false, key: .fistLaunch)
+            UserDefaults.standard.save(value: true, key: .needToUseRemoteConfing)
+            AnalyticsManager.shared.logEvent(name: "Launch first time", properties: ["Open": 1])
+        }
+        
+        if let _ = UserDefaults.standard.get(key: .needToUseRemoteConfing) as? Bool {
+            fetchConfig()
+        }
     }
     
     func configureAnalytics() {

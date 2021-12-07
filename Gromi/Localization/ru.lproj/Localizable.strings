@@ -189,7 +189,9 @@
 
 "Well_done" = "Молодец!";
 "Listened_affirmation" = "Ты прослушал аффирмацию\n\"%@\"";
+"Listened_affirmation2" = "Ты прослушал аффирмацию\n%@";
 "You_breath_session" = "Ты подышал сессию\n\"%@\"";
+"You_breath_session2" = "Ты подышал сессию\n%@";
 "Simple_breath_text" = "Твоя сессия дыхания окончена";
 "Simple_affirmation_text" = "Ты прослушал аффирмацию";
 

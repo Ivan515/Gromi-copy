@@ -15,7 +15,7 @@ extension UILabel {
         func font() -> UIFont {
             switch self {
             case .viewControllerTitle: return UIFont.systemFont(ofSize: 24, weight: .bold)
-            case .descr: return UIFont.systemFont(ofSize: 14, weight: .regular)
+            case .descr: return UIFont.systemFont(ofSize: 15, weight: .regular)
             }
         }
         

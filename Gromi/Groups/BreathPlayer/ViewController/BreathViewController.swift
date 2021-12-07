@@ -262,6 +262,16 @@ extension BreathViewController: ChangeBreathModelDelegate {
     }
     
     func openWellDone() {
+        let isAward = RemoteConfigManager.shared.getBoolValue(.everyActionSeedReward)
+        if isAward {
+            let vc = WellDoneAwardViewController.loadFromNib()
+            vc.set(breathModel: model)
+            vc.isTask = isTask
+            vc.modalTransitionStyle = .crossDissolve
+            vc.modalPresentationStyle = .overFullScreen
+            present(vc, animated: true, completion: nil)
+            return
+        }
         let vc = WellDoneViewController.loadFromNib()
         vc.set(breathModel: model)
         vc.isTask = isTask

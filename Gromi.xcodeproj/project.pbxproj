@@ -3,7 +3,7 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 51;
+	objectVersion = 52;
 	objects = {
 
 /* Begin PBXBuildFile section */
@@ -226,6 +226,15 @@
 		AB472E3426D3E21E007FA8A7 /* Creation.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = AB472E3326D3E21E007FA8A7 /* Creation.mp3 */; };
 		AB4B1F5726E212260039DBEF /* SmallTaskDetailsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB4B1F5526E212260039DBEF /* SmallTaskDetailsViewController.swift */; };
 		AB4B1F5826E212260039DBEF /* SmallTaskDetailsViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB4B1F5626E212260039DBEF /* SmallTaskDetailsViewController.xib */; };
+		AB4B4E61275A38B400F85558 /* RemoteConfigManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB4B4E60275A38B400F85558 /* RemoteConfigManager.swift */; };
+		AB4B4E64275A453700F85558 /* FirebaseAnalytics in Frameworks */ = {isa = PBXBuildFile; productRef = AB4B4E63275A453700F85558 /* FirebaseAnalytics */; };
+		AB4B4E66275A453700F85558 /* FirebaseAnalyticsSwift-Beta in Frameworks */ = {isa = PBXBuildFile; productRef = AB4B4E65275A453700F85558 /* FirebaseAnalyticsSwift-Beta */; };
+		AB4B4E68275A453700F85558 /* FirebaseAnalyticsWithoutAdIdSupport in Frameworks */ = {isa = PBXBuildFile; productRef = AB4B4E67275A453700F85558 /* FirebaseAnalyticsWithoutAdIdSupport */; };
+		AB4B4E6A275A453700F85558 /* FirebaseAppCheck in Frameworks */ = {isa = PBXBuildFile; productRef = AB4B4E69275A453700F85558 /* FirebaseAppCheck */; };
+		AB4B4E6C275A453700F85558 /* FirebaseAppDistribution-Beta in Frameworks */ = {isa = PBXBuildFile; productRef = AB4B4E6B275A453700F85558 /* FirebaseAppDistribution-Beta */; };
+		AB4B4E6E275A453700F85558 /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = AB4B4E6D275A453700F85558 /* FirebaseAuth */; };
+		AB4B4E70275A453700F85558 /* FirebaseCrashlytics in Frameworks */ = {isa = PBXBuildFile; productRef = AB4B4E6F275A453700F85558 /* FirebaseCrashlytics */; };
+		AB4B4E72275A453700F85558 /* FirebaseRemoteConfig in Frameworks */ = {isa = PBXBuildFile; productRef = AB4B4E71275A453700F85558 /* FirebaseRemoteConfig */; };
 		AB4BFB8F27206A6600A57919 /* MainTreeView.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB4BFB8E27206A6600A57919 /* MainTreeView.xib */; };
 		AB4BFB9127206A7900A57919 /* MainTreeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB4BFB9027206A7900A57919 /* MainTreeView.swift */; };
 		AB4BFB932721638500A57919 /* OldMainvVCViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB4BFB922721638500A57919 /* OldMainvVCViewController.swift */; };
@@ -329,6 +338,8 @@
 		AB8D014426035485006D6686 /* AllBreathViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB8D014226035485006D6686 /* AllBreathViewController.xib */; };
 		AB8D014D26035C43006D6686 /* TitleInfoCollectionCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB8D014B26035C43006D6686 /* TitleInfoCollectionCell.swift */; };
 		AB8D014E26035C43006D6686 /* TitleInfoCollectionCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB8D014C26035C43006D6686 /* TitleInfoCollectionCell.xib */; };
+		AB9D831B275E2A2D00DD0792 /* WellDoneAwardViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB9D8319275E2A2D00DD0792 /* WellDoneAwardViewController.swift */; };
+		AB9D831C275E2A2D00DD0792 /* WellDoneAwardViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB9D831A275E2A2D00DD0792 /* WellDoneAwardViewController.xib */; };
 		ABB325A325E7E66300314830 /* UITabbarController+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABB325A225E7E66300314830 /* UITabbarController+Extension.swift */; };
 		ABC60A8C25D57886000A4323 /* MainViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABC60A8A25D57886000A4323 /* MainViewController.swift */; };
 		ABC60A8D25D57886000A4323 /* MainViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = ABC60A8B25D57886000A4323 /* MainViewController.xib */; };
@@ -581,6 +592,7 @@
 		AB472E3326D3E21E007FA8A7 /* Creation.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = Creation.mp3; sourceTree = "<group>"; };
 		AB4B1F5526E212260039DBEF /* SmallTaskDetailsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmallTaskDetailsViewController.swift; sourceTree = "<group>"; };
 		AB4B1F5626E212260039DBEF /* SmallTaskDetailsViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = SmallTaskDetailsViewController.xib; sourceTree = "<group>"; };
+		AB4B4E60275A38B400F85558 /* RemoteConfigManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteConfigManager.swift; sourceTree = "<group>"; };
 		AB4BFB8E27206A6600A57919 /* MainTreeView.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = MainTreeView.xib; sourceTree = "<group>"; };
 		AB4BFB9027206A7900A57919 /* MainTreeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainTreeView.swift; sourceTree = "<group>"; };
 		AB4BFB922721638500A57919 /* OldMainvVCViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OldMainvVCViewController.swift; sourceTree = "<group>"; };
@@ -684,6 +696,8 @@
 		AB8D014226035485006D6686 /* AllBreathViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = AllBreathViewController.xib; sourceTree = "<group>"; };
 		AB8D014B26035C43006D6686 /* TitleInfoCollectionCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TitleInfoCollectionCell.swift; sourceTree = "<group>"; };
 		AB8D014C26035C43006D6686 /* TitleInfoCollectionCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = TitleInfoCollectionCell.xib; sourceTree = "<group>"; };
+		AB9D8319275E2A2D00DD0792 /* WellDoneAwardViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WellDoneAwardViewController.swift; sourceTree = "<group>"; };
+		AB9D831A275E2A2D00DD0792 /* WellDoneAwardViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = WellDoneAwardViewController.xib; sourceTree = "<group>"; };
 		ABB325A225E7E66300314830 /* UITabbarController+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UITabbarController+Extension.swift"; sourceTree = "<group>"; };
 		ABC60A8A25D57886000A4323 /* MainViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainViewController.swift; sourceTree = "<group>"; };
 		ABC60A8B25D57886000A4323 /* MainViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = MainViewController.xib; sourceTree = "<group>"; };
@@ -717,7 +731,15 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				AB4B4E72275A453700F85558 /* FirebaseRemoteConfig in Frameworks */,
+				AB4B4E66275A453700F85558 /* FirebaseAnalyticsSwift-Beta in Frameworks */,
+				AB4B4E64275A453700F85558 /* FirebaseAnalytics in Frameworks */,
 				1B0A2AAC1E9CBCDC02834812 /* Pods_Gromi.framework in Frameworks */,
+				AB4B4E6A275A453700F85558 /* FirebaseAppCheck in Frameworks */,
+				AB4B4E68275A453700F85558 /* FirebaseAnalyticsWithoutAdIdSupport in Frameworks */,
+				AB4B4E70275A453700F85558 /* FirebaseCrashlytics in Frameworks */,
+				AB4B4E6E275A453700F85558 /* FirebaseAuth in Frameworks */,
+				AB4B4E6C275A453700F85558 /* FirebaseAppDistribution-Beta in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1576,6 +1598,7 @@
 				AB34280E25D53E4B00C30B61 /* Assets.xcassets */,
 				AB34281325D53E4B00C30B61 /* Info.plist */,
 				AB3A237225D6848100755EC7 /* R.generated.swift */,
+				AB4B4E60275A38B400F85558 /* RemoteConfigManager.swift */,
 			);
 			path = AppCore;
 			sourceTree = "<group>";
@@ -1917,9 +1940,27 @@
 			path = TitleInfoCollectionCell;
 			sourceTree = "<group>";
 		};
+		AB9D8317275E2A0E00DD0792 /* WellDoneAward */ = {
+			isa = PBXGroup;
+			children = (
+				AB9D8318275E2A1600DD0792 /* ViewController */,
+			);
+			path = WellDoneAward;
+			sourceTree = "<group>";
+		};
+		AB9D8318275E2A1600DD0792 /* ViewController */ = {
+			isa = PBXGroup;
+			children = (
+				AB9D8319275E2A2D00DD0792 /* WellDoneAwardViewController.swift */,
+				AB9D831A275E2A2D00DD0792 /* WellDoneAwardViewController.xib */,
+			);
+			path = ViewController;
+			sourceTree = "<group>";
+		};
 		ABC60A8525D57681000A4323 /* Groups */ = {
 			isa = PBXGroup;
 			children = (
+				AB9D8317275E2A0E00DD0792 /* WellDoneAward */,
 				AB32B790271482E100EEF591 /* NotificationAccess */,
 				AB1B9D4E27034DD500DA27A0 /* DeadTreeDetails */,
 				AB1B9D48270309F000DA27A0 /* DeadTreeOverlay */,
@@ -2128,13 +2169,22 @@
 				AB3427FF25D53E4900C30B61 /* Frameworks */,
 				AB34280025D53E4900C30B61 /* Resources */,
 				3160ADB2DBF06094C73C4F33 /* [CP] Embed Pods Frameworks */,
-				AB3A315926BA80DA002BA697 /* ShellScript */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 			);
 			name = Gromi;
+			packageProductDependencies = (
+				AB4B4E63275A453700F85558 /* FirebaseAnalytics */,
+				AB4B4E65275A453700F85558 /* FirebaseAnalyticsSwift-Beta */,
+				AB4B4E67275A453700F85558 /* FirebaseAnalyticsWithoutAdIdSupport */,
+				AB4B4E69275A453700F85558 /* FirebaseAppCheck */,
+				AB4B4E6B275A453700F85558 /* FirebaseAppDistribution-Beta */,
+				AB4B4E6D275A453700F85558 /* FirebaseAuth */,
+				AB4B4E6F275A453700F85558 /* FirebaseCrashlytics */,
+				AB4B4E71275A453700F85558 /* FirebaseRemoteConfig */,
+			);
 			productName = Gromi;
 			productReference = AB34280225D53E4900C30B61 /* Gromi.app */;
 			productType = "com.apple.product-type.application";
@@ -2163,6 +2213,9 @@
 				ru,
 			);
 			mainGroup = AB3427F925D53E4900C30B61;
+			packageReferences = (
+				AB4B4E62275A453700F85558 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+			);
 			productRefGroup = AB34280325D53E4900C30B61 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -2345,6 +2398,7 @@
 				AB3A245125DAB2F800755EC7 /* af_en2_001_Success.mp3 in Resources */,
 				AB6D921D261200BD00C9DDB3 /* Tindoel_02.gif in Resources */,
 				AB5BA8B82695D24B00026FEA /* Willowost_idle_02.gif in Resources */,
+				AB9D831C275E2A2D00DD0792 /* WellDoneAwardViewController.xib in Resources */,
 				AB3A23F425DAAFFB00755EC7 /* af_ru1_010_Друзья и семья.mp3 in Resources */,
 				AB3A248625DAB32A00755EC7 /* af_en1_001_Success.mp3 in Resources */,
 				AB3A249B25DAB35200755EC7 /* af_en3_011_Love.mp3 in Resources */,
@@ -2480,25 +2534,6 @@
 			shellPath = /bin/sh;
 			shellScript = "\"$PODS_ROOT/R.swift/rswift\" generate \"$SRCROOT/R.generated.swift\"\n";
 		};
-		AB3A315926BA80DA002BA697 /* ShellScript */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-			);
-			inputPaths = (
-				"${DWARF_DSYM_FOLDER_PATH}/${DWARF_DSYM_FILE_NAME}/Contents/Resources/DWARF/${TARGET_NAME}",
-				"$(SRCROOT)/$(BUILT_PRODUCTS_DIR)/$(INFOPLIST_PATH)",
-			);
-			outputFileListPaths = (
-			);
-			outputPaths = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/FirebaseCrashlytics/run\"\n";
-		};
 /* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
@@ -2574,6 +2609,7 @@
 				AB3A24B325DAD0F400755EC7 /* UserDefaults+Extension.swift in Sources */,
 				AB365F5F274D1ED500524F2A /* TotalTreesView.swift in Sources */,
 				AB32B78E27143AD300EEF591 /* OnboardCollectionCellV2.swift in Sources */,
+				AB4B4E61275A38B400F85558 /* RemoteConfigManager.swift in Sources */,
 				ABD8076625E66A3F001989C6 /* NewTreesViewController.swift in Sources */,
 				AB20E6B625F8C9E100159F06 /* BreathAnimationView.swift in Sources */,
 				AB3A238625D6A08200755EC7 /* MainActivityTableCell.swift in Sources */,
@@ -2609,6 +2645,7 @@
 				ABC7459E25D5835D0099E848 /* Constants.swift in Sources */,
 				AB3FC8C32604DB0600F0A36B /* TaskDescriptionView.swift in Sources */,
 				AB3FC8CF260899F300F0A36B /* TaskTreeView.swift in Sources */,
+				AB9D831B275E2A2D00DD0792 /* WellDoneAwardViewController.swift in Sources */,
 				AB31399C26A59CD200D19412 /* PushType.swift in Sources */,
 				AB53EAED26BC172C005C3614 /* CommingSoon.swift in Sources */,
 				AB3A238D25D6CD7200755EC7 /* MainCollectionTableCell.swift in Sources */,
@@ -2925,6 +2962,60 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		AB4B4E62275A453700F85558 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 8.0.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		AB4B4E63275A453700F85558 /* FirebaseAnalytics */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = AB4B4E62275A453700F85558 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAnalytics;
+		};
+		AB4B4E65275A453700F85558 /* FirebaseAnalyticsSwift-Beta */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = AB4B4E62275A453700F85558 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = "FirebaseAnalyticsSwift-Beta";
+		};
+		AB4B4E67275A453700F85558 /* FirebaseAnalyticsWithoutAdIdSupport */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = AB4B4E62275A453700F85558 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAnalyticsWithoutAdIdSupport;
+		};
+		AB4B4E69275A453700F85558 /* FirebaseAppCheck */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = AB4B4E62275A453700F85558 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAppCheck;
+		};
+		AB4B4E6B275A453700F85558 /* FirebaseAppDistribution-Beta */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = AB4B4E62275A453700F85558 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = "FirebaseAppDistribution-Beta";
+		};
+		AB4B4E6D275A453700F85558 /* FirebaseAuth */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = AB4B4E62275A453700F85558 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAuth;
+		};
+		AB4B4E6F275A453700F85558 /* FirebaseCrashlytics */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = AB4B4E62275A453700F85558 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseCrashlytics;
+		};
+		AB4B4E71275A453700F85558 /* FirebaseRemoteConfig */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = AB4B4E62275A453700F85558 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseRemoteConfig;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = AB3427FA25D53E4900C30B61 /* Project object */;
 }
