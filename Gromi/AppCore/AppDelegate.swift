@@ -71,9 +71,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
             }
             
             let a = self.remoteConfig[RemoteConfigKeys.everyActionSeedReward.value].boolValue
-            let b = self.remoteConfig[RemoteConfigKeys.testBoolValue.value].boolValue
             print("Award available: \(a)")
-            print("test value: \(b)")
         }
         
     }
@@ -160,6 +158,7 @@ extension AppDelegate {
                 self.planNotifiaction(type: type, date: date, repeats: repeats)
                 return
             }
+            if self.notificationCenter.delegate != nil {return}
             self.requestAuthForLocalNotifications { isAllow in
                 if isAllow {
                     self.planNotifiaction(type: type, date: date, repeats: repeats)
