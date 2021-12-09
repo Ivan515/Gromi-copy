@@ -11,12 +11,15 @@ class MainViewController: UIViewController {
 
 //    @IBOutlet weak var tableView: UITableView!
     @IBOutlet weak var mainView: MainTreeView!
+    @IBOutlet weak var rectangleBtnsView: RectangleBtnsView!
     
     
     var router: MainVcRouter!
     private var counterLbl: UILabel!
     
     var isNeedToCheckProgress = false
+    
+    private var isRectangleExpiriment = false
     
     private var progressTask: TaskModel?
     
@@ -32,6 +35,7 @@ class MainViewController: UIViewController {
         NotificationCenter.default.addObserver(self, selector: #selector(reloadWithCompleteTask), name: .taskIsDone, object: nil)
         NotificationCenter.default.addObserver(self, selector: #selector(reloadAffirmationName), name: .affirmationFileChanged, object: nil)
         NotificationCenter.default.addObserver(self, selector: #selector(seedsUpdate), name: .seedsUpdate, object: nil)
+        NotificationCenter.default.addObserver(self, selector: #selector(remoteConfigUpdate), name: .remoteConfigUpdate, object: nil)
     }
     
     override func viewWillAppear(_ animated: Bool) {
@@ -44,7 +48,9 @@ class MainViewController: UIViewController {
         navigationController?.setNavigationBarHidden(true, animated: false)
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
             if UIApplication.topViewController() == self {
-                self.mainView.set(model: self.progressTask)
+                self.mainView.set(model: self.progressTask, isRectExp: self.isRectangleExpiriment)
+                if self.progressTask?.isTreeDead() ?? false || !self.isRectangleExpiriment  {return}
+                self.rectangleBtnsView.set(model: self.progressTask)
             }
         }
     }
@@ -58,7 +64,10 @@ class MainViewController: UIViewController {
     
     @objc func onboardEndedAction() {
         progressTask = DatabaseManager.shared.getInProgressTask()
-        mainView.set(model: progressTask)
+        mainView.set(model: progressTask, isRectExp: isRectangleExpiriment)
+        if progressTask?.isTreeDead() == false, isRectangleExpiriment {
+           rectangleBtnsView.set(model: progressTask)
+        }
         if UserDefaults.standard.get(key: .pushPermissionShowed) == nil {
             router.openPushPermissions()
             return
@@ -67,7 +76,9 @@ class MainViewController: UIViewController {
     }
     
     @objc func progressChangedAction() {
-        mainView.set(model: progressTask)
+        mainView.set(model: progressTask, isRectExp: isRectangleExpiriment)
+        if self.progressTask?.isTreeDead() ?? false || !self.isRectangleExpiriment {return}
+        self.rectangleBtnsView.set(model: self.progressTask)
     }
     
     @objc func progressBreathChanged() {
@@ -95,7 +106,10 @@ class MainViewController: UIViewController {
     
     @objc func reloadAffirmationName() {
         mainView.reloadAffirmationName()
-        mainView.set(model: DatabaseManager.shared.getInProgressTask())
+        let m = DatabaseManager.shared.getInProgressTask()
+        mainView.set(model: m, isRectExp: isRectangleExpiriment)
+        if progressTask?.isTreeDead() ?? false || !isRectangleExpiriment {return}
+        rectangleBtnsView.set(model: m)
     }
     
     @objc func seedsUpdate() {
@@ -113,7 +127,10 @@ class MainViewController: UIViewController {
     }
     
     func reload() {
-        mainView.set(model: progressTask)
+        mainView.set(model: progressTask, isRectExp: isRectangleExpiriment)
+        if progressTask?.isTreeDead() ?? false || !isRectangleExpiriment {return}
+        rectangleBtnsView.set(model: progressTask)
+        rectangleBtnsView.isHidden = false
     }
     
 }
@@ -127,6 +144,15 @@ extension MainViewController {
         configureView()
         configureCounter()
         checkForOnboarding()
+        configureRectBtn()
+        
+        rectangleBtnsView.isHidden = true
+    }
+        
+    func configureRectBtn() {
+        rectangleBtnsView.backgroundColor = .mainColor
+        rectangleBtnsView.configureTexts()
+        rectangleBtnsView.delegate = self
     }
     
     
@@ -179,6 +205,11 @@ extension MainViewController {
     
     func deadTreeOverlayAction() {
         router.openDeadTreeDetails(model: progressTask!)
+    }
+    
+    @objc func remoteConfigUpdate() {
+        isRectangleExpiriment = RemoteConfigManager.shared.getBoolValue(.rectangleMainButtons)
+        reload()
     }
 }
 

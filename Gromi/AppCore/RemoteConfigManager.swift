@@ -10,6 +10,7 @@ import Firebase
 enum RemoteConfigKeys: String {
     case testBoolValue
     case everyActionSeedReward
+    case rectangleMainButtons
     
     var value: String {
         return self.rawValue

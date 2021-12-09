@@ -71,7 +71,10 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
             }
             
             let a = self.remoteConfig[RemoteConfigKeys.everyActionSeedReward.value].boolValue
+            let b = self.remoteConfig[RemoteConfigKeys.rectangleMainButtons.value].boolValue
             print("Award available: \(a)")
+            print("Rectangle main btns: \(b)")
+            NotificationCenter.default.post(name: .remoteConfigUpdate, object: nil)
         }
         
     }

@@ -41,6 +41,9 @@ class MainTreeView: BaseNibView {
     @IBOutlet weak var topConstraint: NSLayoutConstraint!
     @IBOutlet weak var viewTopConstraint: NSLayoutConstraint!
     
+    
+    
+    
     private var isFirst = true
     
     var delegate: MainActivityDelegate?
@@ -105,7 +108,7 @@ class MainTreeView: BaseNibView {
         breathTapAction()
     }
     
-    func set(model: TaskModel?) {
+    func set(model: TaskModel?, isRectExp: Bool) {
         guard let model = model else {
             return
         }
@@ -146,6 +149,11 @@ class MainTreeView: BaseNibView {
             return
         }
         checkTaskStatus()
+        
+        //для экспиримента с кнопками
+        if model.isTreeDead() == false, isRectExp {
+            rectExpState()
+        }
     }
     
     func updateBlockedState() {
@@ -244,6 +252,18 @@ class MainTreeView: BaseNibView {
         progressAffirmation.isHidden = false
         
         descrLbl.text = "MainTreeDesrText".localized
+    }
+    
+    func rectExpState() {
+        tempAfBtn.isHidden = true
+        tempBrBtn.isHidden = true
+        
+        backBreathView.isHidden = true
+        backAffirmationsView.isHidden = true
+        
+        currentTaskLbl.isHidden = true
+        descrLbl.isHidden = true
+        greenCheck.isHidden = true
     }
     
     // MARK: -
