@@ -342,6 +342,8 @@
 		AB9D831C275E2A2D00DD0792 /* WellDoneAwardViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB9D831A275E2A2D00DD0792 /* WellDoneAwardViewController.xib */; };
 		AB9D83212760E9E600DD0792 /* RectangleBtnsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB9D83202760E9E600DD0792 /* RectangleBtnsView.swift */; };
 		AB9D83232760EA0F00DD0792 /* RectangleBtnsView.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB9D83222760EA0F00DD0792 /* RectangleBtnsView.xib */; };
+		AB9D83282762342100DD0792 /* LoadingMainViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB9D83262762342100DD0792 /* LoadingMainViewController.swift */; };
+		AB9D83292762342100DD0792 /* LoadingMainViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB9D83272762342100DD0792 /* LoadingMainViewController.xib */; };
 		ABB325A325E7E66300314830 /* UITabbarController+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABB325A225E7E66300314830 /* UITabbarController+Extension.swift */; };
 		ABC60A8C25D57886000A4323 /* MainViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABC60A8A25D57886000A4323 /* MainViewController.swift */; };
 		ABC60A8D25D57886000A4323 /* MainViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = ABC60A8B25D57886000A4323 /* MainViewController.xib */; };
@@ -703,6 +705,8 @@
 		AB9D831D275F741300DD0792 /* Gromi.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Gromi.entitlements; sourceTree = "<group>"; };
 		AB9D83202760E9E600DD0792 /* RectangleBtnsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RectangleBtnsView.swift; sourceTree = "<group>"; };
 		AB9D83222760EA0F00DD0792 /* RectangleBtnsView.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = RectangleBtnsView.xib; sourceTree = "<group>"; };
+		AB9D83262762342100DD0792 /* LoadingMainViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoadingMainViewController.swift; sourceTree = "<group>"; };
+		AB9D83272762342100DD0792 /* LoadingMainViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = LoadingMainViewController.xib; sourceTree = "<group>"; };
 		ABB325A225E7E66300314830 /* UITabbarController+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UITabbarController+Extension.swift"; sourceTree = "<group>"; };
 		ABC60A8A25D57886000A4323 /* MainViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainViewController.swift; sourceTree = "<group>"; };
 		ABC60A8B25D57886000A4323 /* MainViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = MainViewController.xib; sourceTree = "<group>"; };
@@ -1973,6 +1977,15 @@
 			path = RectangleBtns;
 			sourceTree = "<group>";
 		};
+		AB9D8324276233D700DD0792 /* LoadingVC */ = {
+			isa = PBXGroup;
+			children = (
+				AB9D83262762342100DD0792 /* LoadingMainViewController.swift */,
+				AB9D83272762342100DD0792 /* LoadingMainViewController.xib */,
+			);
+			path = LoadingVC;
+			sourceTree = "<group>";
+		};
 		ABC60A8525D57681000A4323 /* Groups */ = {
 			isa = PBXGroup;
 			children = (
@@ -2010,6 +2023,7 @@
 		ABC60A8625D5768B000A4323 /* Main */ = {
 			isa = PBXGroup;
 			children = (
+				AB9D8324276233D700DD0792 /* LoadingVC */,
 				AB4BFB8D27206A5600A57919 /* View */,
 				AB3FC912260B40CD00F0A36B /* Managers */,
 				AB3A238225D6A05A00755EC7 /* Cells */,
@@ -2486,6 +2500,7 @@
 				AB20E6AC25F7AC8E00159F06 /* BreathDescriptionView.xib in Resources */,
 				AB5BA8CB2695D28F00026FEA /* Pushista_03.gif in Resources */,
 				AB5BA8932695C12300026FEA /* Pushildo_06.gif in Resources */,
+				AB9D83292762342100DD0792 /* LoadingMainViewController.xib in Resources */,
 				AB3139A426A82B1F00D19412 /* WellDoneViewController.xib in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -2574,6 +2589,7 @@
 				AB20E69925F775B300159F06 /* BreathInfoView.swift in Sources */,
 				AB365F65274E8D2700524F2A /* DeadTaskModel.swift in Sources */,
 				AB3A237325D6848100755EC7 /* R.generated.swift in Sources */,
+				AB9D83282762342100DD0792 /* LoadingMainViewController.swift in Sources */,
 				AB8D014326035485006D6686 /* AllBreathViewController.swift in Sources */,
 				AB20E69325F7755900159F06 /* BreathViewController.swift in Sources */,
 				AB3A24FD25DEBAA100755EC7 /* TotalProgressView.swift in Sources */,

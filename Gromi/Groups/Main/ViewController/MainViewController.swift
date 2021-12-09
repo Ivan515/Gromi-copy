@@ -146,7 +146,18 @@ extension MainViewController {
         checkForOnboarding()
         configureRectBtn()
         
+        checkForLoading()
+        
         rectangleBtnsView.isHidden = true
+    }
+    
+    func checkForLoading() {
+        if UserDefaults.standard.get(key: .needToUseRemoteConfing) as? Bool ?? false {
+            if UIApplication.topViewController() != self {return}
+            let vc = LoadingMainViewController.loadFromNib()
+            vc.modalPresentationStyle = .fullScreen
+            present(vc, animated: false, completion: nil)
+        }
     }
         
     func configureRectBtn() {
@@ -208,6 +219,10 @@ extension MainViewController {
     }
     
     @objc func remoteConfigUpdate() {
+        if UIApplication.topViewController()?.classForCoder == LoadingMainViewController.self {
+        UIApplication.topViewController()?.dismiss(animated: true, completion: nil)
+        }
+        
         isRectangleExpiriment = RemoteConfigManager.shared.getBoolValue(.rectangleMainButtons)
         reload()
     }
