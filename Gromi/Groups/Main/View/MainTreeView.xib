@@ -21,6 +21,7 @@
                 <outlet property="breathCheckIcon" destination="DJ9-Zh-3yI" id="o6x-HX-4X2"/>
                 <outlet property="breathLbl" destination="hEK-H8-j6f" id="pf8-ro-NJW"/>
                 <outlet property="breathValueLbl" destination="X0d-dx-GKD" id="F55-zL-81L"/>
+                <outlet property="btnBotConstraint" destination="Ffm-9j-etf" id="hX3-it-faE"/>
                 <outlet property="currentTaskLbl" destination="ins-RD-qyS" id="IdK-dL-gU0"/>
                 <outlet property="descrLbl" destination="sdl-rg-HAA" id="0B7-9t-2Un"/>
                 <outlet property="gifImageView" destination="ixT-Ao-b5t" id="Zd5-OP-9f7"/>

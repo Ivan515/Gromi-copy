@@ -40,6 +40,7 @@ class MainTreeView: BaseNibView {
     
     @IBOutlet weak var topConstraint: NSLayoutConstraint!
     @IBOutlet weak var viewTopConstraint: NSLayoutConstraint!
+    @IBOutlet weak var btnBotConstraint: NSLayoutConstraint!
     
     private var isFirst = true
     
@@ -349,6 +350,7 @@ extension MainTreeView {
         
          topConstraint.constant = SCREEN_SIZE.height > 700 ? 127 : 63
         viewTopConstraint.constant = SCREEN_SIZE.height > 700 ? 199 : 105
+        btnBotConstraint.constant = UIDevice.current.hasNotch ? 124 : 80
     }
     
     func configureTexts() {
@@ -540,6 +542,12 @@ extension MainTreeView {
         let percent = taskManager.getPercentOfTask(model: localTaskObj)
 //        currentTaskDescrLbl.text = "\(Int((percent * 100).rounded()))%"
         
+        if gifsArr.count == 3 { // 3 гифки только у выращенного
+//            UIApplication.topViewController()?.disableAllTabbarItems()
+            let vc = (UIApplication.shared.delegate as! AppDelegate).window?.rootViewController?.children[0].children.first
+            vc?.disableAllTabbarItems()
+        }
+        
         progressTask.startAngle = 90
         let ag: Double = 360
         let angle = ag * percent
@@ -577,7 +585,6 @@ extension MainTreeView {
     
     func lastImgAction(url: URL) {
         self.gifImageView.image = UIImage.gif(url: url.absoluteString)
-        
         //здесь изменения статуса и открытие Congratulations
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
             self.completeState()
@@ -585,5 +592,3 @@ extension MainTreeView {
         }
     }
 }
-
-

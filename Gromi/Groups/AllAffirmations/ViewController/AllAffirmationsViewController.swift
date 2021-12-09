@@ -52,7 +52,7 @@ extension AllAffirmationsViewController {
     
     func makeCellSize() -> CGSize {
         var itemWidth = (SCREEN_SIZE.width - 40 - 38) / 3
-        if SCREEN_SIZE.width > 400 {
+        if SCREEN_SIZE.width > 400, SCREEN_SIZE.width != 414 {
             itemWidth = 115
         }
         return CGSize(width: itemWidth, height: 140)

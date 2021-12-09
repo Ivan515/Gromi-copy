@@ -43,7 +43,9 @@ extension MainVcRouter {
         vc.isOnboard = UserDefaults.standard.get(key: .firstCongratulations) as? Bool ?? true
         vc.modalPresentationStyle = .overFullScreen
         vc.modalTransitionStyle = .crossDissolve
-        present(vc: vc)
+        viewController.present(vc, animated: true) {
+            self.viewController.enableTabbarItems()
+        }
     }
     
     func openPushPermissions() {
