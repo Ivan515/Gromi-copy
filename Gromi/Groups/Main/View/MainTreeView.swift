@@ -542,12 +542,6 @@ extension MainTreeView {
         let percent = taskManager.getPercentOfTask(model: localTaskObj)
 //        currentTaskDescrLbl.text = "\(Int((percent * 100).rounded()))%"
         
-        if gifsArr.count == 3 { // 3 гифки только у выращенного
-//            UIApplication.topViewController()?.disableAllTabbarItems()
-            let vc = (UIApplication.shared.delegate as! AppDelegate).window?.rootViewController?.children[0].children.first
-            vc?.disableAllTabbarItems()
-        }
-        
         progressTask.startAngle = 90
         let ag: Double = 360
         let angle = ag * percent
@@ -556,6 +550,12 @@ extension MainTreeView {
         if gifsArr.last == currentImgURL {
             gifImageView.image = UIImage.gif(url: gifsArr.last!!.absoluteString)
             return
+        }
+        
+        if gifsArr.count == 3 { // 3 гифки только у выращенного
+//            UIApplication.topViewController()?.disableAllTabbarItems()
+            let vc = (UIApplication.shared.delegate as! AppDelegate).window?.rootViewController?.children[0].children.first
+            vc?.disableAllTabbarItems()
         }
 
         for (index, m) in gifsArr.enumerated() {
