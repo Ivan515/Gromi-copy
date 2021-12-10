@@ -180,7 +180,7 @@ extension MainVcRouter {
     }
     
     func openDeadTreeDetails(model: TaskModel) {
-        AnalyticsManager.shared.logEvent(name: "Dead_Tree", properties: ["Start Again": true])
+        AnalyticsManager.shared.logEvent(name: "Dead_Tree", properties: ["Start_Again": true])
         let vc = DeadTreeDetailsViewController.loadFromNib()
         vc.set(model: model)
         vc.modalPresentationStyle = .overFullScreen

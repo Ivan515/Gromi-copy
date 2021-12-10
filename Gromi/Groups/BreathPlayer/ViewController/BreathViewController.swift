@@ -147,9 +147,10 @@ extension BreathViewController {
         let task = DatabaseManager.shared.getInProgressTask()
         let allTaskCount = task?.breathRepeatCount ?? 0
         print(completedBR)
-        AnalyticsManager.shared.logEvent(name: "Breath", properties: ["\(completedBR)": "\(allTaskCount)"])
+//        AnalyticsManager.shared.logEvent(name: "Breath", properties: ["\(completedBR)": "\(allTaskCount)"])
+        AnalyticsManager.shared.logEvent(name: "Breath", properties: ["Done": "\(completedBR) - \(allTaskCount)"])
         
-        if isOnboard { AnalyticsManager.shared.logEvent(name: "Tutorial", properties: ["Breath task":"Finished"])}
+        if isOnboard { AnalyticsManager.shared.logEvent(name: "Tutorial", properties: ["Breath_task":"Finished"])}
     }
     
     func updateUDonEndPlay() {
