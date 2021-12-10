@@ -38,6 +38,7 @@ class CongratulationsViewController: UIViewController {
     override func viewWillDisappear(_ animated: Bool) {
         super.viewWillDisappear(animated)
         NotificationCenter.default.post(name: .taskIsDone, object: nil)
+        enableTabbarItems()
     }
     
     @IBAction func closeAction(_ sender: Any) {

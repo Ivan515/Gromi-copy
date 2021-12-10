@@ -171,7 +171,6 @@ extension ProfileViewController {
         vc.modalTransitionStyle = .crossDissolve
         vc.modalPresentationStyle = .overFullScreen
         present(vc, animated: true, completion: nil)
-        view.isUserInteractionEnabled = false
         disableAllTabbarItems()
     }
 }

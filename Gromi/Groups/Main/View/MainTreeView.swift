@@ -40,6 +40,7 @@ class MainTreeView: BaseNibView {
     
     @IBOutlet weak var topConstraint: NSLayoutConstraint!
     @IBOutlet weak var viewTopConstraint: NSLayoutConstraint!
+    @IBOutlet weak var btnBotConstraint: NSLayoutConstraint!
     
     
     
@@ -369,6 +370,7 @@ extension MainTreeView {
         
          topConstraint.constant = SCREEN_SIZE.height > 700 ? 127 : 63
         viewTopConstraint.constant = SCREEN_SIZE.height > 700 ? 199 : 105
+        btnBotConstraint.constant = UIDevice.current.hasNotch ? 124 : 80
     }
     
     func configureTexts() {
@@ -569,6 +571,12 @@ extension MainTreeView {
             gifImageView.image = UIImage.gif(url: gifsArr.last!!.absoluteString)
             return
         }
+        
+        if gifsArr.count == 3 { // 3 гифки только у выращенного
+//            UIApplication.topViewController()?.disableAllTabbarItems()
+            let vc = (UIApplication.shared.delegate as! AppDelegate).window?.rootViewController?.children[0].children.first
+            vc?.disableAllTabbarItems()
+        }
 
         for (index, m) in gifsArr.enumerated() {
             currentImgURL = m
@@ -597,7 +605,6 @@ extension MainTreeView {
     
     func lastImgAction(url: URL) {
         self.gifImageView.image = UIImage.gif(url: url.absoluteString)
-        
         //здесь изменения статуса и открытие Congratulations
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
             self.completeState()
@@ -605,5 +612,3 @@ extension MainTreeView {
         }
     }
 }
-
-
