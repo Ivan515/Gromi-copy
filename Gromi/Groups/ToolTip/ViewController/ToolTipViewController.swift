@@ -13,24 +13,24 @@ protocol ToolTipDelegate: class {
 }
 
 class ToolTipViewController: UIViewController {
-    enum State {
-        case affirm
-        case breath
-        
-        var descr: String {
-            switch self {
-            case .affirm: return "Tooltip_affirmation".localized
-            case .breath: return "Tooltip_breath".localized
-            }
-        }
-        
-        var icon: UIImage {
-            switch self {
-            case .affirm: return R.image.orangeDot()!
-            case .breath: return R.image.blueDot()!
-            }
-        }
-    }
+//    enum State {
+//        case affirm
+//        case breath
+//
+//        var descr: String {
+//            switch self {
+//            case .affirm: return "Tooltip_affirmation".localized
+//            case .breath: return "Tooltip_breath".localized
+//            }
+//        }
+//
+//        var icon: UIImage {
+//            switch self {
+//            case .affirm: return R.image.orangeDot()!
+//            case .breath: return R.image.blueDot()!
+//            }
+//        }
+//    }
 
     @IBOutlet weak var titleLbl: UILabel!
     @IBOutlet weak var descrLbl: UILabel!
@@ -51,7 +51,7 @@ class ToolTipViewController: UIViewController {
     
     weak var delegate: ToolTipDelegate?
     
-    var state: State!
+    var state: ToolTipState!
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -74,7 +74,7 @@ class ToolTipViewController: UIViewController {
         dismiss(animated: true, completion: nil)
     }
     
-    func set(state: State) {
+    func set(state: ToolTipState) {
         titleLbl.text = "Tooltip_title".localized
         descrLbl.text = state.descr
         actionIcon.image = state.icon

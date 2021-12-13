@@ -56,6 +56,8 @@
 		AB20E71725FB67C300159F06 /* AffirmationVoiceCollectionCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB20E71525FB67C300159F06 /* AffirmationVoiceCollectionCell.xib */; };
 		AB20E71B25FB708000159F06 /* ReaderModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB20E71A25FB708000159F06 /* ReaderModel.swift */; };
 		AB20E71F25FB9CDB00159F06 /* Int+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB20E71E25FB9CDB00159F06 /* Int+Extension.swift */; };
+		AB243390276743D100473433 /* RectangleToolTipViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB24338E276743D100473433 /* RectangleToolTipViewController.swift */; };
+		AB243391276743D100473433 /* RectangleToolTipViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB24338F276743D100473433 /* RectangleToolTipViewController.xib */; };
 		AB29C4C425D56F9600E89FCD /* NibLoadableView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB29C4C325D56F9600E89FCD /* NibLoadableView.swift */; };
 		AB31399C26A59CD200D19412 /* PushType.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB31399B26A59CD200D19412 /* PushType.swift */; };
 		AB31399E26A722D100D19412 /* Date+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB31399D26A722D100D19412 /* Date+Extension.swift */; };
@@ -423,6 +425,8 @@
 		AB20E71525FB67C300159F06 /* AffirmationVoiceCollectionCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = AffirmationVoiceCollectionCell.xib; sourceTree = "<group>"; };
 		AB20E71A25FB708000159F06 /* ReaderModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReaderModel.swift; sourceTree = "<group>"; };
 		AB20E71E25FB9CDB00159F06 /* Int+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Int+Extension.swift"; sourceTree = "<group>"; };
+		AB24338E276743D100473433 /* RectangleToolTipViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RectangleToolTipViewController.swift; sourceTree = "<group>"; };
+		AB24338F276743D100473433 /* RectangleToolTipViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = RectangleToolTipViewController.xib; sourceTree = "<group>"; };
 		AB29C4C325D56F9600E89FCD /* NibLoadableView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NibLoadableView.swift; sourceTree = "<group>"; };
 		AB31399B26A59CD200D19412 /* PushType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PushType.swift; sourceTree = "<group>"; };
 		AB31399D26A722D100D19412 /* Date+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Date+Extension.swift"; sourceTree = "<group>"; };
@@ -1063,6 +1067,23 @@
 				AB20E71525FB67C300159F06 /* AffirmationVoiceCollectionCell.xib */,
 			);
 			path = Cell;
+			sourceTree = "<group>";
+		};
+		AB24338C276743B400473433 /* RectangleToolTip */ = {
+			isa = PBXGroup;
+			children = (
+				AB24338D276743BF00473433 /* ViewController */,
+			);
+			path = RectangleToolTip;
+			sourceTree = "<group>";
+		};
+		AB24338D276743BF00473433 /* ViewController */ = {
+			isa = PBXGroup;
+			children = (
+				AB24338E276743D100473433 /* RectangleToolTipViewController.swift */,
+				AB24338F276743D100473433 /* RectangleToolTipViewController.xib */,
+			);
+			path = ViewController;
 			sourceTree = "<group>";
 		};
 		AB31399F26A8239B00D19412 /* WellDone */ = {
@@ -1989,6 +2010,7 @@
 		ABC60A8525D57681000A4323 /* Groups */ = {
 			isa = PBXGroup;
 			children = (
+				AB24338C276743B400473433 /* RectangleToolTip */,
 				AB9D8317275E2A0E00DD0792 /* WellDoneAward */,
 				AB32B790271482E100EEF591 /* NotificationAccess */,
 				AB1B9D4E27034DD500DA27A0 /* DeadTreeDetails */,
@@ -2467,6 +2489,7 @@
 				AB3A240325DAAFFB00755EC7 /* af_ru1_009_Для отношений.mp3 in Resources */,
 				AB3A248325DAB32A00755EC7 /* af_en1_002_Self.mp3 in Resources */,
 				ABC7459A25D581570099E848 /* AllAffirmationsViewController.xib in Resources */,
+				AB243391276743D100473433 /* RectangleToolTipViewController.xib in Resources */,
 				AB5BA8BA2695D24B00026FEA /* Willowost_idle_04.gif in Resources */,
 				AB3FC8F62609F9F300F0A36B /* CongratsStatView.xib in Resources */,
 				AB3A24D925DC0B0C00755EC7 /* af_ru2_018_Общая.mp3 in Resources */,
@@ -2612,6 +2635,7 @@
 				ABC745A125D585320099E848 /* UIViewController+Extension.swift in Sources */,
 				AB20E70525FA210300159F06 /* PlayerView.swift in Sources */,
 				AB20E60D25EFC15700159F06 /* SettingsGeneralTableCell.swift in Sources */,
+				AB243390276743D100473433 /* RectangleToolTipViewController.swift in Sources */,
 				AB40144225D54CE50081D004 /* UIView+Extension.swift in Sources */,
 				ABC7459925D581570099E848 /* AllAffirmationsViewController.swift in Sources */,
 				AB1B9D5227034DF100DA27A0 /* DeadTreeDetailsViewController.swift in Sources */,

@@ -19,7 +19,7 @@ class MainViewController: UIViewController {
     
     var isNeedToCheckProgress = false
     
-    private var isRectangleExpiriment = false
+    var isRectangleExpiriment = false
     
     private var progressTask: TaskModel?
     
@@ -145,10 +145,9 @@ extension MainViewController {
         view.backgroundColor = .mainColor
         configureView()
         configureCounter()
-        checkForOnboarding()
-        configureRectBtn()
-        
         checkForLoading()
+//        checkForOnboarding()
+        configureRectBtn()
         
         rectangleBtnsView.isHidden = true
     }
@@ -207,9 +206,12 @@ extension MainViewController {
             }
             
             if UserDefaults.standard.get(key: .isTooltipDone) == nil {
-                let state: ToolTipViewController.State = UserDefaults.standard.get(key: .taskCountAffirmations) as? Int ?? 0 > 0 ? .breath : .affirm
-                if UIApplication.topViewController() != self {return}
-                router.openToolTips(state: state)
+                let state: ToolTipState = UserDefaults.standard.get(key: .taskCountAffirmations) as? Int ?? 0 > 0 ? .breath : .affirm
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
+//                    if UIApplication.topViewController() != self {return}
+                    self.router.openToolTips(state: state)
+                }
+                
             }
             return
         }
@@ -227,6 +229,8 @@ extension MainViewController {
         
         isRectangleExpiriment = RemoteConfigManager.shared.getBoolValue(.rectangleMainButtons)
         reload()
+        
+        checkForOnboarding()
     }
 }
 

@@ -28,7 +28,17 @@ extension MainVcRouter {
         present(vc: navig, animated: false)
     }
     
-    func openToolTips(state: ToolTipViewController.State) {
+    func openToolTips(state: ToolTipState) {
+        if viewController.isRectangleExpiriment {
+            let vc = RectangleToolTipViewController.loadFromNib()
+            vc.state = state
+            vc.delegate = viewController
+            vc.modalPresentationStyle = .overFullScreen
+            vc.modalTransitionStyle = .crossDissolve
+            present(vc: vc)
+            return
+        }
+        
         let vc = ToolTipViewController.loadFromNib()
         vc.state = state
         vc.delegate = viewController

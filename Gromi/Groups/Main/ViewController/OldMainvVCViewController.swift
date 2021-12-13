@@ -167,7 +167,7 @@ extension OldMainvVCViewController {
             }
             
             if UserDefaults.standard.get(key: .isTooltipDone) == nil {
-                let state: ToolTipViewController.State = UserDefaults.standard.get(key: .taskCountAffirmations) as? Int ?? 0 > 0 ? .breath : .affirm
+                let state: ToolTipState = UserDefaults.standard.get(key: .taskCountAffirmations) as? Int ?? 0 > 0 ? .breath : .affirm
                 if UIApplication.topViewController() != self {return}
                 router.openToolTips(state: state)
             }
