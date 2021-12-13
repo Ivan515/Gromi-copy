@@ -102,11 +102,11 @@ extension ChangeAffirmationViewController: UITableViewDelegate {
             let alert = alert(title: "Are_you_sure".localized, message: "Change_affirmation_message".localized)
             alert.addAction(UIAlertAction(title: "Yes".localized, style: .default, handler: { _ in
                 self.changeSelectedAffirmation(indexPath: indexPath)
-                AnalyticsManager.shared.logEvent(name: "Change affirmation", properties: ["Change Affirmation": "Yes"])
+                AnalyticsManager.shared.logEvent(name: "Change affirmation", properties: ["Change_Affirmation": "Yes"])
             }))
             alert.addAction(UIAlertAction(title: "Cancel".localized, style: .default, handler: { _ in
                 tableView.deselectRow(at: indexPath, animated: true)
-                AnalyticsManager.shared.logEvent(name: "Change affirmation", properties: ["Change Affirmation": "No"])
+                AnalyticsManager.shared.logEvent(name: "Change affirmation", properties: ["Change_Affirmation": "No"])
             }))
             present(alert, animated: true, completion: nil)
         }

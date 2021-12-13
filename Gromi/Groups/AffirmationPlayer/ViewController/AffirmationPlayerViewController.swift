@@ -206,9 +206,10 @@ extension AffirmationPlayerViewController: PlayerDelegate {
         let completedAF = UserDefaults.standard.get(key: .taskCountAffirmations) ?? 0
         let task = DatabaseManager.shared.getInProgressTask()
         let allTaskCount = task?.affiramtionsRepeatCount ?? 0
-        AnalyticsManager.shared.logEvent(name: "Affirmations", properties: ["\(completedAF)": "\(allTaskCount)"])
+//        AnalyticsManager.shared.logEvent(name: "Affirmations", properties: ["\(completedAF)": "\(allTaskCount)"])
+        AnalyticsManager.shared.logEvent(name: "Affirmations", properties: ["Done": "\(completedAF) - \(allTaskCount)"])
         
-        if isOnboard { AnalyticsManager.shared.logEvent(name: "Tutorial", properties: ["Affirmation task":"Finished"])}
+        if isOnboard { AnalyticsManager.shared.logEvent(name: "Tutorial", properties: ["Affirmation_task":"Finished"])}
     }
     
     func updateUDonEndPlay(fileName: String) {

@@ -125,16 +125,18 @@ extension AppDelegate {
         configureViewControllers()
         configureReader()
         configureAnalytics()
+        fetchConfig()
+        UserDefaults.standard.save(value: true, key: .needToUseRemoteConfing)
         
         if UserDefaults.standard.get(key: .fistLaunch) == nil {
             UserDefaults.standard.save(value: false, key: .fistLaunch)
-            UserDefaults.standard.save(value: true, key: .needToUseRemoteConfing)
+            
             AnalyticsManager.shared.logEvent(name: "Launch first time", properties: ["Open": 1])
         }
         
-        if let _ = UserDefaults.standard.get(key: .needToUseRemoteConfing) as? Bool {
-            fetchConfig()
-        }
+//        if let _ = UserDefaults.standard.get(key: .needToUseRemoteConfing) as? Bool {
+            
+//        }
     }
     
     func configureAnalytics() {
