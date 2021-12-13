@@ -117,6 +117,8 @@ extension RectangleBtnsView {
             UserDefaults.standard.remove(key: .lastTaskDate)
             let appDelegate = UIApplication.shared.delegate as! AppDelegate
             appDelegate.removePendingNotification(type: .deadReminder)
+            isHidden = true
+            return
         }
         
         //no limits

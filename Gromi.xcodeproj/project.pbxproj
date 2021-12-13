@@ -58,6 +58,7 @@
 		AB20E71F25FB9CDB00159F06 /* Int+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB20E71E25FB9CDB00159F06 /* Int+Extension.swift */; };
 		AB243390276743D100473433 /* RectangleToolTipViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB24338E276743D100473433 /* RectangleToolTipViewController.swift */; };
 		AB243391276743D100473433 /* RectangleToolTipViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB24338F276743D100473433 /* RectangleToolTipViewController.xib */; };
+		AB2433932767838400473433 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = AB2433922767838400473433 /* GoogleService-Info.plist */; };
 		AB29C4C425D56F9600E89FCD /* NibLoadableView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB29C4C325D56F9600E89FCD /* NibLoadableView.swift */; };
 		AB31399C26A59CD200D19412 /* PushType.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB31399B26A59CD200D19412 /* PushType.swift */; };
 		AB31399E26A722D100D19412 /* Date+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB31399D26A722D100D19412 /* Date+Extension.swift */; };
@@ -197,7 +198,6 @@
 		AB3A251525DFF28F00755EC7 /* AffirmationTableCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB3A251325DFF28F00755EC7 /* AffirmationTableCell.swift */; };
 		AB3A251625DFF28F00755EC7 /* AffirmationTableCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB3A251425DFF28F00755EC7 /* AffirmationTableCell.xib */; };
 		AB3A315626B94FB2002BA697 /* AnalyticsManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB3A315526B94FB2002BA697 /* AnalyticsManager.swift */; };
-		AB3A315826BA805C002BA697 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = AB3A315726BA805C002BA697 /* GoogleService-Info.plist */; };
 		AB3FC8A32604A18A00F0A36B /* OnboardingViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB3FC8A12604A18A00F0A36B /* OnboardingViewController.swift */; };
 		AB3FC8A42604A18A00F0A36B /* OnboardingViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB3FC8A22604A18A00F0A36B /* OnboardingViewController.xib */; };
 		AB3FC8AA2604A97100F0A36B /* OnboardingCollectionCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB3FC8A82604A97100F0A36B /* OnboardingCollectionCell.swift */; };
@@ -427,6 +427,7 @@
 		AB20E71E25FB9CDB00159F06 /* Int+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Int+Extension.swift"; sourceTree = "<group>"; };
 		AB24338E276743D100473433 /* RectangleToolTipViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RectangleToolTipViewController.swift; sourceTree = "<group>"; };
 		AB24338F276743D100473433 /* RectangleToolTipViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = RectangleToolTipViewController.xib; sourceTree = "<group>"; };
+		AB2433922767838400473433 /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		AB29C4C325D56F9600E89FCD /* NibLoadableView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NibLoadableView.swift; sourceTree = "<group>"; };
 		AB31399B26A59CD200D19412 /* PushType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PushType.swift; sourceTree = "<group>"; };
 		AB31399D26A722D100D19412 /* Date+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Date+Extension.swift"; sourceTree = "<group>"; };
@@ -569,7 +570,6 @@
 		AB3A251325DFF28F00755EC7 /* AffirmationTableCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AffirmationTableCell.swift; sourceTree = "<group>"; };
 		AB3A251425DFF28F00755EC7 /* AffirmationTableCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = AffirmationTableCell.xib; sourceTree = "<group>"; };
 		AB3A315526B94FB2002BA697 /* AnalyticsManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnalyticsManager.swift; sourceTree = "<group>"; };
-		AB3A315726BA805C002BA697 /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		AB3FC8A12604A18A00F0A36B /* OnboardingViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingViewController.swift; sourceTree = "<group>"; };
 		AB3FC8A22604A18A00F0A36B /* OnboardingViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = OnboardingViewController.xib; sourceTree = "<group>"; };
 		AB3FC8A82604A97100F0A36B /* OnboardingCollectionCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingCollectionCell.swift; sourceTree = "<group>"; };
@@ -1216,7 +1216,7 @@
 		AB3A23DA25DAAE7400755EC7 /* SupportingFiles */ = {
 			isa = PBXGroup;
 			children = (
-				AB3A315726BA805C002BA697 /* GoogleService-Info.plist */,
+				AB2433922767838400473433 /* GoogleService-Info.plist */,
 				AB3FC91B260B482200F0A36B /* BreathSounds */,
 				ABD8075D25E64A90001989C6 /* Gif */,
 				AB3A23DC25DAAF8E00755EC7 /* Affirmations */,
@@ -2414,7 +2414,6 @@
 				AB3A245E25DAB2F800755EC7 /* af_en2_004_Confidence.mp3 in Resources */,
 				AB3A249F25DAB35200755EC7 /* af_en3_008_Mindfullness.mp3 in Resources */,
 				AB365F63274D2DBA00524F2A /* TotalProgressView.xib in Resources */,
-				AB3A315826BA805C002BA697 /* GoogleService-Info.plist in Resources */,
 				AB472E1426CFAAB6007FA8A7 /* Concentration.mp3 in Resources */,
 				AB3A245F25DAB2F800755EC7 /* af_en2_013_Health.mp3 in Resources */,
 				AB5BA8CA2695D28F00026FEA /* Pushista_02.gif in Resources */,
@@ -2429,6 +2428,7 @@
 				AB3A24D125DC0B0C00755EC7 /* af_ru2_005_Возможности.mp3 in Resources */,
 				AB20E63D25F0F83300159F06 /* ViewWithTextField.xib in Resources */,
 				AB5BA90F2698562100026FEA /* Skalinara_fin.gif in Resources */,
+				AB2433932767838400473433 /* GoogleService-Info.plist in Resources */,
 				AB5BA88D2695C12300026FEA /* Pushildo_idle_06.gif in Resources */,
 				AB5BA88E2695C12300026FEA /* Pushildo_idle_05.gif in Resources */,
 				AB20E60825EFB50F00159F06 /* RemindersTableCell.xib in Resources */,
@@ -2805,7 +2805,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = Gromi/Gromi.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_TEAM = ECY5US287K;
 				ENABLE_TESTABILITY = YES;
 				INFOPLIST_FILE = "$(SRCROOT)/Gromi/AppCore/Info.plist";
@@ -2893,7 +2893,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = Gromi/Gromi.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = ECY5US287K;
 				INFOPLIST_FILE = "$(SRCROOT)/Gromi/AppCore/Info.plist";
@@ -2981,7 +2981,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = Gromi/Gromi.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = ECY5US287K;
 				INFOPLIST_FILE = "$(SRCROOT)/Gromi/AppCore/Info.plist";

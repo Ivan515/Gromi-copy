@@ -131,8 +131,10 @@ class MainViewController: UIViewController {
     func reload() {
         mainView.set(model: progressTask, isRectExp: isRectangleExpiriment)
         if progressTask?.isTreeDead() ?? false || !isRectangleExpiriment {return}
-        rectangleBtnsView.set(model: progressTask)
+        if progressTask?.isComplete ?? false {return}
         rectangleBtnsView.isHidden = false
+        rectangleBtnsView.set(model: progressTask)
+        
     }
     
 }
@@ -232,6 +234,7 @@ extension MainViewController {
         
         checkForOnboarding()
     }
+
 }
 
 

@@ -18,4 +18,5 @@ extension Notification.Name {
     static let newTaskSelected = Notification.Name("newTaskSelected")
     static let seedsUpdate = Notification.Name("seedsUpdate")
     static let remoteConfigUpdate = Notification.Name("remoteConfigUpdate")
+    static let completeState = Notification.Name("completeState")
 }

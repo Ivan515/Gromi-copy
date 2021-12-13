@@ -152,7 +152,7 @@ class MainTreeView: BaseNibView {
         checkTaskStatus()
         
         //для экспиримента с кнопками
-        if model.isTreeDead() == false, isRectExp {
+        if model.isTreeDead() == false, isRectExp, isComplete == false {
             rectExpState()
         }
     }
