@@ -25,6 +25,8 @@ class WellDoneAwardViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         configure()
+        
+        AnalyticsManager.shared.logEvent(name: "ExpirimentAwardGroupA", properties: ["Award": "true"])
     }
     
     @IBAction func doneAction(_ sender: Any) {
