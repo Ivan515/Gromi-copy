@@ -34,6 +34,13 @@ func BUILD_INFO() -> String {
     return "v.\(version) (\(build))"
 }
 
+func GET_VERSION() -> String {
+    let dictionary = Bundle.main.infoDictionary!
+    let version = dictionary["CFBundleShortVersionString"] as! String
+    
+    return "\(version)"
+}
+
 
 let Affirmations_Array: [AffirmationModel] = [
     .init(title: .afSelf, image: R.image.`self`()!, fileName: .forSelf),

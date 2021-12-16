@@ -3,7 +3,7 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 52;
+	objectVersion = 51;
 	objects = {
 
 /* Begin PBXBuildFile section */
@@ -227,14 +227,6 @@
 		AB4B1F5726E212260039DBEF /* SmallTaskDetailsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB4B1F5526E212260039DBEF /* SmallTaskDetailsViewController.swift */; };
 		AB4B1F5826E212260039DBEF /* SmallTaskDetailsViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB4B1F5626E212260039DBEF /* SmallTaskDetailsViewController.xib */; };
 		AB4B4E61275A38B400F85558 /* RemoteConfigManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB4B4E60275A38B400F85558 /* RemoteConfigManager.swift */; };
-		AB4B4E64275A453700F85558 /* FirebaseAnalytics in Frameworks */ = {isa = PBXBuildFile; productRef = AB4B4E63275A453700F85558 /* FirebaseAnalytics */; };
-		AB4B4E66275A453700F85558 /* FirebaseAnalyticsSwift-Beta in Frameworks */ = {isa = PBXBuildFile; productRef = AB4B4E65275A453700F85558 /* FirebaseAnalyticsSwift-Beta */; };
-		AB4B4E68275A453700F85558 /* FirebaseAnalyticsWithoutAdIdSupport in Frameworks */ = {isa = PBXBuildFile; productRef = AB4B4E67275A453700F85558 /* FirebaseAnalyticsWithoutAdIdSupport */; };
-		AB4B4E6A275A453700F85558 /* FirebaseAppCheck in Frameworks */ = {isa = PBXBuildFile; productRef = AB4B4E69275A453700F85558 /* FirebaseAppCheck */; };
-		AB4B4E6C275A453700F85558 /* FirebaseAppDistribution-Beta in Frameworks */ = {isa = PBXBuildFile; productRef = AB4B4E6B275A453700F85558 /* FirebaseAppDistribution-Beta */; };
-		AB4B4E6E275A453700F85558 /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = AB4B4E6D275A453700F85558 /* FirebaseAuth */; };
-		AB4B4E70275A453700F85558 /* FirebaseCrashlytics in Frameworks */ = {isa = PBXBuildFile; productRef = AB4B4E6F275A453700F85558 /* FirebaseCrashlytics */; };
-		AB4B4E72275A453700F85558 /* FirebaseRemoteConfig in Frameworks */ = {isa = PBXBuildFile; productRef = AB4B4E71275A453700F85558 /* FirebaseRemoteConfig */; };
 		AB4BFB8F27206A6600A57919 /* MainTreeView.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB4BFB8E27206A6600A57919 /* MainTreeView.xib */; };
 		AB4BFB9127206A7900A57919 /* MainTreeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB4BFB9027206A7900A57919 /* MainTreeView.swift */; };
 		AB4BFB932721638500A57919 /* OldMainvVCViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB4BFB922721638500A57919 /* OldMainvVCViewController.swift */; };
@@ -364,6 +356,8 @@
 		ABD8077D25E691A5001989C6 /* TaskDetailsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABD8077B25E691A5001989C6 /* TaskDetailsViewController.swift */; };
 		ABD8077E25E691A5001989C6 /* TaskDetailsViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = ABD8077C25E691A5001989C6 /* TaskDetailsViewController.xib */; };
 		ABD9405225D570D700834E83 /* NSObject+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABD9405125D570D700834E83 /* NSObject+Extension.swift */; };
+		ABEDC554276B465000A81032 /* HardUpdateViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABEDC552276B465000A81032 /* HardUpdateViewController.swift */; };
+		ABEDC555276B465000A81032 /* HardUpdateViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = ABEDC553276B465000A81032 /* HardUpdateViewController.xib */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -724,6 +718,8 @@
 		ABD8077B25E691A5001989C6 /* TaskDetailsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskDetailsViewController.swift; sourceTree = "<group>"; };
 		ABD8077C25E691A5001989C6 /* TaskDetailsViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = TaskDetailsViewController.xib; sourceTree = "<group>"; };
 		ABD9405125D570D700834E83 /* NSObject+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "NSObject+Extension.swift"; sourceTree = "<group>"; };
+		ABEDC552276B465000A81032 /* HardUpdateViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HardUpdateViewController.swift; sourceTree = "<group>"; };
+		ABEDC553276B465000A81032 /* HardUpdateViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = HardUpdateViewController.xib; sourceTree = "<group>"; };
 		C2B846B7075945774FE7C517 /* Pods-Gromi.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Gromi.debug.xcconfig"; path = "Target Support Files/Pods-Gromi/Pods-Gromi.debug.xcconfig"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -732,15 +728,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				AB4B4E72275A453700F85558 /* FirebaseRemoteConfig in Frameworks */,
-				AB4B4E66275A453700F85558 /* FirebaseAnalyticsSwift-Beta in Frameworks */,
-				AB4B4E64275A453700F85558 /* FirebaseAnalytics in Frameworks */,
 				1B0A2AAC1E9CBCDC02834812 /* Pods_Gromi.framework in Frameworks */,
-				AB4B4E6A275A453700F85558 /* FirebaseAppCheck in Frameworks */,
-				AB4B4E68275A453700F85558 /* FirebaseAnalyticsWithoutAdIdSupport in Frameworks */,
-				AB4B4E70275A453700F85558 /* FirebaseCrashlytics in Frameworks */,
-				AB4B4E6E275A453700F85558 /* FirebaseAuth in Frameworks */,
-				AB4B4E6C275A453700F85558 /* FirebaseAppDistribution-Beta in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1962,6 +1950,7 @@
 		ABC60A8525D57681000A4323 /* Groups */ = {
 			isa = PBXGroup;
 			children = (
+				ABEDC550276B463B00A81032 /* HardUpdate */,
 				AB9D8317275E2A0E00DD0792 /* WellDoneAward */,
 				AB32B790271482E100EEF591 /* NotificationAccess */,
 				AB1B9D4E27034DD500DA27A0 /* DeadTreeDetails */,
@@ -2147,6 +2136,23 @@
 			path = ViewController;
 			sourceTree = "<group>";
 		};
+		ABEDC550276B463B00A81032 /* HardUpdate */ = {
+			isa = PBXGroup;
+			children = (
+				ABEDC551276B464200A81032 /* ViewController */,
+			);
+			path = HardUpdate;
+			sourceTree = "<group>";
+		};
+		ABEDC551276B464200A81032 /* ViewController */ = {
+			isa = PBXGroup;
+			children = (
+				ABEDC552276B465000A81032 /* HardUpdateViewController.swift */,
+				ABEDC553276B465000A81032 /* HardUpdateViewController.xib */,
+			);
+			path = ViewController;
+			sourceTree = "<group>";
+		};
 		F70939416CA33E863A497D66 /* Pods */ = {
 			isa = PBXGroup;
 			children = (
@@ -2178,14 +2184,6 @@
 			);
 			name = Gromi;
 			packageProductDependencies = (
-				AB4B4E63275A453700F85558 /* FirebaseAnalytics */,
-				AB4B4E65275A453700F85558 /* FirebaseAnalyticsSwift-Beta */,
-				AB4B4E67275A453700F85558 /* FirebaseAnalyticsWithoutAdIdSupport */,
-				AB4B4E69275A453700F85558 /* FirebaseAppCheck */,
-				AB4B4E6B275A453700F85558 /* FirebaseAppDistribution-Beta */,
-				AB4B4E6D275A453700F85558 /* FirebaseAuth */,
-				AB4B4E6F275A453700F85558 /* FirebaseCrashlytics */,
-				AB4B4E71275A453700F85558 /* FirebaseRemoteConfig */,
 			);
 			productName = Gromi;
 			productReference = AB34280225D53E4900C30B61 /* Gromi.app */;
@@ -2216,7 +2214,6 @@
 			);
 			mainGroup = AB3427F925D53E4900C30B61;
 			packageReferences = (
-				AB4B4E62275A453700F85558 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
 			);
 			productRefGroup = AB34280325D53E4900C30B61 /* Products */;
 			projectDirPath = "";
@@ -2422,6 +2419,7 @@
 				AB3FC922260B483200F0A36B /* Awaking.mp3 in Resources */,
 				AB3A238E25D6CD7200755EC7 /* MainCollectionTableCell.xib in Resources */,
 				AB53EAEF26BC1735005C3614 /* CommingSoon.xib in Resources */,
+				ABEDC555276B465000A81032 /* HardUpdateViewController.xib in Resources */,
 				AB20E71025FA670600159F06 /* AffirmationsSettingsViewController.xib in Resources */,
 				AB5BA91B2698562100026FEA /* Skalinara_idle_06.gif in Resources */,
 				AB6D921F261200BD00C9DDB3 /* Tindoel_fin.gif in Resources */,
@@ -2647,6 +2645,7 @@
 				ABC7459E25D5835D0099E848 /* Constants.swift in Sources */,
 				AB3FC8C32604DB0600F0A36B /* TaskDescriptionView.swift in Sources */,
 				AB3FC8CF260899F300F0A36B /* TaskTreeView.swift in Sources */,
+				ABEDC554276B465000A81032 /* HardUpdateViewController.swift in Sources */,
 				AB9D831B275E2A2D00DD0792 /* WellDoneAwardViewController.swift in Sources */,
 				AB31399C26A59CD200D19412 /* PushType.swift in Sources */,
 				AB53EAED26BC172C005C3614 /* CommingSoon.swift in Sources */,
@@ -2749,7 +2748,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = Gromi/Gromi.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_TEAM = ECY5US287K;
 				ENABLE_TESTABILITY = YES;
 				INFOPLIST_FILE = "$(SRCROOT)/Gromi/AppCore/Info.plist";
@@ -2758,7 +2757,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0.10;
+				MARKETING_VERSION = 1.0.11;
 				PRODUCT_BUNDLE_IDENTIFIER = com.pyrat.gromi;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = PRODUCTION;
@@ -2837,7 +2836,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = Gromi/Gromi.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 2;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = ECY5US287K;
 				INFOPLIST_FILE = "$(SRCROOT)/Gromi/AppCore/Info.plist";
@@ -2846,7 +2845,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0.10;
+				MARKETING_VERSION = 1.0.11;
 				PRODUCT_BUNDLE_IDENTIFIER = com.pyrat.gromi;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "TESTFLIGHT DEBUG DEVELOP";
@@ -2925,7 +2924,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = Gromi/Gromi.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 2;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = ECY5US287K;
 				INFOPLIST_FILE = "$(SRCROOT)/Gromi/AppCore/Info.plist";
@@ -2934,7 +2933,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0.10;
+				MARKETING_VERSION = 1.0.11;
 				PRODUCT_BUNDLE_IDENTIFIER = com.pyrat.gromi;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "TESTFLIGHT DEBUG";
@@ -2967,60 +2966,6 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
-
-/* Begin XCRemoteSwiftPackageReference section */
-		AB4B4E62275A453700F85558 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/firebase/firebase-ios-sdk";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 8.0.0;
-			};
-		};
-/* End XCRemoteSwiftPackageReference section */
-
-/* Begin XCSwiftPackageProductDependency section */
-		AB4B4E63275A453700F85558 /* FirebaseAnalytics */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = AB4B4E62275A453700F85558 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
-			productName = FirebaseAnalytics;
-		};
-		AB4B4E65275A453700F85558 /* FirebaseAnalyticsSwift-Beta */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = AB4B4E62275A453700F85558 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
-			productName = "FirebaseAnalyticsSwift-Beta";
-		};
-		AB4B4E67275A453700F85558 /* FirebaseAnalyticsWithoutAdIdSupport */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = AB4B4E62275A453700F85558 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
-			productName = FirebaseAnalyticsWithoutAdIdSupport;
-		};
-		AB4B4E69275A453700F85558 /* FirebaseAppCheck */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = AB4B4E62275A453700F85558 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
-			productName = FirebaseAppCheck;
-		};
-		AB4B4E6B275A453700F85558 /* FirebaseAppDistribution-Beta */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = AB4B4E62275A453700F85558 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
-			productName = "FirebaseAppDistribution-Beta";
-		};
-		AB4B4E6D275A453700F85558 /* FirebaseAuth */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = AB4B4E62275A453700F85558 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
-			productName = FirebaseAuth;
-		};
-		AB4B4E6F275A453700F85558 /* FirebaseCrashlytics */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = AB4B4E62275A453700F85558 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
-			productName = FirebaseCrashlytics;
-		};
-		AB4B4E71275A453700F85558 /* FirebaseRemoteConfig */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = AB4B4E62275A453700F85558 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
-			productName = FirebaseRemoteConfig;
-		};
-/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = AB3427FA25D53E4900C30B61 /* Project object */;
 }

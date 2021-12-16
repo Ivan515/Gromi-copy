@@ -32,6 +32,8 @@ class MainViewController: UIViewController {
         NotificationCenter.default.addObserver(self, selector: #selector(reloadWithCompleteTask), name: .taskIsDone, object: nil)
         NotificationCenter.default.addObserver(self, selector: #selector(reloadAffirmationName), name: .affirmationFileChanged, object: nil)
         NotificationCenter.default.addObserver(self, selector: #selector(seedsUpdate), name: .seedsUpdate, object: nil)
+        
+        
     }
     
     override func viewWillAppear(_ animated: Bool) {
@@ -163,6 +165,11 @@ extension MainViewController {
     }
     
     func checkForOnboarding() {
+        if RemoteConfigManager.shared.isNeedToHardUpdate() {
+            router.openUpdate()
+            return
+        }
+        
         if let _ = UserDefaults.standard.get(key: .isOnboardingDone) as? Bool {
             if UserDefaults.standard.get(key: .pushPermissionShowed) == nil {
                 router.openPushPermissions()
