@@ -19,7 +19,7 @@ class MainViewController: UIViewController {
     
     var isNeedToCheckProgress = false
     
-    var isRectangleExpiriment = false
+    var isRectangleExpiriment = true
     
     private var progressTask: TaskModel?
     
@@ -51,6 +51,7 @@ class MainViewController: UIViewController {
                 self.mainView.set(model: self.progressTask, isRectExp: self.isRectangleExpiriment)
                 if self.progressTask?.isTreeDead() ?? false || !self.isRectangleExpiriment  {return}
                 self.rectangleBtnsView.set(model: self.progressTask)
+                self.rectangleBtnsView.isHidden = self.progressTask?.isComplete ?? false
             }
         }
     }
@@ -77,8 +78,10 @@ class MainViewController: UIViewController {
     
     @objc func progressChangedAction() {
         mainView.set(model: progressTask, isRectExp: isRectangleExpiriment)
-        if self.progressTask?.isTreeDead() ?? false || !self.isRectangleExpiriment {return}
-        self.rectangleBtnsView.set(model: self.progressTask)
+        if progressTask?.isTreeDead() ?? false || !isRectangleExpiriment {return}
+        rectangleBtnsView.isHidden = progressTask?.isComplete ?? false
+        if progressTask?.isComplete ?? false {return}
+        rectangleBtnsView.set(model: progressTask)
     }
     
     @objc func progressBreathChanged() {
@@ -104,6 +107,8 @@ class MainViewController: UIViewController {
     @objc func reloadWithCompleteTask() {
         let seedsCount = UserDefaults.standard.get(key: .seedsCount) as? Int ?? 0
         counterLbl.text = "\(seedsCount)"
+        progressTask = DatabaseManager.shared.getLastCompletedTask()
+        reload()
     }
     
     @objc func reloadAffirmationName() {
@@ -131,8 +136,8 @@ class MainViewController: UIViewController {
     func reload() {
         mainView.set(model: progressTask, isRectExp: isRectangleExpiriment)
         if progressTask?.isTreeDead() ?? false || !isRectangleExpiriment {return}
+        rectangleBtnsView.isHidden = progressTask?.isComplete ?? false
         if progressTask?.isComplete ?? false {return}
-        rectangleBtnsView.isHidden = false
         rectangleBtnsView.set(model: progressTask)
         
     }
@@ -225,11 +230,11 @@ extension MainViewController {
     }
     
     @objc func remoteConfigUpdate() {
-        if UIApplication.topViewController()?.classForCoder == LoadingMainViewController.self {
-        UIApplication.topViewController()?.dismiss(animated: true, completion: nil)
-        }
+//        if UIApplication.topViewController()?.classForCoder == LoadingMainViewController.self {
+//        UIApplication.topViewController()?.dismiss(animated: true, completion: nil)
+//        }
         
-        isRectangleExpiriment = RemoteConfigManager.shared.getBoolValue(.rectangleMainButtons)
+//        isRectangleExpiriment = RemoteConfigManager.shared.getBoolValue(.rectangleMainButtons)
         reload()
         
         checkForOnboarding()
