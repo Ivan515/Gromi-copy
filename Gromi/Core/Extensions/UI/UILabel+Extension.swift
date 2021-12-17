@@ -11,11 +11,13 @@ extension UILabel {
     enum Config {
         case viewControllerTitle
         case descr
+        case small
         
         func font() -> UIFont {
             switch self {
             case .viewControllerTitle: return UIFont.systemFont(ofSize: 24, weight: .bold)
             case .descr: return UIFont.systemFont(ofSize: 15, weight: .regular)
+            case .small: return UIFont.systemFont(ofSize: 12, weight: .medium)
             }
         }
         
@@ -23,6 +25,7 @@ extension UILabel {
             switch self {
             case .viewControllerTitle: return .titleTextColor
             case .descr: return .textMainColor
+            case .small: return UIColor().hex("7987A2")
             }
         }
     }

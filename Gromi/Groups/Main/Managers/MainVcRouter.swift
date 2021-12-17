@@ -21,6 +21,13 @@ class MainVcRouter: NSObject {
 // MARK: - Routes
 
 extension MainVcRouter {
+    func openUpdate() {
+        let vc = HardUpdateViewController.loadFromNib()
+        vc.modalTransitionStyle = .crossDissolve
+        vc.modalPresentationStyle = .overFullScreen
+        present(vc: vc, animated: true)
+    }
+    
     func openOnboard() {
         let vc = OnboardingViewController.loadFromNib()
         let navig = UINavigationController(rootViewController: vc)

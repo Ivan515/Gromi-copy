@@ -11,6 +11,8 @@ enum RemoteConfigKeys: String {
     case testBoolValue
     case everyActionSeedReward
     case rectangleMainButtons
+    case hardVersion
+
     
     var value: String {
         return self.rawValue
@@ -36,7 +38,24 @@ extension RemoteConfigManager: NSCopying {
 extension RemoteConfigManager {
     func getBoolValue(_ key: RemoteConfigKeys) -> Bool {
         return remoteConfig[key.value].boolValue
-        
+    }
+    
+    func isNeedToHardUpdate() -> Bool {
+        if let json = remoteConfig[RemoteConfigKeys.hardVersion.value].jsonValue as? NSDictionary {
+            let number = json["number"] as! Int
+            var currentVersion = GET_VERSION()
+            if Int(currentVersion.digits) ?? 0 < number {
+                return true
+            }
+        }
+        return false
+    }
+    
+    func getLastVersionString() -> String {
+        if let json = remoteConfig[RemoteConfigKeys.hardVersion.value].jsonValue as? NSDictionary {
+            return json["string"] as! String
+        }
+        return ""
     }
 }
 

@@ -303,3 +303,9 @@
 
 "GrownTrees" = "Grown trees";
 "WitheredTrees" = "Withered trees";
+
+"HardUpdateSorry" = "We apologize for the inconvenience";
+"UnavailableVersion" = "The installed version of the application is no longer supported.";
+"Version" = "Installed version: %@\nLast version: %@";
+"GoToUpdate" = "Go to the App Store to update the app.";
+"GoAppStore" = "Open AppStore";

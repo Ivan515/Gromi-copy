@@ -40,6 +40,12 @@ extension String {
     var letters: String {
         return String(unicodeScalars.filter(CharacterSet.letters.contains))
     }
+    
+    
+    var digits: String {
+        return components(separatedBy: CharacterSet.decimalDigits.inverted)
+            .joined()
+    }    
 }
 
 
