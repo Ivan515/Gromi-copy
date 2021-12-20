@@ -240,7 +240,7 @@ extension MainViewController {
 //        UIApplication.topViewController()?.dismiss(animated: true, completion: nil)
 //        }
         
-//        isRectangleExpiriment = RemoteConfigManager.shared.getBoolValue(.rectangleMainButtons)
+        isRectangleExpiriment = RemoteConfigManager.shared.getBoolValue(.rectangleMainButtons)
         reload()
         
         checkForOnboarding()
