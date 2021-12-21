@@ -21,6 +21,14 @@ class MainVcRouter: NSObject {
 // MARK: - Routes
 
 extension MainVcRouter {
+    func openTrackDetails(state: TrackDetailView.State) {
+        let vc = TrackDetailsViewController.loadFromNib()
+        vc.state = state
+        vc.modalTransitionStyle = .crossDissolve
+        vc.modalPresentationStyle = .overFullScreen
+        present(vc: vc)
+    }
+    
     func openUpdate() {
         let vc = HardUpdateViewController.loadFromNib()
         vc.modalTransitionStyle = .crossDissolve

@@ -11,6 +11,8 @@ class MainViewController: UIViewController {
 
 //    @IBOutlet weak var tableView: UITableView!
     @IBOutlet weak var mainView: MainTreeView!
+    
+    @IBOutlet weak var trackerView: MainViewTracker!
     @IBOutlet weak var rectangleBtnsView: RectangleBtnsView!
     
     
@@ -158,6 +160,8 @@ extension MainViewController {
         configureRectBtn()
         
         rectangleBtnsView.isHidden = true
+        
+        trackerView.delegate = self
     }
     
     func checkForLoading() {
@@ -357,5 +361,11 @@ extension MainViewController: OnboardingDelegate {
         if UserDefaults.standard.get(key: .isTooltipDone) == nil {
             UserDefaults.standard.save(value: true, key: .isTooltipDone)
         }
+    }
+}
+
+extension MainViewController: MainViewTrackerDelegate {
+    func openDetails(state: TrackDetailView.State) {
+        router.openTrackDetails(state: state)
     }
 }

@@ -309,3 +309,14 @@
 "Version" = "Installed version: %@\nLast version: %@";
 "GoToUpdate" = "Go to the App Store to update the app.";
 "GoAppStore" = "Open AppStore";
+
+"Trees" = "Trees";
+"DaysInRaw" = "Days in a row";
+
+"GrownTrees" = "Grown trees";
+"CurrentRes" = "Current result";
+"EarnedToday" = "Earned today";
+
+"OverAll" = "Overall result";
+"YourRecord" = "Your record";
+"DeadTrees" = "Dead Trees";

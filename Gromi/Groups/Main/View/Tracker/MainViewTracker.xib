@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="19455" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_1" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="19454"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="MainViewTracker" customModule="Gromi" customModuleProvider="target">
+            <connections>
+                <outlet property="backView" destination="heJ-U0-2iM" id="lI6-e8-abf"/>
+                <outlet property="daysDetailsView" destination="GtQ-bN-zY7" id="blA-OD-0Ih"/>
+                <outlet property="seedsDetailsView" destination="MVr-2G-TpB" id="acu-g6-Fxn"/>
+                <outlet property="treesDatailsView" destination="bOh-36-nAq" id="faw-Pp-Wty"/>
+            </connections>
+        </placeholder>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <view contentMode="scaleToFill" insetsLayoutMarginsFromSafeArea="NO" id="LQG-mV-ErQ">
+            <rect key="frame" x="0.0" y="0.0" width="414" height="146"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="heJ-U0-2iM">
+                    <rect key="frame" x="0.0" y="0.0" width="414" height="146"/>
+                    <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                </view>
+                <stackView opaque="NO" contentMode="scaleToFill" spacing="6" translatesAutoresizingMaskIntoConstraints="NO" id="bsr-fe-Pc9">
+                    <rect key="frame" x="51" y="0.0" width="312" height="146"/>
+                    <subviews>
+                        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="bOh-36-nAq" customClass="TrackDetailView" customModule="Gromi" customModuleProvider="target">
+                            <rect key="frame" x="0.0" y="0.0" width="100" height="146"/>
+                            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                            <constraints>
+                                <constraint firstAttribute="width" constant="100" id="MyF-JZ-bQS"/>
+                            </constraints>
+                        </view>
+                        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="GtQ-bN-zY7" customClass="TrackDetailView" customModule="Gromi" customModuleProvider="target">
+                            <rect key="frame" x="106" y="0.0" width="100" height="146"/>
+                            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        </view>
+                        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="MVr-2G-TpB" customClass="TrackDetailView" customModule="Gromi" customModuleProvider="target">
+                            <rect key="frame" x="212" y="0.0" width="100" height="146"/>
+                            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        </view>
+                    </subviews>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="146" id="cwm-5v-xqp"/>
+                        <constraint firstItem="GtQ-bN-zY7" firstAttribute="width" secondItem="bOh-36-nAq" secondAttribute="width" id="kCn-ya-isw"/>
+                        <constraint firstItem="MVr-2G-TpB" firstAttribute="width" secondItem="bOh-36-nAq" secondAttribute="width" id="sPM-cJ-Ytp"/>
+                    </constraints>
+                </stackView>
+            </subviews>
+            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+            <constraints>
+                <constraint firstItem="heJ-U0-2iM" firstAttribute="top" secondItem="LQG-mV-ErQ" secondAttribute="top" id="2nN-2m-Tg2"/>
+                <constraint firstAttribute="bottom" secondItem="heJ-U0-2iM" secondAttribute="bottom" id="fRv-cA-HQu"/>
+                <constraint firstItem="heJ-U0-2iM" firstAttribute="leading" secondItem="LQG-mV-ErQ" secondAttribute="leading" id="foq-Tw-RqA"/>
+                <constraint firstAttribute="trailing" secondItem="heJ-U0-2iM" secondAttribute="trailing" id="kbM-iG-Asx"/>
+                <constraint firstItem="bsr-fe-Pc9" firstAttribute="centerX" secondItem="LQG-mV-ErQ" secondAttribute="centerX" id="qBM-Yl-7mA"/>
+                <constraint firstItem="bsr-fe-Pc9" firstAttribute="centerY" secondItem="LQG-mV-ErQ" secondAttribute="centerY" id="z0h-YC-BxD"/>
+            </constraints>
+            <freeformSimulatedSizeMetrics key="simulatedDestinationMetrics"/>
+            <point key="canvasLocation" x="266.66666666666669" y="116.51785714285714"/>
+        </view>
+    </objects>
+</document>
