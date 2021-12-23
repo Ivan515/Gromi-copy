@@ -98,6 +98,7 @@ extension AppDelegate {
     func appBecomeActive() {
         reloadMain()
         reloadProfile()
+        checkDate() // дни подряд. Так как прилага редко выгружается
     }
     
     func reloadProfile() {
@@ -111,6 +112,38 @@ extension AppDelegate {
 //              let table = mainVC.tableView else {return}
 //        table.customReload([0,0])
 //        table.reloadData()
+    }
+    
+    func checkDate() {
+        guard let lastTaskDate = UserDefaults.standard.get(key: .lastTaskDateForCounting) as? Date else {return}
+        let difHour = lastTaskDate.fullDistance(from: Date(), resultIn: .hour) ?? 0
+        if difHour < 48 {  // меньше 2 суток
+            let calendar = Calendar.current
+            let a = calendar.component(.day, from: Date())
+            let b = calendar.component(.day, from: lastTaskDate)
+            if a != b { // число изменилось с послднего задания
+                updateInRawCount()
+            }
+            return
+        }
+        // прошло больше 2 суток
+        UserDefaults.standard.save(value: 1, key: .currentDayNumber)
+        NotificationCenter.default.post(name: .updateTracker, object: nil)
+    }
+
+    func updateInRawCount() {
+        var currentDayNumber = UserDefaults.standard.get(key: .currentDayNumber) as? Int ?? 0
+        var recordDayNumber = UserDefaults.standard.get(key: .recordDayNumber) as? Int ?? 0
+        if recordDayNumber == currentDayNumber {
+            recordDayNumber += 1
+        }
+        currentDayNumber += 1
+        UserDefaults.standard.save(value: currentDayNumber, key: .currentDayNumber)
+        UserDefaults.standard.save(value: recordDayNumber, key: .recordDayNumber)
+        // удаляем дату, когда каутеры увеличились, а задание не выполнялось. Что бы в след раз каунтеры не увеличивались без задания
+        UserDefaults.standard.remove(key: .lastTaskDateForCounting)
+        
+        NotificationCenter.default.post(name: .updateTracker, object: nil)
     }
 }
 
@@ -133,10 +166,6 @@ extension AppDelegate {
             
             AnalyticsManager.shared.logEvent(name: "Launch first time", properties: ["Open": 1])
         }
-        
-//        if let _ = UserDefaults.standard.get(key: .needToUseRemoteConfing) as? Bool {
-            
-//        }
     }
     
     func configureAnalytics() {

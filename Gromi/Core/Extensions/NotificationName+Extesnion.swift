@@ -19,4 +19,5 @@ extension Notification.Name {
     static let seedsUpdate = Notification.Name("seedsUpdate")
     static let remoteConfigUpdate = Notification.Name("remoteConfigUpdate")
     static let completeState = Notification.Name("completeState")
+    static let updateTracker = Notification.Name("updateTracker")
 }

@@ -51,7 +51,7 @@ enum UserDefaultKeys: String {
     case selectedAffirmationFileName = "selectedAffirmationFileName"
     case taskCountAffirmations = "taskCountAffirmations"
     case taskCountBreath = "taskCountBreath"
-    case seedsCount = "seedsCount"
+    case seedsCount = "seedsCount"                                          // количество семян
     case affirmationsTaskSeconds = "affirmationsTaskSeconds"
     case breathTaskSeconds = "breathTaskSeconds"
     case isTooltipDone = "isTooltipDone"
@@ -74,14 +74,22 @@ enum UserDefaultKeys: String {
     case currentGifStage = "currentGifStage"
     case affirmationLastTaskDate = "affirmationLastTaskDate"
     case breathLastTaskDate = "breathLastTaskDate"
-    case lastTaskDate = "lastTaskDate"
+    case lastTaskDate = "lastTaskDate"                                      // для засыхания
+    case lastTaskDateForCounting = "lastTaskDateForCounting"                // для учета дней подряд
     case minutesToDeaadTree = "minutesToDeaadTree"
-    case deadOverlayShowed = "deadOverlayShowed"
+    case deadOverlayShowed = "deadOverlayShowed"                            // первое открытие окошка
+    case currentDayNumber = "currentDayNumber"                              // текущий день подряд
+    case recordDayNumber = "recordDayNumber"                                // рекорд дней подряд
     
+    // MARK: -
+    // MARK: - ****** Для статистики ******
     case totalAfDone = "totalAfDone"
     case totalBrDone = "totalBrDone"
     case totalAfSeconds = "totalAfSeconds"
     case totalBrSeconds = "totalBrSeconds"
+    // MARK: - ****************************
+    // MARK: -
+
     
     case needToUseRemoteConfing = "needToUseRemoteConfing"
     

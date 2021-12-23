@@ -61,7 +61,7 @@ class TrackDetailView: BaseNibView {
         var firstValue: Int {
             switch self {
             case .trees: return DatabaseManager.shared.getAllCompletedTasks().count
-            case .days: return 0
+            case .days: return UserDefaults.standard.get(key: .currentDayNumber) as? Int ?? 1
             case .seeds: return 0
             }
         }
@@ -69,9 +69,9 @@ class TrackDetailView: BaseNibView {
         var secondValue: Int {
             switch self {
             case .trees: return DatabaseManager.shared.getAllDeadTasks().count
-            case .days: return 0
+            case .days: return UserDefaults.standard.get(key: .recordDayNumber) as? Int ?? 1
             case .seeds: return UserDefaults.standard.get(key: .seedsCount) as? Int ?? 0
-            }
+             }
         }
         
         var firstIcon: UIImage {
@@ -112,7 +112,7 @@ class TrackDetailView: BaseNibView {
         delegate?.openDetails(state: state)
     }
     
-    func set(state: TrackDetailView.State, delegate: TrackDetailDelegate, count: Int) {
+    func set(state: TrackDetailView.State, delegate: TrackDetailDelegate) {
         self.state = state
         self.delegate = delegate
         lbl.textColor = state.color

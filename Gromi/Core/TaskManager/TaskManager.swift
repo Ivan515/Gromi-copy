@@ -102,6 +102,7 @@ extension TaskManager {
         guard let currentTask = DatabaseManager.shared.getInProgressTask() else {return}
         UserDefaults.standard.save(value: Date(), key: .affirmationLastTaskDate) // для блокировки между заданиями
         UserDefaults.standard.save(value: Date(), key: .lastTaskDate) // для засыхания
+        UserDefaults.standard.save(value: Date(), key: .lastTaskDateForCounting) // для дней подряд
         configureDeadTreeReminder() // пуш про засыхание
         let affirmationsListenedCount = UserDefaults.standard.get(key: .taskCountAffirmations) as? Int ?? 0
         let totalAfCount = UserDefaults.standard.get(key: .totalAfDone) as? Int ?? 0
@@ -123,6 +124,7 @@ extension TaskManager {
         guard let currentTask = DatabaseManager.shared.getInProgressTask() else {return}
         UserDefaults.standard.save(value: Date(), key: .breathLastTaskDate) // для блокировки между заданиями
         UserDefaults.standard.save(value: Date(), key: .lastTaskDate) // для засыхания
+        UserDefaults.standard.save(value: Date(), key: .lastTaskDateForCounting) // для дней подряд
         configureDeadTreeReminder() // пуш про засыхание
         let totalBrCount = UserDefaults.standard.get(key: .totalBrDone) as? Int ?? 0
         let completedBrInDay = UserDefaults.standard.get(key: .completedBreathInDay) as? Int ?? 0

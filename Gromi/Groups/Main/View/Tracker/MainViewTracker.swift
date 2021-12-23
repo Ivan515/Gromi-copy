@@ -30,6 +30,12 @@ class MainViewTracker: BaseNibView {
         }
         isFirst = false
     }
+    
+    func reload() {
+        treesDatailsView.set(state: .trees, delegate: self)
+        daysDetailsView.set(state: .days, delegate: self)
+        seedsDetailsView.set(state: .seeds, delegate: self)
+    }
 
 }
 
@@ -39,10 +45,7 @@ extension MainViewTracker {
         if isNeedShadow {
             configureSmallShadow()
         }
-        
-        treesDatailsView.set(state: .trees, delegate: self, count: 0)
-        daysDetailsView.set(state: .days, delegate: self, count: 0)
-        seedsDetailsView.set(state: .seeds, delegate: self, count: 0)
+        reload()
     }
 }
 

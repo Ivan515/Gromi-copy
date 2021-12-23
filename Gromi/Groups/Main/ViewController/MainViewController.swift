@@ -39,6 +39,8 @@ class MainViewController: UIViewController {
         NotificationCenter.default.addObserver(self, selector: #selector(seedsUpdate), name: .seedsUpdate, object: nil)
 
         NotificationCenter.default.addObserver(self, selector: #selector(remoteConfigUpdate), name: .remoteConfigUpdate, object: nil)
+        NotificationCenter.default.addObserver(self, selector: #selector(updateTracker), name: .updateTracker, object: nil)
+            
     }
     
     override func viewWillAppear(_ animated: Bool) {
@@ -250,6 +252,9 @@ extension MainViewController {
         checkForOnboarding()
     }
 
+    @objc func updateTracker() {
+        trackerView.reload()
+    }
 }
 
 
