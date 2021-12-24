@@ -364,6 +364,7 @@
 		ABD9405225D570D700834E83 /* NSObject+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABD9405125D570D700834E83 /* NSObject+Extension.swift */; };
 		ABEDC554276B465000A81032 /* HardUpdateViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABEDC552276B465000A81032 /* HardUpdateViewController.swift */; };
 		ABEDC555276B465000A81032 /* HardUpdateViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = ABEDC553276B465000A81032 /* HardUpdateViewController.xib */; };
+		ABF155572774956200DAFE04 /* Bolts.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = ABF155542774956200DAFE04 /* Bolts.framework */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -732,6 +733,7 @@
 		ABD9405125D570D700834E83 /* NSObject+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "NSObject+Extension.swift"; sourceTree = "<group>"; };
 		ABEDC552276B465000A81032 /* HardUpdateViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HardUpdateViewController.swift; sourceTree = "<group>"; };
 		ABEDC553276B465000A81032 /* HardUpdateViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = HardUpdateViewController.xib; sourceTree = "<group>"; };
+		ABF155542774956200DAFE04 /* Bolts.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = Bolts.framework; sourceTree = "<group>"; };
 		C2B846B7075945774FE7C517 /* Pods-Gromi.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Gromi.debug.xcconfig"; path = "Target Support Files/Pods-Gromi/Pods-Gromi.debug.xcconfig"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -741,6 +743,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				1B0A2AAC1E9CBCDC02834812 /* Pods_Gromi.framework in Frameworks */,
+				ABF155572774956200DAFE04 /* Bolts.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1204,6 +1207,7 @@
 		AB3A23DA25DAAE7400755EC7 /* SupportingFiles */ = {
 			isa = PBXGroup;
 			children = (
+				ABF155502774955200DAFE04 /* SDK */,
 				AB2433922767838400473433 /* GoogleService-Info.plist */,
 				AB3FC91B260B482200F0A36B /* BreathSounds */,
 				ABD8075D25E64A90001989C6 /* Gif */,
@@ -1998,9 +2002,7 @@
 		ABC60A8525D57681000A4323 /* Groups */ = {
 			isa = PBXGroup;
 			children = (
-
 				AB24338C276743B400473433 /* RectangleToolTip */,
-
 				ABEDC550276B463B00A81032 /* HardUpdate */,
 				AB9D8317275E2A0E00DD0792 /* WellDoneAward */,
 				AB32B790271482E100EEF591 /* NotificationAccess */,
@@ -2203,6 +2205,22 @@
 				ABEDC553276B465000A81032 /* HardUpdateViewController.xib */,
 			);
 			path = ViewController;
+			sourceTree = "<group>";
+		};
+		ABF155502774955200DAFE04 /* SDK */ = {
+			isa = PBXGroup;
+			children = (
+				ABF155512774955600DAFE04 /* FB */,
+			);
+			path = SDK;
+			sourceTree = "<group>";
+		};
+		ABF155512774955600DAFE04 /* FB */ = {
+			isa = PBXGroup;
+			children = (
+				ABF155542774956200DAFE04 /* Bolts.framework */,
+			);
+			path = FB;
 			sourceTree = "<group>";
 		};
 		F70939416CA33E863A497D66 /* Pods */ = {
@@ -2809,6 +2827,11 @@
 				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_TEAM = ECY5US287K;
 				ENABLE_TESTABILITY = YES;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(PROJECT_DIR)/Gromi/SupportingFiles/SDK/FB",
+					"\"$(SRCROOT)/Gromi/SupportingFiles/SDK/FB\"",
+				);
 				INFOPLIST_FILE = "$(SRCROOT)/Gromi/AppCore/Info.plist";
 				IPHONEOS_DEPLOYMENT_TARGET = 12.1;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -2897,6 +2920,11 @@
 				CURRENT_PROJECT_VERSION = 2;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = ECY5US287K;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(PROJECT_DIR)/Gromi/SupportingFiles/SDK/FB",
+					"\"$(SRCROOT)/Gromi/SupportingFiles/SDK/FB\"",
+				);
 				INFOPLIST_FILE = "$(SRCROOT)/Gromi/AppCore/Info.plist";
 				IPHONEOS_DEPLOYMENT_TARGET = 12.1;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -2985,6 +3013,11 @@
 				CURRENT_PROJECT_VERSION = 2;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = ECY5US287K;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(PROJECT_DIR)/Gromi/SupportingFiles/SDK/FB",
+					"\"$(SRCROOT)/Gromi/SupportingFiles/SDK/FB\"",
+				);
 				INFOPLIST_FILE = "$(SRCROOT)/Gromi/AppCore/Info.plist";
 				IPHONEOS_DEPLOYMENT_TARGET = 12.1;
 				LD_RUNPATH_SEARCH_PATHS = (
