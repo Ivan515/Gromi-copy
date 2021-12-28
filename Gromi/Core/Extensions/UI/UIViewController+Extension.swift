@@ -26,7 +26,7 @@ extension UIViewController {
         view.addGestureRecognizer(tap)
     }
     
-    func openWebView(urlString: String) {
+    func openURL(urlString: String) {
         guard let url = URL(string: urlString) else {return}
         UIApplication.shared.open(url)
     }

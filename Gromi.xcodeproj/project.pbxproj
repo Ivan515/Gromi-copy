@@ -364,7 +364,6 @@
 		ABD9405225D570D700834E83 /* NSObject+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABD9405125D570D700834E83 /* NSObject+Extension.swift */; };
 		ABEDC554276B465000A81032 /* HardUpdateViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABEDC552276B465000A81032 /* HardUpdateViewController.swift */; };
 		ABEDC555276B465000A81032 /* HardUpdateViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = ABEDC553276B465000A81032 /* HardUpdateViewController.xib */; };
-		ABF155572774956200DAFE04 /* Bolts.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = ABF155542774956200DAFE04 /* Bolts.framework */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -733,7 +732,6 @@
 		ABD9405125D570D700834E83 /* NSObject+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "NSObject+Extension.swift"; sourceTree = "<group>"; };
 		ABEDC552276B465000A81032 /* HardUpdateViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HardUpdateViewController.swift; sourceTree = "<group>"; };
 		ABEDC553276B465000A81032 /* HardUpdateViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = HardUpdateViewController.xib; sourceTree = "<group>"; };
-		ABF155542774956200DAFE04 /* Bolts.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = Bolts.framework; sourceTree = "<group>"; };
 		C2B846B7075945774FE7C517 /* Pods-Gromi.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Gromi.debug.xcconfig"; path = "Target Support Files/Pods-Gromi/Pods-Gromi.debug.xcconfig"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -743,7 +741,6 @@
 			buildActionMask = 2147483647;
 			files = (
 				1B0A2AAC1E9CBCDC02834812 /* Pods_Gromi.framework in Frameworks */,
-				ABF155572774956200DAFE04 /* Bolts.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -2218,7 +2215,6 @@
 		ABF155512774955600DAFE04 /* FB */ = {
 			isa = PBXGroup;
 			children = (
-				ABF155542774956200DAFE04 /* Bolts.framework */,
 			);
 			path = FB;
 			sourceTree = "<group>";
@@ -2824,7 +2820,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = Gromi/Gromi.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				DEVELOPMENT_TEAM = ECY5US287K;
 				ENABLE_TESTABILITY = YES;
 				FRAMEWORK_SEARCH_PATHS = (
@@ -2838,7 +2834,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0.11;
+				MARKETING_VERSION = 1.0.12;
 				PRODUCT_BUNDLE_IDENTIFIER = com.pyrat.gromi;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = PRODUCTION;
@@ -2917,7 +2913,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = Gromi/Gromi.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = ECY5US287K;
 				FRAMEWORK_SEARCH_PATHS = (
@@ -2931,7 +2927,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0.11;
+				MARKETING_VERSION = 1.0.12;
 				PRODUCT_BUNDLE_IDENTIFIER = com.pyrat.gromi;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "TESTFLIGHT DEBUG DEVELOP";
@@ -3010,7 +3006,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = Gromi/Gromi.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = ECY5US287K;
 				FRAMEWORK_SEARCH_PATHS = (
@@ -3024,7 +3020,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0.11;
+				MARKETING_VERSION = 1.0.12;
 				PRODUCT_BUNDLE_IDENTIFIER = com.pyrat.gromi;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "TESTFLIGHT DEBUG";
