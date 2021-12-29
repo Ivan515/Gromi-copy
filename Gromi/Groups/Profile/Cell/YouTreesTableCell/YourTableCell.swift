@@ -56,8 +56,16 @@ extension YourTableCell {
 //        mainViewHeightConstraint.constant = 354
         emptyLbl.text = "No_grown_tree".localized
         emptyLbl.isHidden = !data.isEmpty
+        
         if collectionView.dataSource != nil {
             collectionView.reloadData()
+            
+            var height = collectionView.collectionViewLayout.collectionViewContentSize.height + 53
+            if height < 354 {
+                height = SCREEN_SIZE.height * 0.42
+            }
+            mainViewHeightConstraint.constant = height
+            
             return
         }
         selectionStyle = .none
@@ -77,10 +85,8 @@ extension YourTableCell {
         var height = collectionView.collectionViewLayout.collectionViewContentSize.height + 53
         if height < 354 {
             height = SCREEN_SIZE.height * 0.42
-            print(height)
         }
 
-//        mainViewHeightConstraint.constant = collectionView.collectionViewLayout.collectionViewContentSize.height + 53
         mainViewHeightConstraint.constant = height
         
         emptyLbl.configure(config: .viewControllerTitle)

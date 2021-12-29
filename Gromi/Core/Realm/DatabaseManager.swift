@@ -157,4 +157,14 @@ extension DatabaseManager {
             model.lastCollectDate = Date()
         }
     }
+    
+    
+    func removeFirstCompletedTree() { //only for testing
+        try! realm.write {
+            if let t = realm.objects(CompletedTasks.self).first?.arrayOfModels.first {
+            realm.delete(t)
+            }
+        }
+    }
+
 }

@@ -36,6 +36,7 @@ class ProfileViewController: UIViewController {
         tabBarController?.setTabBar(hidden: false)
         navigationController?.setNavigationBarHidden(true, animated: false)
         data = DatabaseManager.shared.getAllCompletedTasks()
+        isHaveNewTree = checkNewTree()
         tableView.reloadData()
         
         let seedsCount = UserDefaults.standard.get(key: .seedsCount) as? Int ?? 0
@@ -49,6 +50,10 @@ class ProfileViewController: UIViewController {
         if UserDefaults.standard.get(key: .profileOverlayShowed) == nil, completed.count > 0 {
             openOverlay(mode: .seeds)
             UserDefaults.standard.save(value: true, key: .profileOverlayShowed)
+        }
+        
+        if data.count > 6, isHaveNewTree {
+            tableView.contentInset = UIEdgeInsets(top: 0, left: 0, bottom: 40, right: 0)
         }
     }
     
@@ -144,6 +149,7 @@ extension ProfileViewController: UITableViewDataSource {
             r.removeAll(where: {$0.id == task.id})
         }
         return r
+        
     }
 }
 

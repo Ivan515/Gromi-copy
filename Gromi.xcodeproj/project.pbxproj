@@ -1220,6 +1220,7 @@
 		AB3A23DA25DAAE7400755EC7 /* SupportingFiles */ = {
 			isa = PBXGroup;
 			children = (
+				ABF155502774955200DAFE04 /* SDK */,
 				AB2433922767838400473433 /* GoogleService-Info.plist */,
 				AB3FC91B260B482200F0A36B /* BreathSounds */,
 				ABD8075D25E64A90001989C6 /* Gif */,
@@ -2267,6 +2268,21 @@
 			path = ViewController;
 			sourceTree = "<group>";
 		};
+		ABF155502774955200DAFE04 /* SDK */ = {
+			isa = PBXGroup;
+			children = (
+				ABF155512774955600DAFE04 /* FB */,
+			);
+			path = SDK;
+			sourceTree = "<group>";
+		};
+		ABF155512774955600DAFE04 /* FB */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = FB;
+			sourceTree = "<group>";
+		};
 		F70939416CA33E863A497D66 /* Pods */ = {
 			isa = PBXGroup;
 			children = (
@@ -2876,16 +2892,21 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = Gromi/Gromi.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				DEVELOPMENT_TEAM = ECY5US287K;
 				ENABLE_TESTABILITY = YES;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(PROJECT_DIR)/Gromi/SupportingFiles/SDK/FB",
+					"\"$(SRCROOT)/Gromi/SupportingFiles/SDK/FB\"",
+				);
 				INFOPLIST_FILE = "$(SRCROOT)/Gromi/AppCore/Info.plist";
 				IPHONEOS_DEPLOYMENT_TARGET = 12.1;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0.11;
+				MARKETING_VERSION = 1.0.12;
 				PRODUCT_BUNDLE_IDENTIFIER = com.pyrat.gromi;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = PRODUCTION;
@@ -2964,16 +2985,21 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = Gromi/Gromi.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = ECY5US287K;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(PROJECT_DIR)/Gromi/SupportingFiles/SDK/FB",
+					"\"$(SRCROOT)/Gromi/SupportingFiles/SDK/FB\"",
+				);
 				INFOPLIST_FILE = "$(SRCROOT)/Gromi/AppCore/Info.plist";
 				IPHONEOS_DEPLOYMENT_TARGET = 12.1;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0.11;
+				MARKETING_VERSION = 1.0.12;
 				PRODUCT_BUNDLE_IDENTIFIER = com.pyrat.gromi;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "TESTFLIGHT DEBUG DEVELOP";
@@ -3052,16 +3078,21 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = Gromi/Gromi.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = ECY5US287K;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(PROJECT_DIR)/Gromi/SupportingFiles/SDK/FB",
+					"\"$(SRCROOT)/Gromi/SupportingFiles/SDK/FB\"",
+				);
 				INFOPLIST_FILE = "$(SRCROOT)/Gromi/AppCore/Info.plist";
 				IPHONEOS_DEPLOYMENT_TARGET = 12.1;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0.11;
+				MARKETING_VERSION = 1.0.12;
 				PRODUCT_BUNDLE_IDENTIFIER = com.pyrat.gromi;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "TESTFLIGHT DEBUG";

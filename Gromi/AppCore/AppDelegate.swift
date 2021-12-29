@@ -11,6 +11,7 @@ import UserNotifications
 import Amplitude
 import Firebase
 import AppsFlyerLib
+import FBSDKCoreKit
 
 @main
 class AppDelegate: UIResponder, UIApplicationDelegate {
@@ -48,6 +49,8 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         AppsFlyerLib.shared().appsFlyerDevKey = "xiKef8kL4oNVbuctccme6e"
         AppsFlyerLib.shared().appleAppID = "1561743713"
         
+        ApplicationDelegate.shared.application(application, didFinishLaunchingWithOptions: launchOptions)
+        
         
 //        fetchConfig()
         //замедление анимаций
@@ -57,6 +60,11 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         
         return true
     }
+    
+    func application(_ application: UIApplication, open url: URL, sourceApplication: String?, annotation: Any) -> Bool {
+        ApplicationDelegate.shared.application(application, open: url, sourceApplication: sourceApplication, annotation: annotation)
+    }
+    
     
     func fetchConfig() {
         remoteConfig.fetch { (status, error) -> Void in
