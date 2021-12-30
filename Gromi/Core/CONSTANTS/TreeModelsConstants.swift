@@ -59,20 +59,7 @@ let AllTasksArray: [TaskModel] = [
 //                R.file.willowost_finGif()!
 //            ]),
 //          stepForChangeImg: [0,6,12,18]),
-//    .init(id: 5, affiramtionsRepeatCount: 10, breathRepeatCount: 5, seedsRewardCount: 50, treeCost: 500, minimalDaysCount: 5,
-//          availableAffirmationsPerDay: 2, availableBreathPerDay: 1,
-//          treeModel:
-//            .init(name: "Willowa", mainImgName: R.image.willowa.name, completedImgName: R.image.willowaCompleted.name, stageCount: 6,
-//                  growDurationsArr: [1.2, 0.8, 0.8, 1.0 , 1.3, 1.3, 2.5],
-//                  arrOfURLs: [
-//                R.file.willowa_01Gif()!, R.file.willowa_idle_01Gif()!,
-//                R.file.willowa_02Gif()!, R.file.willowa_idle_02Gif()!,
-//                R.file.willowa_03Gif()!, R.file.willowa_idle_03Gif()!,
-//                R.file.willowa_04Gif()!, R.file.willowa_idle_04Gif()!,
-//                R.file.willowa_05Gif()!, R.file.willowa_idle_05Gif()!,
-//                R.file.willowa_06Gif()!, R.file.willowa_idle_06Gif()!,
-//                R.file.willowa_finGif()!
-//            ])),
+        
     .init(id: 6, affiramtionsRepeatCount: 12, breathRepeatCount: 12, seedsRewardCount: 70, treeCost: 250, minimalDaysCount: 3,
           availableAffirmationsPerDay: 4, availableBreathPerDay: 4,
           treeModel:
@@ -101,6 +88,21 @@ let AllTasksArray: [TaskModel] = [
                 R.file.skalinara_finGif()!
             ]),
           stepForChangeImg: [0,8,16,24,32,40]),
+    .init(id: 5, affiramtionsRepeatCount: 30, breathRepeatCount: 30, seedsRewardCount: 100, treeCost: 1000, minimalDaysCount: 5,
+          availableAffirmationsPerDay: 2, availableBreathPerDay: 1,
+          treeModel:
+                .init(name: "Willowa", mainImgName: R.image.willowa.name, completedImgName: R.image.willowaCompleted.name, stageCount: 6,
+                      growDurationsArr: [1.2, 0.8, 0.8, 1.0 , 1.3, 1.3, 2.5],
+                      arrOfURLs: [
+                        R.file.willowa_01Gif()!, R.file.willowa_idle_01Gif()!,
+                        R.file.willowa_02Gif()!, R.file.willowa_idle_02Gif()!,
+                        R.file.willowa_03Gif()!, R.file.willowa_idle_03Gif()!,
+                        R.file.willowa_04Gif()!, R.file.willowa_idle_04Gif()!,
+                        R.file.willowa_05Gif()!, R.file.willowa_idle_05Gif()!,
+                        R.file.willowa_06Gif()!, R.file.willowa_idle_06Gif()!,
+                        R.file.willowa_finGif()!
+                      ]),
+          stepForChangeImg: [0,12,24,36,48,60]),
 ]
 
 
