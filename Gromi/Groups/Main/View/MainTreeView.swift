@@ -57,6 +57,8 @@ class MainTreeView: BaseNibView {
     private let taskManager = TaskManager.shared
     private var currentImgURL: URL?
     
+    private var isTrackerExp = false
+    
     override func awakeFromNib() {
         super.awakeFromNib()
         configure()
@@ -109,11 +111,11 @@ class MainTreeView: BaseNibView {
         breathTapAction()
     }
     
-    func set(model: TaskModel?, isRectExp: Bool) {
+    func set(model: TaskModel?, isRectExp: Bool, isTrackerExp: Bool) {
         guard let model = model else {
             return
         }
-
+        self.isTrackerExp = isTrackerExp
         taskModel = model
         
         let isComplete = model.isComplete
@@ -209,6 +211,9 @@ class MainTreeView: BaseNibView {
         UserDefaults.standard.remove(key: .lastTaskDate)
         let appDelegate = UIApplication.shared.delegate as! AppDelegate
         appDelegate.removePendingNotification(type: .deadReminder)
+        
+        // tracker exp
+        title.isHidden = isTrackerExp
     }
     
     func deadState() {

@@ -31,6 +31,11 @@ class MainViewTracker: BaseNibView {
         isFirst = false
     }
     
+    func set(delegate: MainViewTrackerDelegate, isShow: Bool) {
+        isHidden = !isShow
+        self.delegate = delegate
+    }
+    
     func reload() {
         treesDatailsView.set(state: .trees, delegate: self)
         daysDetailsView.set(state: .days, delegate: self)
