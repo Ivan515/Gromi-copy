@@ -80,6 +80,7 @@ enum UserDefaultKeys: String {
     case deadOverlayShowed = "deadOverlayShowed"                            // первое открытие окошка
     case currentDayNumber = "currentDayNumber"                              // текущий день подряд
     case recordDayNumber = "recordDayNumber"                                // рекорд дней подряд
+    case seedsInDay = "seedsInDay"                                          // семян в день
     
     // MARK: -
     // MARK: - ****** Для статистики ******

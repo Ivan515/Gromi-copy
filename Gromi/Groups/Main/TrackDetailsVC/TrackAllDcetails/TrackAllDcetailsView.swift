@@ -63,8 +63,7 @@ extension TrackAllDcetailsView {
         mainView.backgroundColor = UIColor().hex("ECF2F8")
         mainView.layer.cornerRadius = 7
         mainView.layer.borderWidth = 1
-        
-        
+                
         titleLbl.font = UIFont.systemFont(ofSize: 18, weight: .medium)
         firstLbl.font = UIFont.systemFont(ofSize: 15)
         secLbl.font = UIFont.systemFont(ofSize: 15)

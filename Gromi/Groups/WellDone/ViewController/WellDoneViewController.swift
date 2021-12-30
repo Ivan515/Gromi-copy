@@ -28,6 +28,7 @@ class WellDoneViewController: UIViewController {
     }
     
     @IBAction func doneAction(_ sender: Any) {
+        NotificationCenter.default.post(name: .updateTracker, object: nil)
         self.view.window!.rootViewController?.dismiss(animated: true, completion: nil)
         if isTask { return }
         if let model = affirmationModel {

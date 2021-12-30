@@ -146,6 +146,8 @@ extension YourTableCell: UICollectionViewDelegate {
             let currentSeeds = UserDefaults.standard.get(key: .seedsCount) as? Int ?? 0
             let newValue = currentSeeds + seeds
             UserDefaults.standard.save(value: currentSeeds + seeds, key: .seedsCount)
+            let inDayValue = UserDefaults.standard.get(key: .seedsInDay) as? Int ?? 0
+            UserDefaults.standard.save(value: inDayValue + seeds, key: .seedsInDay)
             NotificationCenter.default.post(name: .seedsUpdate, object: nil)
             
             AnalyticsManager.shared.logEvent(name: "Collect seeds", properties: ["Collect" : 1])

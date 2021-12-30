@@ -127,6 +127,7 @@ class MainViewController: UIViewController {
     @objc func seedsUpdate() {
         let seedsCount = UserDefaults.standard.get(key: .seedsCount) as? Int ?? 0
         counterLbl.text = "\(seedsCount)"
+        updateTracker()
     }
     
     func addGrowNewTreeNotification() {
@@ -140,6 +141,7 @@ class MainViewController: UIViewController {
     
     func reload() {
         mainView.set(model: progressTask, isRectExp: isRectangleExpiriment)
+        updateTracker()
         if progressTask?.isTreeDead() ?? false || !isRectangleExpiriment {return}
         rectangleBtnsView.isHidden = progressTask?.isComplete ?? false
         if progressTask?.isComplete ?? false {return}

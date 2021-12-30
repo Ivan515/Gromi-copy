@@ -31,6 +31,14 @@ class TrackDetailsViewController: UIViewController {
             }
         }
     }
+    
+    override func viewWillDisappear(_ animated: Bool) {
+        super.viewWillDisappear(animated)
+        UIView.animate(withDuration: 0.3) {
+            self.topConstraint.constant = -146
+            self.view.layoutIfNeeded()
+        }
+    }
 }
 
 extension TrackDetailsViewController {

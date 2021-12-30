@@ -126,6 +126,8 @@ extension CongratulationsViewController {
         if DatabaseManager.shared.getAllCompletedTasks().count > 1 { // не нужно собирать семна для 1го дерева
             let currentSeeds = UserDefaults.standard.get(key: .seedsCount) as? Int ?? 0
             UserDefaults.standard.save(value: currentSeeds + model.seedsRewardCount, key: .seedsCount)
+            let inDayValue = UserDefaults.standard.get(key: .seedsInDay) as? Int ?? 0
+            UserDefaults.standard.save(value: inDayValue + model.seedsRewardCount, key: .seedsInDay)
         }
         
         if DatabaseManager.shared.getAllCompletedTasks().count == 1 {

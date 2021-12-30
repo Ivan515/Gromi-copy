@@ -31,6 +31,7 @@ class WellDoneAwardViewController: UIViewController {
     
     @IBAction func doneAction(_ sender: Any) {
         NotificationCenter.default.post(name: .seedsUpdate, object: nil)
+        NotificationCenter.default.post(name: .updateTracker, object: nil)
         self.view.window!.rootViewController?.dismiss(animated: true, completion: nil)
         if isTask { return }
         if let model = affirmationModel {
@@ -60,6 +61,8 @@ extension WellDoneAwardViewController {
         seedCountLbl.text = "+3"
         let currentValue = UserDefaults.standard.get(key: .seedsCount) as? Int ?? 0
         UserDefaults.standard.save(value: currentValue + 3, key: .seedsCount)
+        let inDayValue = UserDefaults.standard.get(key: .seedsInDay) as? Int ?? 0
+        UserDefaults.standard.save(value: inDayValue + 3, key: .seedsInDay)
         
 //        lineView.configureSmallShadow()
         

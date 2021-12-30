@@ -123,8 +123,14 @@ extension AppDelegate {
     }
     
     func checkDate() {
-        guard let lastTaskDate = UserDefaults.standard.get(key: .lastTaskDateForCounting) as? Date else {return}
+        guard let lastTaskDate = UserDefaults.standard.get(key: .lastTaskDateForCounting) as? Date else {
+            resetRecord()
+            return
+        }
         let difHour = lastTaskDate.fullDistance(from: Date(), resultIn: .hour) ?? 0
+        if difHour > 24 {
+            UserDefaults.standard.save(value: 0, key: .seedsInDay)
+        }
         if difHour < 48 {  // меньше 2 суток
             let calendar = Calendar.current
             let a = calendar.component(.day, from: Date())
@@ -141,7 +147,7 @@ extension AppDelegate {
 
     func updateInRawCount() {
         var currentDayNumber = UserDefaults.standard.get(key: .currentDayNumber) as? Int ?? 0
-        var recordDayNumber = UserDefaults.standard.get(key: .recordDayNumber) as? Int ?? 0
+        var recordDayNumber = UserDefaults.standard.get(key: .recordDayNumber) as? Int ?? 1
         if recordDayNumber == currentDayNumber {
             recordDayNumber += 1
         }
@@ -151,6 +157,13 @@ extension AppDelegate {
         // удаляем дату, когда каутеры увеличились, а задание не выполнялось. Что бы в след раз каунтеры не увеличивались без задания
         UserDefaults.standard.remove(key: .lastTaskDateForCounting)
         
+        NotificationCenter.default.post(name: .updateTracker, object: nil)
+    }
+    
+    func resetRecord() {
+        UserDefaults.standard.save(value: 1, key: .currentDayNumber)
+        UserDefaults.standard.remove(key: .lastTaskDateForCounting)
+        UserDefaults.standard.save(value: 0, key: .seedsInDay)
         NotificationCenter.default.post(name: .updateTracker, object: nil)
     }
 }

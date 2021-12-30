@@ -62,7 +62,7 @@ class TrackDetailView: BaseNibView {
             switch self {
             case .trees: return DatabaseManager.shared.getAllCompletedTasks().count
             case .days: return UserDefaults.standard.get(key: .currentDayNumber) as? Int ?? 1
-            case .seeds: return 0
+            case .seeds: return UserDefaults.standard.get(key: .seedsInDay) as? Int ?? 0
             }
         }
         
