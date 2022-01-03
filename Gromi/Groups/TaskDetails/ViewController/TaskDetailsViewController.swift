@@ -205,10 +205,10 @@ class TaskDetailsViewController: UIViewController {
             })
             return
         }
-        
+        NotificationCenter.default.post(name: .progressBreathChanged, object: nil) // для обновления
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
-            let mainVC = self.tabBarController?.children.first?.children.first as? MainViewController
-            mainVC?.isNeedToCheckProgress = true
+//            let mainVC = self.tabBarController?.children.first?.children.first as? MainViewController
+//            mainVC?.isNeedToCheckProgress = true
             UIApplication.topViewController()?.tabBarController?.setTabBar(hidden: false)
             self.navigationController?.popToRootViewController(animated: true)
             
