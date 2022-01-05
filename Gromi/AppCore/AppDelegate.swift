@@ -185,6 +185,8 @@ extension AppDelegate {
             
             AnalyticsManager.shared.logEvent(name: "Launch first time", properties: ["Open": 1])
         }
+        
+        DatabaseManager.shared.updateLocalProfile()
     }
     
     func configureAnalytics() {

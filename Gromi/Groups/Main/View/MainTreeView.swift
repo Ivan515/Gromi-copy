@@ -126,6 +126,9 @@ class MainTreeView: BaseNibView {
             appDelegate.removePendingNotification(type: .deadReminder)
         }
         
+        // tracker exp
+        title.isHidden = isTrackerExp
+        
 //        affirmationsValueLbl.text = "\(model.availableAffirmationsPerDay)"
 //        breathValueLbl.text = "\(model.availableBreathPerDay)"
         
@@ -214,6 +217,7 @@ class MainTreeView: BaseNibView {
         
         // tracker exp
         title.isHidden = isTrackerExp
+        descrLbl.isHidden = false
     }
     
     func deadState() {

@@ -35,6 +35,8 @@ class StatisticsViewController: UIViewController {
     
     private var isFrirstLaunch = true
     
+    private var profile: ProfileModel? = nil
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         configure()
@@ -42,6 +44,7 @@ class StatisticsViewController: UIViewController {
     
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
+        profile = DatabaseManager.shared.getProfile()
         updateViews()
     }
     
@@ -100,17 +103,19 @@ extension StatisticsViewController {
         let allDead = DatabaseManager.shared.getAllDeadTasks().count
         totalTreeView.setData(all: allTrees, dead: allDead)
         
-        let afTime = UserDefaults.standard.get(key: .totalAfSeconds) as? Int ?? 0
-        let brTime = UserDefaults.standard.get(key: .totalBrSeconds) as? Int ?? 0
+        let afTime = profile?.affirmationsDuration ?? 0
+        let brTime = profile?.breathDuration ?? 0
         
         afStatView.set(model: AffirmationViewModel())
-        let afTimeString = afTime.convertSecondsForStatistic()
-        let times = UserDefaults.standard.get(key: .totalAfDone) as? Int ?? 0
+        let afTimeString = profile?.affirmationsDuration.convertSecondsForStatistic() ?? ""
+//        let times = UserDefaults.standard.get(key: .totalAfDone) as? Int ?? 0
+        let times = profile?.affirmationSessions ?? 0
         afStatView.setData(timeString: afTimeString, times: times)
         
         brStatView.set(model: BreathViewModel())
-        let brTimeString = brTime.convertSecondsForStatistic()
-        let brTimes = UserDefaults.standard.get(key: .totalBrDone) as? Int ?? 0
+        let brTimeString = profile?.breathDuration.convertSecondsForStatistic() ?? ""
+//        let brTimes = UserDefaults.standard.get(key: .totalBrDone) as? Int ?? 0
+        let brTimes = profile?.breathSessions ?? 0
         brStatView.setData(timeString: brTimeString, times: brTimes)
         
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {

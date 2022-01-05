@@ -168,3 +168,48 @@ extension DatabaseManager {
     }
 
 }
+
+
+// MARK: -
+// MARK: - Profile
+
+extension DatabaseManager {
+    func getProfile() -> ProfileModel? {
+        return realm.objects(ProfileModel.self).first
+    }
+    
+    func updateLocalProfile() {
+//        var profile: ProfileModel? = nil
+//        if let p = realm.objects(ProfileModel.self).first {
+//            profile = p
+//        } else {
+//            profile = ProfileModel()
+//        }
+        
+        let afSessionsCount = UserDefaults.standard.get(key: .totalAfDone) as? Int ?? 0
+        let afSeconds = UserDefaults.standard.get(key: .totalAfSeconds) as? Int ?? 0
+        
+        let brSessionCount = UserDefaults.standard.get(key: .totalBrDone) as? Int ?? 0
+        let brSeconds = UserDefaults.standard.get(key: .totalBrSeconds) as? Int ?? 0
+
+        try! realm.write {
+            var profile = realm.objects(ProfileModel.self).first ?? ProfileModel()
+            if realm.objects(ProfileModel.self).first == nil {
+                realm.add(profile)
+            }
+            if profile.affirmationsDuration < afSeconds {
+                profile.affirmationsDuration = afSeconds
+            }
+            if profile.affirmationSessions < afSessionsCount {
+                profile.affirmationSessions = afSessionsCount
+            }
+            
+            if profile.breathDuration < brSeconds {
+                profile.breathDuration = brSeconds
+            }
+            if profile.breathSessions < brSessionCount {
+                profile.breathSessions = brSessionCount
+            }
+        }
+    }
+}

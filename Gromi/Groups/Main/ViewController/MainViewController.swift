@@ -22,7 +22,7 @@ class MainViewController: UIViewController {
     var isNeedToCheckProgress = false
     
     var isRectangleExpiriment = true
-    var isTrackerExpiriment = false
+    var isTrackerExpiriment = true
     
     private var progressTask: TaskModel?
     
