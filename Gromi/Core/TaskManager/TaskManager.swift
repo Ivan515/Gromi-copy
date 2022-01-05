@@ -103,7 +103,7 @@ extension TaskManager {
         UserDefaults.standard.save(value: Date(), key: .affirmationLastTaskDate) // для блокировки между заданиями
         UserDefaults.standard.save(value: Date(), key: .lastTaskDate) // для засыхания
         UserDefaults.standard.save(value: Date(), key: .lastTaskDateForCounting) // для дней подряд
-        configureDeadTreeReminder() // пуш про засыхание
+//        configureDeadTreeReminder() // пуш про засыхание
         let affirmationsListenedCount = UserDefaults.standard.get(key: .taskCountAffirmations) as? Int ?? 0
         let totalAfCount = UserDefaults.standard.get(key: .totalAfDone) as? Int ?? 0
         let completedAfInDay = UserDefaults.standard.get(key: .completedAffirmationInDay) as? Int ?? 0
@@ -116,8 +116,9 @@ extension TaskManager {
             UserDefaults.standard.save(value: completedAfInDay + 1, key: .completedAffirmationInDay)
             UserDefaults.standard.synchronize()
             configureDeadTreeTime()
+            configureTreeReminderPushAfterTask()
         }
-        configureTreeReminderPushAfterTask()
+        
     }
     
     func breathTaskDone() {
@@ -125,7 +126,7 @@ extension TaskManager {
         UserDefaults.standard.save(value: Date(), key: .breathLastTaskDate) // для блокировки между заданиями
         UserDefaults.standard.save(value: Date(), key: .lastTaskDate) // для засыхания
         UserDefaults.standard.save(value: Date(), key: .lastTaskDateForCounting) // для дней подряд
-        configureDeadTreeReminder() // пуш про засыхание
+//        configureDeadTreeReminder() // пуш про засыхание
         let totalBrCount = UserDefaults.standard.get(key: .totalBrDone) as? Int ?? 0
         let completedBrInDay = UserDefaults.standard.get(key: .completedBreathInDay) as? Int ?? 0
         let breathDoneCount = UserDefaults.standard.get(key: .taskCountBreath) as? Int ?? 0
@@ -136,8 +137,8 @@ extension TaskManager {
             UserDefaults.standard.save(value: totalBrCount + 1, key: .totalBrDone)
             UserDefaults.standard.save(value: breathDoneCount + 1, key: .taskCountBreath)
             UserDefaults.standard.save(value: completedBrInDay + 1, key: .completedBreathInDay)
-            configureTreeReminderPushAfterTask()
             configureDeadTreeTime()
+            configureTreeReminderPushAfterTask()
         }
     }
     
@@ -152,13 +153,14 @@ extension TaskManager {
         let brDayCount = UserDefaults.standard.get(key: .completedBreathInDay) as? Int ?? 0
         let afDayCount = UserDefaults.standard.get(key: .completedAffirmationInDay) as? Int ?? 0
 
-        if afDayCount == model.availableAffirmationsPerDay, brDayCount == model.availableBreathPerDay {
-            TIME_TO_TREE_DEAD = TIME_TO_DEAD_AFTER_DAYLI_TASK
-            UserDefaults.standard.save(value: TIME_TO_DEAD_AFTER_DAYLI_TASK, key: .minutesToDeaadTree)
-        } else {
+//        if afDayCount == model.availableAffirmationsPerDay, brDayCount == model.availableBreathPerDay {
+//            TIME_TO_TREE_DEAD = TIME_TO_DEAD_AFTER_DAYLI_TASK
+//            UserDefaults.standard.save(value: TIME_TO_DEAD_AFTER_DAYLI_TASK, key: .minutesToDeaadTree)
+//        } else {
             TIME_TO_TREE_DEAD = TIME_TO_DEAD_AFTER_TASK
             UserDefaults.standard.save(value: TIME_TO_DEAD_AFTER_TASK, key: .minutesToDeaadTree)
-        }
+        configureDeadTreeReminder()
+//        }
     }
     
     func configureTreeReminderPushAfterTask() {
@@ -191,18 +193,21 @@ extension TaskManager {
         
     }
     
-    func configureBreakPushReminder() {
+    func configureBreakPushReminder() { // пуш после перерыва между заданиями
         let appDel = UIApplication.shared.delegate as! AppDelegate
         appDel.removePendingNotification(type: .taskBreak)
         
-        let date = Calendar.current.date(byAdding: .minute, value: TASK_BREAK_MINUTES, to: Date())!
-        appDel.configureLocalNotifications(type: .taskBreak, date: date, repeats: false)
+//        let date = Calendar.current.date(byAdding: .minute, value: TASK_BREAK_MINUTES, to: Date())!
+//        appDel.configureLocalNotifications(type: .taskBreak, date: date, repeats: false)
     }
     
     func configureNewTreeReminderPush() { //при выборе нового дерева
         guard let date = Calendar.current.date(byAdding: .minute, value: PUSH_TREE_REMINDER_TIMELAG, to: Date()),
               let appDel = UIApplication.shared.delegate as? AppDelegate else {return}
         // Убираем нотификацию при любом раскладе
+        appDel.removePendingNotification(type: .deadReminder)
+        appDel.removePendingNotification(type: .newTree)
+        appDel.removePendingNotification(type: .taskBreak)
         appDel.removePendingNotification(type: .treeReminders)
         appDel.configureLocalNotifications(type: .treeReminders, date: date, repeats: true)
     }
