@@ -87,7 +87,7 @@
                             <color key="textColor" red="0.24394097919999999" green="0.281198591" blue="0.34118458629999998" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
                             <nil key="highlightedColor"/>
                         </label>
-                        <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="AffirmationCheck" translatesAutoresizingMaskIntoConstraints="NO" id="HON-0B-5HA">
+                        <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="BreathCheck" translatesAutoresizingMaskIntoConstraints="NO" id="HON-0B-5HA">
                             <rect key="frame" x="37.5" y="37.5" width="28" height="28"/>
                             <constraints>
                                 <constraint firstAttribute="height" constant="28" id="Zzv-Xe-t1w"/>
@@ -203,6 +203,7 @@
     </objects>
     <resources>
         <image name="AffirmationCheck" width="28" height="28"/>
+        <image name="BreathCheck" width="28" height="28"/>
         <image name="RoundBtn" width="128" height="128"/>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>

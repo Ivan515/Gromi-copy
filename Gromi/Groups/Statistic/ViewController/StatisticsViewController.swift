@@ -44,6 +44,7 @@ class StatisticsViewController: UIViewController {
     
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
+        DatabaseManager.shared.updateLocalProfile()
         profile = DatabaseManager.shared.getProfile()
         updateViews()
     }

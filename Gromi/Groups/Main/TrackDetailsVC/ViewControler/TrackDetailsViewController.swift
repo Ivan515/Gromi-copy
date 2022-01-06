@@ -64,6 +64,11 @@ extension TrackDetailsViewController {
 
 extension TrackDetailsViewController: MainViewTrackerDelegate {
     func openDetails(state: TrackDetailView.State) {
+        if state == self.state {
+            close()
+            return
+        }
+        self.state = state
         mainView.set(state: state)
     }
 }
