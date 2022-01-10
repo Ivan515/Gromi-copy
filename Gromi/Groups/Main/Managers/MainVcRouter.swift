@@ -40,7 +40,7 @@ extension MainVcRouter {
         let vc = OnboardingViewController.loadFromNib()
         let navig = UINavigationController(rootViewController: vc)
         navig.modalPresentationStyle = .overFullScreen
-        present(vc: navig, animated: true)
+        present(vc: navig, animated: false)
     }
     
     func openToolTips(state: ToolTipState) {

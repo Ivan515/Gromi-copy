@@ -54,7 +54,7 @@ extension DeadTreeOverlayViewController {
         titleLbl.textColor = .textMainColor
         titleLbl.font = UIFont.systemFont(ofSize: 22, weight: .bold)
      
-        titleLbl.text = "Tree_is_dead_one_line".localized
+        titleLbl.text = ""//"Tree_is_dead_one_line".localized
         
         topConstraint.constant = SCREEN_SIZE.height <= 667 ? 85 : 180
         topConstraint.constant = SCREEN_SIZE.height >= 840 ? 151 : topConstraint.constant

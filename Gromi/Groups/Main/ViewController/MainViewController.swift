@@ -160,8 +160,9 @@ extension MainViewController {
         view.backgroundColor = .mainColor
         configureView()
         configureCounter()
+        checkForOnboarding()
         checkForLoading()
-//        checkForOnboarding()
+        
         configureRectBtn()
         
         rectangleBtnsView.isHidden = true

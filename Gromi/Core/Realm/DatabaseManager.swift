@@ -125,6 +125,7 @@ extension DatabaseManager {
             task.isInProgress = true
             task.completeDate = nil
             task.isComplete = false
+            task.isDead = false
             realm.add(task)
         }
     }
