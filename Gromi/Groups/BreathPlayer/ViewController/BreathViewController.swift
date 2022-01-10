@@ -74,12 +74,12 @@ class BreathViewController: UIViewController {
     
     @IBAction func closeAction(_ sender: Any) {
         if isTask {
-            let alert = alert(title: "Quit_session".localized, message: "")
-            alert.addAction(UIAlertAction(title: "Yes".localized, style: .default, handler: { _ in
+            let alert = alert(title: "Quit_session".localized, message: "Quit_session_br".localized)
+            alert.addAction(UIAlertAction(title: "Ok".localized, style: .default, handler: { _ in
                 self.isForceClose = true
                 self.dismiss(animated: true, completion: nil)
             }))
-            alert.addAction(UIAlertAction(title: "No".localized, style: .default, handler: nil))
+            alert.addAction(UIAlertAction(title: "Cancel".localized, style: .default, handler: nil))
             present(alert, animated: true, completion: nil)
             return
         }
@@ -134,6 +134,9 @@ extension BreathViewController {
     }
     
     func finishBreathSet() {
+        if UIApplication.topViewController() != self {
+            UIApplication.topViewController()?.dismiss(animated: true, completion: nil)
+        }
         animationView.stopAnimate()
         openWellDone()
         if isTask == false { return }
@@ -228,7 +231,9 @@ extension BreathViewController: ChangeBreathModelDelegate {
         
         if totalSecondsDuration - currentTime >= 0 {
             let time = (totalSecondsDuration - currentTime).secondsToMinutesSeconds()
-            durationLbl.text = "\(time.0):\(time.1)"
+            if time.1.contains("-") == false {
+                durationLbl.text = "\(time.0):\(time.1)"
+            }
         }
         
         let progress: Float = Float(Double(currentTime) / (Double(totalSecondsDuration)))

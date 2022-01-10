@@ -97,12 +97,12 @@ class AffirmationPlayerViewController: UIViewController {
     }
     
     @IBAction func closeAction(_ sender: Any) {
-        let alert = alert(title: "Quit_session".localized, message: "")
-        alert.addAction(UIAlertAction(title: "Yes".localized, style: .default, handler: { _ in
+        let alert = alert(title: "Quit_session".localized, message: "Quit_session_af".localized)
+        alert.addAction(UIAlertAction(title: "Ok".localized, style: .default, handler: { _ in
 //            self.isForceClose = true
             self.dismiss(animated: true, completion: nil)
         }))
-        alert.addAction(UIAlertAction(title: "No".localized, style: .default, handler: nil))
+        alert.addAction(UIAlertAction(title: "Cancel".localized, style: .default, handler: nil))
         present(alert, animated: true, completion: nil)
         
     }
@@ -181,6 +181,9 @@ extension AffirmationPlayerViewController {
 
 extension AffirmationPlayerViewController: PlayerDelegate {
     func finishPlay(fileName: String) {
+        if UIApplication.topViewController() != self {
+            UIApplication.topViewController()?.dismiss(animated: true, completion: nil)
+        }
         timer?.invalidate()
         playerView.setNeedsLayout()
         playerView.finishPlaing()

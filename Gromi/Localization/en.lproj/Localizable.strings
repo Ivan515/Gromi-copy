@@ -209,6 +209,8 @@
 "NewTreePushText" = "Listen affirmation and breath in order to feel better";
 
 "Quit_session" = "Are you sure you want to quit the session?";
+"Quit_session_af" = "Affirmation won't be added in your progress if you quit now";
+"Quit_session_br" = "Breath session  won't be added in your progress if you quit now";
 
 //TREES
 "Tindoel" = "Tindoel";
