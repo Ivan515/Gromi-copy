@@ -95,6 +95,9 @@ class MainViewController: UIViewController {
     }
     
     @objc func showTaskComplete() {
+        if UIApplication.topViewController() != self {
+            UIApplication.topViewController()?.dismiss(animated: true, completion: nil)
+        }
         guard let localTask = DatabaseManager.shared.getInProgressTask() else {
             enableTabbarItems()
             return
