@@ -20,6 +20,8 @@ class BreathViewController: UIViewController {
     @IBOutlet weak var actionNameLbl: UILabel!
     @IBOutlet weak var actionDurationLbl: UILabel!
     @IBOutlet weak var playView: UIView!
+    @IBOutlet weak var closeBtn: UIButton!
+    
     
     @IBOutlet weak var infoViewHeightConstraint: NSLayoutConstraint!
     @IBOutlet weak var animationHeightConstraint: NSLayoutConstraint!
@@ -211,6 +213,10 @@ extension BreathViewController: ChangeBreathModelDelegate {
         
         view.animate(duration: 1)
         
+        UIView.animate(withDuration: 1.5) {
+            self.closeBtn.alpha = 0
+        }
+        
         actionNameLbl.isHidden = false
         actionDurationLbl.isHidden = false
 //        timeLbl.isHidden = true
@@ -221,8 +227,28 @@ extension BreathViewController: ChangeBreathModelDelegate {
         player?.playSound(fileName: model.soundFileName, breathSetsCount: currentNumberOfSets)
         animationView.startAnimate(model: model)
         
-//        AnalyticsManager.shared.logEvent(name: "Breath", properties: [model.name: "Push play"])
+        let v = UIView()
+        v.frame = view.frame
+        v.isUserInteractionEnabled = true
+        view.insertSubview(v, at: view.subviews.count - 2)
+
+        let tap = UITapGestureRecognizer(target: self, action: #selector(tapSelf))
+        v.addGestureRecognizer(tap)
+
         AnalyticsManager.shared.logEvent(name: "Breath", properties: ["Task": "Play"])
+    }
+    
+    @objc func tapSelf() {
+        UIView.animate(withDuration: 1) {
+            self.closeBtn.alpha = 1
+        } completion: { _ in
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
+                UIView.animate(withDuration: 1.5) {
+                    self.closeBtn.alpha = 0
+                }
+            }
+        }
+
     }
     
     @objc func timerAction() {

@@ -21,6 +21,10 @@ class AffirmationPlayerViewController: UIViewController {
     
     @IBOutlet weak var viewWithImg: UIView!
     @IBOutlet weak var readerPhotoImg: UIImageView!
+    
+    @IBOutlet weak var topBarView: UIView!
+    
+    
     @IBOutlet weak var topViewConstraint: NSLayoutConstraint!
     
     private var model: AffirmationModel!
@@ -130,6 +134,34 @@ extension AffirmationPlayerViewController {
         let time = player?.getTimeDuration(fileName: model.makeFilePath())
         let seconds = Int(time ?? 0)
         playerView.configure(title: model.title.name.localized, totalSeconds: seconds, mode: .affirmation)
+        
+        UIView.animate(withDuration: 1) {
+            self.topBarView.alpha = 0
+            self.playerView.alpha = 0
+        }
+        
+        let v = UIView()
+        v.frame = view.frame
+        v.isUserInteractionEnabled = true
+        view.insertSubview(v, at: view.subviews.count - 2)
+
+        let tap = UITapGestureRecognizer(target: self, action: #selector(tapSelf))
+        v.addGestureRecognizer(tap)
+    }
+    
+    @objc func tapSelf() {
+        UIView.animate(withDuration: 1) {
+            self.topBarView.alpha = 1
+            self.playerView.alpha = 1
+        } completion: { _ in
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
+                UIView.animate(withDuration: 1.5) {
+                    self.topBarView.alpha = 0
+                    self.playerView.alpha = 0
+                }
+            }
+        }
+
     }
     
     func configureReaderPhoto() {
