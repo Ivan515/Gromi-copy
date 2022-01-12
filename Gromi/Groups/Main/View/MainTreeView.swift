@@ -111,7 +111,7 @@ class MainTreeView: BaseNibView {
         breathTapAction()
     }
     
-    func set(model: TaskModel?, isRectExp: Bool, isTrackerExp: Bool) {
+    func set(model: TaskModel?, isTrackerExp: Bool) {
         guard let model = model else {
             return
         }
@@ -155,11 +155,6 @@ class MainTreeView: BaseNibView {
             return
         }
         checkTaskStatus()
-        
-        //для экспиримента с кнопками
-        if model.isTreeDead() == false, isRectExp, isComplete == false {
-            rectExpState()
-        }
     }
     
     func updateBlockedState() {

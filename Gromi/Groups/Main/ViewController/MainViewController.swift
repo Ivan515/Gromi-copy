@@ -14,7 +14,7 @@ class MainViewController: UIViewController {
     @IBOutlet weak var mainView: MainTreeView!
     
     @IBOutlet weak var trackerView: MainViewTracker!
-    @IBOutlet weak var rectangleBtnsView: RectangleBtnsView!
+//    @IBOutlet weak var rectangleBtnsView: RectangleBtnsView!
     
     
     var router: MainVcRouter!
@@ -22,7 +22,7 @@ class MainViewController: UIViewController {
     
     var isNeedToCheckProgress = false
     
-    var isRectangleExpiriment = true
+//    var isRectangleExpiriment = true
     var isTrackerExpiriment = true
     
     private var progressTask: TaskModel?
@@ -56,10 +56,8 @@ class MainViewController: UIViewController {
         navigationController?.setNavigationBarHidden(true, animated: false)
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
             if UIApplication.topViewController() == self {
-                self.mainView.set(model: self.progressTask, isRectExp: self.isRectangleExpiriment, isTrackerExp: self.isTrackerExpiriment)
-                if self.progressTask?.isTreeDead() ?? false || !self.isRectangleExpiriment  {return}
-                self.rectangleBtnsView.set(model: self.progressTask)
-                self.rectangleBtnsView.isHidden = self.progressTask?.isComplete ?? false
+                self.mainView.set(model: self.progressTask, isTrackerExp: self.isTrackerExpiriment)
+                if self.progressTask?.isTreeDead() ?? false {return}
             }
         }
     }
@@ -77,10 +75,7 @@ class MainViewController: UIViewController {
     
     @objc func onboardEndedAction() {
         progressTask = DatabaseManager.shared.getInProgressTask()
-        mainView.set(model: progressTask, isRectExp: isRectangleExpiriment, isTrackerExp: isTrackerExpiriment)
-        if progressTask?.isTreeDead() == false, isRectangleExpiriment {
-           rectangleBtnsView.set(model: progressTask)
-        }
+        mainView.set(model: progressTask, isTrackerExp: isTrackerExpiriment)
         if UserDefaults.standard.get(key: .pushPermissionShowed) == nil {
             router.openPushPermissions()
             return
@@ -89,11 +84,9 @@ class MainViewController: UIViewController {
     }
     
     @objc func progressChangedAction() {
-        mainView.set(model: progressTask, isRectExp: isRectangleExpiriment, isTrackerExp: isTrackerExpiriment)
-        if progressTask?.isTreeDead() ?? false || !isRectangleExpiriment {return}
-        rectangleBtnsView.isHidden = progressTask?.isComplete ?? false
+        mainView.set(model: progressTask, isTrackerExp: isTrackerExpiriment)
+        if progressTask?.isTreeDead() ?? false {return}
         if progressTask?.isComplete ?? false {return}
-        rectangleBtnsView.set(model: progressTask)
     }
     
     @objc func progressBreathChanged() {
@@ -129,9 +122,8 @@ class MainViewController: UIViewController {
     @objc func reloadAffirmationName() {
         mainView.reloadAffirmationName()
         let m = DatabaseManager.shared.getInProgressTask()
-        mainView.set(model: m, isRectExp: isRectangleExpiriment, isTrackerExp: isTrackerExpiriment)
-        if progressTask?.isTreeDead() ?? false || !isRectangleExpiriment {return}
-        rectangleBtnsView.set(model: m)
+        mainView.set(model: m, isTrackerExp: isTrackerExpiriment)
+        if progressTask?.isTreeDead() ?? false {return}
     }
     
     @objc func seedsUpdate() {
@@ -150,12 +142,10 @@ class MainViewController: UIViewController {
     }
     
     func reload() {
-        mainView.set(model: progressTask, isRectExp: isRectangleExpiriment, isTrackerExp: isTrackerExpiriment)
+        mainView.set(model: progressTask, isTrackerExp: isTrackerExpiriment)
         updateTracker()
-        if progressTask?.isTreeDead() ?? false || !isRectangleExpiriment {return}
-        rectangleBtnsView.isHidden = progressTask?.isComplete ?? false
+        if progressTask?.isTreeDead() ?? false {return}
         if progressTask?.isComplete ?? false {return}
-        rectangleBtnsView.set(model: progressTask)
         
     }
     
@@ -172,10 +162,6 @@ extension MainViewController {
         checkForOnboarding()
         checkForLoading()
         
-        configureRectBtn()
-        
-        rectangleBtnsView.isHidden = true
-        
         
         trackerView.set(delegate: self, isShow: isTrackerExpiriment)
     }
@@ -189,13 +175,6 @@ extension MainViewController {
         }
     }
         
-    func configureRectBtn() {
-        rectangleBtnsView.backgroundColor = .mainColor
-        rectangleBtnsView.configureTexts()
-        rectangleBtnsView.delegate = self
-    }
-    
-    
     func configureView() {
         mainView.delegate = self
         mainView.configureTexts()
@@ -260,7 +239,6 @@ extension MainViewController {
 //        UIApplication.topViewController()?.dismiss(animated: true, completion: nil)
 //        }
         
-        isRectangleExpiriment = RemoteConfigManager.shared.getBoolValue(.rectangleMainButtons)
         reload()
         
         checkForOnboarding()
