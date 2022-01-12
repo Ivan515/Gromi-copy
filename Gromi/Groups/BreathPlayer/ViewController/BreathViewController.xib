@@ -25,6 +25,7 @@
                 <outlet property="playView" destination="NsK-P0-2C1" id="Fq1-Bu-1XS"/>
                 <outlet property="setBotConstraint" destination="kjF-4O-ARo" id="alt-ck-x8r"/>
                 <outlet property="setCountView" destination="rXS-FT-N5w" id="y8e-gz-6VX"/>
+                <outlet property="tempCloseBtn" destination="WzC-M7-mfr" id="zUZ-Yg-3b8"/>
                 <outlet property="timeLbl" destination="AEK-4b-g3g" id="L18-yR-1mZ"/>
                 <outlet property="view" destination="i5M-Pr-FkT" id="sfx-zR-JGt"/>
             </connections>
@@ -123,6 +124,16 @@
                         <action selector="closeAction:" destination="-1" eventType="touchUpInside" id="26y-Gp-GW7"/>
                     </connections>
                 </button>
+                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="WzC-M7-mfr">
+                    <rect key="frame" x="349" y="44" width="65" height="65"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="65" id="FRl-Nw-7jY"/>
+                        <constraint firstAttribute="width" constant="65" id="drV-ga-WYB"/>
+                    </constraints>
+                    <connections>
+                        <action selector="closeAction:" destination="-1" eventType="touchUpInside" id="ZUR-IR-avb"/>
+                    </connections>
+                </button>
                 <view hidden="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Kea-YH-oo8" customClass="PlayerView" customModule="Gromi" customModuleProvider="target">
                     <rect key="frame" x="0.0" y="44" width="414" height="250"/>
                     <color key="backgroundColor" systemColor="systemBackgroundColor"/>
@@ -134,6 +145,7 @@
             <viewLayoutGuide key="safeArea" id="fnl-2z-Ty3"/>
             <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
             <constraints>
+                <constraint firstItem="WzC-M7-mfr" firstAttribute="trailing" secondItem="fnl-2z-Ty3" secondAttribute="trailing" id="0wO-Ib-SxY"/>
                 <constraint firstItem="sB8-53-Ox1" firstAttribute="top" secondItem="i5M-Pr-FkT" secondAttribute="top" id="1Dh-6u-7bl"/>
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="Kea-YH-oo8" secondAttribute="trailing" id="1GW-v2-d6l"/>
                 <constraint firstAttribute="bottom" secondItem="77Y-Ls-1l6" secondAttribute="bottom" constant="165" id="85c-dd-77D"/>
@@ -148,6 +160,7 @@
                 <constraint firstItem="Kea-YH-oo8" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" id="X5Z-ro-g7X"/>
                 <constraint firstItem="sB8-53-Ox1" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" id="bXb-9q-mPG"/>
                 <constraint firstAttribute="bottom" secondItem="L4n-Iq-VPS" secondAttribute="bottom" id="dfQ-gM-W0v"/>
+                <constraint firstItem="WzC-M7-mfr" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" id="ff4-Ke-Nuj"/>
                 <constraint firstItem="mJG-7T-NRH" firstAttribute="centerX" secondItem="i5M-Pr-FkT" secondAttribute="centerX" id="gRz-hb-j17"/>
                 <constraint firstItem="77Y-Ls-1l6" firstAttribute="centerX" secondItem="fnl-2z-Ty3" secondAttribute="centerX" id="kY8-3O-R60"/>
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="bottom" secondItem="rXS-FT-N5w" secondAttribute="bottom" constant="190" id="kjF-4O-ARo"/>

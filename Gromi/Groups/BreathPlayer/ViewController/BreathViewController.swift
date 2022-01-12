@@ -21,6 +21,7 @@ class BreathViewController: UIViewController {
     @IBOutlet weak var actionDurationLbl: UILabel!
     @IBOutlet weak var playView: UIView!
     @IBOutlet weak var closeBtn: UIButton!
+    @IBOutlet weak var tempCloseBtn: UIButton!
     
     
     @IBOutlet weak var infoViewHeightConstraint: NSLayoutConstraint!
@@ -213,6 +214,7 @@ extension BreathViewController: ChangeBreathModelDelegate {
         
         view.animate(duration: 1)
         
+        tempCloseBtn.alpha = 0
         UIView.animate(withDuration: 1.5) {
             self.closeBtn.alpha = 0
         }
@@ -239,10 +241,12 @@ extension BreathViewController: ChangeBreathModelDelegate {
     }
     
     @objc func tapSelf() {
+        tempCloseBtn.alpha = 1
         UIView.animate(withDuration: 1) {
             self.closeBtn.alpha = 1
         } completion: { _ in
             DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
+                self.tempCloseBtn.alpha = 0
                 UIView.animate(withDuration: 1.5) {
                     self.closeBtn.alpha = 0
                 }

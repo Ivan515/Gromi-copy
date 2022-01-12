@@ -22,9 +22,10 @@ class AffirmationPlayerViewController: UIViewController {
     @IBOutlet weak var viewWithImg: UIView!
     @IBOutlet weak var readerPhotoImg: UIImageView!
     
+    @IBOutlet weak var tempCloseBtn: UIButton!
     @IBOutlet weak var topBarView: UIView!
     
-    
+    @IBOutlet weak var centerViewHConstraint: NSLayoutConstraint! //-120
     @IBOutlet weak var topViewConstraint: NSLayoutConstraint!
     
     private var model: AffirmationModel!
@@ -134,34 +135,42 @@ extension AffirmationPlayerViewController {
         let time = player?.getTimeDuration(fileName: model.makeFilePath())
         let seconds = Int(time ?? 0)
         playerView.configure(title: model.title.name.localized, totalSeconds: seconds, mode: .affirmation)
-        
-        UIView.animate(withDuration: 1) {
-            self.topBarView.alpha = 0
-            self.playerView.alpha = 0
-        }
+        hiddenState(isAnimation: false)
         
         let v = UIView()
         v.frame = view.frame
         v.isUserInteractionEnabled = true
-        view.insertSubview(v, at: view.subviews.count - 2)
+        view.insertSubview(v, at: view.subviews.count - 3)
 
         let tap = UITapGestureRecognizer(target: self, action: #selector(tapSelf))
         v.addGestureRecognizer(tap)
     }
     
     @objc func tapSelf() {
+        tempCloseBtn.alpha = 1
         UIView.animate(withDuration: 1) {
             self.topBarView.alpha = 1
             self.playerView.alpha = 1
+            self.centerViewHConstraint.constant = -120
+            self.view.layoutIfNeeded()
         } completion: { _ in
             DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
-                UIView.animate(withDuration: 1.5) {
-                    self.topBarView.alpha = 0
-                    self.playerView.alpha = 0
-                }
+                self.hiddenState(isAnimation: true)
             }
         }
 
+    }
+    
+    func hiddenState(isAnimation: Bool) {
+        tempCloseBtn.alpha = 0
+        UIView.animate(withDuration: 1.5) {
+            self.topBarView.alpha = 0
+            self.playerView.alpha = 0
+            self.centerViewHConstraint.constant = 0
+            if isAnimation {
+            self.view.layoutIfNeeded()
+            }
+        }
     }
     
     func configureReaderPhoto() {
@@ -175,22 +184,24 @@ extension AffirmationPlayerViewController {
     func addCircless() {
         let fCircle = UIView()
         fCircle.frame.size = affirmationView.frame.size
-        fCircle.center = affirmationView.center
+//        fCircle.center = affirmationView.center
         fCircle.backgroundColor = .clear
         fCircle.makeRound()
         fCircle.layer.borderWidth = 1
         fCircle.layer.borderColor = UIColor.white.cgColor
-        view.addSubview(fCircle)
+//        view.addSubview(fCircle)
+        affirmationView.addSubview(fCircle)
         fCircle.pulse(scale: 1.3)
         
         let secCircle = UIView()
         secCircle.frame.size = affirmationView.frame.size
-        secCircle.center = affirmationView.center
+//        secCircle.center = affirmationView.center
         secCircle.backgroundColor = .clear
         secCircle.makeRound()
         secCircle.layer.borderWidth = 1
         secCircle.layer.borderColor = UIColor.white.withAlphaComponent(0.6).cgColor
-        view.addSubview(secCircle)
+//        view.addSubview(secCircle)
+        affirmationView.addSubview(secCircle)
         secCircle.pulse(scale: 1.7)
     }
     
