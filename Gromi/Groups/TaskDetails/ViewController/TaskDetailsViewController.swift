@@ -213,8 +213,16 @@ class TaskDetailsViewController: UIViewController {
             self.navigationController?.popToRootViewController(animated: true)
             
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+                self.checkForRateUs()
                 UIApplication.topViewController()?.tabBarController?.selectedIndex = 0
             }
+        }
+    }
+    
+    func checkForRateUs() {
+        let countOfGrowed = DatabaseManager.shared.getAllCompletedTasks().count
+        if countOfGrowed == 1, model.id == 2 {
+            NotificationCenter.default.post(name: .rateUs, object: nil)
         }
     }
     

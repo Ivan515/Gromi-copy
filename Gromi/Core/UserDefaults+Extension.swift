@@ -76,6 +76,7 @@ enum UserDefaultKeys: String {
     case breathLastTaskDate = "breathLastTaskDate"
     case lastTaskDate = "lastTaskDate"                                      // для засыхания
     case lastTaskDateForCounting = "lastTaskDateForCounting"                // для учета дней подряд
+    case lastResetTaskDate = "lastResetTaskDate"                            // для учета дней подряд, когда есть вход без действия
     case minutesToDeaadTree = "minutesToDeaadTree"
     case deadOverlayShowed = "deadOverlayShowed"                            // первое открытие окошка
     case currentDayNumber = "currentDayNumber"                              // текущий день подряд

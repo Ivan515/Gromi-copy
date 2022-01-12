@@ -121,25 +121,40 @@ extension AppDelegate {
     }
     
     func checkDate() {
-        guard let lastTaskDate = UserDefaults.standard.get(key: .lastTaskDateForCounting) as? Date else {
+        var lastDate: Date?
+        var needUpdate = false
+        if let d = UserDefaults.standard.get(key: .lastTaskDateForCounting) as? Date {
+            lastDate = d
+            needUpdate = true
+        } else if let d = UserDefaults.standard.get(key: .lastResetTaskDate) as? Date {
+            lastDate = d
+//            resetRecord()
+//            return
+        }
+        guard let lastDate = lastDate else {
             resetRecord()
             return
         }
-        let difHour = lastTaskDate.fullDistance(from: Date(), resultIn: .hour) ?? 0
+        let difHour = lastDate.fullDistance(from: Date(), resultIn: .hour) ?? 0
         if difHour > 24 {
             UserDefaults.standard.save(value: 0, key: .seedsInDay)
         }
         if difHour < 48 {  // меньше 2 суток
-            let calendar = Calendar.current
-            let a = calendar.component(.day, from: Date())
-            let b = calendar.component(.day, from: lastTaskDate)
-            if a != b { // число изменилось с послднего задания
-                updateInRawCount()
+            if needUpdate {
+                let calendar = Calendar.current
+                let a = calendar.component(.day, from: Date())
+                let b = calendar.component(.day, from: lastDate)
+                if a != b { // число изменилось с послднего задания
+                    updateInRawCount()
+                }
+                return
+            } else {
+                return
             }
-            return
         }
         // прошло больше 2 суток
         UserDefaults.standard.save(value: 1, key: .currentDayNumber)
+        UserDefaults.standard.remove(key: .lastResetTaskDate)
         NotificationCenter.default.post(name: .updateTracker, object: nil)
     }
 
@@ -154,6 +169,7 @@ extension AppDelegate {
         UserDefaults.standard.save(value: recordDayNumber, key: .recordDayNumber)
         // удаляем дату, когда каутеры увеличились, а задание не выполнялось. Что бы в след раз каунтеры не увеличивались без задания
         UserDefaults.standard.remove(key: .lastTaskDateForCounting)
+        UserDefaults.standard.save(value: Date(), key: .lastResetTaskDate)
         
         NotificationCenter.default.post(name: .updateTracker, object: nil)
     }

@@ -6,6 +6,7 @@
 //
 
 import UIKit
+import StoreKit
 
 class MainViewController: UIViewController {
 
@@ -41,6 +42,7 @@ class MainViewController: UIViewController {
 
         NotificationCenter.default.addObserver(self, selector: #selector(remoteConfigUpdate), name: .remoteConfigUpdate, object: nil)
         NotificationCenter.default.addObserver(self, selector: #selector(updateTracker), name: .updateTracker, object: nil)
+        NotificationCenter.default.addObserver(self, selector: #selector(rateUS), name: .rateUs, object: nil)
             
     }
     
@@ -60,6 +62,10 @@ class MainViewController: UIViewController {
                 self.rectangleBtnsView.isHidden = self.progressTask?.isComplete ?? false
             }
         }
+    }
+    
+    @objc func rateUS() {
+        SKStoreReviewController.requestReview()
     }
 
     @objc func changeLanguage() {
