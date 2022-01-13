@@ -63,7 +63,10 @@ class MainViewController: UIViewController {
     }
     
     @objc func rateUS() {
-        SKStoreReviewController.requestReview()
+        UserDefaults.standard.save(value: true, key: .rateUsShowed)
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
+            SKStoreReviewController.requestReview()
+        }
     }
 
     @objc func changeLanguage() {

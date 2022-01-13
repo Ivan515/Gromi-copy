@@ -12,6 +12,33 @@ protocol ToolTipDelegate: class {
     func breathToolTipAction()
 }
 
+enum ToolTipState {
+    case affirm
+    case breath
+    
+    var descr: String {
+        switch self {
+        case .affirm: return "Tooltip_affirmation".localized
+        case .breath: return "Tooltip_breath".localized
+        }
+    }
+    
+    var icon: UIImage {
+        switch self {
+        case .affirm: return R.image.orangeDot()!
+        case .breath: return R.image.blueDot()!
+        }
+    }
+    
+    var botConstant: CGFloat {
+        switch self {
+        case .affirm: return 14
+        case .breath: return -74
+        }
+    }
+}
+
+
 class ToolTipViewController: UIViewController {
 //    enum State {
 //        case affirm

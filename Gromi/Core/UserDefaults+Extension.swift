@@ -82,6 +82,7 @@ enum UserDefaultKeys: String {
     case currentDayNumber = "currentDayNumber"                              // текущий день подряд
     case recordDayNumber = "recordDayNumber"                                // рекорд дней подряд
     case seedsInDay = "seedsInDay"                                          // семян в день
+    case rateUsShowed = "rateUsShowed"                                      // показывался ли RateUs
     
     // MARK: -
     // MARK: - ****** Для статистики ******

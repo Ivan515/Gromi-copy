@@ -220,8 +220,11 @@ class TaskDetailsViewController: UIViewController {
     }
     
     func checkForRateUs() {
+        if let _ = UserDefaults.standard.get(key: .rateUsShowed) as? Bool {
+            return
+        }
         let countOfGrowed = DatabaseManager.shared.getAllCompletedTasks().count
-        if countOfGrowed == 1, model.id == 2 {
+        if countOfGrowed > 0 {
             NotificationCenter.default.post(name: .rateUs, object: nil)
         }
     }
