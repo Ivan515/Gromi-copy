@@ -243,7 +243,9 @@ extension MainViewController {
 //        }
         
         reload()
-        
+        if UIApplication.topViewController() is OnboardingViewController {
+            return
+        }
         checkForOnboarding()
     }
 

@@ -1,0 +1,74 @@
+//
+//  OnboardingBreathCollectionCell.swift
+//  Gromi
+//
+//  Created by Ivan Apet on 13.01.22.
+//
+
+import UIKit
+
+class OnboardingBreathCollectionCell: UICollectionViewCell {
+    
+    @IBOutlet weak var titleLbl: UILabel!
+    @IBOutlet weak var descrLbl: UILabel!
+    @IBOutlet weak var viewWithCircles: UIView!
+    @IBOutlet weak var centerTextLbl: UILabel!
+    @IBOutlet weak var botTextLbl: UILabel!
+    
+    private var texts = ["Relive anxiety", "Build confidence", "Be mindfullness", "Attract money", "Love yourself", "Enjoy success"]
+    var i = 0
+    
+    var timer: Timer?
+
+    override func awakeFromNib() {
+        super.awakeFromNib()
+        configure()
+        
+        timer = Timer.scheduledTimer(timeInterval: 2, target: self, selector: #selector(changeText), userInfo: nil, repeats: true)
+        
+    }
+    
+    @objc func changeText() {
+        let w = texts[i]
+        centerTextLbl.fadeTransition(1)
+        centerTextLbl.text = w
+        i += 1
+        if i == 6 { i = 0 }
+    }
+
+}
+
+extension OnboardingBreathCollectionCell {
+    func configure() {
+        backgroundColor = .mainColor
+        
+        titleLbl.configure(config: .viewControllerTitle)
+        titleLbl.font = UIFont.systemFont(ofSize: 42, weight: .bold)
+        titleLbl.text = "Gromi"
+        descrLbl.configure(config: .descr)
+        botTextLbl.font = UIFont.systemFont(ofSize: 16, weight: .medium)
+        botTextLbl.textColor = UIColor().hex("7987A2")
+        botTextLbl.numberOfLines = 0
+        
+        centerTextLbl.numberOfLines = 0
+        
+        
+        centerTextLbl.fadeTransition(1)
+        centerTextLbl.text = texts[i]
+        i += 1
+        
+        viewWithCircles.backgroundColor = .clear
+    }
+}
+
+
+extension UIView {
+    func fadeTransition(_ duration:CFTimeInterval) {
+        let animation = CATransition()
+        animation.timingFunction = CAMediaTimingFunction(name:
+            CAMediaTimingFunctionName.easeInEaseOut)
+        animation.type = CATransitionType.fade
+        animation.duration = duration
+        layer.add(animation, forKey: CATransitionType.fade.rawValue)
+    }
+}

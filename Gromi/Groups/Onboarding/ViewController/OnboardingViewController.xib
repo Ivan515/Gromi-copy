@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="19162" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="19455" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
     <device id="retina6_1" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="19144"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="19454"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
@@ -56,11 +56,11 @@
                     </constraints>
                 </view>
                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="QMN-j1-VH5" customClass="CHIPageControlChimayo" customModule="CHIPageControl">
-                    <rect key="frame" x="87" y="667" width="240" height="18"/>
+                    <rect key="frame" x="87" y="649" width="240" height="40"/>
                     <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                     <color key="tintColor" red="0.0" green="0.47843137254901957" blue="1" alpha="1" colorSpace="calibratedRGB"/>
                     <constraints>
-                        <constraint firstAttribute="height" constant="18" id="aza-7j-WCk"/>
+                        <constraint firstAttribute="height" constant="40" id="aza-7j-WCk"/>
                         <constraint firstAttribute="width" constant="240" id="qgG-uK-K3L"/>
                     </constraints>
                     <userDefinedRuntimeAttributes>
@@ -68,7 +68,7 @@
                             <real key="value" value="0.0"/>
                         </userDefinedRuntimeAttribute>
                         <userDefinedRuntimeAttribute type="number" keyPath="borderWidth">
-                            <real key="value" value="1"/>
+                            <real key="value" value="3"/>
                         </userDefinedRuntimeAttribute>
                     </userDefinedRuntimeAttributes>
                 </view>
@@ -78,7 +78,7 @@
             <constraints>
                 <constraint firstItem="q0p-ti-JNs" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="42" id="Fsl-At-WAG"/>
                 <constraint firstItem="GqH-dV-XM6" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" id="GHE-Ej-hlh"/>
-                <constraint firstItem="q0p-ti-JNs" firstAttribute="top" secondItem="QMN-j1-VH5" secondAttribute="bottom" constant="64" id="MHQ-0Q-Req"/>
+                <constraint firstItem="q0p-ti-JNs" firstAttribute="top" secondItem="QMN-j1-VH5" secondAttribute="bottom" constant="60" id="MHQ-0Q-Req"/>
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="GqH-dV-XM6" secondAttribute="trailing" id="QJP-Af-Y1n"/>
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="bottom" secondItem="GqH-dV-XM6" secondAttribute="bottom" id="c4e-gC-V37"/>
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="q0p-ti-JNs" secondAttribute="trailing" constant="42" id="fz8-9L-GOh"/>

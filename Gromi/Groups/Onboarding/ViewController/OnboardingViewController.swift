@@ -79,10 +79,15 @@ extension OnboardingViewController {
         configureCollection()
         collectionView.register(cellClass: OnboardingCollectionCell.self)
         collectionView.register(cellClass: OnboardCollectionCellV2.self)
+        
+        collectionView.register(cellClass: OnboardingBreathCollectionCell.self)
+        
         collectionView.dataSource = self
         collectionView.delegate = self
         
         pageTopConstraint.constant = SCREEN_SIZE.height > 700 ? 64 : 20
+        
+        customPageControll.borderWidth = 5
     }
     
     func configureCollection() {
@@ -108,9 +113,12 @@ extension OnboardingViewController: UICollectionViewDataSource {
 //        let cell = collectionView.dequeueReusableCell(ofType: OnboardingCollectionCell.self, indexPath: indexPath)
 //        cell.set(model: data[indexPath.row])
 //        return cell
-        let cell = collectionView.dequeueReusableCell(ofType: OnboardCollectionCellV2.self, indexPath: indexPath)
-        cell.set(index: indexPath.row)
-        AnalyticsManager.shared.logEvent(name: "Onboarding", properties: ["open":"\(indexPath.row)"])
+        
+        
+//        let cell = collectionView.dequeueReusableCell(ofType: OnboardCollectionCellV2.self, indexPath: indexPath)
+//        cell.set(index: indexPath.row)
+        let cell = collectionView.dequeueReusableCell(ofType: OnboardingBreathCollectionCell.self, indexPath: indexPath)
+//        AnalyticsManager.shared.logEvent(name: "Onboarding", properties: ["open":"\(indexPath.row)"])
         return cell
     }
 }

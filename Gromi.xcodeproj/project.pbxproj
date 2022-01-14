@@ -196,6 +196,8 @@
 		AB3A251525DFF28F00755EC7 /* AffirmationTableCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB3A251325DFF28F00755EC7 /* AffirmationTableCell.swift */; };
 		AB3A251625DFF28F00755EC7 /* AffirmationTableCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB3A251425DFF28F00755EC7 /* AffirmationTableCell.xib */; };
 		AB3A315626B94FB2002BA697 /* AnalyticsManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB3A315526B94FB2002BA697 /* AnalyticsManager.swift */; };
+		AB3DA06C27905E06003D3F2D /* OnboardingBreathCollectionCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB3DA06A27905E06003D3F2D /* OnboardingBreathCollectionCell.swift */; };
+		AB3DA06D27905E06003D3F2D /* OnboardingBreathCollectionCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB3DA06B27905E06003D3F2D /* OnboardingBreathCollectionCell.xib */; };
 		AB3FC8A32604A18A00F0A36B /* OnboardingViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB3FC8A12604A18A00F0A36B /* OnboardingViewController.swift */; };
 		AB3FC8A42604A18A00F0A36B /* OnboardingViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB3FC8A22604A18A00F0A36B /* OnboardingViewController.xib */; };
 		AB3FC8AA2604A97100F0A36B /* OnboardingCollectionCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB3FC8A82604A97100F0A36B /* OnboardingCollectionCell.swift */; };
@@ -567,6 +569,8 @@
 		AB3A251325DFF28F00755EC7 /* AffirmationTableCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AffirmationTableCell.swift; sourceTree = "<group>"; };
 		AB3A251425DFF28F00755EC7 /* AffirmationTableCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = AffirmationTableCell.xib; sourceTree = "<group>"; };
 		AB3A315526B94FB2002BA697 /* AnalyticsManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnalyticsManager.swift; sourceTree = "<group>"; };
+		AB3DA06A27905E06003D3F2D /* OnboardingBreathCollectionCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingBreathCollectionCell.swift; sourceTree = "<group>"; };
+		AB3DA06B27905E06003D3F2D /* OnboardingBreathCollectionCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = OnboardingBreathCollectionCell.xib; sourceTree = "<group>"; };
 		AB3FC8A12604A18A00F0A36B /* OnboardingViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingViewController.swift; sourceTree = "<group>"; };
 		AB3FC8A22604A18A00F0A36B /* OnboardingViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = OnboardingViewController.xib; sourceTree = "<group>"; };
 		AB3FC8A82604A97100F0A36B /* OnboardingCollectionCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingCollectionCell.swift; sourceTree = "<group>"; };
@@ -1439,6 +1443,23 @@
 			path = Analytics;
 			sourceTree = "<group>";
 		};
+		AB3DA06827905D88003D3F2D /* NewVersion */ = {
+			isa = PBXGroup;
+			children = (
+				AB3DA06927905D94003D3F2D /* Breath */,
+			);
+			path = NewVersion;
+			sourceTree = "<group>";
+		};
+		AB3DA06927905D94003D3F2D /* Breath */ = {
+			isa = PBXGroup;
+			children = (
+				AB3DA06A27905E06003D3F2D /* OnboardingBreathCollectionCell.swift */,
+				AB3DA06B27905E06003D3F2D /* OnboardingBreathCollectionCell.xib */,
+			);
+			path = Breath;
+			sourceTree = "<group>";
+		};
 		AB3FC89F2604A17600F0A36B /* Onboarding */ = {
 			isa = PBXGroup;
 			children = (
@@ -1460,6 +1481,7 @@
 		AB3FC8A72604A95A00F0A36B /* Cell */ = {
 			isa = PBXGroup;
 			children = (
+				AB3DA06827905D88003D3F2D /* NewVersion */,
 				AB3FC8A82604A97100F0A36B /* OnboardingCollectionCell.swift */,
 				AB3FC8A92604A97100F0A36B /* OnboardingCollectionCell.xib */,
 				AB32B78C27143AD300EEF591 /* OnboardCollectionCellV2.swift */,
@@ -2344,6 +2366,7 @@
 				AB32B78F27143AD300EEF591 /* OnboardCollectionCellV2.xib in Resources */,
 				AB3A24E925DE77AE00755EC7 /* StatisticsViewController.xib in Resources */,
 				AB3A24A825DAB35200755EC7 /* af_en3_017_Creator of life.mp3 in Resources */,
+				AB3DA06D27905E06003D3F2D /* OnboardingBreathCollectionCell.xib in Resources */,
 				AB3A245725DAB2F800755EC7 /* af_en2_015_Food.mp3 in Resources */,
 				AB6D921B261200BD00C9DDB3 /* Tindoel_idle_03.gif in Resources */,
 				AB5BA8962695C12300026FEA /* Pushildo_fin.gif in Resources */,
@@ -2723,6 +2746,7 @@
 				AB3A24B325DAD0F400755EC7 /* UserDefaults+Extension.swift in Sources */,
 				AB365F5F274D1ED500524F2A /* TotalTreesView.swift in Sources */,
 				AB32B78E27143AD300EEF591 /* OnboardCollectionCellV2.swift in Sources */,
+				AB3DA06C27905E06003D3F2D /* OnboardingBreathCollectionCell.swift in Sources */,
 				AB4B4E61275A38B400F85558 /* RemoteConfigManager.swift in Sources */,
 				ABD8076625E66A3F001989C6 /* NewTreesViewController.swift in Sources */,
 				AB20E6B625F8C9E100159F06 /* BreathAnimationView.swift in Sources */,
