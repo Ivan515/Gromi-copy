@@ -22,8 +22,7 @@ class MainViewController: UIViewController {
     
     var isNeedToCheckProgress = false
     
-//    var isRectangleExpiriment = true
-    var isTrackerExpiriment = true
+    var isTrackerExpiriment = false
     
     private var progressTask: TaskModel?
     
@@ -241,9 +240,9 @@ extension MainViewController {
 //        if UIApplication.topViewController()?.classForCoder == LoadingMainViewController.self {
 //        UIApplication.topViewController()?.dismiss(animated: true, completion: nil)
 //        }
-        
+        isTrackerExpiriment = RemoteConfigManager.shared.getBoolValue(.trackerEnabled)
+        trackerView.set(delegate: self, isShow: isTrackerExpiriment)
         reload()
-        
         checkForOnboarding()
     }
 
