@@ -11,6 +11,7 @@ class AffirmationCollectionCell: UICollectionViewCell {
 
     @IBOutlet weak var backView: UIView!
     @IBOutlet weak var imageView: UIImageView!
+    @IBOutlet weak var frameImg: UIImageView!
     @IBOutlet weak var titleLbl: UILabel!
     
     private var isFirst = true
@@ -36,6 +37,26 @@ class AffirmationCollectionCell: UICollectionViewCell {
         imageView.image = model.image
         titleLbl.text = model.name.localized
     }
+    
+    func selectedState() {
+        frameImg.isHidden = false
+        backView.layer.borderWidth = 0
+        imageView.layer.borderWidth = 0
+        backView.layer.sublayers?.first?.isHidden = true
+        backView.layer.sublayers?[1].isHidden = true
+        titleLbl.textColor = UIColor().hex("E1670C")
+        titleLbl.font = UIFont.systemFont(ofSize: 15, weight: .bold)
+    }
+    
+    func defState() {
+        frameImg.isHidden = true
+        backView.layer.borderWidth = 1
+        imageView.layer.borderWidth = 1
+        backView.layer.sublayers?.first?.isHidden = false
+        backView.layer.sublayers?[1].isHidden = false
+        titleLbl.textColor = .darkTextColor
+        titleLbl.font = UIFont.systemFont(ofSize: 15, weight: .regular)
+    }
 }
 
 extension AffirmationCollectionCell {
@@ -45,5 +66,6 @@ extension AffirmationCollectionCell {
         backView.baseConfig()
         titleLbl.textAlignment = .center
         titleLbl.textColor = .darkTextColor
+        frameImg.isHidden = true
     }
 }

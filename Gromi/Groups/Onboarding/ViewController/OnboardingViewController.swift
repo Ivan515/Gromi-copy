@@ -81,6 +81,7 @@ extension OnboardingViewController {
         collectionView.register(cellClass: OnboardCollectionCellV2.self)
         
         collectionView.register(cellClass: OnboardingBreathCollectionCell.self)
+        collectionView.register(cellClass: OnboardingMotivationCollectionCell.self)
         
         collectionView.dataSource = self
         collectionView.delegate = self
@@ -117,7 +118,7 @@ extension OnboardingViewController: UICollectionViewDataSource {
         
 //        let cell = collectionView.dequeueReusableCell(ofType: OnboardCollectionCellV2.self, indexPath: indexPath)
 //        cell.set(index: indexPath.row)
-        let cell = collectionView.dequeueReusableCell(ofType: OnboardingBreathCollectionCell.self, indexPath: indexPath)
+        let cell = collectionView.dequeueReusableCell(ofType: OnboardingMotivationCollectionCell.self, indexPath: indexPath)
 //        AnalyticsManager.shared.logEvent(name: "Onboarding", properties: ["open":"\(indexPath.row)"])
         return cell
     }

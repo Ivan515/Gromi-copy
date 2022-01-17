@@ -69,7 +69,7 @@ class MainViewController: UIViewController {
         }
     }
 
-    @objc func changeLanguage() {
+    @objc func changeLanguage() { 
         title = "MainTitle".localized
         tabBarItem.title = "Main".localized
         

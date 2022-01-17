@@ -32,7 +32,7 @@ extension AllAffirmationsViewController {
         view.backgroundColor = .mainColor
         collectionView.backgroundColor = .clear
         
-        collectionView.register(cellClass: AffirmationCollectionCell.self)
+        
         collectionView.register(cellClass: AffirmationCollectionCell.self)
         collectionView.register(TitleInfoCollectionCell.self, forSupplementaryViewOfKind: UICollectionView.elementKindSectionHeader, withReuseIdentifier: "TitleView")
         

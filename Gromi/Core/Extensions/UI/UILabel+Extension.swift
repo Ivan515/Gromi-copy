@@ -12,12 +12,14 @@ extension UILabel {
         case viewControllerTitle
         case descr
         case small
+        case onboardDescr
         
         func font() -> UIFont {
             switch self {
             case .viewControllerTitle: return UIFont.systemFont(ofSize: 24, weight: .bold)
             case .descr: return UIFont.systemFont(ofSize: 15, weight: .regular)
             case .small: return UIFont.systemFont(ofSize: 12, weight: .medium)
+            case .onboardDescr: return UIFont.systemFont(ofSize: 16, weight: .medium)
             }
         }
         
@@ -25,7 +27,7 @@ extension UILabel {
             switch self {
             case .viewControllerTitle: return .titleTextColor
             case .descr: return .textMainColor
-            case .small: return UIColor().hex("7987A2")
+            case .small, .onboardDescr: return UIColor().hex("7987A2")
             }
         }
     }
