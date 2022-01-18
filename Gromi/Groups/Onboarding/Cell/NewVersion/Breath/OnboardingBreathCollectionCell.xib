@@ -53,13 +53,21 @@
                         <nil key="textColor"/>
                         <nil key="highlightedColor"/>
                     </label>
+                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="7aS-xH-EED">
+                        <rect key="frame" x="167" y="635" width="41.5" height="20.5"/>
+                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                        <nil key="textColor"/>
+                        <nil key="highlightedColor"/>
+                    </label>
                 </subviews>
             </view>
             <viewLayoutGuide key="safeArea" id="ZTg-uK-7eu"/>
             <constraints>
                 <constraint firstAttribute="bottom" secondItem="cV1-u1-jDw" secondAttribute="bottom" constant="136" id="2r5-Wk-agy"/>
                 <constraint firstAttribute="trailing" secondItem="vwN-fT-9MN" secondAttribute="trailing" id="6QT-RT-oas"/>
+                <constraint firstItem="cV1-u1-jDw" firstAttribute="top" secondItem="7aS-xH-EED" secondAttribute="bottom" id="CY2-bd-J8a"/>
                 <constraint firstItem="vwN-fT-9MN" firstAttribute="centerX" secondItem="ZTg-uK-7eu" secondAttribute="centerX" id="D8L-Wc-4Vm"/>
+                <constraint firstItem="7aS-xH-EED" firstAttribute="centerX" secondItem="gTV-IL-0wX" secondAttribute="centerX" id="KR1-XN-4a0"/>
                 <constraint firstItem="BJC-Rb-0KH" firstAttribute="top" secondItem="wxj-cs-4kV" secondAttribute="bottom" constant="22" id="L9k-Lz-qOP"/>
                 <constraint firstItem="vwN-fT-9MN" firstAttribute="leading" secondItem="gTV-IL-0wX" secondAttribute="leading" id="P9p-xT-mCy"/>
                 <constraint firstAttribute="trailing" secondItem="wxj-cs-4kV" secondAttribute="trailing" constant="20" id="VfL-SC-RiF"/>
@@ -71,6 +79,7 @@
                 <constraint firstItem="vwN-fT-9MN" firstAttribute="centerY" secondItem="ZTg-uK-7eu" secondAttribute="centerY" id="zWs-lZ-DnO"/>
             </constraints>
             <connections>
+                <outlet property="botSelectedTextLbl" destination="7aS-xH-EED" id="iAq-ua-XrR"/>
                 <outlet property="botTextLbl" destination="cV1-u1-jDw" id="aSl-Yv-Grn"/>
                 <outlet property="centerTextLbl" destination="cNc-km-taR" id="ZGD-tJ-pDc"/>
                 <outlet property="descrLbl" destination="BJC-Rb-0KH" id="oQk-g1-b6e"/>

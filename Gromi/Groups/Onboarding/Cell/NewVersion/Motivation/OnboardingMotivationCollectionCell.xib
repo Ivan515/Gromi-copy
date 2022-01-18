@@ -53,6 +53,12 @@
                         <nil key="textColor"/>
                         <nil key="highlightedColor"/>
                     </label>
+                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="cbA-mv-VrV">
+                        <rect key="frame" x="166.5" y="634" width="42" height="21"/>
+                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                        <nil key="textColor"/>
+                        <nil key="highlightedColor"/>
+                    </label>
                 </subviews>
             </view>
             <viewLayoutGuide key="safeArea" id="ZTg-uK-7eu"/>
@@ -64,10 +70,13 @@
                 <constraint firstAttribute="trailing" secondItem="dqt-Lj-Ooi" secondAttribute="trailing" constant="20" id="UBe-Ca-bq6"/>
                 <constraint firstItem="Miw-b1-bho" firstAttribute="leading" secondItem="gTV-IL-0wX" secondAttribute="leading" id="dYu-Ij-rkZ"/>
                 <constraint firstItem="x9L-A6-xNc" firstAttribute="centerX" secondItem="ZTg-uK-7eu" secondAttribute="centerX" id="lj1-7l-CxO"/>
+                <constraint firstItem="x9L-A6-xNc" firstAttribute="top" secondItem="cbA-mv-VrV" secondAttribute="bottom" id="lpz-JL-byO"/>
+                <constraint firstItem="cbA-mv-VrV" firstAttribute="centerX" secondItem="ZTg-uK-7eu" secondAttribute="centerX" id="z47-Ee-S2k"/>
                 <constraint firstItem="Miw-b1-bho" firstAttribute="centerY" secondItem="ZTg-uK-7eu" secondAttribute="centerY" constant="-10" id="zAe-rm-b5e"/>
                 <constraint firstAttribute="bottom" secondItem="x9L-A6-xNc" secondAttribute="bottom" constant="136" id="zTw-3E-fQx"/>
             </constraints>
             <connections>
+                <outlet property="botSelectedTextLbl" destination="cbA-mv-VrV" id="uFK-Xp-KVO"/>
                 <outlet property="botTextLbl" destination="x9L-A6-xNc" id="Emw-mb-3un"/>
                 <outlet property="collectionView" destination="cBp-wV-gtY" id="g6n-BW-noc"/>
                 <outlet property="titleLbl" destination="dqt-Lj-Ooi" id="xdE-LA-Zz5"/>

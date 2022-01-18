@@ -7,13 +7,27 @@
 
 import UIKit
 
+protocol OnboardMotivationDelegate: AnyObject {
+    func affirmationSelected(model: AffirmationModel)
+}
+
 class OnboardingMotivationCollectionCell: UICollectionViewCell {
 
     @IBOutlet weak var titleLbl: UILabel!
     @IBOutlet weak var collectionView: UICollectionView!
     @IBOutlet weak var botTextLbl: UILabel!
+    @IBOutlet weak var botSelectedTextLbl: UILabel!
     
-    let data = Affirmations_Array
+    lazy var data: [AffirmationModel] = [
+        .init(title: .afSuccess, image: R.image.success()!, fileName: .success, bigImg: R.image.sucessBig()!),
+        .init(title: .afLove, image: R.image.love()!, fileName: .love, bigImg: R.image.loveBig()!),
+        .init(title: .afMoney, image: R.image.money()!, fileName: .money, bigImg: R.image.moneyBig()!),
+        .init(title: .afRelieve, image: R.image.releive()!, fileName: .relieve, bigImg: R.image.anxietyBig()!),
+        .init(title: .afConfidence, image: R.image.confidence()!, fileName: .confidence, bigImg: R.image.confidanceBig()!),
+        .init(title: .afMindfulness, image: R.image.mindfulness()!, fileName: .mindfulness, bigImg: R.image.mindfullnessBig()!),
+    ]
+    
+    weak var delegate: OnboardMotivationDelegate?
     
     override func awakeFromNib() {
         super.awakeFromNib()
@@ -27,6 +41,10 @@ extension OnboardingMotivationCollectionCell {
         backgroundColor = .mainColor
         titleLbl.configure(config: .viewControllerTitle)
         titleLbl.numberOfLines = 0
+        titleLbl.text = "Onboard_Motivation_title".localized
+        
+        botTextLbl.configure(config: .onboardDescr)
+        botTextLbl.text = "Onboard_bot_text".localized
         
         collectionView.backgroundColor = .clear
         
@@ -34,6 +52,17 @@ extension OnboardingMotivationCollectionCell {
         configureLayout()
         collectionView.delegate = self
         collectionView.dataSource = self
+        
+        
+        botSelectedTextLbl.font = UIFont.systemFont(ofSize: 18, weight: .bold)
+        botSelectedTextLbl.text = "Onboard_bot_selected".localized
+        
+        let gradient = getGradientLayer(bounds: botSelectedTextLbl.bounds)
+        botSelectedTextLbl.textColor = gradientColor(bounds: botSelectedTextLbl.bounds, gradientLayer: gradient)
+        
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) {
+            self.collectionView.delegate?.collectionView?(self.collectionView, didSelectItemAt: [0,0])
+        }
     }
     
     func configureLayout() {
@@ -75,5 +104,6 @@ extension OnboardingMotivationCollectionCell: UICollectionViewDelegate {
         }
         let cell = collectionView.cellForItem(at: indexPath) as! AffirmationCollectionCell
         cell.selectedState()
+        delegate?.affirmationSelected(model: data[indexPath.row])
     }
 }

@@ -14,6 +14,7 @@ class OnboardingBreathCollectionCell: UICollectionViewCell {
     @IBOutlet weak var viewWithCircles: UIView!
     @IBOutlet weak var centerTextLbl: UILabel!
     @IBOutlet weak var botTextLbl: UILabel!
+    @IBOutlet weak var botSelectedTextLbl: UILabel!
     
     private var texts = ["Relive anxiety", "Build confidence", "Be mindfullness", "Attract money", "Love yourself", "Enjoy success"]
     var i = 0
@@ -58,6 +59,18 @@ extension OnboardingBreathCollectionCell {
         i += 1
         
         viewWithCircles.backgroundColor = .clear
+        
+        descrLbl.text = "Onboard_Breath_desr".localized
+        botTextLbl.text = "Onboard_Breath_botText".localized
+        
+        
+        botSelectedTextLbl.font = UIFont.systemFont(ofSize: 18, weight: .bold)
+        botSelectedTextLbl.text = "Onboard_Breath_botText_selected".localized
+        
+        let gradient = getGradientLayer(bounds: botSelectedTextLbl.bounds)
+        botSelectedTextLbl.textColor = gradientColor(bounds: botSelectedTextLbl.bounds, gradientLayer: gradient)
+//        Onboard_Breath_botText
+//        Onboard_Breath_botText_selected
     }
 }
 
@@ -70,5 +83,24 @@ extension UIView {
         animation.type = CATransitionType.fade
         animation.duration = duration
         layer.add(animation, forKey: CATransitionType.fade.rawValue)
+    }
+    
+    func getGradientLayer(bounds : CGRect) -> CAGradientLayer{
+        let gradient = CAGradientLayer()
+        gradient.frame = bounds
+        //order of gradient colors
+        gradient.colors = [UIColor().hex("09BDD6").cgColor,UIColor().hex("1D68D9").cgColor]
+        // start and end points
+        gradient.startPoint = CGPoint(x: 0.0, y: 0.5)
+        gradient.endPoint = CGPoint(x: 0, y: 1)
+        return gradient
+    }
+    
+    func gradientColor(bounds:CGRect, gradientLayer:CAGradientLayer) -> UIColor? {
+        UIGraphicsBeginImageContext(gradientLayer.bounds.size)
+        gradientLayer.render(in: UIGraphicsGetCurrentContext()!)
+        let image = UIGraphicsGetImageFromCurrentImageContext()
+        UIGraphicsEndImageContext()
+        return UIColor(patternImage: image!)
     }
 }

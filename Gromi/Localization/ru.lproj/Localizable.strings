@@ -319,3 +319,28 @@
 "OverAll" = "Общий результат";
 "YourRecord" = "Твой рекорд";
 "DeadTrees" = "Засохшие деревья";
+
+"Onboard_Breath_desr" = "Место, где практикуют\nаффирации и дыхание";
+"Onboard_Breath_botText" = "изменят твою жизнь";
+"Onboard_Breath_botText_selected" = "Всего 3 минуты в день";
+
+"Onboard_Motivation_title" = "Ты можешь достичь всего\nчего захочешь";
+"Onboard_bot_selected" = "Сфокусируйся";
+"Onboard_bot_text" = "на самом важном для тебя";
+
+"Onboard_regular_title" = "Регулярность – залог успеха";
+"Onboard_regular_descr" = "Любая цель требует времени\nи внимания, чтобы пустить корни и\nрасцвести в твоем подсознании";
+"Onboard_regular_selected_bot_text" = "86% наших пользователей";
+"Onboard_regular_bot_text" = "улучшают свою жизнь уже\nчерез неделю";
+
+"Onboard_head_title" = "Твой мозг подобен саду\nи ты в нем садовник";
+"Onboard_head_selected_text" = "Вырасти свой сад";
+"Onboard_head_botText" = "и выработай полезные привычки";
+
+"Onboard_bonus_title" = "Получай бонусы и семена";
+"Onboard_bonus_descr" = "Выполняй задания, достигай успехов и\nставь свои персональные рекорды";
+
+"Bonus1" = "Выращивай деревья";
+"Bonus2" = "Не пропускай дни";
+"Bonus3" = "Выполняй испытания";
+"Bonus4" = "Собирай семена";

@@ -322,3 +322,28 @@
 "OverAll" = "Overall result";
 "YourRecord" = "Your record";
 "DeadTrees" = "Dead Trees";
+
+"Onboard_Breath_desr" = "A place where affirmations and breathing are practiced";
+"Onboard_Breath_botText" = "will change your life";
+"Onboard_Breath_botText_selected" = "Just 3 minutes a day";
+
+"Onboard_Motivation_title" = "You can achieve anything\nyou want";
+"Onboard_bot_selected" = "Focus";
+"Onboard_bot_text" = "on the most important thing for you";
+
+"Onboard_regular_title" = "Regularity is the key to success";
+"Onboard_regular_descr" = "Any goal requires time\nand attention to take root and blossom\nin your subconscious";
+"Onboard_regular_selected_bot_text" = "86% of our users";
+"Onboard_regular_bot_text" = "they improve their lives\nin a week";
+
+"Onboard_head_title" = "Your brain is like a garden\nand you are the gardener in it";
+"Onboard_head_selected_text" = "Grow your garden";
+"Onboard_head_botText" = "and develop healthy habits";
+
+"Onboard_bonus_title" = "Get bonuses and seeds";
+"Onboard_bonus_descr" = "Complete tasks, achieve success and set your personal records";
+
+"Bonus1" = "Grow trees";
+"Bonus2" = "Don't miss the days";
+"Bonus3" = "Complete the tests";
+"Bonus4" = "Collect seeds";

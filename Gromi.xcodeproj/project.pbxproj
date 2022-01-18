@@ -325,6 +325,12 @@
 		AB7EE6CF25E933E700DF26D6 /* MotivationViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB7EE6CD25E933E700DF26D6 /* MotivationViewController.swift */; };
 		AB7EE6D025E933E700DF26D6 /* MotivationViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB7EE6CE25E933E700DF26D6 /* MotivationViewController.xib */; };
 		AB7EE6D425ED1C3400DF26D6 /* UILabel+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB7EE6D325ED1C3400DF26D6 /* UILabel+Extension.swift */; };
+		AB85E80427959BAD009110F6 /* OnboardHeadCollectionCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB85E80227959BAD009110F6 /* OnboardHeadCollectionCell.swift */; };
+		AB85E80527959BAD009110F6 /* OnboardHeadCollectionCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB85E80327959BAD009110F6 /* OnboardHeadCollectionCell.xib */; };
+		AB85E8092796A7EE009110F6 /* OnboardBonusCollectionCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB85E8072796A7EE009110F6 /* OnboardBonusCollectionCell.swift */; };
+		AB85E80A2796A7EE009110F6 /* OnboardBonusCollectionCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB85E8082796A7EE009110F6 /* OnboardBonusCollectionCell.xib */; };
+		AB85E8122796A82D009110F6 /* OneBonusTableCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB85E8102796A82D009110F6 /* OneBonusTableCell.swift */; };
+		AB85E8132796A82D009110F6 /* OneBonusTableCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB85E8112796A82D009110F6 /* OneBonusTableCell.xib */; };
 		AB8D012B2600BAEB006D6686 /* BreathActionBaseModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB8D012A2600BAEB006D6686 /* BreathActionBaseModel.swift */; };
 		AB8D012F2600C619006D6686 /* BreathBaseModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB8D012E2600C619006D6686 /* BreathBaseModel.swift */; };
 		AB8D013926023950006D6686 /* BreathSetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB8D013826023950006D6686 /* BreathSetView.swift */; };
@@ -702,6 +708,12 @@
 		AB7EE6CD25E933E700DF26D6 /* MotivationViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MotivationViewController.swift; sourceTree = "<group>"; };
 		AB7EE6CE25E933E700DF26D6 /* MotivationViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = MotivationViewController.xib; sourceTree = "<group>"; };
 		AB7EE6D325ED1C3400DF26D6 /* UILabel+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UILabel+Extension.swift"; sourceTree = "<group>"; };
+		AB85E80227959BAD009110F6 /* OnboardHeadCollectionCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardHeadCollectionCell.swift; sourceTree = "<group>"; };
+		AB85E80327959BAD009110F6 /* OnboardHeadCollectionCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = OnboardHeadCollectionCell.xib; sourceTree = "<group>"; };
+		AB85E8072796A7EE009110F6 /* OnboardBonusCollectionCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardBonusCollectionCell.swift; sourceTree = "<group>"; };
+		AB85E8082796A7EE009110F6 /* OnboardBonusCollectionCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = OnboardBonusCollectionCell.xib; sourceTree = "<group>"; };
+		AB85E8102796A82D009110F6 /* OneBonusTableCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OneBonusTableCell.swift; sourceTree = "<group>"; };
+		AB85E8112796A82D009110F6 /* OneBonusTableCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = OneBonusTableCell.xib; sourceTree = "<group>"; };
 		AB8D012A2600BAEB006D6686 /* BreathActionBaseModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BreathActionBaseModel.swift; sourceTree = "<group>"; };
 		AB8D012E2600C619006D6686 /* BreathBaseModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BreathBaseModel.swift; sourceTree = "<group>"; };
 		AB8D013826023950006D6686 /* BreathSetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BreathSetView.swift; sourceTree = "<group>"; };
@@ -1457,6 +1469,8 @@
 				AB3DA06927905D94003D3F2D /* Breath */,
 				ABDD0BAB27919166009E7832 /* Motivation */,
 				ABDD0BB02791BC43009E7832 /* Regularity */,
+				AB85E80127959B97009110F6 /* Head */,
+				AB85E8062796A7C6009110F6 /* Bonus */,
 			);
 			path = NewVersion;
 			sourceTree = "<group>";
@@ -1933,6 +1947,34 @@
 				AB7EE6CE25E933E700DF26D6 /* MotivationViewController.xib */,
 			);
 			path = ViewController;
+			sourceTree = "<group>";
+		};
+		AB85E80127959B97009110F6 /* Head */ = {
+			isa = PBXGroup;
+			children = (
+				AB85E80227959BAD009110F6 /* OnboardHeadCollectionCell.swift */,
+				AB85E80327959BAD009110F6 /* OnboardHeadCollectionCell.xib */,
+			);
+			path = Head;
+			sourceTree = "<group>";
+		};
+		AB85E8062796A7C6009110F6 /* Bonus */ = {
+			isa = PBXGroup;
+			children = (
+				AB85E80B2796A7F4009110F6 /* OneCell */,
+				AB85E8072796A7EE009110F6 /* OnboardBonusCollectionCell.swift */,
+				AB85E8082796A7EE009110F6 /* OnboardBonusCollectionCell.xib */,
+			);
+			path = Bonus;
+			sourceTree = "<group>";
+		};
+		AB85E80B2796A7F4009110F6 /* OneCell */ = {
+			isa = PBXGroup;
+			children = (
+				AB85E8102796A82D009110F6 /* OneBonusTableCell.swift */,
+				AB85E8112796A82D009110F6 /* OneBonusTableCell.xib */,
+			);
+			path = OneCell;
 			sourceTree = "<group>";
 		};
 		AB8D01292600BAD7006D6686 /* Breath */ = {
@@ -2457,6 +2499,7 @@
 				ABDD0BB52791BD4B009E7832 /* RegularityCollectionCell.xib in Resources */,
 				AB34280D25D53E4900C30B61 /* Main.storyboard in Resources */,
 				AB3A251625DFF28F00755EC7 /* AffirmationTableCell.xib in Resources */,
+				AB85E80A2796A7EE009110F6 /* OnboardBonusCollectionCell.xib in Resources */,
 				ABDD0BAF2791917F009E7832 /* OnboardingMotivationCollectionCell.xib in Resources */,
 				AB3A247F25DAB32A00755EC7 /* af_en1_018_Common.mp3 in Resources */,
 				AB5BA8B92695D24B00026FEA /* Willowost_idle_01.gif in Resources */,
@@ -2541,10 +2584,12 @@
 				AB5BA9192698562100026FEA /* Skalinara_idle_05.gif in Resources */,
 				ABC62943277099FB001D7FEF /* MainViewTracker.xib in Resources */,
 				AB5BA9132698562100026FEA /* Skalinara_01.gif in Resources */,
+				AB85E80527959BAD009110F6 /* OnboardHeadCollectionCell.xib in Resources */,
 				AB472E3426D3E21E007FA8A7 /* Creation.mp3 in Resources */,
 				AB3A245D25DAB2F800755EC7 /* af_en2_018_Common.mp3 in Resources */,
 				ABD8077625E66BBC001989C6 /* TreesCollectionTableCell.xib in Resources */,
 				AB3A245525DAB2F800755EC7 /* af_en2_014_Happiness.mp3 in Resources */,
+				AB85E8132796A82D009110F6 /* OneBonusTableCell.xib in Resources */,
 				AB6D9219261200BD00C9DDB3 /* Tindoel_idle_01.gif in Resources */,
 				AB5BA8BF2695D24B00026FEA /* Willowost_01.gif in Resources */,
 				AB4B1F5826E212260039DBEF /* SmallTaskDetailsViewController.xib in Resources */,
@@ -2711,6 +2756,7 @@
 				AB32B78B2710779B00EEF591 /* UIButton+Extension.swift in Sources */,
 				ABD8077525E66BBC001989C6 /* TreesCollectionTableCell.swift in Sources */,
 				AB5BA91D269ED76400026FEA /* CompletedTasks.swift in Sources */,
+				AB85E80427959BAD009110F6 /* OnboardHeadCollectionCell.swift in Sources */,
 				AB20E6A825F7AC6D00159F06 /* BreathDescriptionView.swift in Sources */,
 				AB32B7982714856F00EEF591 /* CircleView.swift in Sources */,
 				AB6D920E2611E80300C9DDB3 /* TaskModel.swift in Sources */,
@@ -2737,6 +2783,7 @@
 				ABD8077D25E691A5001989C6 /* TaskDetailsViewController.swift in Sources */,
 				AB3A315626B94FB2002BA697 /* AnalyticsManager.swift in Sources */,
 				AB6D9225261373B200C9DDB3 /* TaskManager.swift in Sources */,
+				AB85E8122796A82D009110F6 /* OneBonusTableCell.swift in Sources */,
 				AB3FC906260A34B700F0A36B /* NotificationsPermissionViewController.swift in Sources */,
 				AB3A237625D6881B00755EC7 /* MainTabBarController.swift in Sources */,
 				ABD8076D25E66A87001989C6 /* TreesInfoTableCell.swift in Sources */,
@@ -2813,6 +2860,7 @@
 				AB4BFB9127206A7900A57919 /* MainTreeView.swift in Sources */,
 				ABC60A8C25D57886000A4323 /* MainViewController.swift in Sources */,
 				AB3FC8F32609F9C500F0A36B /* CongratsStatView.swift in Sources */,
+				AB85E8092796A7EE009110F6 /* OnboardBonusCollectionCell.swift in Sources */,
 				ABC7459E25D5835D0099E848 /* Constants.swift in Sources */,
 				AB3FC8C32604DB0600F0A36B /* TaskDescriptionView.swift in Sources */,
 				AB3FC8CF260899F300F0A36B /* TaskTreeView.swift in Sources */,

@@ -35,7 +35,7 @@ class OnboardingViewController: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
-        customPageControll.numberOfPages = 4
+        customPageControll.numberOfPages = 5
         configure()
     }
     
@@ -47,19 +47,21 @@ class OnboardingViewController: UIViewController {
     }
     
     @IBAction func continueAction(_ sender: Any) {
-        if customPageControll.currentPage == 3 {
+//        if customPageControll.currentPage == 3 {
 //            UserDefaults.standard.save(value: true, key: .isOnboardingDone)
 //            let motivationVC = MotivationViewController.loadFromNib()
-            let vc = NotificationAccessViewController.loadFromNib()
-            vc.modalPresentationStyle = .overFullScreen
-//            present(vc, animated: true, completion: nil)
-            navigationController?.pushViewController(vc, animated: true)
-            return
-        }
-        collectionView.scrollToNextItem()
+            
+//            return
+//        }
+//        collectionView.scrollToNextItem()
 
     }
 
+    func openFirstTask() {
+        let vc = NotificationAccessViewController.loadFromNib()
+        vc.modalPresentationStyle = .overFullScreen
+        navigationController?.pushViewController(vc, animated: true)
+    }
 }
 
 extension OnboardingViewController {
@@ -82,13 +84,19 @@ extension OnboardingViewController {
         
         collectionView.register(cellClass: OnboardingBreathCollectionCell.self)
         collectionView.register(cellClass: OnboardingMotivationCollectionCell.self)
+        collectionView.register(cellClass: RegularityCollectionCell.self)
+        collectionView.register(cellClass: OnboardHeadCollectionCell.self)
+        collectionView.register(cellClass: OnboardBonusCollectionCell.self)
         
         collectionView.dataSource = self
         collectionView.delegate = self
         
-        pageTopConstraint.constant = SCREEN_SIZE.height > 700 ? 64 : 20
+//        pageTopConstraint.constant = SCREEN_SIZE.height > 700 ? 64 : 20
         
         customPageControll.borderWidth = 5
+        
+        actionBtn.isHidden = true
+        actionView.isHidden = true
     }
     
     func configureCollection() {
@@ -107,7 +115,7 @@ extension OnboardingViewController {
 
 extension OnboardingViewController: UICollectionViewDataSource {
     func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
-        return 4
+        return 5
     }
     
     func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
@@ -118,8 +126,23 @@ extension OnboardingViewController: UICollectionViewDataSource {
         
 //        let cell = collectionView.dequeueReusableCell(ofType: OnboardCollectionCellV2.self, indexPath: indexPath)
 //        cell.set(index: indexPath.row)
-        let cell = collectionView.dequeueReusableCell(ofType: OnboardingMotivationCollectionCell.self, indexPath: indexPath)
-//        AnalyticsManager.shared.logEvent(name: "Onboarding", properties: ["open":"\(indexPath.row)"])
+        var cell: UICollectionViewCell!
+        switch indexPath.row {
+        case 0:
+            cell = collectionView.dequeueReusableCell(ofType: OnboardingBreathCollectionCell.self, indexPath: indexPath)
+        case 1:
+            cell = collectionView.dequeueReusableCell(ofType: OnboardingMotivationCollectionCell.self, indexPath: indexPath)
+            (cell as! OnboardingMotivationCollectionCell).delegate = self
+        case 2:
+            cell = collectionView.dequeueReusableCell(ofType: RegularityCollectionCell.self, indexPath: indexPath)
+        case 3:
+            cell = collectionView.dequeueReusableCell(ofType: OnboardHeadCollectionCell.self, indexPath: indexPath)
+        case 4:
+            cell = collectionView.dequeueReusableCell(ofType: OnboardBonusCollectionCell.self, indexPath: indexPath)
+            (cell as! OnboardBonusCollectionCell).delegate = self
+        default: cell = UICollectionViewCell()
+        }
+        AnalyticsManager.shared.logEvent(name: "Onboarding", properties: ["open":"\(indexPath.row)"])
         return cell
     }
 }
@@ -130,9 +153,24 @@ extension OnboardingViewController: UICollectionViewDelegate {
         let offset = scrollView.contentOffset.x
         let percent = Double(offset / total)
         
-        let progress = percent * Double(4 - 1)
+        let progress = percent * Double(5 - 1)
         
+        customPageControll.isHidden = progress > 3
         
         customPageControll.progress = progress
+    }
+}
+
+extension OnboardingViewController: OnboardMotivationDelegate {
+    func affirmationSelected(model: AffirmationModel) {
+        if let cell = collectionView.cellForItem(at: [0,2]) as? RegularityCollectionCell {
+            cell.setImg(model: model)
+        }
+    }
+}
+
+extension OnboardingViewController: OnboardEndDelegate {
+    func endOnboarding() {
+        openFirstTask()
     }
 }
