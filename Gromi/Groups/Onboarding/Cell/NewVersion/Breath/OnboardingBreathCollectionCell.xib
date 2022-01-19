@@ -30,6 +30,13 @@
                         <nil key="textColor"/>
                         <nil key="highlightedColor"/>
                     </label>
+                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="fc3-JB-aiu" customClass="OnboardBreathAnimationView" customModule="Gromi" customModuleProvider="target">
+                        <rect key="frame" x="0.0" y="303" width="375" height="250"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstAttribute="height" constant="250" id="ICg-bz-HfU"/>
+                        </constraints>
+                    </view>
                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="vwN-fT-9MN">
                         <rect key="frame" x="0.0" y="278" width="375" height="300"/>
                         <subviews>
@@ -63,22 +70,27 @@
             </view>
             <viewLayoutGuide key="safeArea" id="ZTg-uK-7eu"/>
             <constraints>
+                <constraint firstItem="fc3-JB-aiu" firstAttribute="centerY" secondItem="vwN-fT-9MN" secondAttribute="centerY" id="2Cj-4Z-3hT"/>
                 <constraint firstAttribute="bottom" secondItem="cV1-u1-jDw" secondAttribute="bottom" constant="136" id="2r5-Wk-agy"/>
                 <constraint firstAttribute="trailing" secondItem="vwN-fT-9MN" secondAttribute="trailing" id="6QT-RT-oas"/>
+                <constraint firstItem="fc3-JB-aiu" firstAttribute="centerX" secondItem="ZTg-uK-7eu" secondAttribute="centerX" id="9AR-45-R6d"/>
                 <constraint firstItem="cV1-u1-jDw" firstAttribute="top" secondItem="7aS-xH-EED" secondAttribute="bottom" id="CY2-bd-J8a"/>
                 <constraint firstItem="vwN-fT-9MN" firstAttribute="centerX" secondItem="ZTg-uK-7eu" secondAttribute="centerX" id="D8L-Wc-4Vm"/>
                 <constraint firstItem="7aS-xH-EED" firstAttribute="centerX" secondItem="gTV-IL-0wX" secondAttribute="centerX" id="KR1-XN-4a0"/>
+                <constraint firstAttribute="trailing" secondItem="fc3-JB-aiu" secondAttribute="trailing" id="Kom-un-2f6"/>
                 <constraint firstItem="BJC-Rb-0KH" firstAttribute="top" secondItem="wxj-cs-4kV" secondAttribute="bottom" constant="22" id="L9k-Lz-qOP"/>
                 <constraint firstItem="vwN-fT-9MN" firstAttribute="leading" secondItem="gTV-IL-0wX" secondAttribute="leading" id="P9p-xT-mCy"/>
                 <constraint firstAttribute="trailing" secondItem="wxj-cs-4kV" secondAttribute="trailing" constant="20" id="VfL-SC-RiF"/>
                 <constraint firstItem="cV1-u1-jDw" firstAttribute="centerX" secondItem="ZTg-uK-7eu" secondAttribute="centerX" id="bBj-cd-Jtq"/>
                 <constraint firstItem="wxj-cs-4kV" firstAttribute="leading" secondItem="gTV-IL-0wX" secondAttribute="leading" constant="20" id="bOT-T0-J5D"/>
+                <constraint firstItem="fc3-JB-aiu" firstAttribute="leading" secondItem="gTV-IL-0wX" secondAttribute="leading" id="i1U-ln-i0l"/>
                 <constraint firstAttribute="trailing" secondItem="BJC-Rb-0KH" secondAttribute="trailing" constant="20" id="q9c-sM-T5o"/>
                 <constraint firstItem="wxj-cs-4kV" firstAttribute="top" secondItem="gTV-IL-0wX" secondAttribute="top" constant="105" id="y9b-1H-vcA"/>
                 <constraint firstItem="BJC-Rb-0KH" firstAttribute="leading" secondItem="gTV-IL-0wX" secondAttribute="leading" constant="20" id="yzU-gj-HBq"/>
                 <constraint firstItem="vwN-fT-9MN" firstAttribute="centerY" secondItem="ZTg-uK-7eu" secondAttribute="centerY" id="zWs-lZ-DnO"/>
             </constraints>
             <connections>
+                <outlet property="animationView" destination="fc3-JB-aiu" id="AqE-nv-B1t"/>
                 <outlet property="botSelectedTextLbl" destination="7aS-xH-EED" id="iAq-ua-XrR"/>
                 <outlet property="botTextLbl" destination="cV1-u1-jDw" id="aSl-Yv-Grn"/>
                 <outlet property="centerTextLbl" destination="cNc-km-taR" id="ZGD-tJ-pDc"/>

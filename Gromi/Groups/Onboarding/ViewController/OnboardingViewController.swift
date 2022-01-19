@@ -36,6 +36,7 @@ class OnboardingViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         customPageControll.numberOfPages = 5
+        customPageControll.radius = 5.5
         configure()
     }
     
@@ -93,7 +94,7 @@ extension OnboardingViewController {
         
 //        pageTopConstraint.constant = SCREEN_SIZE.height > 700 ? 64 : 20
         
-        customPageControll.borderWidth = 5
+        customPageControll.borderWidth = 1
         
         actionBtn.isHidden = true
         actionView.isHidden = true

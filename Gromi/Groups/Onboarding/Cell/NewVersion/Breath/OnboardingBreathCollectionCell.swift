@@ -16,7 +16,9 @@ class OnboardingBreathCollectionCell: UICollectionViewCell {
     @IBOutlet weak var botTextLbl: UILabel!
     @IBOutlet weak var botSelectedTextLbl: UILabel!
     
-    private var texts = ["Relive anxiety", "Build confidence", "Be mindfullness", "Attract money", "Love yourself", "Enjoy success"]
+    @IBOutlet weak var animationView: OnboardBreathAnimationView!
+    
+    private var texts = ["Relive\nanxiety", "Build\nconfidence", "Be\nmindful", "Attract\nmoney", "Love\nyourself", "Enjoy\nsuccess"]
     var i = 0
     
     var timer: Timer?
@@ -25,7 +27,7 @@ class OnboardingBreathCollectionCell: UICollectionViewCell {
         super.awakeFromNib()
         configure()
         
-        timer = Timer.scheduledTimer(timeInterval: 2, target: self, selector: #selector(changeText), userInfo: nil, repeats: true)
+        timer = Timer.scheduledTimer(timeInterval: 3, target: self, selector: #selector(changeText), userInfo: nil, repeats: true)
         
     }
     
@@ -52,8 +54,8 @@ extension OnboardingBreathCollectionCell {
         botTextLbl.numberOfLines = 0
         
         centerTextLbl.numberOfLines = 0
-        
-        
+        centerTextLbl.textAlignment = .center
+        centerTextLbl.font = UIFont.systemFont(ofSize: 16, weight: .bold)
         centerTextLbl.fadeTransition(1)
         centerTextLbl.text = texts[i]
         i += 1
@@ -71,6 +73,13 @@ extension OnboardingBreathCollectionCell {
         botSelectedTextLbl.textColor = gradientColor(bounds: botSelectedTextLbl.bounds, gradientLayer: gradient)
 //        Onboard_Breath_botText
 //        Onboard_Breath_botText_selected
+        let m = BreathBaseModel(name: "Activation", oneSetRepeats: 60, oneSetDuration: 720, image: R.image.breathActivation()!,
+                                soundFileName: "Activation",
+                                   actionsArr: [
+                                    .init(duration: 3, name: "Inhale", state: .inhale, xPositionOnDescription: 0), //-0.05
+                                      .init(duration: 3, name: "Exhale", state: .exhale, xPositionOnDescription: 0)])
+        animationView.configure()
+        animationView.startAnimate(model: m)
     }
 }
 

@@ -331,6 +331,8 @@
 		AB85E80A2796A7EE009110F6 /* OnboardBonusCollectionCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB85E8082796A7EE009110F6 /* OnboardBonusCollectionCell.xib */; };
 		AB85E8122796A82D009110F6 /* OneBonusTableCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB85E8102796A82D009110F6 /* OneBonusTableCell.swift */; };
 		AB85E8132796A82D009110F6 /* OneBonusTableCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB85E8112796A82D009110F6 /* OneBonusTableCell.xib */; };
+		AB85E81627971AE8009110F6 /* OnboardBreathAnimationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB85E81527971AE8009110F6 /* OnboardBreathAnimationView.swift */; };
+		AB85E81827971B00009110F6 /* OnboardBreathAnimationView.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB85E81727971B00009110F6 /* OnboardBreathAnimationView.xib */; };
 		AB8D012B2600BAEB006D6686 /* BreathActionBaseModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB8D012A2600BAEB006D6686 /* BreathActionBaseModel.swift */; };
 		AB8D012F2600C619006D6686 /* BreathBaseModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB8D012E2600C619006D6686 /* BreathBaseModel.swift */; };
 		AB8D013926023950006D6686 /* BreathSetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB8D013826023950006D6686 /* BreathSetView.swift */; };
@@ -714,6 +716,8 @@
 		AB85E8082796A7EE009110F6 /* OnboardBonusCollectionCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = OnboardBonusCollectionCell.xib; sourceTree = "<group>"; };
 		AB85E8102796A82D009110F6 /* OneBonusTableCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OneBonusTableCell.swift; sourceTree = "<group>"; };
 		AB85E8112796A82D009110F6 /* OneBonusTableCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = OneBonusTableCell.xib; sourceTree = "<group>"; };
+		AB85E81527971AE8009110F6 /* OnboardBreathAnimationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardBreathAnimationView.swift; sourceTree = "<group>"; };
+		AB85E81727971B00009110F6 /* OnboardBreathAnimationView.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = OnboardBreathAnimationView.xib; sourceTree = "<group>"; };
 		AB8D012A2600BAEB006D6686 /* BreathActionBaseModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BreathActionBaseModel.swift; sourceTree = "<group>"; };
 		AB8D012E2600C619006D6686 /* BreathBaseModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BreathBaseModel.swift; sourceTree = "<group>"; };
 		AB8D013826023950006D6686 /* BreathSetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BreathSetView.swift; sourceTree = "<group>"; };
@@ -1478,6 +1482,7 @@
 		AB3DA06927905D94003D3F2D /* Breath */ = {
 			isa = PBXGroup;
 			children = (
+				AB85E81427971AC7009110F6 /* Animation */,
 				AB3DA06A27905E06003D3F2D /* OnboardingBreathCollectionCell.swift */,
 				AB3DA06B27905E06003D3F2D /* OnboardingBreathCollectionCell.xib */,
 			);
@@ -1975,6 +1980,15 @@
 				AB85E8112796A82D009110F6 /* OneBonusTableCell.xib */,
 			);
 			path = OneCell;
+			sourceTree = "<group>";
+		};
+		AB85E81427971AC7009110F6 /* Animation */ = {
+			isa = PBXGroup;
+			children = (
+				AB85E81527971AE8009110F6 /* OnboardBreathAnimationView.swift */,
+				AB85E81727971B00009110F6 /* OnboardBreathAnimationView.xib */,
+			);
+			path = Animation;
 			sourceTree = "<group>";
 		};
 		AB8D01292600BAD7006D6686 /* Breath */ = {
@@ -2644,6 +2658,7 @@
 				AB3A248325DAB32A00755EC7 /* af_en1_002_Self.mp3 in Resources */,
 				ABC7459A25D581570099E848 /* AllAffirmationsViewController.xib in Resources */,
 				AB5BA8BA2695D24B00026FEA /* Willowost_idle_04.gif in Resources */,
+				AB85E81827971B00009110F6 /* OnboardBreathAnimationView.xib in Resources */,
 				AB3FC8F62609F9F300F0A36B /* CongratsStatView.xib in Resources */,
 				AB3A24D925DC0B0C00755EC7 /* af_ru2_018_Общая.mp3 in Resources */,
 				AB365F61274D1EEC00524F2A /* TotalTreesView.xib in Resources */,
@@ -2811,6 +2826,7 @@
 				AB0F694826DE668000679EBB /* ProfileOverlayViewController.swift in Sources */,
 				AB5BA920269F453200026FEA /* CompletedTaskModel.swift in Sources */,
 				AB8D012B2600BAEB006D6686 /* BreathActionBaseModel.swift in Sources */,
+				AB85E81627971AE8009110F6 /* OnboardBreathAnimationView.swift in Sources */,
 				AB8D012F2600C619006D6686 /* BreathBaseModel.swift in Sources */,
 				AB3FC8ED2609E28600F0A36B /* CongratulationsViewController.swift in Sources */,
 				AB34280625D53E4900C30B61 /* AppDelegate.swift in Sources */,
