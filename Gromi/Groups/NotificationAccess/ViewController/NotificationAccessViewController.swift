@@ -9,6 +9,9 @@ import UIKit
 
 class NotificationAccessViewController: UIViewController {
     
+    @IBOutlet weak var titleLbl1: UILabel!
+    @IBOutlet weak var descrLbl1: UILabel!
+    
     @IBOutlet weak var topImg: UIImageView!
     @IBOutlet weak var backMainView: UIView!
     @IBOutlet weak var mainView: UIView!
@@ -39,7 +42,7 @@ class NotificationAccessViewController: UIViewController {
         super.viewDidLayoutSubviews()
         if isFirst == false {return}
         btnView.configureSmallShadow()
-        backMainView.configureSmallShadow()
+//        backMainView.configureSmallShadow()
         isFirst = false
     }
     
@@ -85,20 +88,15 @@ extension NotificationAccessViewController {
         topImg.image = R.image.notificationIcon()
         smailImg.image = R.image.smile()
         btnView.baseConfig()
-        actionBtn.setTitleColor(UIColor.btnTextMainColor.withAlphaComponent(0.7), for: .disabled)
+//        actionBtn.setTitleColor(UIColor.btnTextMainColor.withAlphaComponent(0.7), for: .disabled)
         actionBtn.mainConfig(title: "Continue".localized)
+        actionBtn.backgroundColor = UIColor().hex("007AFF")
+        actionBtn.setTitleColor(.white, for: .normal)
         
         titleLbl.font = UIFont.systemFont(ofSize: 54, weight: .heavy)
         titleLbl.textColor = UIColor().hex("007AFF")
         titleLbl.text = "95%"
-        
-//        "OnboardNotificationTitle" = "Users\nreceiving reminders";
-//        "OnboardNotificationText1" = "avoid trees to dry out";
-//        "OnboardNotificationText2" = "grow trees faster";
-//        "OnboardNotificationText3" = "get more seeds";
-//        "OnboardNotificationMainBtnText" = "Yes. I want!";
-//        "OnboardNotificationBotBtnText" = "No, I'll do it later";
-        
+                
         let infoText = ["OnboardNotificationText1".localized,
                         "OnboardNotificationText2".localized,
                         "OnboardNotificationText3".localized]
@@ -120,13 +118,19 @@ extension NotificationAccessViewController {
 //        botBtn.titleLabel?.textColor = .red//.textMainColor
         botBtn.setTitleColor(.textMainColor, for: .normal)
         botBtn.setTitle("OnboardNotificationBotBtnText".localized, for: .normal)
+        
+        titleLbl1.configure(config: .viewControllerTitle)
+        titleLbl1.text = "Enable_push".localized
+        
+        descrLbl1.configure(config: .onboardDescr)
+        descrLbl1.text = "Reminder_descr".localized
     }
     
     func configureConstraint() {
-        mainStackView.spacing =  SCREEN_SIZE.height > 800 ? 29 : 19
-        botConstraint.constant = SCREEN_SIZE.height > 800 ? 200 : 140
-        textBotConstraint.constant = SCREEN_SIZE.height > 800 ? 38 : 23
-        textTopConstraint.constant = SCREEN_SIZE.height > 800 ? 32 : 20
-        titleTopConstraint.constant = SCREEN_SIZE.height > 800 ? 26 : 11
+//        mainStackView.spacing =  SCREEN_SIZE.height > 800 ? 29 : 19
+//        botConstraint.constant = SCREEN_SIZE.height > 800 ? 200 : 140
+//        textBotConstraint.constant = SCREEN_SIZE.height > 800 ? 38 : 23
+//        textTopConstraint.constant = SCREEN_SIZE.height > 800 ? 32 : 20
+//        titleTopConstraint.constant = SCREEN_SIZE.height > 800 ? 26 : 11
     }
 }
