@@ -18,7 +18,7 @@ class OnboardingBreathCollectionCell: UICollectionViewCell {
     
     @IBOutlet weak var animationView: OnboardBreathAnimationView!
     
-    private var texts = ["Relive\nanxiety", "Build\nconfidence", "Be\nmindful", "Attract\nmoney", "Love\nyourself", "Enjoy\nsuccess"]
+    private var texts = ["Motivation1", "Motivation2", "Motivation3", "Motivation4", "Motivation5", "Motivation6"]
     var i = 0
     
     var timer: Timer?
@@ -32,7 +32,7 @@ class OnboardingBreathCollectionCell: UICollectionViewCell {
     }
     
     @objc func changeText() {
-        let w = texts[i]
+        let w = texts[i].localized
         centerTextLbl.fadeTransition(1)
         centerTextLbl.text = w
         i += 1
@@ -57,7 +57,7 @@ extension OnboardingBreathCollectionCell {
         centerTextLbl.textAlignment = .center
         centerTextLbl.font = UIFont.systemFont(ofSize: 16, weight: .bold)
         centerTextLbl.fadeTransition(1)
-        centerTextLbl.text = texts[i]
+        centerTextLbl.text = texts[i].localized
         i += 1
         
         viewWithCircles.backgroundColor = .clear

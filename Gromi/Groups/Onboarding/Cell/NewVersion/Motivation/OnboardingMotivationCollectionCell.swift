@@ -60,7 +60,7 @@ extension OnboardingMotivationCollectionCell {
         let gradient = getGradientLayer(bounds: botSelectedTextLbl.bounds)
         botSelectedTextLbl.textColor = gradientColor(bounds: botSelectedTextLbl.bounds, gradientLayer: gradient)
         
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) {
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.01) {
             self.collectionView.delegate?.collectionView?(self.collectionView, didSelectItemAt: [0,0])
         }
     }

@@ -164,9 +164,12 @@ extension OnboardingViewController: UICollectionViewDelegate {
 
 extension OnboardingViewController: OnboardMotivationDelegate {
     func affirmationSelected(model: AffirmationModel) {
-        if let cell = collectionView.cellForItem(at: [0,2]) as? RegularityCollectionCell {
-            cell.setImg(model: model)
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
+            if let cell = self.collectionView.cellForItem(at: [0,2]) as? RegularityCollectionCell {
+                cell.setImg(model: model)
+            }
         }
+        
     }
 }
 
