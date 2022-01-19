@@ -58,7 +58,9 @@ class ProfileViewController: UIViewController {
     }
     
     func reload() {
-        tableView.reloadData()
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
+            self.tableView.reloadData()
+        }
     }
     
     @objc func changeLanguage() {
