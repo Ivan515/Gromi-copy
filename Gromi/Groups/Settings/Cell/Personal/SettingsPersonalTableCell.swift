@@ -34,8 +34,8 @@ class SettingsPersonalTableCell: UITableViewCell {
     }
     
     func devConfig() {
-        titleLbl.text = "DEVELOP".localized
-        botInfoView.set(title: "Copy Info".localized, state: .action) { isOn in
+        titleLbl.text = "DEVELOP"
+        botInfoView.set(title: "Onboarding".localized, state: .action) { isOn in
             self.delegate?.openChangeLanguage(isLang: false)
         }
     }

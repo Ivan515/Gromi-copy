@@ -77,7 +77,7 @@ extension OnboardBonusCollectionCell {
         actionBtn.isEnabled = true
         
         topConstraint.constant = SCREEN_SIZE.height < 800 ? 69 : 96
-        botConstraint.constant = SCREEN_SIZE.height < 800 ? 134 : 179
+        botConstraint.constant = SCREEN_SIZE.height < 800 ? 134 : 190
         viewHeightConstraint.constant = SCREEN_SIZE.height < 800 ? 360 : 391
         botBtnConstraint.constant = SCREEN_SIZE.height < 800 ? 44 : 60
     }

@@ -107,6 +107,10 @@ class TaskDetailsViewController: UIViewController {
         let btnTitle = isCompleted ? "Grow_again".localized : "Growth".localized
         actionBtn.setTitle(btnTitle, for: .normal)
         
+        if isOnboard {
+            actionBtn.backgroundColor = UIColor().hex("007AFF")
+        }
+        
         topConstraint.constant = SCREEN_SIZE.height > 700 ? 15 : 0
          
         bigImgWidthConstraint.constant = SCREEN_SIZE.height > 700 ? 292 : 242

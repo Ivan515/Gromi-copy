@@ -106,7 +106,7 @@ extension UIView {
         //order of gradient colors
         gradient.colors = [UIColor().hex("09BDD6").cgColor,UIColor().hex("1D68D9").cgColor]
         // start and end points
-        gradient.startPoint = CGPoint(x: 0.0, y: 0.5)
+        gradient.startPoint = CGPoint(x: 0.0, y: 0.25)
         gradient.endPoint = CGPoint(x: 0, y: 1)
         return gradient
     }

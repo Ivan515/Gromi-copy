@@ -213,8 +213,7 @@ extension MainViewController {
             return
         }
         
-        if let _ = UserDefaults.standard.get(key: .isOnboardingDone) as? Bool,
-            let _ = UserDefaults.standard.get(key: .isNewOnboard) as? Bool {
+        if let _ = UserDefaults.standard.get(key: .isOnboardingDone) as? Bool {
             if UserDefaults.standard.get(key: .pushPermissionShowed) == nil {
                 router.openPushPermissions()
                 return
