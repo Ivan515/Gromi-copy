@@ -17,8 +17,8 @@
                 <rect key="frame" x="0.0" y="0.0" width="375" height="812"/>
                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                 <subviews>
-                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="tUg-3L-VPm">
-                        <rect key="frame" x="20" y="98" width="335" height="21"/>
+                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="tUg-3L-VPm">
+                        <rect key="frame" x="20" y="98" width="335" height="20.5"/>
                         <fontDescription key="fontDescription" type="system" pointSize="17"/>
                         <nil key="textColor"/>
                         <nil key="highlightedColor"/>
@@ -33,11 +33,11 @@
                         <rect key="frame" x="55" y="300.5" width="265" height="265"/>
                         <constraints>
                             <constraint firstAttribute="width" constant="265" id="VvV-tH-ay9"/>
-                            <constraint firstAttribute="height" constant="265" id="g4G-LN-ywJ"/>
+                            <constraint firstAttribute="width" secondItem="Uxl-Up-ZZW" secondAttribute="height" multiplier="1:1" id="ddc-V7-gNM"/>
                         </constraints>
                     </imageView>
                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="q2O-WS-c1U">
-                        <rect key="frame" x="20" y="136" width="335" height="20.5"/>
+                        <rect key="frame" x="20" y="135.5" width="335" height="20.5"/>
                         <fontDescription key="fontDescription" type="system" pointSize="17"/>
                         <nil key="textColor"/>
                         <nil key="highlightedColor"/>
@@ -67,11 +67,14 @@
                 <constraint firstItem="Uxl-Up-ZZW" firstAttribute="centerY" secondItem="ZTg-uK-7eu" secondAttribute="centerY" constant="5" id="zwR-Lt-ePa"/>
             </constraints>
             <connections>
+                <outlet property="botConstraint" destination="fcD-lM-r8y" id="Arz-ku-jJ5"/>
                 <outlet property="botSelectedTextLbl" destination="1cG-M8-epU" id="PiO-X5-zQz"/>
                 <outlet property="botTextLbl" destination="7hY-Br-KDj" id="0xR-z1-K3S"/>
                 <outlet property="descrLbl" destination="q2O-WS-c1U" id="ypr-cc-pka"/>
+                <outlet property="imgCenterVerticalConstraint" destination="zwR-Lt-ePa" id="U50-oF-2xv"/>
                 <outlet property="mainImg" destination="Uxl-Up-ZZW" id="GDG-Xq-YY5"/>
                 <outlet property="titleLbl" destination="tUg-3L-VPm" id="tet-AM-p1a"/>
+                <outlet property="topConstraint" destination="rqS-0b-UDW" id="TID-zV-SS8"/>
             </connections>
             <point key="canvasLocation" x="139" y="105"/>
         </collectionViewCell>

@@ -26,6 +26,7 @@ class OnboardingViewController: UIViewController {
     @IBOutlet weak var pageTopConstraint: NSLayoutConstraint!
 
     private var isFirst = true
+    private var selectedMotivation: AffirmationModel?
     
     var data: [OnboardModel] = [
         .init(img: R.image.onboardTree1()!, title: "Onboard_title1".localized, descr: "Onboard_descr1".localized),
@@ -136,6 +137,9 @@ extension OnboardingViewController: UICollectionViewDataSource {
             (cell as! OnboardingMotivationCollectionCell).delegate = self
         case 2:
             cell = collectionView.dequeueReusableCell(ofType: RegularityCollectionCell.self, indexPath: indexPath)
+            if let m = selectedMotivation {
+                (cell as! RegularityCollectionCell).setImg(model: m)
+            }
         case 3:
             cell = collectionView.dequeueReusableCell(ofType: OnboardHeadCollectionCell.self, indexPath: indexPath)
         case 4:
@@ -164,6 +168,7 @@ extension OnboardingViewController: UICollectionViewDelegate {
 
 extension OnboardingViewController: OnboardMotivationDelegate {
     func affirmationSelected(model: AffirmationModel) {
+        self.selectedMotivation = model
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
             if let cell = self.collectionView.cellForItem(at: [0,2]) as? RegularityCollectionCell {
                 cell.setImg(model: model)

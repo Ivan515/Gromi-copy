@@ -57,10 +57,12 @@
                 <constraint firstItem="diu-Qh-IrX" firstAttribute="top" secondItem="gTV-IL-0wX" secondAttribute="top" constant="98" id="xNA-vP-UpP"/>
             </constraints>
             <connections>
+                <outlet property="botConstraint" destination="7Ys-2G-aOd" id="sDb-L7-aXx"/>
                 <outlet property="botSelectedTextLbl" destination="h9T-nZ-Dcu" id="Msh-wt-Gf5"/>
                 <outlet property="botTextLbl" destination="4ha-NC-xLl" id="kgV-XV-v7A"/>
                 <outlet property="mainImg" destination="TQE-CL-lLl" id="hQh-wn-Z4a"/>
                 <outlet property="titleLbl" destination="diu-Qh-IrX" id="bkp-pj-UJf"/>
+                <outlet property="topConstraint" destination="xNA-vP-UpP" id="8KB-Om-OXb"/>
             </connections>
             <point key="canvasLocation" x="139" y="105"/>
         </collectionViewCell>

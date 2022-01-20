@@ -77,9 +77,6 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
                 print("Config not fetched")
                 print("Error: \(error?.localizedDescription ?? "No error available.")")
             }
-            
-            let b = self.remoteConfig[RemoteConfigKeys.rectangleMainButtons.value].boolValue
-            print("Rectangle main btns: \(b)")
             NotificationCenter.default.post(name: .remoteConfigUpdate, object: nil)
         }
         

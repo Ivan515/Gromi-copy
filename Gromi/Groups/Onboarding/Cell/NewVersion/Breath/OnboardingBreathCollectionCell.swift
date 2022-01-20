@@ -18,6 +18,9 @@ class OnboardingBreathCollectionCell: UICollectionViewCell {
     
     @IBOutlet weak var animationView: OnboardBreathAnimationView!
     
+    @IBOutlet weak var topConstraint: NSLayoutConstraint!
+    @IBOutlet weak var botConstraint: NSLayoutConstraint!
+    
     private var texts = ["Motivation1", "Motivation2", "Motivation3", "Motivation4", "Motivation5", "Motivation6"]
     var i = 0
     
@@ -80,6 +83,9 @@ extension OnboardingBreathCollectionCell {
                                       .init(duration: 3, name: "Exhale", state: .exhale, xPositionOnDescription: 0)])
         animationView.configure()
         animationView.startAnimate(model: m)
+        
+        topConstraint.constant = SCREEN_SIZE.height < 800 ? 69 : 98
+        botConstraint.constant = SCREEN_SIZE.height < 800 ? 91 : 136
     }
 }
 

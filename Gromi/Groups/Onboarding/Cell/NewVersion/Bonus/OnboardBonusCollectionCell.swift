@@ -20,12 +20,26 @@ class OnboardBonusCollectionCell: UICollectionViewCell {
     @IBOutlet weak var tableView: UITableView!
     @IBOutlet weak var actionBackView: UIView!
     @IBOutlet weak var actionBtn: UIButton!
+    
+    @IBOutlet weak var topConstraint: NSLayoutConstraint!
+    @IBOutlet weak var botConstraint: NSLayoutConstraint!
+    @IBOutlet weak var viewHeightConstraint: NSLayoutConstraint!
+    @IBOutlet weak var botBtnConstraint: NSLayoutConstraint!
 
     weak var delegate: OnboardEndDelegate?
+    
+    var isFirst = true
     
     override func awakeFromNib() {
         super.awakeFromNib()
         configure()
+    }
+    
+    override func draw(_ rect: CGRect) {
+        super.draw(rect)
+        if isFirst == false {return}
+        backView.configureSmallShadow()
+        isFirst = false
     }
 
     @IBAction func endAction(_ sender: Any) {
@@ -44,7 +58,7 @@ extension OnboardBonusCollectionCell {
         descrLbl.text = "Onboard_bonus_descr".localized
         
         backView.baseConfig()
-        backView.configureSmallShadow()
+//        backView.configureSmallShadow()
         
         bbackView.backgroundColor = .mainColor
         
@@ -57,11 +71,15 @@ extension OnboardBonusCollectionCell {
         actionBackView.configureSmallShadow()
         actionBackView.baseConfig()
 
-        
         actionBtn.mainConfig(title: "Continue".localized)
         actionBtn.backgroundColor = UIColor().hex("007AFF")
         actionBtn.setTitleColor(.white, for: .normal)
         actionBtn.isEnabled = true
+        
+        topConstraint.constant = SCREEN_SIZE.height < 800 ? 69 : 96
+        botConstraint.constant = SCREEN_SIZE.height < 800 ? 134 : 179
+        viewHeightConstraint.constant = SCREEN_SIZE.height < 800 ? 360 : 391
+        botBtnConstraint.constant = SCREEN_SIZE.height < 800 ? 44 : 60
     }
 }
 

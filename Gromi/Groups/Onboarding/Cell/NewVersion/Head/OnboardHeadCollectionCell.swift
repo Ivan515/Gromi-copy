@@ -14,6 +14,9 @@ class OnboardHeadCollectionCell: UICollectionViewCell {
     @IBOutlet weak var botTextLbl: UILabel!
     @IBOutlet weak var botSelectedTextLbl: UILabel!
     
+    @IBOutlet weak var topConstraint: NSLayoutConstraint!
+    @IBOutlet weak var botConstraint: NSLayoutConstraint!
+    
     override func awakeFromNib() {
         super.awakeFromNib()
         configure()
@@ -36,5 +39,8 @@ extension OnboardHeadCollectionCell {
         
         let gradient = getGradientLayer(bounds: botSelectedTextLbl.bounds)
         botSelectedTextLbl.textColor = gradientColor(bounds: botSelectedTextLbl.bounds, gradientLayer: gradient)
+        
+        topConstraint.constant = SCREEN_SIZE.height < 800 ? 61 : 98
+        botConstraint.constant = SCREEN_SIZE.height < 800 ? 91 : 136
     }
 }

@@ -15,6 +15,10 @@ class RegularityCollectionCell: UICollectionViewCell {
     @IBOutlet weak var botTextLbl: UILabel!
     @IBOutlet weak var botSelectedTextLbl: UILabel!
     
+    @IBOutlet weak var topConstraint: NSLayoutConstraint!
+    @IBOutlet weak var botConstraint: NSLayoutConstraint!
+    @IBOutlet weak var imgCenterVerticalConstraint: NSLayoutConstraint!
+    
     override func awakeFromNib() {
         super.awakeFromNib()
         configure()
@@ -43,5 +47,11 @@ extension RegularityCollectionCell {
 
         let gradient = getGradientLayer(bounds: botSelectedTextLbl.bounds)
         botSelectedTextLbl.textColor = gradientColor(bounds: botSelectedTextLbl.bounds, gradientLayer: gradient)
+        
+        topConstraint.constant = SCREEN_SIZE.height < 800 ? 61 : 98
+        botConstraint.constant = SCREEN_SIZE.height < 800 ? 91 : 136
+        
+        imgCenterVerticalConstraint.constant =  SCREEN_SIZE.height < 800 ? 10 : 5
+
     }
 }

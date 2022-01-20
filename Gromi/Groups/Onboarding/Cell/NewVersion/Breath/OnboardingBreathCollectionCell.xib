@@ -91,11 +91,13 @@
             </constraints>
             <connections>
                 <outlet property="animationView" destination="fc3-JB-aiu" id="AqE-nv-B1t"/>
+                <outlet property="botConstraint" destination="2r5-Wk-agy" id="TgW-vG-Zca"/>
                 <outlet property="botSelectedTextLbl" destination="7aS-xH-EED" id="iAq-ua-XrR"/>
                 <outlet property="botTextLbl" destination="cV1-u1-jDw" id="aSl-Yv-Grn"/>
                 <outlet property="centerTextLbl" destination="cNc-km-taR" id="ZGD-tJ-pDc"/>
                 <outlet property="descrLbl" destination="BJC-Rb-0KH" id="oQk-g1-b6e"/>
                 <outlet property="titleLbl" destination="wxj-cs-4kV" id="2th-0w-dOd"/>
+                <outlet property="topConstraint" destination="y9b-1H-vcA" id="UW3-2g-RF7"/>
                 <outlet property="viewWithCircles" destination="vwN-fT-9MN" id="kLq-JV-crb"/>
             </connections>
             <point key="canvasLocation" x="139" y="105"/>

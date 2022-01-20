@@ -76,10 +76,12 @@
                 <constraint firstAttribute="bottom" secondItem="x9L-A6-xNc" secondAttribute="bottom" constant="136" id="zTw-3E-fQx"/>
             </constraints>
             <connections>
+                <outlet property="botConstraint" destination="zTw-3E-fQx" id="voO-Q5-A1V"/>
                 <outlet property="botSelectedTextLbl" destination="cbA-mv-VrV" id="uFK-Xp-KVO"/>
                 <outlet property="botTextLbl" destination="x9L-A6-xNc" id="Emw-mb-3un"/>
                 <outlet property="collectionView" destination="cBp-wV-gtY" id="g6n-BW-noc"/>
                 <outlet property="titleLbl" destination="dqt-Lj-Ooi" id="xdE-LA-Zz5"/>
+                <outlet property="topConstraint" destination="Mni-g2-f3C" id="vcF-Em-GUA"/>
             </connections>
             <point key="canvasLocation" x="139" y="105"/>
         </collectionViewCell>

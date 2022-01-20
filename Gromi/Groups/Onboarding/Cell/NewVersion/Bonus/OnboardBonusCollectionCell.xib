@@ -38,7 +38,7 @@
                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                             </view>
                             <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="swL-hN-V5m">
-                                <rect key="frame" x="100" y="25" width="375" height="331"/>
+                                <rect key="frame" x="100" y="25" width="375" height="366"/>
                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                             </tableView>
                         </subviews>
@@ -48,7 +48,7 @@
                             <constraint firstItem="swL-hN-V5m" firstAttribute="top" secondItem="m33-Ce-u2C" secondAttribute="top" constant="25" id="OkJ-VS-xjs"/>
                             <constraint firstItem="lKL-eH-CR8" firstAttribute="top" secondItem="m33-Ce-u2C" secondAttribute="top" id="RaJ-aS-u6z"/>
                             <constraint firstAttribute="height" constant="391" id="VjR-yX-HmW"/>
-                            <constraint firstAttribute="bottom" secondItem="swL-hN-V5m" secondAttribute="bottom" constant="35" id="auc-sa-h2c"/>
+                            <constraint firstAttribute="bottom" secondItem="swL-hN-V5m" secondAttribute="bottom" id="auc-sa-h2c"/>
                             <constraint firstItem="lKL-eH-CR8" firstAttribute="leading" secondItem="m33-Ce-u2C" secondAttribute="leading" id="azQ-rP-2FV"/>
                             <constraint firstAttribute="trailing" secondItem="lKL-eH-CR8" secondAttribute="trailing" id="nTo-lE-hwE"/>
                         </constraints>
@@ -98,9 +98,13 @@
                 <outlet property="actionBtn" destination="kS1-MC-gHR" id="LKt-XY-nD8"/>
                 <outlet property="backView" destination="m33-Ce-u2C" id="Wkc-6o-dzY"/>
                 <outlet property="bbackView" destination="lKL-eH-CR8" id="P6t-Un-hUf"/>
+                <outlet property="botBtnConstraint" destination="QEy-oP-rdD" id="uo7-Uw-DNd"/>
+                <outlet property="botConstraint" destination="mFX-N3-bzr" id="wea-qB-6cG"/>
                 <outlet property="descrLbl" destination="qRB-zm-NiI" id="IIB-nJ-wWg"/>
                 <outlet property="tableView" destination="swL-hN-V5m" id="25d-Py-AIh"/>
                 <outlet property="titleLbl" destination="Pn2-k2-30k" id="cZp-t9-uHr"/>
+                <outlet property="topConstraint" destination="RWE-dt-Vlp" id="RuR-68-DbI"/>
+                <outlet property="viewHeightConstraint" destination="VjR-yX-HmW" id="Pxf-kj-5eT"/>
             </connections>
             <point key="canvasLocation" x="137.68115942028987" y="104.46428571428571"/>
         </collectionViewCell>

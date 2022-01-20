@@ -84,6 +84,9 @@ enum UserDefaultKeys: String {
     case seedsInDay = "seedsInDay"                                          // семян в день
     case rateUsShowed = "rateUsShowed"                                      // показывался ли RateUs
     
+    case isNewOnboard = "isNewOnboard"
+    
+    
     // MARK: -
     // MARK: - ****** Для статистики ******
     case totalAfDone = "totalAfDone"

@@ -18,6 +18,9 @@ class OnboardingMotivationCollectionCell: UICollectionViewCell {
     @IBOutlet weak var botTextLbl: UILabel!
     @IBOutlet weak var botSelectedTextLbl: UILabel!
     
+    @IBOutlet weak var topConstraint: NSLayoutConstraint!
+    @IBOutlet weak var botConstraint: NSLayoutConstraint!
+    
     lazy var data: [AffirmationModel] = [
         .init(title: .afSuccess, image: R.image.success()!, fileName: .success, bigImg: R.image.sucessBig()!),
         .init(title: .afLove, image: R.image.love()!, fileName: .love, bigImg: R.image.loveBig()!),
@@ -63,6 +66,9 @@ extension OnboardingMotivationCollectionCell {
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.01) {
             self.collectionView.delegate?.collectionView?(self.collectionView, didSelectItemAt: [0,0])
         }
+        
+        topConstraint.constant = SCREEN_SIZE.height < 800 ? 61 : 98
+        botConstraint.constant = SCREEN_SIZE.height < 800 ? 91 : 136
     }
     
     func configureLayout() {
