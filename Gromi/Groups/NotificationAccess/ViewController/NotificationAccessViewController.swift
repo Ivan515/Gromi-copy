@@ -11,6 +11,7 @@ class NotificationAccessViewController: UIViewController {
     
     @IBOutlet weak var titleLbl1: UILabel!
     @IBOutlet weak var descrLbl1: UILabel!
+    @IBOutlet weak var newImgView: UIImageView!
     
     @IBOutlet weak var topImg: UIImageView!
     @IBOutlet weak var backMainView: UIView!
@@ -33,6 +34,8 @@ class NotificationAccessViewController: UIViewController {
     
     private var isFirst = true
     
+    var isExp = false
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         configure()
@@ -42,7 +45,9 @@ class NotificationAccessViewController: UIViewController {
         super.viewDidLayoutSubviews()
         if isFirst == false {return}
         btnView.configureSmallShadow()
-//        backMainView.configureSmallShadow()
+        if isExp == false {
+            backMainView.configureSmallShadow()
+        }
         isFirst = false
     }
     
@@ -81,14 +86,54 @@ class NotificationAccessViewController: UIViewController {
 
 extension NotificationAccessViewController {
     func configure() {
-        configureConstraint()
         view.backgroundColor = .mainColor
+        
+        isExp ? expState() : defState()
+        
+        btnView.baseConfig()
+//        actionBtn.setTitleColor(UIColor.btnTextMainColor.withAlphaComponent(0.7), for: .disabled)
+       
+
+        actionBtn.setTitle("OnboardNotificationMainBtnText".localized, for: .normal)
+        botBtn.titleLabel?.font = UIFont.systemFont(ofSize: 14, weight: .medium)
+//        botBtn.titleLabel?.textColor = .red//.textMainColor
+        botBtn.setTitleColor(.textMainColor, for: .normal)
+        botBtn.setTitle("OnboardNotificationBotBtnText".localized, for: .normal)
+        
+        titleLbl1.configure(config: .viewControllerTitle)
+        titleLbl1.text = "Enable_push".localized
+        
+        descrLbl1.configure(config: .onboardDescr)
+        descrLbl1.text = "Reminder_descr".localized
+    }
+    
+    func expState() {
+        titleLbl1.isHidden = false
+        descrLbl1.isHidden = false
+        newImgView.isHidden = false
+        
+        topImg.isHidden = true
+        backMainView.isHidden = true
+        mainView.isHidden = true
+        smailImg.isHidden = true
+    }
+    
+    func defState() {
+        titleLbl1.isHidden = true
+        descrLbl1.isHidden = true
+        newImgView.isHidden = true
+
+        topImg.isHidden = false
+        backMainView.isHidden = false
+        mainView.isHidden = false
+        smailImg.isHidden = false
+        
+        configureConstraint()
         mainView.backgroundColor = .mainColor
         circles.forEach({$0.set(color: UIColor().hex("007AFF"))})
         topImg.image = R.image.notificationIcon()
         smailImg.image = R.image.smile()
-        btnView.baseConfig()
-//        actionBtn.setTitleColor(UIColor.btnTextMainColor.withAlphaComponent(0.7), for: .disabled)
+        
         actionBtn.mainConfig(title: "Continue".localized)
         actionBtn.backgroundColor = UIColor().hex("007AFF")
         actionBtn.setTitleColor(.white, for: .normal)
@@ -112,25 +157,13 @@ extension NotificationAccessViewController {
         
         descrLbl.font = UIFont.systemFont(ofSize: 20, weight: .bold)
         descrLbl.textColor = UIColor().hex("23314B")
-
-        actionBtn.setTitle("OnboardNotificationMainBtnText".localized, for: .normal)
-        botBtn.titleLabel?.font = UIFont.systemFont(ofSize: 14, weight: .medium)
-//        botBtn.titleLabel?.textColor = .red//.textMainColor
-        botBtn.setTitleColor(.textMainColor, for: .normal)
-        botBtn.setTitle("OnboardNotificationBotBtnText".localized, for: .normal)
-        
-        titleLbl1.configure(config: .viewControllerTitle)
-        titleLbl1.text = "Enable_push".localized
-        
-        descrLbl1.configure(config: .onboardDescr)
-        descrLbl1.text = "Reminder_descr".localized
     }
     
     func configureConstraint() {
-//        mainStackView.spacing =  SCREEN_SIZE.height > 800 ? 29 : 19
-//        botConstraint.constant = SCREEN_SIZE.height > 800 ? 200 : 140
-//        textBotConstraint.constant = SCREEN_SIZE.height > 800 ? 38 : 23
-//        textTopConstraint.constant = SCREEN_SIZE.height > 800 ? 32 : 20
-//        titleTopConstraint.constant = SCREEN_SIZE.height > 800 ? 26 : 11
+        mainStackView.spacing =  SCREEN_SIZE.height > 800 ? 29 : 19
+        botConstraint.constant = SCREEN_SIZE.height > 800 ? 200 : 140
+        textBotConstraint.constant = SCREEN_SIZE.height > 800 ? 38 : 23
+        textTopConstraint.constant = SCREEN_SIZE.height > 800 ? 32 : 20
+        titleTopConstraint.constant = SCREEN_SIZE.height > 800 ? 26 : 11
     }
 }

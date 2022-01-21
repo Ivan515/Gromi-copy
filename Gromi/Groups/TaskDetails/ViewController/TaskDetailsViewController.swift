@@ -123,7 +123,7 @@ class TaskDetailsViewController: UIViewController {
 //        affirmDescrLbl.text = makeTimeString(count: model.availableAffirmationsPerDay)
 //        breathDescrLbl.text = makeTimeString(count: model.availableBreathPerDay)
         
-        affirmDescrLbl.text = "Times".localized.lowercased()//makeTimeString(count: model.affiramtionsRepeatCount)
+        affirmDescrLbl.text = "Times".localized.lowercased()
         breathDescrLbl.text = "Times".localized.lowercased()//makeTimeString(count: model.breathRepeatCount)
         
         if isOnboard, SCREEN_SIZE.height <= 700 {

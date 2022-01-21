@@ -20,6 +20,7 @@
                 <outlet property="descrLbl1" destination="fL4-xB-PdP" id="uHI-LT-RkT"/>
                 <outlet property="mainStackView" destination="GCN-jy-DOm" id="B9B-Oe-PwR"/>
                 <outlet property="mainView" destination="i5Q-Ji-azc" id="1i0-Jl-gja"/>
+                <outlet property="newImgView" destination="m3b-yM-Sbg" id="zis-6c-kCd"/>
                 <outlet property="smailImg" destination="IeZ-wo-Def" id="2jB-ma-nH1"/>
                 <outlet property="textBotConstraint" destination="YZ6-1R-9rk" id="xL1-s8-HTi"/>
                 <outlet property="textTopConstraint" destination="9Sy-1t-nk8" id="VWq-Cl-IHZ"/>

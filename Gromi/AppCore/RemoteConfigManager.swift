@@ -13,6 +13,7 @@ enum RemoteConfigKeys: String {
     case rectangleMainButtons
     case hardVersion
     case trackerEnabled
+    case newOnboarding
     
     var value: String {
         return self.rawValue

@@ -15,6 +15,7 @@
                 <outlet property="actionView" destination="q0p-ti-JNs" id="7nQ-mc-0UO"/>
                 <outlet property="collectionView" destination="GqH-dV-XM6" id="HOj-Sx-Wdx"/>
                 <outlet property="customPageControll" destination="QMN-j1-VH5" id="VSB-OH-gJE"/>
+                <outlet property="customPageControllv1" destination="VER-sE-tag" id="0Z7-8j-BTy"/>
                 <outlet property="view" destination="i5M-Pr-FkT" id="sfx-zR-JGt"/>
             </connections>
         </placeholder>
@@ -54,6 +55,23 @@
                         <constraint firstItem="BqX-Vu-spA" firstAttribute="top" secondItem="q0p-ti-JNs" secondAttribute="top" id="lXh-T9-Ch6"/>
                     </constraints>
                 </view>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="VER-sE-tag" customClass="CHIPageControlChimayo" customModule="CHIPageControl">
+                    <rect key="frame" x="87" y="660" width="240" height="25"/>
+                    <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    <color key="tintColor" red="0.0" green="0.47843137250000001" blue="1" alpha="1" colorSpace="calibratedRGB"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="25" id="CVc-sS-DjG"/>
+                        <constraint firstAttribute="width" constant="240" id="ChB-Qz-VM7"/>
+                    </constraints>
+                    <userDefinedRuntimeAttributes>
+                        <userDefinedRuntimeAttribute type="number" keyPath="inactiveTransparency">
+                            <real key="value" value="0.0"/>
+                        </userDefinedRuntimeAttribute>
+                        <userDefinedRuntimeAttribute type="number" keyPath="borderWidth">
+                            <real key="value" value="3"/>
+                        </userDefinedRuntimeAttribute>
+                    </userDefinedRuntimeAttributes>
+                </view>
                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="QMN-j1-VH5" customClass="CHIPageControlChimayo" customModule="CHIPageControl">
                     <rect key="frame" x="87" y="801" width="240" height="25"/>
                     <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
@@ -80,7 +98,9 @@
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="GqH-dV-XM6" secondAttribute="trailing" id="QJP-Af-Y1n"/>
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="bottom" secondItem="GqH-dV-XM6" secondAttribute="bottom" id="c4e-gC-V37"/>
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="q0p-ti-JNs" secondAttribute="trailing" constant="42" id="fz8-9L-GOh"/>
+                <constraint firstItem="q0p-ti-JNs" firstAttribute="top" secondItem="VER-sE-tag" secondAttribute="bottom" constant="64" id="gte-tb-aiM"/>
                 <constraint firstItem="QMN-j1-VH5" firstAttribute="centerX" secondItem="GqH-dV-XM6" secondAttribute="centerX" id="h3n-Mv-eBR"/>
+                <constraint firstItem="VER-sE-tag" firstAttribute="centerX" secondItem="fnl-2z-Ty3" secondAttribute="centerX" id="hWe-wL-3gp"/>
                 <constraint firstItem="GqH-dV-XM6" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" id="rau-f3-Z7A"/>
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="bottom" secondItem="q0p-ti-JNs" secondAttribute="bottom" constant="49" id="v8Q-oM-pnk"/>
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="bottom" secondItem="QMN-j1-VH5" secondAttribute="bottom" constant="36" id="wJF-Hy-VLx"/>
@@ -88,6 +108,14 @@
             <point key="canvasLocation" x="137.68115942028987" y="152.67857142857142"/>
         </view>
     </objects>
+    <designables>
+        <designable name="QMN-j1-VH5">
+            <size key="intrinsicContentSize" width="-5" height="20"/>
+        </designable>
+        <designable name="VER-sE-tag">
+            <size key="intrinsicContentSize" width="-5" height="20"/>
+        </designable>
+    </designables>
     <resources>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>

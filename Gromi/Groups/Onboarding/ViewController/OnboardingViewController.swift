@@ -17,6 +17,7 @@ struct OnboardModel {
 class OnboardingViewController: UIViewController {
     
     @IBOutlet weak var collectionView: UICollectionView!
+    @IBOutlet weak var customPageControllv1: CHIBasePageControl!
     @IBOutlet weak var customPageControll: CHIBasePageControl!
     
     
@@ -24,6 +25,7 @@ class OnboardingViewController: UIViewController {
     @IBOutlet weak var actionBtn: UIButton!
     
     @IBOutlet weak var pageTopConstraint: NSLayoutConstraint!
+    
 
     private var isFirst = true
     private var selectedMotivation: AffirmationModel?
@@ -34,11 +36,17 @@ class OnboardingViewController: UIViewController {
         .init(img: R.image.onboardTree3()!, title: "Onboard_title3".localized, descr: "Onboard_descr3".localized)
     ]
     
+    var isExp = false
+    var pages: Int {
+        return isExp ? 5 : 4
+    }
+    
     override func viewDidLoad() {
         super.viewDidLoad()
-        customPageControll.numberOfPages = 5
-        customPageControll.radius = 5.5
+        
         configure()
+        openLoading()
+        NotificationCenter.default.addObserver(self, selector: #selector(remoteConfigUpdate), name: .remoteConfigUpdate, object: nil)
     }
     
     override func viewDidLayoutSubviews() {
@@ -48,19 +56,42 @@ class OnboardingViewController: UIViewController {
         isFirst = false
     }
     
-    @IBAction func continueAction(_ sender: Any) {
-//        if customPageControll.currentPage == 3 {
-//            UserDefaults.standard.save(value: true, key: .isOnboardingDone)
-//            let motivationVC = MotivationViewController.loadFromNib()
-            
-//            return
-//        }
-//        collectionView.scrollToNextItem()
+    @objc func remoteConfigUpdate() {
+        isExp = RemoteConfigManager.shared.getBoolValue(.newOnboarding)
 
+        actionBtn.isHidden = isExp
+        actionView.isHidden = isExp
+        
+        customPageControll.numberOfPages = pages
+        customPageControll.radius = 5.5
+        
+        customPageControllv1.numberOfPages = pages
+        customPageControllv1.radius = 11
+        
+        customPageControllv1.isHidden = isExp
+        customPageControll.isHidden = !isExp
+        
+        collectionView.dataSource = self
+        collectionView.delegate = self
+    }
+    
+    func openLoading() {
+        let vc = LoadingMainViewController()
+        vc.modalPresentationStyle = .overFullScreen
+        present(vc, animated: true, completion: nil)
+    }
+    
+    @IBAction func continueAction(_ sender: Any) {
+        if customPageControllv1.currentPage == 3 {
+            openFirstTask()
+            return
+        }
+        collectionView.scrollToNextItem()
     }
 
     func openFirstTask() {
         let vc = NotificationAccessViewController.loadFromNib()
+        vc.isExp = isExp
         vc.modalPresentationStyle = .overFullScreen
         navigationController?.pushViewController(vc, animated: true)
     }
@@ -90,15 +121,14 @@ extension OnboardingViewController {
         collectionView.register(cellClass: OnboardHeadCollectionCell.self)
         collectionView.register(cellClass: OnboardBonusCollectionCell.self)
         
-        collectionView.dataSource = self
-        collectionView.delegate = self
+        
         
 //        pageTopConstraint.constant = SCREEN_SIZE.height > 700 ? 64 : 20
         
-        customPageControll.borderWidth = 1
+//        customPageControll.borderWidth = 1
         
-        actionBtn.isHidden = true
-        actionView.isHidden = true
+//        actionBtn.isHidden = isExp
+//        actionView.isHidden = isExp
     }
     
     func configureCollection() {
@@ -117,35 +147,33 @@ extension OnboardingViewController {
 
 extension OnboardingViewController: UICollectionViewDataSource {
     func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
-        return 5
+        return isExp ? 5 : 4
     }
     
     func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
-//        let cell = collectionView.dequeueReusableCell(ofType: OnboardingCollectionCell.self, indexPath: indexPath)
-//        cell.set(model: data[indexPath.row])
-//        return cell
-        
-        
-//        let cell = collectionView.dequeueReusableCell(ofType: OnboardCollectionCellV2.self, indexPath: indexPath)
-//        cell.set(index: indexPath.row)
         var cell: UICollectionViewCell!
-        switch indexPath.row {
-        case 0:
-            cell = collectionView.dequeueReusableCell(ofType: OnboardingBreathCollectionCell.self, indexPath: indexPath)
-        case 1:
-            cell = collectionView.dequeueReusableCell(ofType: OnboardingMotivationCollectionCell.self, indexPath: indexPath)
-            (cell as! OnboardingMotivationCollectionCell).delegate = self
-        case 2:
-            cell = collectionView.dequeueReusableCell(ofType: RegularityCollectionCell.self, indexPath: indexPath)
-            if let m = selectedMotivation {
-                (cell as! RegularityCollectionCell).setImg(model: m)
+        if isExp {
+            switch indexPath.row {
+            case 0:
+                cell = collectionView.dequeueReusableCell(ofType: OnboardingBreathCollectionCell.self, indexPath: indexPath)
+            case 1:
+                cell = collectionView.dequeueReusableCell(ofType: OnboardingMotivationCollectionCell.self, indexPath: indexPath)
+                (cell as! OnboardingMotivationCollectionCell).delegate = self
+            case 2:
+                cell = collectionView.dequeueReusableCell(ofType: RegularityCollectionCell.self, indexPath: indexPath)
+                if let m = selectedMotivation {
+                    (cell as! RegularityCollectionCell).setImg(model: m)
+                }
+            case 3:
+                cell = collectionView.dequeueReusableCell(ofType: OnboardHeadCollectionCell.self, indexPath: indexPath)
+            case 4:
+                cell = collectionView.dequeueReusableCell(ofType: OnboardBonusCollectionCell.self, indexPath: indexPath)
+                (cell as! OnboardBonusCollectionCell).delegate = self
+            default: cell = UICollectionViewCell()
             }
-        case 3:
-            cell = collectionView.dequeueReusableCell(ofType: OnboardHeadCollectionCell.self, indexPath: indexPath)
-        case 4:
-            cell = collectionView.dequeueReusableCell(ofType: OnboardBonusCollectionCell.self, indexPath: indexPath)
-            (cell as! OnboardBonusCollectionCell).delegate = self
-        default: cell = UICollectionViewCell()
+        } else {
+            cell = collectionView.dequeueReusableCell(ofType: OnboardCollectionCellV2.self, indexPath: indexPath)
+            (cell as! OnboardCollectionCellV2).set(index: indexPath.row)
         }
         AnalyticsManager.shared.logEvent(name: "Onboarding", properties: ["open":"\(indexPath.row)"])
         return cell
@@ -158,10 +186,12 @@ extension OnboardingViewController: UICollectionViewDelegate {
         let offset = scrollView.contentOffset.x
         let percent = Double(offset / total)
         
-        let progress = percent * Double(5 - 1)
+        let progress = percent * Double(pages - 1)
         
-        customPageControll.isHidden = progress > 3
-        
+        if isExp {
+            customPageControll.isHidden = progress > 3
+        }
+        customPageControllv1.progress = progress
         customPageControll.progress = progress
     }
 }

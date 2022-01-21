@@ -78,6 +78,7 @@ class MainViewController: UIViewController {
     @objc func onboardEndedAction() {
         progressTask = DatabaseManager.shared.getInProgressTask()
         mainView.set(model: progressTask, isTrackerExp: isTrackerExpiriment)
+        reload()
         if UserDefaults.standard.get(key: .pushPermissionShowed) == nil {
             router.openPushPermissions()
             return
@@ -242,11 +243,12 @@ extension MainViewController {
 //        }
         isTrackerExpiriment = RemoteConfigManager.shared.getBoolValue(.trackerEnabled)
         trackerView.set(delegate: self, isShow: isTrackerExpiriment)
-        reload()
-
         if UIApplication.topViewController() is OnboardingViewController {
             return
         }
+        reload()
+
+        
 
         checkForOnboarding()
     }
