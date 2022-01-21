@@ -159,7 +159,7 @@ extension SettingsViewController: SettingsPersonalDelegate {
     func openOnboard() {
         let vc = OnboardingViewController.loadFromNib()
         let navig = UINavigationController(rootViewController: vc)
-        
+        vc.isNeedRC = false
         present(navig, animated: true, completion: nil)
     }
 }

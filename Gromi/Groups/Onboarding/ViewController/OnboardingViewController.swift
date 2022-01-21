@@ -36,7 +36,9 @@ class OnboardingViewController: UIViewController {
         .init(img: R.image.onboardTree3()!, title: "Onboard_title3".localized, descr: "Onboard_descr3".localized)
     ]
     
-    var isExp = false
+    var isNeedRC = true
+    
+    var isExp = true
     var pages: Int {
         return isExp ? 5 : 4
     }
@@ -45,8 +47,12 @@ class OnboardingViewController: UIViewController {
         super.viewDidLoad()
         
         configure()
-        openLoading()
-        NotificationCenter.default.addObserver(self, selector: #selector(remoteConfigUpdate), name: .remoteConfigUpdate, object: nil)
+        if isNeedRC {
+            openLoading()
+            NotificationCenter.default.addObserver(self, selector: #selector(remoteConfigUpdate), name: .remoteConfigUpdate, object: nil)
+        } else {
+            remoteConfigUpdate()
+        }
     }
     
     override func viewDidLayoutSubviews() {

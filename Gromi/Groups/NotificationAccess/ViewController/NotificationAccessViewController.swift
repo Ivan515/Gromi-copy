@@ -87,7 +87,7 @@ class NotificationAccessViewController: UIViewController {
 extension NotificationAccessViewController {
     func configure() {
         view.backgroundColor = .mainColor
-        
+        actionBtn.baseConfig()
         isExp ? expState() : defState()
         
         btnView.baseConfig()
@@ -116,6 +116,9 @@ extension NotificationAccessViewController {
         backMainView.isHidden = true
         mainView.isHidden = true
         smailImg.isHidden = true
+        
+        actionBtn.backgroundColor = UIColor().hex("007AFF")
+        actionBtn.setTitleColor(.white, for: .normal)
     }
     
     func defState() {
@@ -135,8 +138,9 @@ extension NotificationAccessViewController {
         smailImg.image = R.image.smile()
         
         actionBtn.mainConfig(title: "Continue".localized)
-        actionBtn.backgroundColor = UIColor().hex("007AFF")
-        actionBtn.setTitleColor(.white, for: .normal)
+        actionBtn.backgroundColor = .mainColor
+        
+        
         
         titleLbl.font = UIFont.systemFont(ofSize: 54, weight: .heavy)
         titleLbl.textColor = UIColor().hex("007AFF")
