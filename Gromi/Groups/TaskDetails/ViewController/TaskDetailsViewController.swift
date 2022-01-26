@@ -123,8 +123,9 @@ class TaskDetailsViewController: UIViewController {
 //        affirmDescrLbl.text = makeTimeString(count: model.availableAffirmationsPerDay)
 //        breathDescrLbl.text = makeTimeString(count: model.availableBreathPerDay)
         
-        affirmDescrLbl.text = "Times".localized.lowercased()
-        breathDescrLbl.text = "Times".localized.lowercased()//makeTimeString(count: model.breathRepeatCount)
+        affirmDescrLbl.text = makeTimeString(count: model.affiramtionsRepeatCount)//"Times".localized.lowercased()
+        breathDescrLbl.text = makeTimeString(count: model.breathRepeatCount)
+        //"Times".localized.lowercased()//makeTimeString(count: model.breathRepeatCount)
         
         if isOnboard, SCREEN_SIZE.height <= 700 {
             topConstraint.constant = 25
@@ -140,12 +141,15 @@ class TaskDetailsViewController: UIViewController {
     func makeTimeString(count: Int) -> String {
         var res = ""
         if count == 1 {
-            return "Time_a_day".localized.lowercased()
+            if UserDefaults.standard.get(key: .appLanguage) as? String == "en" {
+                return "Time".lowercased()
+            }
+            return "раз"
         }
         if count > 1, count < 5 {
-            res = "Timess_a_day".localized.lowercased()
+            res = "Timess".localized.lowercased()
         } else {
-            res = "Times_a_day".localized.lowercased()
+            res = "Times".localized.lowercased()
         }
         return res
     }
