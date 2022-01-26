@@ -2993,7 +2993,7 @@
 					"\"$(SRCROOT)/Gromi/SupportingFiles/SDK/FB\"",
 				);
 				INFOPLIST_FILE = "$(SRCROOT)/Gromi/AppCore/Info.plist";
-				IPHONEOS_DEPLOYMENT_TARGET = 12.1;
+				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -3086,7 +3086,7 @@
 					"\"$(SRCROOT)/Gromi/SupportingFiles/SDK/FB\"",
 				);
 				INFOPLIST_FILE = "$(SRCROOT)/Gromi/AppCore/Info.plist";
-				IPHONEOS_DEPLOYMENT_TARGET = 12.1;
+				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -3179,7 +3179,7 @@
 					"\"$(SRCROOT)/Gromi/SupportingFiles/SDK/FB\"",
 				);
 				INFOPLIST_FILE = "$(SRCROOT)/Gromi/AppCore/Info.plist";
-				IPHONEOS_DEPLOYMENT_TARGET = 12.1;
+				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",

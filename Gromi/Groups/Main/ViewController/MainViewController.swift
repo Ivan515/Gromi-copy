@@ -7,6 +7,7 @@
 
 import UIKit
 import StoreKit
+import AuthenticationServices
 
 class MainViewController: UIViewController {
 
@@ -42,8 +43,52 @@ class MainViewController: UIViewController {
         NotificationCenter.default.addObserver(self, selector: #selector(remoteConfigUpdate), name: .remoteConfigUpdate, object: nil)
         NotificationCenter.default.addObserver(self, selector: #selector(updateTracker), name: .updateTracker, object: nil)
         NotificationCenter.default.addObserver(self, selector: #selector(rateUS), name: .rateUs, object: nil)
+        setUpSignInAppleButton()
             
     }
+    
+    func setUpSignInAppleButton() {
+        let authorizationButton = ASAuthorizationAppleIDButton()
+        authorizationButton.addTarget(self, action: #selector(handleAppleIdRequest), for: .touchUpInside)
+        authorizationButton.cornerRadius = 10
+        authorizationButton.backgroundColor = .red
+        authorizationButton.frame.origin = CGPoint(x: 50, y: 150)
+        
+        mainView.addSubview(authorizationButton)
+    }
+    
+    @objc func handleAppleIdRequest() {
+        let appleIDProvider = ASAuthorizationAppleIDProvider()
+        let request = appleIDProvider.createRequest()
+        request.requestedScopes = [.fullName, .email]
+        let authorizationController = ASAuthorizationController(authorizationRequests: [request])
+        authorizationController.delegate = self
+        authorizationController.performRequests()
+    }
+    
+    func authorizationController(controller: ASAuthorizationController, didCompleteWithError error: Error) {
+        // Handle error.
+        print(error)
+    }
+    
+    func a(userID: String) {
+        let appleIDProvider = ASAuthorizationAppleIDProvider()
+        appleIDProvider.getCredentialState(forUserID: userID) {  (credentialState, error) in
+            switch credentialState {
+            case .authorized:
+                // The Apple ID credential is valid.
+                break
+            case .revoked:
+                // The Apple ID credential is revoked.
+                break
+            case .notFound: break
+                // No credential was found, so show the sign-in UI.
+            default:
+                break
+            }
+        }
+    }
+    
     
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
@@ -374,4 +419,26 @@ extension MainViewController: MainViewTrackerDelegate {
     func openDetails(state: TrackDetailView.State) {
         router.openTrackDetails(state: state)
     }
+}
+
+extension MainViewController: ASAuthorizationControllerDelegate {
+    
+    func authorizationController(controller: ASAuthorizationController, didCompleteWithAuthorization: ASAuthorization) {
+        if let appleIDCredential = didCompleteWithAuthorization.credential as?  ASAuthorizationAppleIDCredential {
+            let userIdentifier = appleIDCredential.user
+            let fullName = appleIDCredential.fullName
+            let email = appleIDCredential.email
+            print(userIdentifier)
+            print(fullName)
+            print(email)
+            a(userID: userIdentifier)
+        }
+    }
+//    func authorizationController(controller: ASAuthorizationController, didCompleteWithAuthorization authorization: ASAuthorization) {
+//        if let appleIDCredential = authorization.credential as?  ASAuthorizationAppleIDCredential {
+//            let userIdentifier = appleIDCredential.user
+//            let fullName = appleIDCredential.fullName
+//            let email = appleIDCredential.email
+//            print("er id is \(userIdentifier) \n Full Name is \(String(describing: fullName)) \n Email id is \(String(describing: email))”) }
+//    }
 }
