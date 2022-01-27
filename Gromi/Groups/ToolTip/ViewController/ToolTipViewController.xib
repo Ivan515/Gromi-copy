@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="19455" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="19529" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
     <device id="retina6_1" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="19454"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="19519"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
@@ -12,9 +12,11 @@
         <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="ToolTipViewController" customModule="Gromi" customModuleProvider="target">
             <connections>
                 <outlet property="actionIcon" destination="6bx-x1-HY3" id="dtt-3b-jNN"/>
+                <outlet property="afBtn" destination="s8t-ns-pTp" id="AX0-Fg-e6k"/>
                 <outlet property="afLbl" destination="6VS-7Y-Jnr" id="Jzd-IG-7xo"/>
                 <outlet property="affirmIc" destination="0zR-Lc-gbV" id="mQu-dk-but"/>
                 <outlet property="arrowIc" destination="4sU-zv-GiH" id="UIV-Uk-DZ0"/>
+                <outlet property="brBtn" destination="lfe-lS-gOk" id="UtZ-Gx-JBN"/>
                 <outlet property="brLbl" destination="Yzn-1o-pkC" id="C6Y-Vf-TAm"/>
                 <outlet property="breathIc" destination="O6b-O9-SlU" id="vmw-CC-1Ad"/>
                 <outlet property="descrLbl" destination="w14-Rv-8K9" id="Bsq-KQ-Gyk"/>

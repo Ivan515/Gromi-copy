@@ -71,6 +71,9 @@ class ToolTipViewController: UIViewController {
     @IBOutlet weak var afLbl: UILabel!
     @IBOutlet weak var brLbl: UILabel!
     
+    @IBOutlet weak var afBtn: UIButton!
+    @IBOutlet weak var brBtn: UIButton!
+    
     @IBOutlet weak var leadingToolTipConstraint: NSLayoutConstraint!
     @IBOutlet weak var leadingArrowConstraint: NSLayoutConstraint!
     
@@ -111,6 +114,9 @@ class ToolTipViewController: UIViewController {
         
         afLbl.isHidden = state != .affirm
         brLbl.isHidden = state != .breath
+        
+        afBtn.isHidden = state != .affirm
+        brBtn.isHidden = state != .breath
         
         if state == .breath {
             leadingToolTipConstraint.constant = SCREEN_SIZE.width - toolTipView.frame.width - 20
