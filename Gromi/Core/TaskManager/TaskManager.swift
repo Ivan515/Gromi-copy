@@ -107,6 +107,24 @@ extension TaskManager {
         let affirmationsListenedCount = UserDefaults.standard.get(key: .taskCountAffirmations) as? Int ?? 0
         let totalAfCount = UserDefaults.standard.get(key: .totalAfDone) as? Int ?? 0
         let completedAfInDay = UserDefaults.standard.get(key: .completedAffirmationInDay) as? Int ?? 0
+        
+        let isFreeUserExp = UserDefaults.standard.get(key: .isFreeUser) as? Bool ?? false
+        
+        // sory for duplicate
+        
+        if isFreeUserExp {
+            print("\n\n\n\n Affirmation count UPDATE")
+            print(affirmationsListenedCount + 1)
+            print("\n\n\n\n")
+            UserDefaults.standard.save(value: totalAfCount + 1, key: .totalAfDone)
+            UserDefaults.standard.save(value: affirmationsListenedCount + 1, key: .taskCountAffirmations)
+            UserDefaults.standard.save(value: completedAfInDay + 1, key: .completedAffirmationInDay)
+            UserDefaults.standard.synchronize()
+            configureDeadTreeTime()
+            configureTreeReminderPushAfterTask()
+            return
+        }
+        
         if currentTask.affiramtionsRepeatCount > affirmationsListenedCount {
             print("\n\n\n\n Affirmation count UPDATE")
             print(affirmationsListenedCount + 1)
@@ -118,8 +136,9 @@ extension TaskManager {
             configureDeadTreeTime()
             configureTreeReminderPushAfterTask()
         }
-        
     }
+    
+    
     
     func breathTaskDone() {
         guard let currentTask = DatabaseManager.shared.getInProgressTask() else {return}
@@ -130,6 +149,23 @@ extension TaskManager {
         let totalBrCount = UserDefaults.standard.get(key: .totalBrDone) as? Int ?? 0
         let completedBrInDay = UserDefaults.standard.get(key: .completedBreathInDay) as? Int ?? 0
         let breathDoneCount = UserDefaults.standard.get(key: .taskCountBreath) as? Int ?? 0
+        
+        let isFreeUserExp = UserDefaults.standard.get(key: .isFreeUser) as? Bool ?? false
+        
+        // sory for duplicate
+        
+        if isFreeUserExp {
+            print("\n\n\n\n Breath count UPDATE")
+            print(breathDoneCount + 1)
+            print("\n\n\n\n")
+            UserDefaults.standard.save(value: totalBrCount + 1, key: .totalBrDone)
+            UserDefaults.standard.save(value: breathDoneCount + 1, key: .taskCountBreath)
+            UserDefaults.standard.save(value: completedBrInDay + 1, key: .completedBreathInDay)
+            configureDeadTreeTime()
+            configureTreeReminderPushAfterTask()
+            return
+        }
+        
         if currentTask.breathRepeatCount > breathDoneCount {
             print("\n\n\n\n Breath count UPDATE")
             print(breathDoneCount + 1)

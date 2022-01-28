@@ -99,6 +99,8 @@ enum UserDefaultKeys: String {
     
     case needToUseRemoteConfing = "needToUseRemoteConfing"
     
+    case isFreeUser = "isFreeUser" // экспиримент: можно выполнять любые действия для роста дерева
+    
     var key: String {
         return rawValue
     }

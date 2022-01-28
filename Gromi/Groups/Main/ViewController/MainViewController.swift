@@ -243,6 +243,7 @@ extension MainViewController {
 //        }
         isTrackerExpiriment = RemoteConfigManager.shared.getBoolValue(.trackerEnabled)
         trackerView.set(delegate: self, isShow: isTrackerExpiriment)
+        UserDefaults.standard.save(value: true, key: .isFreeUser)
         if UIApplication.topViewController() is OnboardingViewController {
             return
         }
@@ -278,12 +279,13 @@ extension MainViewController: MainActivityDelegate {
     // Affirmation circle btn
     func openAffirmationTask(isOnboard: Bool) {
         guard let progressTask = DatabaseManager.shared.getInProgressTask() else {return}
-        
-        let affDoneTasks = UserDefaults.standard.get(key: .taskCountAffirmations) as? Int ?? 0
-        if affDoneTasks >= progressTask.affiramtionsRepeatCount {
-            //все задания по афирмации готовы
-            router.openAfTaskDone()
-            return
+        if let isFreeUserExp = UserDefaults.standard.get(key: .isFreeUser) as? Bool, isFreeUserExp == false { // экспиримент
+            let affDoneTasks = UserDefaults.standard.get(key: .taskCountAffirmations) as? Int ?? 0
+            if affDoneTasks >= progressTask.affiramtionsRepeatCount {
+                //все задания по афирмации готовы
+                router.openAfTaskDone()
+                return
+            }
         }
         
 //        if progressTask.checkAfTasksBlocked() {
@@ -306,10 +308,12 @@ extension MainViewController: MainActivityDelegate {
     // Breath circle btn
     func openBreathTask(isOnboard: Bool) {
         let breathDoneTasks = UserDefaults.standard.get(key: .taskCountBreath) as? Int ?? 0
-        if breathDoneTasks >= progressTask?.breathRepeatCount ?? 0 {
-            //все задания по дыханию готовы
-            router.openBreathTaskDone()
-            return
+        if let isFreeUserExp = UserDefaults.standard.get(key: .isFreeUser) as? Bool, isFreeUserExp == false { // экспиримент
+            if breathDoneTasks >= progressTask?.breathRepeatCount ?? 0 {
+                //все задания по дыханию готовы
+                router.openBreathTaskDone()
+                return
+            }
         }
 //        if progressTask?.checkBreathTasksBlocked() ?? false {
 //            //перерыв между заданиями дневной
