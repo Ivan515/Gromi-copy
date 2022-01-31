@@ -38,6 +38,11 @@ class MainTreeView: BaseNibView {
     @IBOutlet weak var progressAffirmation: KDCircularProgress!
     @IBOutlet weak var progressBreath: KDCircularProgress!
     
+    
+    @IBOutlet weak var oldBtns: UIView!
+    @IBOutlet weak var newBtnsView: MainBtnsView!
+    
+    
     @IBOutlet weak var topConstraint: NSLayoutConstraint!
     @IBOutlet weak var viewTopConstraint: NSLayoutConstraint!
     @IBOutlet weak var btnBotConstraint: NSLayoutConstraint!
@@ -58,6 +63,8 @@ class MainTreeView: BaseNibView {
     private var currentImgURL: URL?
     
     private var isTrackerExp = false
+    
+    private var isFreeUserExpiriment = UserDefaults.standard.get(key: .isFreeUser) as? Bool ?? false
     
     override func awakeFromNib() {
         super.awakeFromNib()
@@ -87,6 +94,10 @@ class MainTreeView: BaseNibView {
         progressTask.roundedCorners = true
         
         actionBackView.configureBtnShadow(shadowRadius: 8)
+        
+        oldBtns.isHidden = isFreeUserExpiriment
+        newBtnsView.isHidden = !isFreeUserExpiriment
+        newBtnsView.delegate = delegate
         
         isFirst = false
     }
@@ -126,6 +137,8 @@ class MainTreeView: BaseNibView {
             appDelegate.removePendingNotification(type: .deadReminder)
         }
         
+        
+        
         // tracker exp
         title.isHidden = isTrackerExp
         
@@ -155,6 +168,20 @@ class MainTreeView: BaseNibView {
             return
         }
         checkTaskStatus()
+        updateTaskCount()
+    }
+    
+    func updateTaskCount() {
+        var count = taskModel.affiramtionsRepeatCount + taskModel.breathRepeatCount
+        count -= UserDefaults.standard.get(key: .taskCountAffirmations) as? Int ?? 0
+        count -= UserDefaults.standard.get(key: .taskCountBreath) as? Int ?? 0
+        if count == 0 {
+            newBtnsView.hideCount()
+            return
+        }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
+            self.newBtnsView.set(count: count)
+        }
     }
     
     func updateBlockedState() {
@@ -213,6 +240,8 @@ class MainTreeView: BaseNibView {
         // tracker exp
         title.isHidden = isTrackerExp
         descrLbl.isHidden = false
+        
+        newBtnsView.isHidden = true
     }
     
     func deadState() {
@@ -257,6 +286,9 @@ class MainTreeView: BaseNibView {
         progressAffirmation.isHidden = false
         
         descrLbl.text = "MainTreeDesrText".localized
+        
+        newBtnsView.isHidden = !isFreeUserExpiriment
+        oldBtns.isHidden = isFreeUserExpiriment
     }
     
     func rectExpState() {

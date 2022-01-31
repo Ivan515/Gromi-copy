@@ -220,7 +220,8 @@ extension MainViewController {
                 return
             }
             
-            if UserDefaults.standard.get(key: .isTooltipDone) == nil {
+            if UserDefaults.standard.get(key: .isTooltipDone) == nil,
+               let model = progressTask, model.isTreeDead() == false {
                 let state: ToolTipState = UserDefaults.standard.get(key: .taskCountAffirmations) as? Int ?? 0 > 0 ? .breath : .affirm
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
 //                    if UIApplication.topViewController() != self {return}
@@ -243,7 +244,7 @@ extension MainViewController {
 //        }
         isTrackerExpiriment = RemoteConfigManager.shared.getBoolValue(.trackerEnabled)
         trackerView.set(delegate: self, isShow: isTrackerExpiriment)
-        UserDefaults.standard.save(value: true, key: .isFreeUser)
+        UserDefaults.standard.save(value: false, key: .isFreeUser)
         if UIApplication.topViewController() is OnboardingViewController {
             return
         }

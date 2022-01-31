@@ -15,6 +15,8 @@
 		AB1B9D4D27030A1100DA27A0 /* DeadTreeOverlayViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB1B9D4B27030A1000DA27A0 /* DeadTreeOverlayViewController.xib */; };
 		AB1B9D5227034DF100DA27A0 /* DeadTreeDetailsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB1B9D5027034DF100DA27A0 /* DeadTreeDetailsViewController.swift */; };
 		AB1B9D5327034DF100DA27A0 /* DeadTreeDetailsViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB1B9D5127034DF100DA27A0 /* DeadTreeDetailsViewController.xib */; };
+		AB1CF3B327A3EDB7007ADBA0 /* MainBtnsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB1CF3B227A3EDB7007ADBA0 /* MainBtnsView.swift */; };
+		AB1CF3B527A3EDBC007ADBA0 /* MainBtnsView.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB1CF3B427A3EDBC007ADBA0 /* MainBtnsView.xib */; };
 		AB20E5E225EF862100159F06 /* SettingsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB20E5E025EF862100159F06 /* SettingsViewController.swift */; };
 		AB20E5E325EF862100159F06 /* SettingsViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB20E5E125EF862100159F06 /* SettingsViewController.xib */; };
 		AB20E5EA25EF866100159F06 /* SettingsPersonalTableCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB20E5E825EF866100159F06 /* SettingsPersonalTableCell.swift */; };
@@ -397,6 +399,8 @@
 		AB1B9D4B27030A1000DA27A0 /* DeadTreeOverlayViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = DeadTreeOverlayViewController.xib; sourceTree = "<group>"; };
 		AB1B9D5027034DF100DA27A0 /* DeadTreeDetailsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeadTreeDetailsViewController.swift; sourceTree = "<group>"; };
 		AB1B9D5127034DF100DA27A0 /* DeadTreeDetailsViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = DeadTreeDetailsViewController.xib; sourceTree = "<group>"; };
+		AB1CF3B227A3EDB7007ADBA0 /* MainBtnsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainBtnsView.swift; sourceTree = "<group>"; };
+		AB1CF3B427A3EDBC007ADBA0 /* MainBtnsView.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = MainBtnsView.xib; sourceTree = "<group>"; };
 		AB20E5E025EF862100159F06 /* SettingsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsViewController.swift; sourceTree = "<group>"; };
 		AB20E5E125EF862100159F06 /* SettingsViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = SettingsViewController.xib; sourceTree = "<group>"; };
 		AB20E5E825EF866100159F06 /* SettingsPersonalTableCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsPersonalTableCell.swift; sourceTree = "<group>"; };
@@ -835,6 +839,15 @@
 				AB1B9D5127034DF100DA27A0 /* DeadTreeDetailsViewController.xib */,
 			);
 			path = ViewController;
+			sourceTree = "<group>";
+		};
+		AB1CF3B127A3ED9C007ADBA0 /* NewBtns */ = {
+			isa = PBXGroup;
+			children = (
+				AB1CF3B227A3EDB7007ADBA0 /* MainBtnsView.swift */,
+				AB1CF3B427A3EDBC007ADBA0 /* MainBtnsView.xib */,
+			);
+			path = NewBtns;
 			sourceTree = "<group>";
 		};
 		AB20E5DE25EF860E00159F06 /* Settings */ = {
@@ -1735,6 +1748,7 @@
 		AB4BFB8D27206A5600A57919 /* View */ = {
 			isa = PBXGroup;
 			children = (
+				AB1CF3B127A3ED9C007ADBA0 /* NewBtns */,
 				ABC6293F27709971001D7FEF /* Tracker */,
 				AB4BFB9027206A7900A57919 /* MainTreeView.swift */,
 				AB4BFB8E27206A6600A57919 /* MainTreeView.xib */,
@@ -2440,6 +2454,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				AB1CF3B527A3EDBC007ADBA0 /* MainBtnsView.xib in Resources */,
 				AB20E5F425EF8E1600159F06 /* InfoView.xib in Resources */,
 				AB5BA8D22695D28F00026FEA /* Pushista_fin.gif in Resources */,
 				AB3A247C25DAB32A00755EC7 /* af_en1_007_Money.mp3 in Resources */,
@@ -2880,6 +2895,7 @@
 				ABC7459E25D5835D0099E848 /* Constants.swift in Sources */,
 				AB3FC8C32604DB0600F0A36B /* TaskDescriptionView.swift in Sources */,
 				AB3FC8CF260899F300F0A36B /* TaskTreeView.swift in Sources */,
+				AB1CF3B327A3EDB7007ADBA0 /* MainBtnsView.swift in Sources */,
 				ABEDC554276B465000A81032 /* HardUpdateViewController.swift in Sources */,
 				AB9D831B275E2A2D00DD0792 /* WellDoneAwardViewController.swift in Sources */,
 				AB31399C26A59CD200D19412 /* PushType.swift in Sources */,
