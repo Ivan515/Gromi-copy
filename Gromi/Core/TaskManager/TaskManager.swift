@@ -246,6 +246,10 @@ extension TaskManager {
         appDel.removePendingNotification(type: .taskBreak)
         appDel.removePendingNotification(type: .treeReminders)
         appDel.configureLocalNotifications(type: .treeReminders, date: date, repeats: true)
+        
+        // пуш на засыхание
+        let d = Calendar.current.date(byAdding: .minute, value: TIME_TO_DEAD_AFTER_TASK - 180, to: Date())!
+        appDel.configureLocalNotifications(type: .deadReminder, date: d, repeats: false)
     }
     
 //    func configureFirstSeedCollectionPush() { // вызывается на congratulations
