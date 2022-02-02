@@ -236,7 +236,8 @@ class MainTreeView: BaseNibView {
 //        grwoNewBtn.setTitleColor(.white, for: .normal)
         actionBackView.isHidden = false
         
-        descrLbl.text = "CompletedDescription".localized
+        let isFreeUser = UserDefaults.standard.get(key: .isFreeUser) as? Bool ?? false
+        descrLbl.text = isFreeUser ? "FreeDescr".localized : "CompletedDescription".localized
         
         UserDefaults.standard.remove(key: .lastTaskDate)
         let appDelegate = UIApplication.shared.delegate as! AppDelegate

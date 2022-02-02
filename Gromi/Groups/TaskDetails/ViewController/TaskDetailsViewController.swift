@@ -50,6 +50,11 @@ class TaskDetailsViewController: UIViewController {
     
     @IBOutlet weak var perDayMainView: UIView!
     
+    @IBOutlet weak var taskDetailsBackView: UIView!
+    @IBOutlet weak var taskDetailsMainView: UIView!
+    @IBOutlet weak var taskDetailsCountLbl: UILabel!
+    @IBOutlet weak var taskDetailsDescrLbl: UILabel!
+    
     
     @IBOutlet weak var topViewHeightConstraint: NSLayoutConstraint! // 73 - 97
     @IBOutlet weak var bigImgWidthConstraint: NSLayoutConstraint! //292 - 202
@@ -81,7 +86,7 @@ class TaskDetailsViewController: UIViewController {
         taskBackView.configureSmallShadow(blackOpacity: 0.7)
         affirmBackView.configureSmallShadow(blackOpacity: 0.7)
         breathBackView.configureSmallShadow(blackOpacity: 0.7)
-        
+        taskDetailsBackView.configureSmallShadow(blackOpacity: 0.7)
         view.layoutIfNeeded()
         isFirst = false
     }
@@ -136,6 +141,22 @@ class TaskDetailsViewController: UIViewController {
         }
         
         perDayMainView.isHidden = true
+    }
+    
+    func configureTaskDetails() {
+        taskDetailsBackView.customCorners(corners: [.layerMinXMaxYCorner, .layerMaxXMaxYCorner])
+        taskDetailsMainView.customCorners(corners: [.layerMinXMaxYCorner, .layerMaxXMaxYCorner])
+        
+        
+        
+        taskDetailsCountLbl.font = UIFont.systemFont(ofSize: 36, weight: .light)
+        taskDetailsCountLbl.textColor = UIColor("3E4857")
+        let c = model.affiramtionsRepeatCount + model.breathRepeatCount
+        taskDetailsCountLbl.text = "\(c)"
+        
+        taskDetailsDescrLbl.font = UIFont.systemFont(ofSize: 15, weight: .medium)
+        taskDetailsDescrLbl.textColor = UIColor("7987A2")
+        taskDetailsDescrLbl.text = "TaskCount".localized
     }
     
     func makeTimeString(count: Int) -> String {
@@ -262,6 +283,13 @@ extension TaskDetailsViewController {
         breathMainView.customCorners(corners: [.layerMaxXMaxYCorner])
         
         configureLbls()
+        
+        let isFree = UserDefaults.standard.get(key: .isFreeUser) as? Bool ?? false
+        breathBackView.isHidden = isFree
+        affirmBackView.isHidden = isFree
+        taskDetailsBackView.isHidden = !isFree
+        
+        if isFree { configureTaskDetails() }
     }
     
     func configureLbls() {
