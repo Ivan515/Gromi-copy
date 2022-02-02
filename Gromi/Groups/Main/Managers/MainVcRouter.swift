@@ -44,9 +44,19 @@ extension MainVcRouter {
     }
     
     func openToolTips(state: ToolTipState) {
-        let vc = ToolTipViewController.loadFromNib()
-        vc.state = state
-        vc.delegate = viewController
+        var vc: UIViewController!
+        if UserDefaults.standard.get(key: .isFreeUser) as? Bool ?? false {
+            vc = NewToolTipViewController.loadFromNib()
+            (vc as! NewToolTipViewController).delegate = viewController
+            (vc as! NewToolTipViewController).toolTipState = state
+            if state == .breath {
+                (vc as! NewToolTipViewController).state = .treeEnd
+            }
+        } else {
+            vc = ToolTipViewController.loadFromNib()
+            (vc as! ToolTipViewController).state = state
+            (vc as! ToolTipViewController).delegate = viewController
+        }
         vc.modalPresentationStyle = .overFullScreen
         vc.modalTransitionStyle = .crossDissolve
         present(vc: vc)

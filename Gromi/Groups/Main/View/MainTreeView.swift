@@ -64,7 +64,7 @@ class MainTreeView: BaseNibView {
     
     private var isTrackerExp = false
     
-    private var isFreeUserExpiriment = UserDefaults.standard.get(key: .isFreeUser) as? Bool ?? false
+    private var isFreeUserExpiriment = false
     
     override func awakeFromNib() {
         super.awakeFromNib()
@@ -95,8 +95,7 @@ class MainTreeView: BaseNibView {
         
         actionBackView.configureBtnShadow(shadowRadius: 8)
         
-        oldBtns.isHidden = isFreeUserExpiriment
-        newBtnsView.isHidden = !isFreeUserExpiriment
+        onReload()
         newBtnsView.delegate = delegate
         
         isFirst = false
@@ -137,7 +136,7 @@ class MainTreeView: BaseNibView {
             appDelegate.removePendingNotification(type: .deadReminder)
         }
         
-        
+        onReload()
         
         // tracker exp
         title.isHidden = isTrackerExp
@@ -169,6 +168,12 @@ class MainTreeView: BaseNibView {
         }
         checkTaskStatus()
         updateTaskCount()
+    }
+    
+    func onReload() {
+        isFreeUserExpiriment = UserDefaults.standard.get(key: .isFreeUser) as? Bool ?? false
+        oldBtns.isHidden = isFreeUserExpiriment
+        newBtnsView.isHidden = !isFreeUserExpiriment
     }
     
     func updateTaskCount() {

@@ -358,3 +358,20 @@
 "Enable_push" = "Enable reminders";
 
 "Reminder_descr" = "Reminders will help you to observe regularity and achieve the best results";
+
+"ThisIsTindoel" = "This is Tindoel";
+"YourFirstTree" = "Your first tree";
+"Start" = "Start";
+"ToGrwoIt" = "In order to grow it";
+"YouNeed" = "You need to do 2 tasks of your choice";
+"Good" = "Good";
+"ListenAf" = "Listen to the affirmation";
+"ToDoTask" = "to complete the task";
+"TreeGrows" = "The tree grows";
+"ForTaskDoing" = "as tasks are completed";
+"Great" = "Great";
+"MakeBr" = "Do the breath exercise";
+"MakeBrDescr" = "so Tindoel grows up";
+
+"MainDescr" = "choose an affirmation or a breath exercise\nto complete the task";
+
