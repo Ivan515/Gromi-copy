@@ -31,6 +31,9 @@ class NewToolTipViewController: UIViewController {
     @IBOutlet weak var tooltipleadingConstraint: NSLayoutConstraint!
     @IBOutlet weak var arrowLeadingConstraint: NSLayoutConstraint!
     
+    @IBOutlet weak var topConstraint: NSLayoutConstraint!
+    @IBOutlet weak var btnsBotConstraint: NSLayoutConstraint! 
+    
     var state: CustomAlertView.State!
     var toolTipState: ToolTipState?
     
@@ -54,6 +57,9 @@ class NewToolTipViewController: UIViewController {
 
 extension NewToolTipViewController {
     func configure() {
+        topConstraint.constant = SCREEN_SIZE.height > 700 ? 199 : 105
+        viewWithAlertHeight.constant = SCREEN_SIZE.height > 700 ? 270 : 250
+        btnsBotConstraint.constant = SCREEN_SIZE.height > 700 ? 95 : 60
         view.backgroundColor = UIColor.black.withAlphaComponent(0.4)
         confiugreAfBr()
 //        if toolTipState == .breath {
@@ -83,12 +89,13 @@ extension NewToolTipViewController {
     }
     
     func configureToolTipBR() {
+        
         viewWithAfBr.isHidden = false
         brView.alpha = 1
         brView.isHidden = false
         viewWithAfBr.alpha = 1
         viewWithImg.isHidden = true
-        circleView.isHidden = true
+//        circleView.isHidden = true
         viewWithAlert.isHidden = true
         counterLbl.isHidden = true
         
@@ -134,7 +141,7 @@ extension NewToolTipViewController: CustomAlertViewDelegate {
             configureToolTipAF()
             circleView.alpha = 0
             counterLbl.isHidden = false
-            viewWithAlertHeight.constant = 330
+            viewWithAlertHeight.constant = SCREEN_SIZE.height > 812 ? 350 : 330
         case .af:
             viewWithAfBr.isHidden = false
             afView.alpha = 1
@@ -143,6 +150,10 @@ extension NewToolTipViewController: CustomAlertViewDelegate {
             counterLbl.alpha = 0
         case .treeEnd:
             configureToolTipBR()
+            UIView.animate(withDuration: 0.3) {
+                self.circleView.alpha = 0
+            }
+            
         default: break
         }
         

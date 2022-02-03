@@ -28,6 +28,7 @@
                 <outlet property="greenCheck" destination="FKD-V8-vah" id="V0V-PK-hfR"/>
                 <outlet property="grwoNewBtn" destination="V8A-hA-91H" id="AoL-Rd-5Xj"/>
                 <outlet property="mainBackView" destination="z9Y-3s-1hE" id="awT-MV-a4q"/>
+                <outlet property="newBtnsBotConstraint" destination="I6n-NJ-g4C" id="UBh-sb-hJ1"/>
                 <outlet property="newBtnsView" destination="SzX-3V-lon" id="cFb-Kq-Hlh"/>
                 <outlet property="oldBtns" destination="13H-fl-kN3" id="EPr-mb-shi"/>
                 <outlet property="progressAffirmation" destination="ELj-yl-L2o" id="Mdg-da-Gcw"/>

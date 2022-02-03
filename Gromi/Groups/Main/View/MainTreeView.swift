@@ -46,7 +46,7 @@ class MainTreeView: BaseNibView {
     @IBOutlet weak var topConstraint: NSLayoutConstraint!
     @IBOutlet weak var viewTopConstraint: NSLayoutConstraint!
     @IBOutlet weak var btnBotConstraint: NSLayoutConstraint!
-    
+    @IBOutlet weak var newBtnsBotConstraint: NSLayoutConstraint!
     
     
     
@@ -92,6 +92,8 @@ class MainTreeView: BaseNibView {
         progressTask.progressThickness = 0.2
         progressTask.glowMode = .noGlow
         progressTask.roundedCorners = true
+        
+        newBtnsBotConstraint.constant = SCREEN_SIZE.height > 700 ? 131 : 60
         
         actionBackView.configureBtnShadow(shadowRadius: 8)
         
@@ -236,8 +238,8 @@ class MainTreeView: BaseNibView {
 //        grwoNewBtn.setTitleColor(.white, for: .normal)
         actionBackView.isHidden = false
         
-        let isFreeUser = UserDefaults.standard.get(key: .isFreeUser) as? Bool ?? false
-        descrLbl.text = isFreeUser ? "FreeDescr".localized : "CompletedDescription".localized
+        
+        descrLbl.text = "CompletedDescription".localized
         
         UserDefaults.standard.remove(key: .lastTaskDate)
         let appDelegate = UIApplication.shared.delegate as! AppDelegate
@@ -260,6 +262,8 @@ class MainTreeView: BaseNibView {
         greenCheck.isHidden = true
         progressBreath.isHidden = true
         progressAffirmation.isHidden = true
+        
+        newBtnsView.isHidden = true
         
         
         gifImageView.image = R.image.deadTree()
@@ -291,7 +295,9 @@ class MainTreeView: BaseNibView {
         progressBreath.isHidden = false
         progressAffirmation.isHidden = false
         
-        descrLbl.text = "MainTreeDesrText".localized
+        let isFreeUser = UserDefaults.standard.get(key: .isFreeUser) as? Bool ?? false
+        descrLbl.text = isFreeUser ? "FreeDescr".localized : "MainTreeDesrText".localized
+        
         
         newBtnsView.isHidden = !isFreeUserExpiriment
         oldBtns.isHidden = isFreeUserExpiriment
@@ -408,7 +414,8 @@ extension MainTreeView {
         actionBackView.isHidden = true
         
         descrLbl.textColor = UIColor().hex("7987A2")
-        descrLbl.text = "MainTreeDesrText".localized
+        let isFreeUser = UserDefaults.standard.get(key: .isFreeUser) as? Bool ?? false
+        descrLbl.text = isFreeUser ? "FreeDescr".localized : "MainTreeDesrText".localized
         
          topConstraint.constant = SCREEN_SIZE.height > 700 ? 127 : 63
         viewTopConstraint.constant = SCREEN_SIZE.height > 700 ? 199 : 105
