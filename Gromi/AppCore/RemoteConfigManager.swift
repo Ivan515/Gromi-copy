@@ -14,6 +14,7 @@ enum RemoteConfigKeys: String {
     case hardVersion
     case trackerEnabled
     case newOnboarding
+    case freeUser
     
     var value: String {
         return self.rawValue

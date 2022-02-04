@@ -243,7 +243,8 @@ extension MainViewController {
 //        }
         isTrackerExpiriment = RemoteConfigManager.shared.getBoolValue(.trackerEnabled)
         trackerView.set(delegate: self, isShow: isTrackerExpiriment)
-        UserDefaults.standard.save(value: true, key: .isFreeUser)
+        let isFree = RemoteConfigManager.shared.getBoolValue(.freeUser)
+        UserDefaults.standard.save(value: isFree, key: .isFreeUser)
         if UIApplication.topViewController() is OnboardingViewController {
             return
         }
