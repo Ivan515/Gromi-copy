@@ -7,7 +7,7 @@
 
 import UIKit
 
-protocol NibLoadableView: class {
+protocol NibLoadableView: AnyObject {
     static var nibName: String {get}
 }
 
