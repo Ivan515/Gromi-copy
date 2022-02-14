@@ -7,6 +7,7 @@
 
 import UIKit
 import StoreKit
+import Appodeal
 
 class MainViewController: UIViewController {
 
@@ -276,6 +277,9 @@ extension MainViewController: MainActivityDelegate {
     
     // Affirmation circle btn
     func openAffirmationTask(isOnboard: Bool) {
+        Appodeal.showAd(.rewardedVideo, rootViewController: self)
+        Appodeal.setRewardedVideoDelegate(self)
+        return
         guard let progressTask = DatabaseManager.shared.getInProgressTask() else {return}
         if let isFreeUserExp = UserDefaults.standard.get(key: .isFreeUser) as? Bool, isFreeUserExp == false { // экспиримент
             let affDoneTasks = UserDefaults.standard.get(key: .taskCountAffirmations) as? Int ?? 0
@@ -375,5 +379,11 @@ extension MainViewController: OnboardingDelegate {
 extension MainViewController: MainViewTrackerDelegate {
     func openDetails(state: TrackDetailView.State) {
         router.openTrackDetails(state: state)
+    }
+}
+
+extension MainViewController: AppodealRewardedVideoDelegate {
+    func rewardedVideoWillDismissAndWasFullyWatched(_ wasFullyWatched: Bool) {
+        print(wasFullyWatched)
     }
 }

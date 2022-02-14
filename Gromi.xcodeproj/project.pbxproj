@@ -327,7 +327,6 @@
 		AB7DA5CF26C170EB00F7B34D /* GifModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB7DA5CE26C170EB00F7B34D /* GifModel.swift */; };
 		AB7DA5D226C1717A00F7B34D /* TreeModelsConstants.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB7DA5D126C1717A00F7B34D /* TreeModelsConstants.swift */; };
 		AB7DA5D426C1718400F7B34D /* BreathModelsConstants.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB7DA5D326C1718400F7B34D /* BreathModelsConstants.swift */; };
-		AB7DA5DA26C2F0E100F7B34D /* Balance.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = AB7DA5D926C2F0E100F7B34D /* Balance.mp3 */; };
 		AB7EE6CF25E933E700DF26D6 /* MotivationViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB7EE6CD25E933E700DF26D6 /* MotivationViewController.swift */; };
 		AB7EE6D025E933E700DF26D6 /* MotivationViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB7EE6CE25E933E700DF26D6 /* MotivationViewController.xib */; };
 		AB7EE6D425ED1C3400DF26D6 /* UILabel+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB7EE6D325ED1C3400DF26D6 /* UILabel+Extension.swift */; };
@@ -352,6 +351,7 @@
 		AB9D83282762342100DD0792 /* LoadingMainViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB9D83262762342100DD0792 /* LoadingMainViewController.swift */; };
 		AB9D83292762342100DD0792 /* LoadingMainViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB9D83272762342100DD0792 /* LoadingMainViewController.xib */; };
 		ABB325A325E7E66300314830 /* UITabbarController+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABB325A225E7E66300314830 /* UITabbarController+Extension.swift */; };
+		ABB9DDD927B6758300313FA1 /* Balance.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = ABB9DDD827B6758300313FA1 /* Balance.mp3 */; };
 		ABC60A8C25D57886000A4323 /* MainViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABC60A8A25D57886000A4323 /* MainViewController.swift */; };
 		ABC60A8D25D57886000A4323 /* MainViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = ABC60A8B25D57886000A4323 /* MainViewController.xib */; };
 		ABC62941277099B2001D7FEF /* MainViewTracker.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABC62940277099B2001D7FEF /* MainViewTracker.swift */; };
@@ -718,7 +718,6 @@
 		AB7DA5CE26C170EB00F7B34D /* GifModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GifModel.swift; sourceTree = "<group>"; };
 		AB7DA5D126C1717A00F7B34D /* TreeModelsConstants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TreeModelsConstants.swift; sourceTree = "<group>"; };
 		AB7DA5D326C1718400F7B34D /* BreathModelsConstants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BreathModelsConstants.swift; sourceTree = "<group>"; };
-		AB7DA5D926C2F0E100F7B34D /* Balance.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; name = Balance.mp3; path = ../../../../../Downloads/Balance.mp3; sourceTree = "<group>"; };
 		AB7EE6CD25E933E700DF26D6 /* MotivationViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MotivationViewController.swift; sourceTree = "<group>"; };
 		AB7EE6CE25E933E700DF26D6 /* MotivationViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = MotivationViewController.xib; sourceTree = "<group>"; };
 		AB7EE6D325ED1C3400DF26D6 /* UILabel+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UILabel+Extension.swift"; sourceTree = "<group>"; };
@@ -744,6 +743,7 @@
 		AB9D83262762342100DD0792 /* LoadingMainViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoadingMainViewController.swift; sourceTree = "<group>"; };
 		AB9D83272762342100DD0792 /* LoadingMainViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = LoadingMainViewController.xib; sourceTree = "<group>"; };
 		ABB325A225E7E66300314830 /* UITabbarController+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UITabbarController+Extension.swift"; sourceTree = "<group>"; };
+		ABB9DDD827B6758300313FA1 /* Balance.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = Balance.mp3; sourceTree = "<group>"; };
 		ABC60A8A25D57886000A4323 /* MainViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainViewController.swift; sourceTree = "<group>"; };
 		ABC60A8B25D57886000A4323 /* MainViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = MainViewController.xib; sourceTree = "<group>"; };
 		ABC62940277099B2001D7FEF /* MainViewTracker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainViewTracker.swift; sourceTree = "<group>"; };
@@ -1696,7 +1696,7 @@
 			children = (
 				AB0F694A26DF873100679EBB /* Activation.mp3 */,
 				AB3FC91C260B483200F0A36B /* Awaking.mp3 */,
-				AB7DA5D926C2F0E100F7B34D /* Balance.mp3 */,
+				ABB9DDD827B6758300313FA1 /* Balance.mp3 */,
 				AB472E1326CFAAB6007FA8A7 /* Concentration.mp3 */,
 				AB472E3326D3E21E007FA8A7 /* Creation.mp3 */,
 				AB3FC91D260B483200F0A36B /* Relax.mp3 */,
@@ -2438,14 +2438,13 @@
 				AB3427FF25D53E4900C30B61 /* Frameworks */,
 				AB34280025D53E4900C30B61 /* Resources */,
 				3160ADB2DBF06094C73C4F33 /* [CP] Embed Pods Frameworks */,
+				61C42DDDBC9B31A546F6367C /* [CP] Copy Pods Resources */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 			);
 			name = Gromi;
-			packageProductDependencies = (
-			);
 			productName = Gromi;
 			productReference = AB34280225D53E4900C30B61 /* Gromi.app */;
 			productType = "com.apple.product-type.application";
@@ -2474,8 +2473,6 @@
 				ru,
 			);
 			mainGroup = AB3427F925D53E4900C30B61;
-			packageReferences = (
-			);
 			productRefGroup = AB34280325D53E4900C30B61 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -2535,7 +2532,6 @@
 				AB5BA8912695C12300026FEA /* Pushildo_idle_03.gif in Resources */,
 				AB3A245425DAB2F800755EC7 /* af_en2_003_Relieve Anxiety.mp3 in Resources */,
 				AB20E62B25F0D5EB00159F06 /* ChangeLanguageViewController.xib in Resources */,
-				AB7DA5DA26C2F0E100F7B34D /* Balance.mp3 in Resources */,
 				AB8D014426035485006D6686 /* AllBreathViewController.xib in Resources */,
 				AB3A244F25DAB2F800755EC7 /* af_en2_016_Daily.mp3 in Resources */,
 				AB5BA91A2698562100026FEA /* Skalinara_idle_04.gif in Resources */,
@@ -2722,6 +2718,7 @@
 				AB3A24D025DC0B0C00755EC7 /* af_ru2_004_Уверенность.mp3 in Resources */,
 				AB5BA9162698562100026FEA /* Skalinara_idle_03.gif in Resources */,
 				AB3A245625DAB2F800755EC7 /* af_en2_007_Money.mp3 in Resources */,
+				ABB9DDD927B6758300313FA1 /* Balance.mp3 in Resources */,
 				AB3FC923260B483200F0A36B /* Relax.mp3 in Resources */,
 				AB3FC910260A3ABC00F0A36B /* NotificationInfoView.xib in Resources */,
 				AB3A246025DAB2F800755EC7 /* af_en2_002_Self.mp3 in Resources */,
@@ -2789,6 +2786,23 @@
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
 			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
+		61C42DDDBC9B31A546F6367C /* [CP] Copy Pods Resources */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-Gromi/Pods-Gromi-resources-${CONFIGURATION}-input-files.xcfilelist",
+			);
+			name = "[CP] Copy Pods Resources";
+			outputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-Gromi/Pods-Gromi-resources-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-Gromi/Pods-Gromi-resources.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
 		AB3A237025D682AB00755EC7 /* ShellScript */ = {

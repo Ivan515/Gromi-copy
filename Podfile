@@ -30,4 +30,19 @@ pod 'FBSDKCoreKit', '11.0.0'
 pod 'FBSDKLoginKit', '11.0.0'
 pod 'FBSDKShareKit', '11.0.0'
 
+
+    pod 'APDAdColonyAdapter', '2.11.1.2'
+    pod 'APDAppLovinAdapter', '2.11.1.2'
+    pod 'APDBidMachineAdapter', '2.11.1.2' # Required
+    pod 'APDFacebookAudienceAdapter', '2.11.1.2'
+    #pod 'APDGoogleAdMobAdapter', '2.11.1.2'
+    pod 'APDIronSourceAdapter', '2.11.1.2'
+    pod 'APDMyTargetAdapter', '2.11.1.2'
+    pod 'APDOguryAdapter', '2.11.1.1'
+    pod 'APDUnityAdapter', '2.11.1.1'
+    pod 'APDVungleAdapter', '2.11.1.2'
+    pod 'APDYandexAdapter', '2.11.1.1'
+
+
+
 end

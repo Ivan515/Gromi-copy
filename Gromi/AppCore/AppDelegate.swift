@@ -12,6 +12,7 @@ import Amplitude
 import Firebase
 import AppsFlyerLib
 import FBSDKCoreKit
+import Appodeal
 
 @main
 class AppDelegate: UIResponder, UIApplicationDelegate {
@@ -51,7 +52,10 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         
         ApplicationDelegate.shared.application(application, didFinishLaunchingWithOptions: launchOptions)
         
-        
+        Appodeal.initialize(withApiKey: "469ce8c19e3ec1fe43f20d7ac5815134b220f5bdb5d5b625", types: [.rewardedVideo])
+//        Appodeal.initialize(withApiKey: "469ce8c19e3ec1fe43f20d7ac5815134b220f5bdb5d5b625", types: [.rewardedVideo], hasConsent: consent)
+//        Appodeal.setTestingEnabled(true)
+        Appodeal.setLogLevel(.verbose)
 //        fetchConfig()
         //замедление анимаций
 //        window?.layer.speed = 0.1
