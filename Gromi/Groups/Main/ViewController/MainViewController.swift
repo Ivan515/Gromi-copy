@@ -172,8 +172,10 @@ extension MainViewController {
     func checkForLoading() {
         if UserDefaults.standard.get(key: .needToUseRemoteConfing) as? Bool ?? false {
             if UIApplication.topViewController() != self {return}
-            let vc = LoadingMainViewController.loadFromNib()
+//            let vc = LoadingMainViewController.loadFromNib()
+            let vc = PaywallViewController()
             vc.modalPresentationStyle = .fullScreen
+            vc.modalTransitionStyle = .crossDissolve
             present(vc, animated: false, completion: nil)
         }
     }
@@ -387,3 +389,4 @@ extension MainViewController: AppodealRewardedVideoDelegate {
         print(wasFullyWatched)
     }
 }
+

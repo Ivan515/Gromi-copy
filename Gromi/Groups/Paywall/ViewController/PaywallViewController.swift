@@ -1,0 +1,125 @@
+//
+//  PaywallViewController.swift
+//  Gromi
+//
+//  Created by Ivan Apet on 16.02.22.
+//
+
+import UIKit
+
+class PaywallViewController: UIViewController {
+    
+    @IBOutlet weak var restoreBtn: UIButton!
+    @IBOutlet weak var topView: UIView!
+    
+    @IBOutlet weak var topCircle: UIView!
+    @IBOutlet weak var topRoundView: UIView!
+    
+    @IBOutlet weak var titleLbl: UILabel!
+    
+    @IBOutlet weak var adLbl1: UILabel!
+    @IBOutlet weak var adLbl2: UILabel!
+    @IBOutlet weak var adLbl3: UILabel!
+    
+    @IBOutlet weak var priceLbl: UILabel!
+    
+    @IBOutlet weak var continueBtn: UIButton!
+    @IBOutlet weak var restoreView: PaywallRestoreView!
+    
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        configure()
+    }
+    
+    @IBAction func closeAction(_ sender: Any) {
+        dismiss(animated: true)
+    }
+    
+    @IBAction func continueAction(_ sender: Any) {
+        
+    }
+
+}
+
+extension PaywallViewController {
+    func configure() {
+        view.clipsToBounds = true
+        
+        view.backgroundColor = UIColor(red: 0.9, green: 0.9, blue: 0.9, alpha: 1)
+        restoreView.backgroundColor = .clear
+        
+        
+       
+
+        topView.layer.addSublayer(makeGradient(forView: topView))
+        
+//        topRoundView.layer.cornerRadius = 120
+        topRoundView.layer.cornerRadius = 270
+        topRoundView.backgroundColor = UIColor(red: 0.9, green: 0.9, blue: 0.9, alpha: 1)
+        
+        topCircle.makeRound()
+        let circleGradient = makeGradient(forView: topCircle)
+        circleGradient.cornerRadius = topCircle.frame.height / 2
+        topCircle.layer.addSublayer(circleGradient)
+        
+        continueBtn.baseConfig()
+        continueBtn.backgroundColor = UIColor().hex("007AFF")
+        continueBtn.titleLabel?.font = UIFont.systemFont(ofSize: 18, weight: .semibold)
+        continueBtn.setTitle("Continue".localized, for: .normal)
+        continueBtn.setTitleColor(.white, for: .normal)
+        
+        titleLbl.text = "Go Premium".localized
+        
+        let gradient = getGradientLayer(bounds: titleLbl.bounds)
+        titleLbl.textColor = gradientColor(bounds: titleLbl.bounds, gradientLayer: gradient)
+        
+//        let gradient = titleLbl.getGradientLayer(bounds: titleLbl.bounds)
+//        titleLbl.textColor = titleLbl.gradientColor(bounds: titleLbl.bounds, gradientLayer: gradient)
+        
+        
+        
+        
+        adLbl1.text = "Unlimited grow time".localized
+        adLbl2.text = "Множитель семян".localized
+        adLbl3.text = "No ads".localized
+        
+        priceLbl.text = "Only $14.99 / year"
+        priceLbl.font = UIFont.systemFont(ofSize: 16, weight: .semibold)
+        
+        restoreBtn.titleLabel?.font = UIFont.systemFont(ofSize: 14, weight: .medium)
+        restoreBtn.setTitle("Restore".localized, for: .normal)
+        restoreBtn.setTitleColor(UIColor().hex("F3F9FF"), for: .normal)
+    }
+    
+    func makeGradient(forView: UIView) -> CAGradientLayer {
+        let gradient = CAGradientLayer()
+        gradient.frame =  CGRect(origin: CGPoint.zero, size: forView.frame.size)
+        gradient.colors =  [UIColor().hex("09BDD6").cgColor, UIColor().hex("1D68D9").cgColor]
+        return gradient
+    }
+    
+    func gradientColor(bounds: CGRect, gradientLayer :CAGradientLayer) -> UIColor? {
+        //We are creating UIImage to get gradient color.
+        UIGraphicsBeginImageContext(gradientLayer.bounds.size)
+        gradientLayer.render(in: UIGraphicsGetCurrentContext()!)
+        let image = UIGraphicsGetImageFromCurrentImageContext()
+        UIGraphicsEndImageContext()
+        return UIColor(patternImage: image!)
+    }
+    func getGradientLayer(bounds : CGRect) -> CAGradientLayer{
+        let gradient = CAGradientLayer()
+        gradient.frame = bounds
+        gradient.colors = [UIColor().hex("09BDD6").cgColor,UIColor().hex("1D68D9").cgColor]
+        // start and end points
+        gradient.startPoint = CGPoint(x: 0.0, y: 0.25)
+        gradient.endPoint = CGPoint(x: 0, y: 1)
+        return gradient
+    }
+
+//    let textView = UITextView(frame: CGRect(x: 0, y: 0, width: 400, height: 400))
+//    textView.font = UIFont.boldSystemFont(ofSize:50)
+//    textView.textAlignment = .center
+//    textView.text = "Hello World!"
+//    let gradient = getGradientLayer(bounds: textView.bounds)
+//    textView.textColor = gradientColor(bounds: textView.bounds, gradientLayer: gradient)
+}

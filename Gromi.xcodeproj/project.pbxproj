@@ -367,6 +367,10 @@
 		ABC7459E25D5835D0099E848 /* Constants.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABC7459D25D5835D0099E848 /* Constants.swift */; };
 		ABC745A125D585320099E848 /* UIViewController+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABC745A025D585320099E848 /* UIViewController+Extension.swift */; };
 		ABCD94B025D5761000CDD383 /* UITableView+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABCD94AF25D5761000CDD383 /* UITableView+Extension.swift */; };
+		ABCF687327BCE76B00433C45 /* PaywallViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABCF687127BCE76B00433C45 /* PaywallViewController.swift */; };
+		ABCF687427BCE76B00433C45 /* PaywallViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = ABCF687227BCE76B00433C45 /* PaywallViewController.xib */; };
+		ABCF687727BCF26200433C45 /* PaywallRestoreView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABCF687627BCF26200433C45 /* PaywallRestoreView.swift */; };
+		ABCF687927BCF26D00433C45 /* PaywallRestoreView.xib in Resources */ = {isa = PBXBuildFile; fileRef = ABCF687827BCF26D00433C45 /* PaywallRestoreView.xib */; };
 		ABD8073E25E53278001989C6 /* TreeCollectionCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABD8073C25E53278001989C6 /* TreeCollectionCell.swift */; };
 		ABD8073F25E53278001989C6 /* TreeCollectionCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = ABD8073D25E53278001989C6 /* TreeCollectionCell.xib */; };
 		ABD8074525E535DF001989C6 /* NewTreesTableCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABD8074325E535DF001989C6 /* NewTreesTableCell.swift */; };
@@ -759,6 +763,10 @@
 		ABC7459D25D5835D0099E848 /* Constants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Constants.swift; sourceTree = "<group>"; };
 		ABC745A025D585320099E848 /* UIViewController+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIViewController+Extension.swift"; sourceTree = "<group>"; };
 		ABCD94AF25D5761000CDD383 /* UITableView+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UITableView+Extension.swift"; sourceTree = "<group>"; };
+		ABCF687127BCE76B00433C45 /* PaywallViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaywallViewController.swift; sourceTree = "<group>"; };
+		ABCF687227BCE76B00433C45 /* PaywallViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = PaywallViewController.xib; sourceTree = "<group>"; };
+		ABCF687627BCF26200433C45 /* PaywallRestoreView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaywallRestoreView.swift; sourceTree = "<group>"; };
+		ABCF687827BCF26D00433C45 /* PaywallRestoreView.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = PaywallRestoreView.xib; sourceTree = "<group>"; };
 		ABD701AF2729AB7F00B4250A /* AppsFlyerLib.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = AppsFlyerLib.xcframework; path = Pods/AppsFlyerFramework/AppsFlyerLib.xcframework; sourceTree = "<group>"; };
 		ABD8073C25E53278001989C6 /* TreeCollectionCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TreeCollectionCell.swift; sourceTree = "<group>"; };
 		ABD8073D25E53278001989C6 /* TreeCollectionCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = TreeCollectionCell.xib; sourceTree = "<group>"; };
@@ -2129,6 +2137,7 @@
 		ABC60A8525D57681000A4323 /* Groups */ = {
 			isa = PBXGroup;
 			children = (
+				ABCF686F27BCE75300433C45 /* Paywall */,
 				ABEDC550276B463B00A81032 /* HardUpdate */,
 				AB9D8317275E2A0E00DD0792 /* WellDoneAward */,
 				AB32B790271482E100EEF591 /* NotificationAccess */,
@@ -2256,6 +2265,33 @@
 				ABC7459825D581570099E848 /* AllAffirmationsViewController.xib */,
 			);
 			path = ViewController;
+			sourceTree = "<group>";
+		};
+		ABCF686F27BCE75300433C45 /* Paywall */ = {
+			isa = PBXGroup;
+			children = (
+				ABCF687527BCF23A00433C45 /* View */,
+				ABCF687027BCE75900433C45 /* ViewController */,
+			);
+			path = Paywall;
+			sourceTree = "<group>";
+		};
+		ABCF687027BCE75900433C45 /* ViewController */ = {
+			isa = PBXGroup;
+			children = (
+				ABCF687127BCE76B00433C45 /* PaywallViewController.swift */,
+				ABCF687227BCE76B00433C45 /* PaywallViewController.xib */,
+			);
+			path = ViewController;
+			sourceTree = "<group>";
+		};
+		ABCF687527BCF23A00433C45 /* View */ = {
+			isa = PBXGroup;
+			children = (
+				ABCF687627BCF26200433C45 /* PaywallRestoreView.swift */,
+				ABCF687827BCF26D00433C45 /* PaywallRestoreView.xib */,
+			);
+			path = View;
 			sourceTree = "<group>";
 		};
 		ABD8073925E53254001989C6 /* Cell */ = {
@@ -2585,6 +2621,7 @@
 				AB3A240625DAAFFB00755EC7 /* af_ru1_006_Карьера.mp3 in Resources */,
 				AB5BA9112698562100026FEA /* Skalinara_04.gif in Resources */,
 				AB3A24CF25DC0B0C00755EC7 /* af_ru2_002_Для себя.mp3 in Resources */,
+				ABCF687927BCF26D00433C45 /* PaywallRestoreView.xib in Resources */,
 				AB3A240125DAAFFB00755EC7 /* af_ru1_019_Ум.mp3 in Resources */,
 				AB5BA8F8269855C700026FEA /* Scalindo_idle_04.gif in Resources */,
 				AB5BA8E92695D2F000026FEA /* Willowa_idle_06.gif in Resources */,
@@ -2677,6 +2714,7 @@
 				AB5FC00F25E3FFE60065FD27 /* ProfileViewController.xib in Resources */,
 				AB5BA8E52695D2F000026FEA /* Willowa_05.gif in Resources */,
 				AB1CF3BB27A7F001007ADBA0 /* NewToolTipViewController.xib in Resources */,
+				ABCF687427BCE76B00433C45 /* PaywallViewController.xib in Resources */,
 				AB3A24CD25DC0B0C00755EC7 /* af_ru2_009_Для отношений.mp3 in Resources */,
 				AB20E71725FB67C300159F06 /* AffirmationVoiceCollectionCell.xib in Resources */,
 				AB3A24F225DE784600755EC7 /* StatisticView.xib in Resources */,
@@ -2853,6 +2891,7 @@
 				AB3A237325D6848100755EC7 /* R.generated.swift in Sources */,
 				AB9D83282762342100DD0792 /* LoadingMainViewController.swift in Sources */,
 				AB8D014326035485006D6686 /* AllBreathViewController.swift in Sources */,
+				ABCF687727BCF26200433C45 /* PaywallRestoreView.swift in Sources */,
 				AB20E69325F7755900159F06 /* BreathViewController.swift in Sources */,
 				AB3A24FD25DEBAA100755EC7 /* TotalProgressView.swift in Sources */,
 				AB20E71625FB67C300159F06 /* AffirmationVoiceCollectionCell.swift in Sources */,
@@ -2926,6 +2965,7 @@
 				ABDD0BB42791BD4B009E7832 /* RegularityCollectionCell.swift in Sources */,
 				AB3A250825DEC20000755EC7 /* BreathViewModel.swift in Sources */,
 				ABD8074C25E559E5001989C6 /* YourTableCell.swift in Sources */,
+				ABCF687327BCE76B00433C45 /* PaywallViewController.swift in Sources */,
 				AB20E5F025EF8E0D00159F06 /* InfoView.swift in Sources */,
 				AB3A250525DEC1F600755EC7 /* AffirmationViewModel.swift in Sources */,
 				AB3FC8BE2604DAB700F0A36B /* TaskViewController.swift in Sources */,

@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="19529" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_1" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="19519"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="PaywallRestoreView" customModule="Gromi" customModuleProvider="target">
+            <connections>
+                <outlet property="privacyBtn" destination="EP5-HH-bME" id="3W6-FM-mM1"/>
+                <outlet property="termsBtn" destination="0Us-l0-3QS" id="Xb5-z4-sei"/>
+            </connections>
+        </placeholder>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <view contentMode="scaleToFill" insetsLayoutMarginsFromSafeArea="NO" id="WYB-1n-hKr">
+            <rect key="frame" x="0.0" y="0.0" width="414" height="236"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="0Us-l0-3QS">
+                    <rect key="frame" x="0.0" y="0.0" width="206.5" height="236"/>
+                    <inset key="titleEdgeInsets" minX="15" minY="0.0" maxX="15" maxY="0.0"/>
+                    <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                    <state key="normal" title="Button"/>
+                    <connections>
+                        <action selector="termsAction:" destination="-1" eventType="touchUpInside" id="edm-QA-uOP"/>
+                    </connections>
+                </button>
+                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="EP5-HH-bME">
+                    <rect key="frame" x="207.5" y="0.0" width="206.5" height="236"/>
+                    <inset key="titleEdgeInsets" minX="15" minY="0.0" maxX="15" maxY="0.0"/>
+                    <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                    <state key="normal" title="Button"/>
+                    <connections>
+                        <action selector="privacyAction:" destination="-1" eventType="touchUpInside" id="VIH-Cc-fov"/>
+                    </connections>
+                </button>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Any-a8-lTv">
+                    <rect key="frame" x="206.5" y="110" width="1" height="16"/>
+                    <color key="backgroundColor" red="0.47450980392156861" green="0.52941176470588236" blue="0.63529411764705879" alpha="1" colorSpace="calibratedRGB"/>
+                    <constraints>
+                        <constraint firstAttribute="width" constant="1" id="Hyn-A5-F0a"/>
+                        <constraint firstAttribute="height" constant="16" id="sHN-X2-Mgx"/>
+                    </constraints>
+                </view>
+            </subviews>
+            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+            <constraints>
+                <constraint firstItem="EP5-HH-bME" firstAttribute="top" secondItem="WYB-1n-hKr" secondAttribute="top" id="2pV-z5-36r"/>
+                <constraint firstItem="Any-a8-lTv" firstAttribute="centerY" secondItem="WYB-1n-hKr" secondAttribute="centerY" id="VXo-qV-GdT"/>
+                <constraint firstItem="EP5-HH-bME" firstAttribute="width" secondItem="0Us-l0-3QS" secondAttribute="width" id="Vdp-IU-Y2J"/>
+                <constraint firstItem="0Us-l0-3QS" firstAttribute="leading" secondItem="WYB-1n-hKr" secondAttribute="leading" id="c3c-ba-kpA"/>
+                <constraint firstItem="EP5-HH-bME" firstAttribute="leading" secondItem="Any-a8-lTv" secondAttribute="trailing" id="cfe-Tc-gjT"/>
+                <constraint firstItem="0Us-l0-3QS" firstAttribute="top" secondItem="WYB-1n-hKr" secondAttribute="top" id="fXW-TS-aXS"/>
+                <constraint firstAttribute="bottom" secondItem="EP5-HH-bME" secondAttribute="bottom" id="gxJ-jo-F03"/>
+                <constraint firstAttribute="bottom" secondItem="0Us-l0-3QS" secondAttribute="bottom" id="l1g-fN-Jbj"/>
+                <constraint firstItem="Any-a8-lTv" firstAttribute="leading" secondItem="0Us-l0-3QS" secondAttribute="trailing" id="mND-mn-WS5"/>
+                <constraint firstAttribute="trailing" secondItem="EP5-HH-bME" secondAttribute="trailing" id="vMQ-4o-rUA"/>
+            </constraints>
+            <freeformSimulatedSizeMetrics key="simulatedDestinationMetrics"/>
+            <point key="canvasLocation" x="128.98550724637681" y="548.4375"/>
+        </view>
+    </objects>
+</document>

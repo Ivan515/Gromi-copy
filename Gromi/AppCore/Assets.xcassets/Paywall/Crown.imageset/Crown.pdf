@@ -1,0 +1,119 @@
+%PDF-1.7
+
+1 0 obj
+  << /Length 2 0 R
+     /Range [ 0.000000 1.000000 0.000000 1.000000 0.000000 1.000000 ]
+     /Domain [ 0.000000 1.000000 ]
+     /FunctionType 4
+  >>
+stream
+{  0.034896 exch 0.741188 exch 0.837500 exch dup 0.000000 gt { exch pop exch pop exch pop dup 0.000000 sub 0.078453 mul 0.034896 add exch dup 0.000000 sub -0.333254 mul 0.741188 add exch dup 0.000000 sub 0.012503 mul 0.837500 add exch } if dup 0.999800 gt { exch pop exch pop exch pop 0.113333 exch 0.408000 exch 0.850000 exch } if pop }
+endstream
+endobj
+
+2 0 obj
+  337
+endobj
+
+3 0 obj
+  << /Pattern << /P1 << /Matrix [ 0.000000 -27.999998 27.999998 0.000000 -22.749998 35.000000 ]
+                        /Shading << /Coords [ 0.000000 0.000000 1.000000 0.000000 ]
+                                    /ColorSpace /DeviceRGB
+                                    /Function 1 0 R
+                                    /Domain [ 0.000000 1.000000 ]
+                                    /ShadingType 2
+                                    /Extend [ true true ]
+                                 >>
+                        /PatternType 2
+                        /Type /Pattern
+                     >> >> >>
+endobj
+
+4 0 obj
+  << /Length 5 0 R >>
+stream
+/DeviceRGB CS
+/DeviceRGB cs
+q
+1.000000 0.000000 -0.000000 1.000000 5.250000 7.000000 cm
+/Pattern cs
+/P1 scn
+15.750000 21.000000 m
+21.000000 11.900002 l
+26.250000 16.625002 l
+25.024998 10.500002 l
+6.474999 10.500002 l
+5.250000 16.625002 l
+10.500000 11.900002 l
+15.750000 21.000000 l
+h
+15.750000 28.000000 m
+9.625000 17.500002 l
+0.000000 26.250000 l
+3.500000 7.000004 l
+28.000000 7.000004 l
+31.500000 26.250000 l
+21.875000 17.500002 l
+15.750000 28.000000 l
+h
+28.000000 3.500002 m
+3.500000 3.500002 l
+3.500000 1.750004 l
+3.500000 0.700003 4.200000 0.000004 5.250000 0.000004 c
+26.250000 0.000004 l
+27.299999 0.000004 28.000000 0.700003 28.000000 1.750004 c
+28.000000 3.500002 l
+h
+f
+n
+Q
+
+endstream
+endobj
+
+5 0 obj
+  683
+endobj
+
+6 0 obj
+  << /Annots []
+     /Type /Page
+     /MediaBox [ 0.000000 0.000000 42.000000 42.000000 ]
+     /Resources 3 0 R
+     /Contents 4 0 R
+     /Parent 7 0 R
+  >>
+endobj
+
+7 0 obj
+  << /Kids [ 6 0 R ]
+     /Count 1
+     /Type /Pages
+  >>
+endobj
+
+8 0 obj
+  << /Pages 7 0 R
+     /Type /Catalog
+  >>
+endobj
+
+xref
+0 9
+0000000000 65535 f
+0000000010 00000 n
+0000000531 00000 n
+0000000553 00000 n
+0000001179 00000 n
+0000001918 00000 n
+0000001940 00000 n
+0000002113 00000 n
+0000002187 00000 n
+trailer
+<< /ID [ (some) (id) ]
+   /Root 8 0 R
+   /Size 9
+>>
+startxref
+2246
+%%EOF
