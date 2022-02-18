@@ -26,9 +26,26 @@ class PaywallViewController: UIViewController {
     @IBOutlet weak var continueBtn: UIButton!
     @IBOutlet weak var restoreView: PaywallRestoreView!
     
+    @IBOutlet weak var circleHeight: NSLayoutConstraint!
+    @IBOutlet weak var treeHeight: NSLayoutConstraint!
+    @IBOutlet weak var topViewHeight: NSLayoutConstraint!
+    @IBOutlet weak var startTopConstraint: NSLayoutConstraint!
+    @IBOutlet weak var startBotConstraint: NSLayoutConstraint!
+    @IBOutlet weak var btnTopConstraint: NSLayoutConstraint!
+    
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         configure()
+    }
+    
+    override func viewDidLayoutSubviews() {
+        super.viewDidLayoutSubviews()
+        topView.layer.addSublayer(makeGradient(forView: topView))
+        
+        let circleGradient = makeGradient(forView: topCircle)
+        circleGradient.cornerRadius = topCircle.frame.height / 2
+        topCircle.layer.addSublayer(circleGradient)
     }
     
     @IBAction func closeAction(_ sender: Any) {
@@ -43,24 +60,17 @@ class PaywallViewController: UIViewController {
 
 extension PaywallViewController {
     func configure() {
+        configureConstraints()
         view.clipsToBounds = true
         
         view.backgroundColor = UIColor(red: 0.9, green: 0.9, blue: 0.9, alpha: 1)
         restoreView.backgroundColor = .clear
-        
-        
-       
-
-        topView.layer.addSublayer(makeGradient(forView: topView))
         
 //        topRoundView.layer.cornerRadius = 120
         topRoundView.layer.cornerRadius = 270
         topRoundView.backgroundColor = UIColor(red: 0.9, green: 0.9, blue: 0.9, alpha: 1)
         
         topCircle.makeRound()
-        let circleGradient = makeGradient(forView: topCircle)
-        circleGradient.cornerRadius = topCircle.frame.height / 2
-        topCircle.layer.addSublayer(circleGradient)
         
         continueBtn.baseConfig()
         continueBtn.backgroundColor = UIColor().hex("007AFF")
@@ -73,12 +83,6 @@ extension PaywallViewController {
         let gradient = getGradientLayer(bounds: titleLbl.bounds)
         titleLbl.textColor = gradientColor(bounds: titleLbl.bounds, gradientLayer: gradient)
         
-//        let gradient = titleLbl.getGradientLayer(bounds: titleLbl.bounds)
-//        titleLbl.textColor = titleLbl.gradientColor(bounds: titleLbl.bounds, gradientLayer: gradient)
-        
-        
-        
-        
         adLbl1.text = "Unlimited grow time".localized
         adLbl2.text = "Множитель семян".localized
         adLbl3.text = "No ads".localized
@@ -89,6 +93,15 @@ extension PaywallViewController {
         restoreBtn.titleLabel?.font = UIFont.systemFont(ofSize: 14, weight: .medium)
         restoreBtn.setTitle("Restore".localized, for: .normal)
         restoreBtn.setTitleColor(UIColor().hex("F3F9FF"), for: .normal)
+    }
+    
+    func configureConstraints() {
+        circleHeight .constant = SCREEN_SIZE.height > 800 ? 263 : 200
+        treeHeight.constant = SCREEN_SIZE.height > 800 ? 455 : 350
+        topViewHeight.constant = SCREEN_SIZE.height > 800 ? 350 : 255
+        startTopConstraint.constant = SCREEN_SIZE.height > 800 ? 30 : 15
+        startBotConstraint.constant = SCREEN_SIZE.height > 800 ? 25 : 13
+        btnTopConstraint.constant = SCREEN_SIZE.height > 800 ? 20 : 10
     }
     
     func makeGradient(forView: UIView) -> CAGradientLayer {

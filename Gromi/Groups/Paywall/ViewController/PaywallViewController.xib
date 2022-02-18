@@ -14,14 +14,20 @@
                 <outlet property="adLbl1" destination="Fl6-hF-Bke" id="pz6-wI-exQ"/>
                 <outlet property="adLbl2" destination="eu6-Ws-Tgh" id="IOH-eN-z1K"/>
                 <outlet property="adLbl3" destination="ZGN-GP-V2M" id="7ym-AE-h4o"/>
+                <outlet property="btnTopConstraint" destination="4fm-Pp-Rhj" id="K6E-hX-WyW"/>
+                <outlet property="circleHeight" destination="4Lq-md-mIe" id="3gz-hX-jeO"/>
                 <outlet property="continueBtn" destination="sJx-3w-Row" id="djc-bK-dbh"/>
                 <outlet property="priceLbl" destination="vZE-jY-tIB" id="SNw-J7-Mm4"/>
                 <outlet property="restoreBtn" destination="ZX3-rp-OS0" id="hmN-5X-vXB"/>
                 <outlet property="restoreView" destination="Q3a-Re-9qd" id="iuW-ct-X32"/>
+                <outlet property="startBotConstraint" destination="tJc-Ou-aBx" id="35c-ef-InV"/>
+                <outlet property="startTopConstraint" destination="ef5-rj-1uU" id="Q6n-Zb-FUZ"/>
                 <outlet property="titleLbl" destination="dsf-u3-AuR" id="YeG-Bm-C3u"/>
                 <outlet property="topCircle" destination="KFo-tk-6SD" id="Hhx-PS-kCS"/>
                 <outlet property="topRoundView" destination="8cZ-im-CCH" id="at7-Cu-57S"/>
                 <outlet property="topView" destination="hEh-d4-zJx" id="PpF-4q-SEi"/>
+                <outlet property="topViewHeight" destination="Yhh-Kf-vuA" id="tCu-ge-Ico"/>
+                <outlet property="treeHeight" destination="KHX-gw-TYE" id="79Q-8k-UpV"/>
                 <outlet property="view" destination="i5M-Pr-FkT" id="sfx-zR-JGt"/>
             </connections>
         </placeholder>
@@ -49,7 +55,7 @@
                     <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                     <constraints>
                         <constraint firstAttribute="height" constant="263" id="4Lq-md-mIe"/>
-                        <constraint firstAttribute="width" constant="263" id="B2b-l5-yXf"/>
+                        <constraint firstAttribute="width" secondItem="KFo-tk-6SD" secondAttribute="height" multiplier="1:1" id="jRC-je-4Ng"/>
                     </constraints>
                 </view>
                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="foY-6q-AiJ">
