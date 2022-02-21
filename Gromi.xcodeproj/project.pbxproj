@@ -230,6 +230,8 @@
 		AB3FC923260B483200F0A36B /* Relax.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = AB3FC91D260B483200F0A36B /* Relax.mp3 */; };
 		AB40144225D54CE50081D004 /* UIView+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB40144125D54CE50081D004 /* UIView+Extension.swift */; };
 		AB40145625D551700081D004 /* UIColor+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB40145525D551700081D004 /* UIColor+Extension.swift */; };
+		AB460BEC27C388E800EDE0AC /* TreeOfferViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB460BEA27C388E800EDE0AC /* TreeOfferViewController.swift */; };
+		AB460BED27C388E800EDE0AC /* TreeOfferViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB460BEB27C388E800EDE0AC /* TreeOfferViewController.xib */; };
 		AB472E1426CFAAB6007FA8A7 /* Concentration.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = AB472E1326CFAAB6007FA8A7 /* Concentration.mp3 */; };
 		AB472E3426D3E21E007FA8A7 /* Creation.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = AB472E3326D3E21E007FA8A7 /* Creation.mp3 */; };
 		AB4B1F5726E212260039DBEF /* SmallTaskDetailsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB4B1F5526E212260039DBEF /* SmallTaskDetailsViewController.swift */; };
@@ -625,6 +627,8 @@
 		AB3FC91D260B483200F0A36B /* Relax.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = Relax.mp3; sourceTree = "<group>"; };
 		AB40144125D54CE50081D004 /* UIView+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIView+Extension.swift"; sourceTree = "<group>"; };
 		AB40145525D551700081D004 /* UIColor+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIColor+Extension.swift"; sourceTree = "<group>"; };
+		AB460BEA27C388E800EDE0AC /* TreeOfferViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TreeOfferViewController.swift; sourceTree = "<group>"; };
+		AB460BEB27C388E800EDE0AC /* TreeOfferViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = TreeOfferViewController.xib; sourceTree = "<group>"; };
 		AB472E1326CFAAB6007FA8A7 /* Concentration.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = Concentration.mp3; sourceTree = "<group>"; };
 		AB472E3326D3E21E007FA8A7 /* Creation.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = Creation.mp3; sourceTree = "<group>"; };
 		AB4B1F5526E212260039DBEF /* SmallTaskDetailsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmallTaskDetailsViewController.swift; sourceTree = "<group>"; };
@@ -1771,6 +1775,23 @@
 			path = Core;
 			sourceTree = "<group>";
 		};
+		AB460BE827C388BC00EDE0AC /* TreeOffer */ = {
+			isa = PBXGroup;
+			children = (
+				AB460BE927C388D900EDE0AC /* ViewController */,
+			);
+			path = TreeOffer;
+			sourceTree = "<group>";
+		};
+		AB460BE927C388D900EDE0AC /* ViewController */ = {
+			isa = PBXGroup;
+			children = (
+				AB460BEA27C388E800EDE0AC /* TreeOfferViewController.swift */,
+				AB460BEB27C388E800EDE0AC /* TreeOfferViewController.xib */,
+			);
+			path = ViewController;
+			sourceTree = "<group>";
+		};
 		AB4B1F5326E212110039DBEF /* SmallTaskDetails */ = {
 			isa = PBXGroup;
 			children = (
@@ -2137,6 +2158,7 @@
 		ABC60A8525D57681000A4323 /* Groups */ = {
 			isa = PBXGroup;
 			children = (
+				AB460BE827C388BC00EDE0AC /* TreeOffer */,
 				ABCF686F27BCE75300433C45 /* Paywall */,
 				ABEDC550276B463B00A81032 /* HardUpdate */,
 				AB9D8317275E2A0E00DD0792 /* WellDoneAward */,
@@ -2675,6 +2697,7 @@
 				AB20E63D25F0F83300159F06 /* ViewWithTextField.xib in Resources */,
 				AB5BA90F2698562100026FEA /* Skalinara_fin.gif in Resources */,
 				AB2433932767838400473433 /* GoogleService-Info.plist in Resources */,
+				AB460BED27C388E800EDE0AC /* TreeOfferViewController.xib in Resources */,
 				AB5BA88D2695C12300026FEA /* Pushildo_idle_06.gif in Resources */,
 				AB5BA88E2695C12300026FEA /* Pushildo_idle_05.gif in Resources */,
 				AB20E60825EFB50F00159F06 /* RemindersTableCell.xib in Resources */,
@@ -2926,6 +2949,7 @@
 				AB20E63925F0F81B00159F06 /* ViewWithTextField.swift in Sources */,
 				AB7004A525D571C40002D475 /* BaseNibView.swift in Sources */,
 				AB4B1F5726E212260039DBEF /* SmallTaskDetailsViewController.swift in Sources */,
+				AB460BEC27C388E800EDE0AC /* TreeOfferViewController.swift in Sources */,
 				AB29C4C425D56F9600E89FCD /* NibLoadableView.swift in Sources */,
 				AB3FC8AA2604A97100F0A36B /* OnboardingCollectionCell.swift in Sources */,
 				AB34280A25D53E4900C30B61 /* ViewController.swift in Sources */,
