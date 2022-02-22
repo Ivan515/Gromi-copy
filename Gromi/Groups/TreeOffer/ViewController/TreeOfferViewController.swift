@@ -66,11 +66,7 @@ extension TreeOfferViewController {
         topLbl.textColor = UIColor("23314B")
     }
     
-    func makeGradient(forView: UIView) -> CAGradientLayer {
-//        let gradient = CAGradientLayer()
-//        gradient.frame =  CGRect(origin: CGPoint.zero, size: forView.frame.size)
-//        gradient.colors =  [UIColor().hex("20BCED").cgColor, UIColor().hex("E778F9").cgColor]
-        
+    func makeGradient(forView: UIView) -> CAGradientLayer {        
         let gradient: CAGradientLayer = CAGradientLayer()
 
         gradient.colors = [UIColor().hex("20BCED").cgColor, UIColor().hex("E778F9").cgColor]

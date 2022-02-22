@@ -32,6 +32,7 @@ class MainTabBarController: UITabBarController, UITabBarControllerDelegate {
 
     override func viewDidLoad() {
         super.viewDidLoad()
+        delegate = self
         addCustomTabBarView()
         hideTabBarBorder()
     }
@@ -78,7 +79,7 @@ extension MainTabBarController {
         }
         
         if fromView != toView {
-            UIView.transition(from: fromView, to: toView, duration: 0.3, options: [.transitionFlipFromLeft], completion: nil)
+            UIView.transition(from: fromView, to: toView, duration: 0.3, options: [.transitionCrossDissolve], completion: nil)
         }
         
         return true

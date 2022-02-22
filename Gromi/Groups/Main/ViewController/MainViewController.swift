@@ -17,6 +17,7 @@ class MainViewController: UIViewController {
     @IBOutlet weak var trackerView: MainViewTracker!
 //    @IBOutlet weak var rectangleBtnsView: RectangleBtnsView!
     
+    @IBOutlet weak var treeOfferView: TreeOfferView!
     
     var router: MainVcRouter!
     private var counterLbl: UILabel!
@@ -167,6 +168,7 @@ extension MainViewController {
         
         
         trackerView.set(delegate: self, isShow: isTrackerExpiriment)
+        treeOfferView.delegate = self
     }
     
     func checkForLoading() {
@@ -244,7 +246,7 @@ extension MainViewController {
 //        if UIApplication.topViewController()?.classForCoder == LoadingMainViewController.self {
 //        UIApplication.topViewController()?.dismiss(animated: true, completion: nil)
 //        }
-        isTrackerExpiriment = RemoteConfigManager.shared.getBoolValue(.trackerEnabled)
+//        isTrackerExpiriment = RemoteConfigManager.shared.getBoolValue(.trackerEnabled)
         trackerView.set(delegate: self, isShow: isTrackerExpiriment)
         let isFree = RemoteConfigManager.shared.getBoolValue(.freeUser)
         UserDefaults.standard.save(value: isFree, key: .isFreeUser)
@@ -279,9 +281,10 @@ extension MainViewController: MainActivityDelegate {
     
     // Affirmation circle btn
     func openAffirmationTask(isOnboard: Bool) {
-        Appodeal.showAd(.rewardedVideo, rootViewController: self)
-        Appodeal.setRewardedVideoDelegate(self)
-        return
+//        Appodeal.showAd(.rewardedVideo, rootViewController: self)
+//        Appodeal.setRewardedVideoDelegate(self)
+//        return
+        
         guard let progressTask = DatabaseManager.shared.getInProgressTask() else {return}
         if let isFreeUserExp = UserDefaults.standard.get(key: .isFreeUser) as? Bool, isFreeUserExp == false { // экспиримент
             let affDoneTasks = UserDefaults.standard.get(key: .taskCountAffirmations) as? Int ?? 0
@@ -390,3 +393,11 @@ extension MainViewController: AppodealRewardedVideoDelegate {
     }
 }
 
+extension MainViewController: OfferMainViewDelegate {
+    func openOffer() {
+        let vc = TreeOfferViewController()
+        vc.modalTransitionStyle = .crossDissolve
+        vc.modalPresentationStyle = .overFullScreen
+        present(vc, animated: true, completion: nil)
+    }
+}

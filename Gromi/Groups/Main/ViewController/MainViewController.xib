@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="19455" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="19529" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
     <device id="retina6_1" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="19454"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="19519"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
@@ -13,6 +13,7 @@
             <connections>
                 <outlet property="mainView" destination="xlv-vo-Mo5" id="7UH-21-CQr"/>
                 <outlet property="trackerView" destination="cl2-1b-67v" id="CkR-IQ-hKh"/>
+                <outlet property="treeOfferView" destination="Hjn-Bi-QXZ" id="jkN-qS-lJT"/>
                 <outlet property="view" destination="i5M-Pr-FkT" id="sfx-zR-JGt"/>
             </connections>
         </placeholder>
@@ -32,6 +33,14 @@
                         <constraint firstAttribute="height" constant="146" id="oR3-5G-Y9g"/>
                     </constraints>
                 </view>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Hjn-Bi-QXZ" customClass="TreeOfferView" customModule="Gromi" customModuleProvider="target">
+                    <rect key="frame" x="17" y="61" width="151" height="73"/>
+                    <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="73" id="Vcj-Fb-3d9"/>
+                        <constraint firstAttribute="width" constant="151" id="rUy-7a-cgf"/>
+                    </constraints>
+                </view>
             </subviews>
             <viewLayoutGuide key="safeArea" id="fnl-2z-Ty3"/>
             <color key="backgroundColor" systemColor="systemBackgroundColor"/>
@@ -41,10 +50,12 @@
                 <constraint firstItem="cl2-1b-67v" firstAttribute="top" secondItem="i5M-Pr-FkT" secondAttribute="top" id="NRl-iA-EqW"/>
                 <constraint firstItem="xlv-vo-Mo5" firstAttribute="top" secondItem="i5M-Pr-FkT" secondAttribute="top" id="ZbN-WS-uxC"/>
                 <constraint firstItem="xlv-vo-Mo5" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" id="b5T-Ly-MGv"/>
+                <constraint firstItem="Hjn-Bi-QXZ" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="17" id="gh8-m0-WyU"/>
+                <constraint firstItem="Hjn-Bi-QXZ" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" constant="17" id="n0c-ij-Mwc"/>
                 <constraint firstAttribute="bottom" secondItem="xlv-vo-Mo5" secondAttribute="bottom" id="nFQ-fx-hvB"/>
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="cl2-1b-67v" secondAttribute="trailing" id="rU4-FT-5Gn"/>
             </constraints>
-            <point key="canvasLocation" x="139" y="153"/>
+            <point key="canvasLocation" x="137.68115942028987" y="152.67857142857142"/>
         </view>
     </objects>
     <resources>

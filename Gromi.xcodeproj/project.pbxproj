@@ -232,6 +232,8 @@
 		AB40145625D551700081D004 /* UIColor+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB40145525D551700081D004 /* UIColor+Extension.swift */; };
 		AB460BEC27C388E800EDE0AC /* TreeOfferViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB460BEA27C388E800EDE0AC /* TreeOfferViewController.swift */; };
 		AB460BED27C388E800EDE0AC /* TreeOfferViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB460BEB27C388E800EDE0AC /* TreeOfferViewController.xib */; };
+		AB460BF027C3DCC200EDE0AC /* TreeOfferView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB460BEF27C3DCC200EDE0AC /* TreeOfferView.swift */; };
+		AB460BF227C3DCD000EDE0AC /* TreeOfferView.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB460BF127C3DCD000EDE0AC /* TreeOfferView.xib */; };
 		AB472E1426CFAAB6007FA8A7 /* Concentration.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = AB472E1326CFAAB6007FA8A7 /* Concentration.mp3 */; };
 		AB472E3426D3E21E007FA8A7 /* Creation.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = AB472E3326D3E21E007FA8A7 /* Creation.mp3 */; };
 		AB4B1F5726E212260039DBEF /* SmallTaskDetailsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB4B1F5526E212260039DBEF /* SmallTaskDetailsViewController.swift */; };
@@ -629,6 +631,8 @@
 		AB40145525D551700081D004 /* UIColor+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIColor+Extension.swift"; sourceTree = "<group>"; };
 		AB460BEA27C388E800EDE0AC /* TreeOfferViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TreeOfferViewController.swift; sourceTree = "<group>"; };
 		AB460BEB27C388E800EDE0AC /* TreeOfferViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = TreeOfferViewController.xib; sourceTree = "<group>"; };
+		AB460BEF27C3DCC200EDE0AC /* TreeOfferView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TreeOfferView.swift; sourceTree = "<group>"; };
+		AB460BF127C3DCD000EDE0AC /* TreeOfferView.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = TreeOfferView.xib; sourceTree = "<group>"; };
 		AB472E1326CFAAB6007FA8A7 /* Concentration.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = Concentration.mp3; sourceTree = "<group>"; };
 		AB472E3326D3E21E007FA8A7 /* Creation.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = Creation.mp3; sourceTree = "<group>"; };
 		AB4B1F5526E212260039DBEF /* SmallTaskDetailsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmallTaskDetailsViewController.swift; sourceTree = "<group>"; };
@@ -1792,6 +1796,15 @@
 			path = ViewController;
 			sourceTree = "<group>";
 		};
+		AB460BEE27C3DC8D00EDE0AC /* TreeOffer */ = {
+			isa = PBXGroup;
+			children = (
+				AB460BEF27C3DCC200EDE0AC /* TreeOfferView.swift */,
+				AB460BF127C3DCD000EDE0AC /* TreeOfferView.xib */,
+			);
+			path = TreeOffer;
+			sourceTree = "<group>";
+		};
 		AB4B1F5326E212110039DBEF /* SmallTaskDetails */ = {
 			isa = PBXGroup;
 			children = (
@@ -1812,6 +1825,7 @@
 		AB4BFB8D27206A5600A57919 /* View */ = {
 			isa = PBXGroup;
 			children = (
+				AB460BEE27C3DC8D00EDE0AC /* TreeOffer */,
 				AB1CF3B127A3ED9C007ADBA0 /* NewBtns */,
 				ABC6293F27709971001D7FEF /* Tracker */,
 				AB4BFB9027206A7900A57919 /* MainTreeView.swift */,
@@ -2692,6 +2706,7 @@
 				AB5BA8FD269855C700026FEA /* Scalindo_fin.gif in Resources */,
 				AB3A249C25DAB35200755EC7 /* af_en3_018_Common.mp3 in Resources */,
 				AB1CF3C027A7F082007ADBA0 /* CustomAlertView.xib in Resources */,
+				AB460BF227C3DCD000EDE0AC /* TreeOfferView.xib in Resources */,
 				AB5BA8BE2695D24B00026FEA /* Willowost_02.gif in Resources */,
 				AB3A24D125DC0B0C00755EC7 /* af_ru2_005_Возможности.mp3 in Resources */,
 				AB20E63D25F0F83300159F06 /* ViewWithTextField.xib in Resources */,
@@ -2969,6 +2984,7 @@
 				AB32B7942714834500EEF591 /* NotificationAccessViewController.swift in Sources */,
 				AB20E62A25F0D5EB00159F06 /* ChangeLanguageViewController.swift in Sources */,
 				AB3FC914260B40DD00F0A36B /* MainVcRouter.swift in Sources */,
+				AB460BF027C3DCC200EDE0AC /* TreeOfferView.swift in Sources */,
 				AB3A24B325DAD0F400755EC7 /* UserDefaults+Extension.swift in Sources */,
 				AB365F5F274D1ED500524F2A /* TotalTreesView.swift in Sources */,
 				AB32B78E27143AD300EEF591 /* OnboardCollectionCellV2.swift in Sources */,

@@ -86,11 +86,12 @@ class MainTreeView: BaseNibView {
         configureProgressView(progressView: progressBreath, fillColor: #colorLiteral(red: 0, green: 0.4710169435, blue: 1, alpha: 1))
         
         progressTask.startAngle = 90
-        progressTask.progressThickness = 0.2
+        progressTask.progressThickness = 0.3
         progressTask.trackColor = .clear
-        progressTask.progressColors = [UIColor().hex("34C759")]
-        progressTask.progressThickness = 0.2
-        progressTask.glowMode = .noGlow
+//        progressTask.progressColors = [UIColor().hex("34C759")]
+        progressTask.set(colors: UIColor("E778F9"), UIColor("20BCED"))
+        progressTask.progressThickness = 0.3
+        progressTask.glowMode = .reverse
         progressTask.roundedCorners = true
         
         newBtnsBotConstraint.constant = SCREEN_SIZE.height > 700 ? 131 : 60
