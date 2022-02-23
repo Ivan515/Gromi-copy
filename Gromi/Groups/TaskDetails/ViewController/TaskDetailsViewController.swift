@@ -228,10 +228,8 @@ class TaskDetailsViewController: UIViewController {
         
         if self.isOnboard {
             UserDefaults.standard.save(value: true, key: .isOnboardingDone)
-            self.view.window!.rootViewController?.dismiss(animated: true, completion: {
-                NotificationCenter.default.post(name: .onboardEnded, object: nil)
-                AnalyticsManager.shared.logEvent(name: "Onboarding", properties: ["finished":"1"])
-            })
+            AnalyticsManager.shared.logEvent(name: "Onboarding", properties: ["finished":"1"])
+            openPaywall()
             return
         }
         NotificationCenter.default.post(name: .progressBreathChanged, object: nil) // для обновления
@@ -344,6 +342,16 @@ extension TaskDetailsViewController {
         givesRoundView.backgroundColor = .clear
         
         costCircleView.backgroundColor = .clear
+    }
+}
+
+extension TaskDetailsViewController {
+    func openPaywall() {
+        let vc = PaywallViewController()
+        vc.modalTransitionStyle = .crossDissolve
+        vc.modalPresentationStyle = .overFullScreen
+        vc.isOnboard = true
+        present(vc, animated: true)
     }
 }
 

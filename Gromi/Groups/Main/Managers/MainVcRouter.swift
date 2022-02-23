@@ -212,6 +212,14 @@ extension MainVcRouter {
         vc.modalTransitionStyle = .crossDissolve
         present(vc: vc)
     }
+    
+    func openPaywall() {
+        let vc = PaywallViewController()
+        vc.modalPresentationStyle = .fullScreen
+        vc.modalTransitionStyle = .crossDissolve
+        UserDefaults.standard.save(value: true, key: .paywallAutoShow)
+        present(vc: vc)
+    }
 }
 
 // MARK: -

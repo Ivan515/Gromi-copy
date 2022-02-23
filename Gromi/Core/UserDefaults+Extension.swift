@@ -86,6 +86,8 @@ enum UserDefaultKeys: String {
     
     case isNewOnboard = "isNewOnboard"
     
+    case paywallAutoShow = "paywallAutoShow"
+    
     
     // MARK: -
     // MARK: - ****** Для статистики ******

@@ -34,6 +34,8 @@ class PaywallViewController: UIViewController {
     @IBOutlet weak var btnTopConstraint: NSLayoutConstraint!
     
     
+    var isOnboard = false
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         configure()
@@ -49,6 +51,12 @@ class PaywallViewController: UIViewController {
     }
     
     @IBAction func closeAction(_ sender: Any) {
+        if isOnboard {
+            self.view.window!.rootViewController?.dismiss(animated: true, completion: {
+                NotificationCenter.default.post(name: .onboardEnded, object: nil)
+            })
+            return
+        }
         dismiss(animated: true)
     }
     

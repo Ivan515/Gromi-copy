@@ -80,6 +80,17 @@ class MainViewController: UIViewController {
     @objc func onboardEndedAction() {
         progressTask = DatabaseManager.shared.getInProgressTask()
         reload()
+        
+            
+         
+        if UserDefaults.standard.get(key: .pushPermissionShowed) == nil {
+            router.openPushPermissions()
+            return
+        }
+        router.openToolTips(state: .affirm)
+    }
+    
+    @objc func paywallClosed() {
         if UserDefaults.standard.get(key: .pushPermissionShowed) == nil {
             router.openPushPermissions()
             return
@@ -174,8 +185,7 @@ extension MainViewController {
     func checkForLoading() {
         if UserDefaults.standard.get(key: .needToUseRemoteConfing) as? Bool ?? false {
             if UIApplication.topViewController() != self {return}
-//            let vc = LoadingMainViewController.loadFromNib()
-            let vc = PaywallViewController()
+            let vc = LoadingMainViewController.loadFromNib()
             vc.modalPresentationStyle = .fullScreen
             vc.modalTransitionStyle = .crossDissolve
             present(vc, animated: false, completion: nil)
@@ -243,10 +253,6 @@ extension MainViewController {
     }
     
     @objc func remoteConfigUpdate() {
-//        if UIApplication.topViewController()?.classForCoder == LoadingMainViewController.self {
-//        UIApplication.topViewController()?.dismiss(animated: true, completion: nil)
-//        }
-//        isTrackerExpiriment = RemoteConfigManager.shared.getBoolValue(.trackerEnabled)
         trackerView.set(delegate: self, isShow: isTrackerExpiriment)
         let isFree = RemoteConfigManager.shared.getBoolValue(.freeUser)
         UserDefaults.standard.save(value: isFree, key: .isFreeUser)
