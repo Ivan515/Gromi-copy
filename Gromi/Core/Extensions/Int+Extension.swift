@@ -47,5 +47,9 @@ extension Int {
     func convertMinsTo() -> (hours: Int, minutes: Int) {
         return (self / 60, (self % 60) % 60)
     }
+    
+    func convertMinsToDaysHours() -> (days: Int, hours: Int) {
+        return ((self / 60) / 24, (self / 60) % 24)//, (self % 60) % 60)
+    }
 }
 

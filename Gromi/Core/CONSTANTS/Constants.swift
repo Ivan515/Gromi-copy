@@ -27,6 +27,8 @@ let TIME_TO_DEAD_AFTER_TASK = IS_Production ? 2880 : 10 // 24 h
 let TIME_TO_DEAD_AFTER_DAYLI_TASK = IS_Production ? 4320 : 20 // 48 hour
 var TIME_TO_TREE_DEAD = UserDefaults.standard.get(key: .minutesToDeaadTree) as? Int ?? 0
 
+let PALM_OFFER_TIME = 4320 //mins (3 day)
+
 func BUILD_INFO() -> String {
     let dictionary = Bundle.main.infoDictionary!
     let version = dictionary["CFBundleShortVersionString"] as! String

@@ -88,6 +88,8 @@ enum UserDefaultKeys: String {
     
     case paywallAutoShow = "paywallAutoShow"
     
+    case palmOfferMinutes = "palmOfferMinutes"
+    
     
     // MARK: -
     // MARK: - ****** Для статистики ******

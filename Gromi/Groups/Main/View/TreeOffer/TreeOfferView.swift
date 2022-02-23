@@ -17,14 +17,43 @@ class TreeOfferView: BaseNibView {
     @IBOutlet weak var textLbl: UILabel!
     
     weak var delegate: OfferMainViewDelegate?
+    
+    private var timer: Timer?
+    private var minutes: Int!
 
     override func awakeFromNib() {
         super.awakeFromNib()
         configure()
+        
+        if let min = UserDefaults.standard.get(key: .palmOfferMinutes) as? Int, min > 0 {
+            minutes = min
+            timer = Timer.scheduledTimer(timeInterval: 60.0, target: self, selector: #selector(timerAction), userInfo: nil, repeats: true)
+            timerAction()
+            return
+        }
+        //remove this view
     }
     
     @IBAction func offerAction(_ sender: Any) {
         delegate?.openOffer()
+    }
+    
+    @objc func timerAction() {
+        minutes -= 1
+        if minutes <= 0 {
+            stopTimer()
+            //remove view
+            return
+        }
+        UserDefaults.standard.save(value: minutes ?? 0, key: .palmOfferMinutes)
+        let time = minutes.convertMinsToDaysHours()
+        let str = "DD:hh".localized(arguments: ["\(time.days)", "\(time.hours)"])
+        textLbl.text = str
+    }
+    
+    func stopTimer() {
+        timer?.invalidate()
+        timer = nil
     }
     
 }
@@ -33,7 +62,7 @@ extension TreeOfferView {
     func configure() {
         textLbl.font = UIFont.systemFont(ofSize: 14, weight: .semibold)
         textLbl.textColor = .white
-        textLbl.text = "1д 12ч"
+        textLbl.text = ""
         
         viewWithText.layoutIfNeeded()
         
@@ -51,7 +80,7 @@ extension TreeOfferView {
         gradient.locations = [0.0 , 1.0]
         gradient.startPoint = CGPoint(x: 0.0, y: 1.0)
         gradient.endPoint = CGPoint(x: 0.8, y: 1.0)
-        gradient.frame = CGRect(x: 0.0, y: 0.0, width: forView.frame.size.width, height: forView.frame.size.height)
+        gradient.frame = CGRect(x: 0.0, y: 0.0, width: 96.66666666666667, height: forView.frame.size.height)
         
         
         return gradient

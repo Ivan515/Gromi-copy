@@ -188,6 +188,7 @@ extension AppDelegate {
     func configure() {
         configureRealm()
 //        configureLocalNotifications()
+        configureLimitedPalmOfferTime()
         configureLanguage()
         configureNavigation()
         configureTab()
@@ -195,6 +196,7 @@ extension AppDelegate {
         configureReader()
         configureAnalytics()
         fetchConfig()
+        
         UserDefaults.standard.save(value: true, key: .needToUseRemoteConfing)
         
         if UserDefaults.standard.get(key: .fistLaunch) == nil {
@@ -204,6 +206,13 @@ extension AppDelegate {
         }
         
         DatabaseManager.shared.updateLocalProfile()
+    }
+    
+    func configureLimitedPalmOfferTime() {
+        if let _ = UserDefaults.standard.get(key: .palmOfferMinutes) as? Int {
+            return
+        }
+        UserDefaults.standard.save(value: PALM_OFFER_TIME, key: .palmOfferMinutes)
     }
     
     func configureAnalytics() {

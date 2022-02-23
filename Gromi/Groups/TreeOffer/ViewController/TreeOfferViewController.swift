@@ -18,6 +18,8 @@ class TreeOfferViewController: UIViewController {
     
     @IBOutlet weak var topView: UIView!
     @IBOutlet weak var topLbl: UILabel!
+    
+    @IBOutlet weak var timeLbl: UILabel!
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -64,6 +66,14 @@ extension TreeOfferViewController {
         topLbl.font = UIFont.systemFont(ofSize: 14, weight: .semibold)
         topLbl.text = "РЕДКАЯ НАХОДКА"
         topLbl.textColor = UIColor("23314B")
+        
+        timeLbl.font = UIFont.systemFont(ofSize: 16, weight: .semibold)
+        timeLbl.textColor = .white
+        
+        let minutes = UserDefaults.standard.get(key: .palmOfferMinutes) as? Int ?? 0
+        let time = minutes.convertMinsToDaysHours()
+        let str = "DD:hh".localized(arguments: ["\(time.days)", "\(time.hours)"])
+        timeLbl.text = str
     }
     
     func makeGradient(forView: UIView) -> CAGradientLayer {        
