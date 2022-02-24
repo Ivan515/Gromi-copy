@@ -230,10 +230,14 @@
 		AB3FC923260B483200F0A36B /* Relax.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = AB3FC91D260B483200F0A36B /* Relax.mp3 */; };
 		AB40144225D54CE50081D004 /* UIView+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB40144125D54CE50081D004 /* UIView+Extension.swift */; };
 		AB40145625D551700081D004 /* UIColor+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB40145525D551700081D004 /* UIColor+Extension.swift */; };
+
 		AB460BEC27C388E800EDE0AC /* TreeOfferViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB460BEA27C388E800EDE0AC /* TreeOfferViewController.swift */; };
 		AB460BED27C388E800EDE0AC /* TreeOfferViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB460BEB27C388E800EDE0AC /* TreeOfferViewController.xib */; };
 		AB460BF027C3DCC200EDE0AC /* TreeOfferView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB460BEF27C3DCC200EDE0AC /* TreeOfferView.swift */; };
 		AB460BF227C3DCD000EDE0AC /* TreeOfferView.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB460BF127C3DCD000EDE0AC /* TreeOfferView.xib */; };
+
+		AB460BF427C6890D00EDE0AC /* Balance.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = AB460BF327C6890D00EDE0AC /* Balance.mp3 */; };
+
 		AB472E1426CFAAB6007FA8A7 /* Concentration.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = AB472E1326CFAAB6007FA8A7 /* Concentration.mp3 */; };
 		AB472E3426D3E21E007FA8A7 /* Creation.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = AB472E3326D3E21E007FA8A7 /* Creation.mp3 */; };
 		AB4B1F5726E212260039DBEF /* SmallTaskDetailsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB4B1F5526E212260039DBEF /* SmallTaskDetailsViewController.swift */; };
@@ -629,10 +633,14 @@
 		AB3FC91D260B483200F0A36B /* Relax.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = Relax.mp3; sourceTree = "<group>"; };
 		AB40144125D54CE50081D004 /* UIView+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIView+Extension.swift"; sourceTree = "<group>"; };
 		AB40145525D551700081D004 /* UIColor+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIColor+Extension.swift"; sourceTree = "<group>"; };
+
 		AB460BEA27C388E800EDE0AC /* TreeOfferViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TreeOfferViewController.swift; sourceTree = "<group>"; };
 		AB460BEB27C388E800EDE0AC /* TreeOfferViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = TreeOfferViewController.xib; sourceTree = "<group>"; };
 		AB460BEF27C3DCC200EDE0AC /* TreeOfferView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TreeOfferView.swift; sourceTree = "<group>"; };
 		AB460BF127C3DCD000EDE0AC /* TreeOfferView.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = TreeOfferView.xib; sourceTree = "<group>"; };
+
+		AB460BF327C6890D00EDE0AC /* Balance.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = Balance.mp3; sourceTree = "<group>"; };
+
 		AB472E1326CFAAB6007FA8A7 /* Concentration.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = Concentration.mp3; sourceTree = "<group>"; };
 		AB472E3326D3E21E007FA8A7 /* Creation.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = Creation.mp3; sourceTree = "<group>"; };
 		AB4B1F5526E212260039DBEF /* SmallTaskDetailsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmallTaskDetailsViewController.swift; sourceTree = "<group>"; };
@@ -1712,7 +1720,9 @@
 			children = (
 				AB0F694A26DF873100679EBB /* Activation.mp3 */,
 				AB3FC91C260B483200F0A36B /* Awaking.mp3 */,
-				ABB9DDD827B6758300313FA1 /* Balance.mp3 */,
+
+				AB460BF327C6890D00EDE0AC /* Balance.mp3 */,
+
 				AB472E1326CFAAB6007FA8A7 /* Concentration.mp3 */,
 				AB472E3326D3E21E007FA8A7 /* Creation.mp3 */,
 				AB3FC91D260B483200F0A36B /* Relax.mp3 */,
@@ -2794,7 +2804,9 @@
 				AB3A24D025DC0B0C00755EC7 /* af_ru2_004_Уверенность.mp3 in Resources */,
 				AB5BA9162698562100026FEA /* Skalinara_idle_03.gif in Resources */,
 				AB3A245625DAB2F800755EC7 /* af_en2_007_Money.mp3 in Resources */,
-				ABB9DDD927B6758300313FA1 /* Balance.mp3 in Resources */,
+
+				AB460BF427C6890D00EDE0AC /* Balance.mp3 in Resources */,
+
 				AB3FC923260B483200F0A36B /* Relax.mp3 in Resources */,
 				AB3FC910260A3ABC00F0A36B /* NotificationInfoView.xib in Resources */,
 				AB3A246025DAB2F800755EC7 /* af_en2_002_Self.mp3 in Resources */,
@@ -3134,7 +3146,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = Gromi/Gromi.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 6;
+				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = ECY5US287K;
 				ENABLE_TESTABILITY = YES;
 				FRAMEWORK_SEARCH_PATHS = (
@@ -3148,7 +3160,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0.16;
+				MARKETING_VERSION = 1.0.17;
 				PRODUCT_BUNDLE_IDENTIFIER = com.pyrat.gromi;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = PRODUCTION;
@@ -3227,7 +3239,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = Gromi/Gromi.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 6;
+				CURRENT_PROJECT_VERSION = 1;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = ECY5US287K;
 				FRAMEWORK_SEARCH_PATHS = (
@@ -3241,7 +3253,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0.16;
+				MARKETING_VERSION = 1.0.17;
 				PRODUCT_BUNDLE_IDENTIFIER = com.pyrat.gromi;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "TESTFLIGHT DEBUG DEVELOP";
@@ -3320,7 +3332,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = Gromi/Gromi.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 6;
+				CURRENT_PROJECT_VERSION = 1;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = ECY5US287K;
 				FRAMEWORK_SEARCH_PATHS = (
@@ -3334,7 +3346,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0.16;
+				MARKETING_VERSION = 1.0.17;
 				PRODUCT_BUNDLE_IDENTIFIER = com.pyrat.gromi;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "TESTFLIGHT DEBUG";
