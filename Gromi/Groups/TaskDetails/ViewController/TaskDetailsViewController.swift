@@ -65,6 +65,8 @@ class TaskDetailsViewController: UIViewController {
     var isCompleted = false
     var isOnboard = false
     
+    var isNeedTabAfterClose = false
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         configure()
@@ -89,6 +91,13 @@ class TaskDetailsViewController: UIViewController {
         taskDetailsBackView.configureSmallShadow(blackOpacity: 0.7)
         view.layoutIfNeeded()
         isFirst = false
+    }
+    
+    override func viewWillDisappear(_ animated: Bool) {
+        super.viewWillDisappear(animated)
+        if isNeedTabAfterClose {
+            tabBarController?.setTabBar(hidden: false)
+        }
     }
     
     func set(model: TaskModel) {

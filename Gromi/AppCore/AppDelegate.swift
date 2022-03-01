@@ -88,17 +88,24 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     
     func applicationWillTerminate(_ application: UIApplication) {
         configureTreeReminder()
+        UserDefaults.standard.save(value: Date(), key: .closeDate)
     }
     
     func applicationDidEnterBackground(_ application: UIApplication) {
         configureTreeReminder()
         checkNotifications()
+        UserDefaults.standard.save(value: Date(), key: .closeDate)
     }
     
     func applicationDidBecomeActive(_ application: UIApplication) {
         AppsFlyerLib.shared().start()
         appBecomeActive()
     }
+
+    func applicationWillResignActive(_ application: UIApplication) {
+        print()
+    }
+    
 }
 
 extension AppDelegate {
@@ -106,6 +113,20 @@ extension AppDelegate {
         reloadMain()
         reloadProfile()
         checkDate() // дни подряд. Так как прилага редко выгружается
+        palmOfferTimeConfig()
+    }
+    
+    func palmOfferTimeConfig() {
+        if let d = UserDefaults.standard.get(key: .closeDate) as? Date {
+            let dif = d.fullDistance(from: Date(), resultIn: .minute) ?? 0
+            
+            let curVal = UserDefaults.standard.get(key: .palmOfferMinutes) as? Int ?? 0
+            if curVal - dif > 0 {
+                UserDefaults.standard.save(value: curVal - dif, key: .palmOfferMinutes)
+                NotificationCenter.default.post(name: .updateOfferTime, object: nil)
+            }
+            
+        }
     }
     
     func reloadProfile() {
@@ -210,9 +231,11 @@ extension AppDelegate {
     
     func configureLimitedPalmOfferTime() {
         if let _ = UserDefaults.standard.get(key: .palmOfferMinutes) as? Int {
+            palmOfferTimeConfig()
             return
         }
         UserDefaults.standard.save(value: PALM_OFFER_TIME, key: .palmOfferMinutes)
+        
     }
     
     func configureAnalytics() {

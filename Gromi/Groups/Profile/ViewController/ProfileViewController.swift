@@ -150,6 +150,10 @@ extension ProfileViewController: UITableViewDataSource {
         for task in completedTasks {
             r.removeAll(where: {$0.id == task.id})
         }
+        
+        if UserDefaults.standard.get(key: .isHavePalm) == nil {
+            r.removeAll(where: {$0.id == 1000})
+        }
         return r
         
     }

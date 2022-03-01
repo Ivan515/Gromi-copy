@@ -88,7 +88,8 @@ enum UserDefaultKeys: String {
     
     case paywallAutoShow = "paywallAutoShow"
     
-    case palmOfferMinutes = "palmOfferMinutes"
+    case palmOfferMinutes = "palmOfferMinutes"  // оставшиеся минуты предложения
+    case closeDate = "closeDate"
     
     
     // MARK: -
@@ -104,6 +105,8 @@ enum UserDefaultKeys: String {
     case needToUseRemoteConfing = "needToUseRemoteConfing"
     
     case isFreeUser = "isFreeUser" // экспиримент: можно выполнять любые действия для роста дерева
+    
+    case isHavePalm = "isHavePalm"
     
     var key: String {
         return rawValue

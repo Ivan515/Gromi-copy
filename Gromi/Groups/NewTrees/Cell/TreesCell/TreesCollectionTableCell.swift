@@ -56,6 +56,10 @@ class TreesCollectionTableCell: UITableViewCell {
         
         if res.isEmpty {res = AllTasksArray}
         
+        if UserDefaults.standard.get(key: .isHavePalm) == nil {
+            res.removeAll(where: {$0.id == 1000})
+        }
+        
         return res
     }
     

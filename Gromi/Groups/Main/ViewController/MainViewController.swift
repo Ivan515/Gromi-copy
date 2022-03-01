@@ -179,7 +179,9 @@ extension MainViewController {
         
         
         trackerView.set(delegate: self, isShow: isTrackerExpiriment)
-        treeOfferView.delegate = self
+        if let tov = treeOfferView {
+            tov.delegate = self
+        }
     }
     
     func checkForLoading() {
@@ -402,8 +404,26 @@ extension MainViewController: AppodealRewardedVideoDelegate {
 extension MainViewController: OfferMainViewDelegate {
     func openOffer() {
         let vc = TreeOfferViewController()
+        vc.delegate = self
         vc.modalTransitionStyle = .crossDissolve
         vc.modalPresentationStyle = .overFullScreen
         present(vc, animated: true, completion: nil)
+    }
+}
+
+extension MainViewController: TreeOfferDelegate {
+    func openPalmOffer() {
+        
+        // тут сначала функция покупки
+        treeOfferView.remove()
+        // после покупки открываем детали
+        
+        let vc = TaskDetailsViewController()
+        if let m = AllTasksArray.first(where: {$0.id == 1000}) {
+            vc.set(model: m)
+            vc.isCompleted = false
+            vc.isNeedTabAfterClose = true
+            navigationController?.pushViewController(vc, animated: true)
+        }
     }
 }

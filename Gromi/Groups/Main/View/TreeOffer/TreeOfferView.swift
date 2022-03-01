@@ -23,6 +23,7 @@ class TreeOfferView: BaseNibView {
 
     override func awakeFromNib() {
         super.awakeFromNib()
+        NotificationCenter.default.addObserver(self, selector: #selector(timerAction), name: .updateOfferTime, object: nil)
         configure()
         
         if let min = UserDefaults.standard.get(key: .palmOfferMinutes) as? Int, min > 0 {
@@ -39,15 +40,21 @@ class TreeOfferView: BaseNibView {
     }
     
     @objc func timerAction() {
+        minutes = UserDefaults.standard.get(key: .palmOfferMinutes) as? Int ?? 0
         minutes -= 1
         if minutes <= 0 {
-            stopTimer()
-            //remove view
+            remove()
             return
         }
         UserDefaults.standard.save(value: minutes ?? 0, key: .palmOfferMinutes)
+        var str = ""
         let time = minutes.convertMinsToDaysHours()
-        let str = "DD:hh".localized(arguments: ["\(time.days)", "\(time.hours)"])
+        if time.hours == 0 {
+            let ttime = minutes.convertMinsTo()
+            str = "HH:mm".localized(arguments: ["\(ttime.hours)", "\(ttime.minutes)"])
+        } else {
+            str = "DD:hh".localized(arguments: ["\(time.days)", "\(time.hours)"])
+        }
         textLbl.text = str
     }
     
@@ -56,10 +63,21 @@ class TreeOfferView: BaseNibView {
         timer = nil
     }
     
+    func remove() {
+        stopTimer()
+        NotificationCenter.default.removeObserver(self)
+        removeFromSuperview()
+    }
+    
 }
 
 extension TreeOfferView {
     func configure() {
+        if let a = UserDefaults.standard.get(key: .isHavePalm) as? Bool, a {
+            remove()
+            return
+        }
+        
         textLbl.font = UIFont.systemFont(ofSize: 14, weight: .semibold)
         textLbl.textColor = .white
         textLbl.text = ""

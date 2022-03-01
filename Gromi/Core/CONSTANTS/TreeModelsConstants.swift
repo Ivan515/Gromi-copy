@@ -18,6 +18,7 @@ let AllTasksArray: [TaskModel] = [
                               R.file.tindoel_03Gif()!, R.file.tindoel_idle_03Gif()!,
                               R.file.tindoel_finGif()!]),
           stepForChangeImg: [0,1,2]),
+    
     .init(id: 2, affiramtionsRepeatCount: 9, breathRepeatCount: 9, seedsRewardCount: 30, treeCost: 30, minimalDaysCount: 3,
           availableAffirmationsPerDay: 3, availableBreathPerDay: 3,
           treeModel:
@@ -31,6 +32,7 @@ let AllTasksArray: [TaskModel] = [
                 R.file.pushista_finGif()!
                   ]),
           stepForChangeImg: [0,6,12,18]),
+    
     .init(id: 3, affiramtionsRepeatCount: 15, breathRepeatCount: 15, seedsRewardCount: 50, treeCost: 50, minimalDaysCount: 5,
           availableAffirmationsPerDay: 3, availableBreathPerDay: 3,
           treeModel:
@@ -46,6 +48,7 @@ let AllTasksArray: [TaskModel] = [
                 R.file.pushildo_finGif()!
                   ]),
             stepForChangeImg: [0,6,12,18,24,30]),
+    
 //    .init(id: 4, affiramtionsRepeatCount: 9, breathRepeatCount: 9, seedsRewardCount: 50, treeCost: 200, minimalDaysCount: 2,
 //          availableAffirmationsPerDay: 3, availableBreathPerDay: 3,
 //          treeModel:
@@ -73,6 +76,7 @@ let AllTasksArray: [TaskModel] = [
                 R.file.scalindo_finGif()!
                   ]),
           stepForChangeImg: [0,8,16,24]),
+    
     .init(id: 7, affiramtionsRepeatCount: 20, breathRepeatCount: 20, seedsRewardCount: 90, treeCost: 400, minimalDaysCount: 5,
           availableAffirmationsPerDay: 2, availableBreathPerDay: 2,
           treeModel:
@@ -88,6 +92,7 @@ let AllTasksArray: [TaskModel] = [
                 R.file.skalinara_finGif()!
             ]),
           stepForChangeImg: [0,8,16,24,32,40]),
+    
     .init(id: 5, affiramtionsRepeatCount: 30, breathRepeatCount: 30, seedsRewardCount: 100, treeCost: 1000, minimalDaysCount: 5,
           availableAffirmationsPerDay: 2, availableBreathPerDay: 1,
           treeModel:
@@ -103,6 +108,23 @@ let AllTasksArray: [TaskModel] = [
                         R.file.willowa_finGif()!
                       ]),
           stepForChangeImg: [0,12,24,36,48,60]),
+    
+    
+        .init(id: 1000, affiramtionsRepeatCount: 10, breathRepeatCount: 10, seedsRewardCount: 50, treeCost: 0, minimalDaysCount: 5,
+              availableAffirmationsPerDay: 2, availableBreathPerDay: 1,
+              treeModel:
+                    .init(name: "Palmara", mainImgName: R.image.palmara.name, completedImgName: R.image.palmara.name, stageCount: 6,
+                          growDurationsArr: [2.0, 2.0, 1.8, 1.88 , 2.0, 2.6, 3.16],
+                          arrOfURLs: [
+                            R.file.palm_01Gif()!, R.file.palm_01_idle_01Gif()!,
+                            R.file.palm_02Gif()!, R.file.palm_01_idle_02Gif()!,
+                            R.file.palm_03Gif()!, R.file.palm_01_idle_03Gif()!,
+                            R.file.palm_04Gif()!, R.file.palm_01_idle_04Gif()!,
+                            R.file.palm_05Gif()!, R.file.palm_01_idle_05Gif()!,
+                            R.file.palm_06Gif()!, R.file.palm_01_idle_06Gif()!,
+                            R.file.palm_01_finGif()!
+                          ]),
+              stepForChangeImg: [0,4,8,12,16,20]),
 ]
 
 

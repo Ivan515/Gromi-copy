@@ -230,14 +230,24 @@
 		AB3FC923260B483200F0A36B /* Relax.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = AB3FC91D260B483200F0A36B /* Relax.mp3 */; };
 		AB40144225D54CE50081D004 /* UIView+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB40144125D54CE50081D004 /* UIView+Extension.swift */; };
 		AB40145625D551700081D004 /* UIColor+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB40145525D551700081D004 /* UIColor+Extension.swift */; };
-
 		AB460BEC27C388E800EDE0AC /* TreeOfferViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB460BEA27C388E800EDE0AC /* TreeOfferViewController.swift */; };
 		AB460BED27C388E800EDE0AC /* TreeOfferViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB460BEB27C388E800EDE0AC /* TreeOfferViewController.xib */; };
 		AB460BF027C3DCC200EDE0AC /* TreeOfferView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB460BEF27C3DCC200EDE0AC /* TreeOfferView.swift */; };
 		AB460BF227C3DCD000EDE0AC /* TreeOfferView.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB460BF127C3DCD000EDE0AC /* TreeOfferView.xib */; };
-
 		AB460BF427C6890D00EDE0AC /* Balance.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = AB460BF327C6890D00EDE0AC /* Balance.mp3 */; };
-
+		AB460C0327C7BF5C00EDE0AC /* Palm_01_idle_02.gif in Resources */ = {isa = PBXBuildFile; fileRef = AB460BF627C7BF5A00EDE0AC /* Palm_01_idle_02.gif */; };
+		AB460C0427C7BF5C00EDE0AC /* Palm_05.gif in Resources */ = {isa = PBXBuildFile; fileRef = AB460BF727C7BF5A00EDE0AC /* Palm_05.gif */; };
+		AB460C0527C7BF5C00EDE0AC /* Palm_03.gif in Resources */ = {isa = PBXBuildFile; fileRef = AB460BF827C7BF5B00EDE0AC /* Palm_03.gif */; };
+		AB460C0627C7BF5C00EDE0AC /* Palm_01.gif in Resources */ = {isa = PBXBuildFile; fileRef = AB460BF927C7BF5B00EDE0AC /* Palm_01.gif */; };
+		AB460C0727C7BF5C00EDE0AC /* Palm_04.gif in Resources */ = {isa = PBXBuildFile; fileRef = AB460BFA27C7BF5B00EDE0AC /* Palm_04.gif */; };
+		AB460C0827C7BF5C00EDE0AC /* Palm_01_idle_04.gif in Resources */ = {isa = PBXBuildFile; fileRef = AB460BFB27C7BF5B00EDE0AC /* Palm_01_idle_04.gif */; };
+		AB460C0927C7BF5C00EDE0AC /* Palm_06.gif in Resources */ = {isa = PBXBuildFile; fileRef = AB460BFC27C7BF5B00EDE0AC /* Palm_06.gif */; };
+		AB460C0A27C7BF5C00EDE0AC /* Palm_01_idle_03.gif in Resources */ = {isa = PBXBuildFile; fileRef = AB460BFD27C7BF5B00EDE0AC /* Palm_01_idle_03.gif */; };
+		AB460C0B27C7BF5C00EDE0AC /* Palm_02.gif in Resources */ = {isa = PBXBuildFile; fileRef = AB460BFE27C7BF5B00EDE0AC /* Palm_02.gif */; };
+		AB460C0C27C7BF5C00EDE0AC /* Palm_01_idle_06.gif in Resources */ = {isa = PBXBuildFile; fileRef = AB460BFF27C7BF5B00EDE0AC /* Palm_01_idle_06.gif */; };
+		AB460C0D27C7BF5C00EDE0AC /* Palm_01_fin.gif in Resources */ = {isa = PBXBuildFile; fileRef = AB460C0027C7BF5B00EDE0AC /* Palm_01_fin.gif */; };
+		AB460C0E27C7BF5C00EDE0AC /* Palm_01_idle_05.gif in Resources */ = {isa = PBXBuildFile; fileRef = AB460C0127C7BF5C00EDE0AC /* Palm_01_idle_05.gif */; };
+		AB460C0F27C7BF5C00EDE0AC /* Palm_01_idle_01.gif in Resources */ = {isa = PBXBuildFile; fileRef = AB460C0227C7BF5C00EDE0AC /* Palm_01_idle_01.gif */; };
 		AB472E1426CFAAB6007FA8A7 /* Concentration.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = AB472E1326CFAAB6007FA8A7 /* Concentration.mp3 */; };
 		AB472E3426D3E21E007FA8A7 /* Creation.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = AB472E3326D3E21E007FA8A7 /* Creation.mp3 */; };
 		AB4B1F5726E212260039DBEF /* SmallTaskDetailsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB4B1F5526E212260039DBEF /* SmallTaskDetailsViewController.swift */; };
@@ -359,7 +369,6 @@
 		AB9D83282762342100DD0792 /* LoadingMainViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB9D83262762342100DD0792 /* LoadingMainViewController.swift */; };
 		AB9D83292762342100DD0792 /* LoadingMainViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB9D83272762342100DD0792 /* LoadingMainViewController.xib */; };
 		ABB325A325E7E66300314830 /* UITabbarController+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABB325A225E7E66300314830 /* UITabbarController+Extension.swift */; };
-		ABB9DDD927B6758300313FA1 /* Balance.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = ABB9DDD827B6758300313FA1 /* Balance.mp3 */; };
 		ABC60A8C25D57886000A4323 /* MainViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABC60A8A25D57886000A4323 /* MainViewController.swift */; };
 		ABC60A8D25D57886000A4323 /* MainViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = ABC60A8B25D57886000A4323 /* MainViewController.xib */; };
 		ABC62941277099B2001D7FEF /* MainViewTracker.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABC62940277099B2001D7FEF /* MainViewTracker.swift */; };
@@ -633,14 +642,24 @@
 		AB3FC91D260B483200F0A36B /* Relax.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = Relax.mp3; sourceTree = "<group>"; };
 		AB40144125D54CE50081D004 /* UIView+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIView+Extension.swift"; sourceTree = "<group>"; };
 		AB40145525D551700081D004 /* UIColor+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIColor+Extension.swift"; sourceTree = "<group>"; };
-
 		AB460BEA27C388E800EDE0AC /* TreeOfferViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TreeOfferViewController.swift; sourceTree = "<group>"; };
 		AB460BEB27C388E800EDE0AC /* TreeOfferViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = TreeOfferViewController.xib; sourceTree = "<group>"; };
 		AB460BEF27C3DCC200EDE0AC /* TreeOfferView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TreeOfferView.swift; sourceTree = "<group>"; };
 		AB460BF127C3DCD000EDE0AC /* TreeOfferView.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = TreeOfferView.xib; sourceTree = "<group>"; };
-
 		AB460BF327C6890D00EDE0AC /* Balance.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = Balance.mp3; sourceTree = "<group>"; };
-
+		AB460BF627C7BF5A00EDE0AC /* Palm_01_idle_02.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = Palm_01_idle_02.gif; sourceTree = "<group>"; };
+		AB460BF727C7BF5A00EDE0AC /* Palm_05.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = Palm_05.gif; sourceTree = "<group>"; };
+		AB460BF827C7BF5B00EDE0AC /* Palm_03.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = Palm_03.gif; sourceTree = "<group>"; };
+		AB460BF927C7BF5B00EDE0AC /* Palm_01.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = Palm_01.gif; sourceTree = "<group>"; };
+		AB460BFA27C7BF5B00EDE0AC /* Palm_04.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = Palm_04.gif; sourceTree = "<group>"; };
+		AB460BFB27C7BF5B00EDE0AC /* Palm_01_idle_04.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = Palm_01_idle_04.gif; sourceTree = "<group>"; };
+		AB460BFC27C7BF5B00EDE0AC /* Palm_06.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = Palm_06.gif; sourceTree = "<group>"; };
+		AB460BFD27C7BF5B00EDE0AC /* Palm_01_idle_03.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = Palm_01_idle_03.gif; sourceTree = "<group>"; };
+		AB460BFE27C7BF5B00EDE0AC /* Palm_02.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = Palm_02.gif; sourceTree = "<group>"; };
+		AB460BFF27C7BF5B00EDE0AC /* Palm_01_idle_06.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = Palm_01_idle_06.gif; sourceTree = "<group>"; };
+		AB460C0027C7BF5B00EDE0AC /* Palm_01_fin.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = Palm_01_fin.gif; sourceTree = "<group>"; };
+		AB460C0127C7BF5C00EDE0AC /* Palm_01_idle_05.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = Palm_01_idle_05.gif; sourceTree = "<group>"; };
+		AB460C0227C7BF5C00EDE0AC /* Palm_01_idle_01.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = Palm_01_idle_01.gif; sourceTree = "<group>"; };
 		AB472E1326CFAAB6007FA8A7 /* Concentration.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = Concentration.mp3; sourceTree = "<group>"; };
 		AB472E3326D3E21E007FA8A7 /* Creation.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = Creation.mp3; sourceTree = "<group>"; };
 		AB4B1F5526E212260039DBEF /* SmallTaskDetailsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmallTaskDetailsViewController.swift; sourceTree = "<group>"; };
@@ -763,7 +782,6 @@
 		AB9D83262762342100DD0792 /* LoadingMainViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoadingMainViewController.swift; sourceTree = "<group>"; };
 		AB9D83272762342100DD0792 /* LoadingMainViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = LoadingMainViewController.xib; sourceTree = "<group>"; };
 		ABB325A225E7E66300314830 /* UITabbarController+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UITabbarController+Extension.swift"; sourceTree = "<group>"; };
-		ABB9DDD827B6758300313FA1 /* Balance.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = Balance.mp3; sourceTree = "<group>"; };
 		ABC60A8A25D57886000A4323 /* MainViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainViewController.swift; sourceTree = "<group>"; };
 		ABC60A8B25D57886000A4323 /* MainViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = MainViewController.xib; sourceTree = "<group>"; };
 		ABC62940277099B2001D7FEF /* MainViewTracker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainViewTracker.swift; sourceTree = "<group>"; };
@@ -1720,9 +1738,7 @@
 			children = (
 				AB0F694A26DF873100679EBB /* Activation.mp3 */,
 				AB3FC91C260B483200F0A36B /* Awaking.mp3 */,
-
 				AB460BF327C6890D00EDE0AC /* Balance.mp3 */,
-
 				AB472E1326CFAAB6007FA8A7 /* Concentration.mp3 */,
 				AB472E3326D3E21E007FA8A7 /* Creation.mp3 */,
 				AB3FC91D260B483200F0A36B /* Relax.mp3 */,
@@ -1813,6 +1829,26 @@
 				AB460BF127C3DCD000EDE0AC /* TreeOfferView.xib */,
 			);
 			path = TreeOffer;
+			sourceTree = "<group>";
+		};
+		AB460BF527C7BDE200EDE0AC /* Palmara */ = {
+			isa = PBXGroup;
+			children = (
+				AB460C0027C7BF5B00EDE0AC /* Palm_01_fin.gif */,
+				AB460C0227C7BF5C00EDE0AC /* Palm_01_idle_01.gif */,
+				AB460BF627C7BF5A00EDE0AC /* Palm_01_idle_02.gif */,
+				AB460BFD27C7BF5B00EDE0AC /* Palm_01_idle_03.gif */,
+				AB460BFB27C7BF5B00EDE0AC /* Palm_01_idle_04.gif */,
+				AB460C0127C7BF5C00EDE0AC /* Palm_01_idle_05.gif */,
+				AB460BFF27C7BF5B00EDE0AC /* Palm_01_idle_06.gif */,
+				AB460BF927C7BF5B00EDE0AC /* Palm_01.gif */,
+				AB460BFE27C7BF5B00EDE0AC /* Palm_02.gif */,
+				AB460BF827C7BF5B00EDE0AC /* Palm_03.gif */,
+				AB460BFA27C7BF5B00EDE0AC /* Palm_04.gif */,
+				AB460BF727C7BF5A00EDE0AC /* Palm_05.gif */,
+				AB460BFC27C7BF5B00EDE0AC /* Palm_06.gif */,
+			);
+			path = Palmara;
 			sourceTree = "<group>";
 		};
 		AB4B1F5326E212110039DBEF /* SmallTaskDetails */ = {
@@ -2380,6 +2416,7 @@
 		ABD8075D25E64A90001989C6 /* Gif */ = {
 			isa = PBXGroup;
 			children = (
+				AB460BF527C7BDE200EDE0AC /* Palmara */,
 				AB6D9211261200BD00C9DDB3 /* Tindoel */,
 				AB5BA87F2695C12300026FEA /* Pushildo */,
 				AB5BA8C02695D28F00026FEA /* Pushista */,
@@ -2580,6 +2617,7 @@
 				AB32B78F27143AD300EEF591 /* OnboardCollectionCellV2.xib in Resources */,
 				AB3A24E925DE77AE00755EC7 /* StatisticsViewController.xib in Resources */,
 				AB3A24A825DAB35200755EC7 /* af_en3_017_Creator of life.mp3 in Resources */,
+				AB460C0B27C7BF5C00EDE0AC /* Palm_02.gif in Resources */,
 				AB3DA06D27905E06003D3F2D /* OnboardingBreathCollectionCell.xib in Resources */,
 				AB3A245725DAB2F800755EC7 /* af_en2_015_Food.mp3 in Resources */,
 				AB6D921B261200BD00C9DDB3 /* Tindoel_idle_03.gif in Resources */,
@@ -2592,6 +2630,7 @@
 				AB5BA8EA2695D2F000026FEA /* Willowa_idle_02.gif in Resources */,
 				AB3FC8E02608CEB700F0A36B /* ToolTipViewController.xib in Resources */,
 				ABD8074D25E559E5001989C6 /* YourTableCell.xib in Resources */,
+				AB460C0827C7BF5C00EDE0AC /* Palm_01_idle_04.gif in Resources */,
 				AB5BA8EC2695D2F000026FEA /* Willowa_idle_01.gif in Resources */,
 				AB3A248125DAB32A00755EC7 /* af_en1_013_Health.mp3 in Resources */,
 				AB5BA8972695C12300026FEA /* Pushildo_01.gif in Resources */,
@@ -2632,6 +2671,7 @@
 				AB3A245025DAB2F800755EC7 /* af_en2_009_Relationships.mp3 in Resources */,
 				AB5BA8BD2695D24B00026FEA /* Willowost_03.gif in Resources */,
 				AB0F694926DE668000679EBB /* ProfileOverlayViewController.xib in Resources */,
+				AB460C0427C7BF5C00EDE0AC /* Palm_05.gif in Resources */,
 				AB3A245325DAB2F800755EC7 /* af_en2_006_Career.mp3 in Resources */,
 				AB3A248425DAB32A00755EC7 /* af_en1_005_Potential.mp3 in Resources */,
 				AB5BA8FF269855C700026FEA /* Scalindo_03.gif in Resources */,
@@ -2648,8 +2688,10 @@
 				AB5BA8B92695D24B00026FEA /* Willowost_idle_01.gif in Resources */,
 				AB3A24A725DAB35200755EC7 /* af_en3_014_Happiness.mp3 in Resources */,
 				AB5BA8FE269855C700026FEA /* Scalindo_02.gif in Resources */,
+				AB460C0E27C7BF5C00EDE0AC /* Palm_01_idle_05.gif in Resources */,
 				AB3A24CB25DC0B0C00755EC7 /* af_ru2_008_Осознанность.mp3 in Resources */,
 				AB5BA8D02695D28F00026FEA /* Pushista_idle_02.gif in Resources */,
+				AB460C0727C7BF5C00EDE0AC /* Palm_04.gif in Resources */,
 				AB5BA8982695C12300026FEA /* Pushildo_02.gif in Resources */,
 				AB3A249D25DAB35200755EC7 /* af_en3_002_Self.mp3 in Resources */,
 				AB5BA8FC269855C700026FEA /* Scalindo_01.gif in Resources */,
@@ -2657,7 +2699,9 @@
 				AB5BA8E42695D2F000026FEA /* Willowa_04.gif in Resources */,
 				AB5BA8E82695D2F000026FEA /* Willowa_idle_05.gif in Resources */,
 				AB20E5EB25EF866100159F06 /* SettingsPersonalTableCell.xib in Resources */,
+				AB460C0927C7BF5C00EDE0AC /* Palm_06.gif in Resources */,
 				AB3A23F625DAAFFB00755EC7 /* af_ru1_001_Успех.mp3 in Resources */,
+				AB460C0327C7BF5C00EDE0AC /* Palm_01_idle_02.gif in Resources */,
 				AB3A23F525DAAFFB00755EC7 /* af_ru1_005_Возможности.mp3 in Resources */,
 				AB3A245925DAB2F800755EC7 /* af_en2_011_Love.mp3 in Resources */,
 				AB3A239C25DAA19A00755EC7 /* Localizable.strings in Resources */,
@@ -2688,6 +2732,7 @@
 				AB3A247D25DAB32A00755EC7 /* af_en1_017_Creator of life.mp3 in Resources */,
 				AB5BA8FB269855C700026FEA /* Scalindo_idle_03.gif in Resources */,
 				AB5BA900269855C700026FEA /* Scalindo_04.gif in Resources */,
+				AB460C0627C7BF5C00EDE0AC /* Palm_01.gif in Resources */,
 				AB3A24AC25DAB35200755EC7 /* af_en3_016_Daily.mp3 in Resources */,
 				AB3FC8C72604DB0C00F0A36B /* TaskDescriptionView.xib in Resources */,
 				AB3FC8AB2604A97100F0A36B /* OnboardingCollectionCell.xib in Resources */,
@@ -2729,6 +2774,7 @@
 				AB6D921E261200BD00C9DDB3 /* Tindoel_03.gif in Resources */,
 				AB3A24A125DAB35200755EC7 /* af_en3_010_Friends & family.mp3 in Resources */,
 				AB5BA9192698562100026FEA /* Skalinara_idle_05.gif in Resources */,
+				AB460C0D27C7BF5C00EDE0AC /* Palm_01_fin.gif in Resources */,
 				ABC62943277099FB001D7FEF /* MainViewTracker.xib in Resources */,
 				AB5BA9132698562100026FEA /* Skalinara_01.gif in Resources */,
 				AB85E80527959BAD009110F6 /* OnboardHeadCollectionCell.xib in Resources */,
@@ -2794,6 +2840,7 @@
 				ABC7459A25D581570099E848 /* AllAffirmationsViewController.xib in Resources */,
 				AB5BA8BA2695D24B00026FEA /* Willowost_idle_04.gif in Resources */,
 				AB85E81827971B00009110F6 /* OnboardBreathAnimationView.xib in Resources */,
+				AB460C0527C7BF5C00EDE0AC /* Palm_03.gif in Resources */,
 				AB3FC8F62609F9F300F0A36B /* CongratsStatView.xib in Resources */,
 				AB3A24D925DC0B0C00755EC7 /* af_ru2_018_Общая.mp3 in Resources */,
 				AB365F61274D1EEC00524F2A /* TotalTreesView.xib in Resources */,
@@ -2804,19 +2851,19 @@
 				AB3A24D025DC0B0C00755EC7 /* af_ru2_004_Уверенность.mp3 in Resources */,
 				AB5BA9162698562100026FEA /* Skalinara_idle_03.gif in Resources */,
 				AB3A245625DAB2F800755EC7 /* af_en2_007_Money.mp3 in Resources */,
-
 				AB460BF427C6890D00EDE0AC /* Balance.mp3 in Resources */,
-
 				AB3FC923260B483200F0A36B /* Relax.mp3 in Resources */,
 				AB3FC910260A3ABC00F0A36B /* NotificationInfoView.xib in Resources */,
 				AB3A246025DAB2F800755EC7 /* af_en2_002_Self.mp3 in Resources */,
 				AB3A240025DAAFFB00755EC7 /* af_ru1_012_У меня есть всё необходимое.mp3 in Resources */,
 				ABD8076725E66A3F001989C6 /* NewTreesViewController.xib in Resources */,
+				AB460C0A27C7BF5C00EDE0AC /* Palm_01_idle_03.gif in Resources */,
 				AB3A24D525DC0B0C00755EC7 /* af_ru2_016_Ежедневная.mp3 in Resources */,
 				AB3A249E25DAB35200755EC7 /* af_en3_012_I have all that I need.mp3 in Resources */,
 				AB3A247625DAB32A00755EC7 /* af_en1_008_Mindfullness.mp3 in Resources */,
 				AB3A24AB25DAB35200755EC7 /* af_en3_007_Money.mp3 in Resources */,
 				AB5BA8E72695D2F000026FEA /* Willowa_idle_04.gif in Resources */,
+				AB460C0F27C7BF5C00EDE0AC /* Palm_01_idle_01.gif in Resources */,
 				AB3A247E25DAB32A00755EC7 /* af_en1_003_Relieve Anxiety.mp3 in Resources */,
 				AB0F694B26DF873100679EBB /* Activation.mp3 in Resources */,
 				AB5BA8E32695D2F000026FEA /* Willowa_01.gif in Resources */,
@@ -2825,6 +2872,7 @@
 				AB20E5E325EF862100159F06 /* SettingsViewController.xib in Resources */,
 				AB5BA9142698562100026FEA /* Skalinara_02.gif in Resources */,
 				AB5BA9182698562100026FEA /* Skalinara_idle_01.gif in Resources */,
+				AB460C0C27C7BF5C00EDE0AC /* Palm_01_idle_06.gif in Resources */,
 				AB5BA8F9269855C700026FEA /* Scalindo_idle_01.gif in Resources */,
 				AB20E6AC25F7AC8E00159F06 /* BreathDescriptionView.xib in Resources */,
 				AB5BA8CB2695D28F00026FEA /* Pushista_03.gif in Resources */,

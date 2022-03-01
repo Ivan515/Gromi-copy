@@ -21,4 +21,5 @@ extension Notification.Name {
     static let completeState = Notification.Name("completeState")
     static let updateTracker = Notification.Name("updateTracker")
     static let rateUs = Notification.Name("rateUs")
+    static let updateOfferTime = Notification.Name("updateOfferTime")
 }

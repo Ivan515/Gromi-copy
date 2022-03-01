@@ -7,6 +7,10 @@
 
 import UIKit
 
+protocol TreeOfferDelegate: AnyObject {
+    func openPalmOffer()
+}
+
 class TreeOfferViewController: UIViewController {
     
     @IBOutlet weak var mainView: UIView!
@@ -20,6 +24,8 @@ class TreeOfferViewController: UIViewController {
     @IBOutlet weak var topLbl: UILabel!
     
     @IBOutlet weak var timeLbl: UILabel!
+    
+    weak var delegate: TreeOfferDelegate?
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -31,7 +37,9 @@ class TreeOfferViewController: UIViewController {
     }
     
     @IBAction func getAction(_ sender: Any) {
-        
+        dismiss(animated: true)
+        UserDefaults.standard.save(value: true, key: .isHavePalm) //вставить в после покупки
+        delegate?.openPalmOffer() //изменить на покупку, а потом детали дерева
     }
 
 }
