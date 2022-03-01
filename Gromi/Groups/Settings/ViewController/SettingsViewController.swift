@@ -43,6 +43,7 @@ extension SettingsViewController {
         tableView.backgroundColor = .mainColor
         tableView.separatorStyle = .none
         
+        tableView.register(cellClass: GoPremiumTableCell.self)
         tableView.register(cellClass: SettingsPersonalTableCell.self)
         tableView.register(cellClass: RemindersTableCell.self)
         tableView.register(cellClass: SyncTableCell.self)
@@ -65,28 +66,32 @@ extension SettingsViewController: UITableViewDataSource {
 //        return IS_Production ? 3 : 4
         
         #if TESTFLIGHT
-        return 4
+        return 5
         #else
-        return 3
+        return 4
         #endif
     }
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         switch indexPath.row {
         case 0:
+            let cell = tableView.dequeueReusableCell(ofType: GoPremiumTableCell.self)
+            cell.delegate = self
+            return cell
+        case 1:
             let cell = tableView.dequeueReusableCell(ofType: SettingsPersonalTableCell.self)
             cell.configure()
             cell.delegate = self
             return cell
-        case 1:
+        case 2:
             let cell = tableView.dequeueReusableCell(ofType: RemindersTableCell.self)
             cell.configure()
             return cell
-        case 2:
+        case 3:
             let cell = tableView.dequeueReusableCell(ofType: SettingsGeneralTableCell.self)
             cell.configure()
             return cell
-        case 3: //develop
+        case 4: //develop
             let cell = tableView.dequeueReusableCell(ofType: SettingsPersonalTableCell.self)
             cell.configure()
             cell.devConfig()
@@ -164,3 +169,12 @@ extension SettingsViewController: SettingsPersonalDelegate {
     }
 }
 
+
+extension SettingsViewController: GoPremiumTableCellDelegate {
+    func openPaywall() {
+        let vc = PaywallViewController()
+        vc.modalPresentationStyle = .fullScreen
+        vc.modalTransitionStyle = .crossDissolve
+        present(vc, animated: true, completion: nil)
+    }
+}

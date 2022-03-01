@@ -68,6 +68,8 @@
 		AB31399E26A722D100D19412 /* Date+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB31399D26A722D100D19412 /* Date+Extension.swift */; };
 		AB3139A326A82B1F00D19412 /* WellDoneViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB3139A126A82B1F00D19412 /* WellDoneViewController.swift */; };
 		AB3139A426A82B1F00D19412 /* WellDoneViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB3139A226A82B1F00D19412 /* WellDoneViewController.xib */; };
+		AB31ADEC27CE217700BF3CA6 /* GoPremiumTableCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB31ADEA27CE217700BF3CA6 /* GoPremiumTableCell.swift */; };
+		AB31ADED27CE217700BF3CA6 /* GoPremiumTableCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB31ADEB27CE217700BF3CA6 /* GoPremiumTableCell.xib */; };
 		AB32B78B2710779B00EEF591 /* UIButton+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB32B78A2710779B00EEF591 /* UIButton+Extension.swift */; };
 		AB32B78E27143AD300EEF591 /* OnboardCollectionCellV2.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB32B78C27143AD300EEF591 /* OnboardCollectionCellV2.swift */; };
 		AB32B78F27143AD300EEF591 /* OnboardCollectionCellV2.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB32B78D27143AD300EEF591 /* OnboardCollectionCellV2.xib */; };
@@ -477,6 +479,8 @@
 		AB31399D26A722D100D19412 /* Date+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Date+Extension.swift"; sourceTree = "<group>"; };
 		AB3139A126A82B1F00D19412 /* WellDoneViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WellDoneViewController.swift; sourceTree = "<group>"; };
 		AB3139A226A82B1F00D19412 /* WellDoneViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = WellDoneViewController.xib; sourceTree = "<group>"; };
+		AB31ADEA27CE217700BF3CA6 /* GoPremiumTableCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoPremiumTableCell.swift; sourceTree = "<group>"; };
+		AB31ADEB27CE217700BF3CA6 /* GoPremiumTableCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = GoPremiumTableCell.xib; sourceTree = "<group>"; };
 		AB32B78A2710779B00EEF591 /* UIButton+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIButton+Extension.swift"; sourceTree = "<group>"; };
 		AB32B78C27143AD300EEF591 /* OnboardCollectionCellV2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardCollectionCellV2.swift; sourceTree = "<group>"; };
 		AB32B78D27143AD300EEF591 /* OnboardCollectionCellV2.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = OnboardCollectionCellV2.xib; sourceTree = "<group>"; };
@@ -949,6 +953,7 @@
 		AB20E5E525EF863100159F06 /* Cell */ = {
 			isa = PBXGroup;
 			children = (
+				AB31ADE927CE215800BF3CA6 /* Premium */,
 				AB20E63F25F10BCD00159F06 /* Sync */,
 				AB20E60A25EFC14400159F06 /* General */,
 				AB20E60425EFB4D700159F06 /* Reminders */,
@@ -1200,6 +1205,15 @@
 				AB3139A226A82B1F00D19412 /* WellDoneViewController.xib */,
 			);
 			path = ViewController;
+			sourceTree = "<group>";
+		};
+		AB31ADE927CE215800BF3CA6 /* Premium */ = {
+			isa = PBXGroup;
+			children = (
+				AB31ADEA27CE217700BF3CA6 /* GoPremiumTableCell.swift */,
+				AB31ADEB27CE217700BF3CA6 /* GoPremiumTableCell.xib */,
+			);
+			path = Premium;
 			sourceTree = "<group>";
 		};
 		AB32B790271482E100EEF591 /* NotificationAccess */ = {
@@ -2804,6 +2818,7 @@
 				AB3A23F925DAAFFB00755EC7 /* af_ru1_017_Творец жизни.mp3 in Resources */,
 				AB5BA8CC2695D28F00026FEA /* Pushista_idle_04.gif in Resources */,
 				AB32B79A2714857700EEF591 /* CircleView.xib in Resources */,
+				AB31ADED27CE217700BF3CA6 /* GoPremiumTableCell.xib in Resources */,
 				AB3FC8EE2609E28600F0A36B /* CongratulationsViewController.xib in Resources */,
 				AB5FC00F25E3FFE60065FD27 /* ProfileViewController.xib in Resources */,
 				AB5BA8E52695D2F000026FEA /* Willowa_05.gif in Resources */,
@@ -2995,6 +3010,7 @@
 				AB20E71625FB67C300159F06 /* AffirmationVoiceCollectionCell.swift in Sources */,
 				AB1CF3BE27A7F06E007ADBA0 /* CustomAlertView.swift in Sources */,
 				AB7DA5CF26C170EB00F7B34D /* GifModel.swift in Sources */,
+				AB31ADEC27CE217700BF3CA6 /* GoPremiumTableCell.swift in Sources */,
 				ABC62941277099B2001D7FEF /* MainViewTracker.swift in Sources */,
 				AB5FC00E25E3FFE60065FD27 /* ProfileViewController.swift in Sources */,
 				AB3FC8DF2608CEB700F0A36B /* ToolTipViewController.swift in Sources */,
