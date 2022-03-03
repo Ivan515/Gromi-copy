@@ -16,6 +16,7 @@ class PaywallViewController: UIViewController {
     @IBOutlet weak var topRoundView: UIView!
     
     @IBOutlet weak var titleLbl: UILabel!
+    @IBOutlet weak var rusTitleLbl: UILabel!
     
     @IBOutlet weak var adLbl1: UILabel!
     @IBOutlet weak var adLbl2: UILabel!
@@ -86,21 +87,32 @@ extension PaywallViewController {
         continueBtn.setTitle("Continue".localized, for: .normal)
         continueBtn.setTitleColor(.white, for: .normal)
         
-        titleLbl.text = "Go Premium".localized
+//        titleLbl.text = "Go Premium"
+//
+//        rusTitleLbl.text = "Премиум"
         
         let gradient = getGradientLayer(bounds: titleLbl.bounds)
         titleLbl.textColor = gradientColor(bounds: titleLbl.bounds, gradientLayer: gradient)
         
-        adLbl1.text = "Unlimited grow time".localized
-        adLbl2.text = "Множитель семян".localized
-        adLbl3.text = "No ads".localized
+        let gradient2 = getGradientLayer(bounds: rusTitleLbl.bounds)
+        rusTitleLbl.textColor = gradientColor(bounds: rusTitleLbl.bounds, gradientLayer: gradient2)
         
-        priceLbl.text = "Only $14.99 / year"
+        adLbl1.text = "Feature1".localized
+        adLbl2.text = "Feature2".localized
+        adLbl3.text = "Feature3".localized
+        
+        priceLbl.text = "PriceForWeek".localized
         priceLbl.font = UIFont.systemFont(ofSize: 16, weight: .semibold)
         
         restoreBtn.titleLabel?.font = UIFont.systemFont(ofSize: 14, weight: .medium)
         restoreBtn.setTitle("Restore".localized, for: .normal)
         restoreBtn.setTitleColor(UIColor().hex("F3F9FF"), for: .normal)
+        
+        let lang = UserDefaults.standard.get(key: .appLanguage) as? String
+        
+        titleLbl.isHidden = lang != "en"
+        rusTitleLbl.isHidden = lang == "en"
+        
     }
     
     func configureConstraints() {

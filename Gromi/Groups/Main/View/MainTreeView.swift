@@ -90,6 +90,7 @@ class MainTreeView: BaseNibView {
         progressTask.trackColor = .clear
         progressTask.progressColors = [UIColor().hex("34C759")]
 //        progressTask.set(colors: UIColor("E778F9"), UIColor("20BCED")) //gradient
+        progressTask.gradientRotateSpeed = 0.5
         progressTask.progressThickness = 0.3
         progressTask.glowMode = .noGlow
 //        progressTask.glowMode = .reverse // gradient
@@ -138,6 +139,14 @@ class MainTreeView: BaseNibView {
             UserDefaults.standard.remove(key: .lastTaskDate)
             let appDelegate = UIApplication.shared.delegate as! AppDelegate
             appDelegate.removePendingNotification(type: .deadReminder)
+        }
+        
+        if model.id == 1000 {
+            progressTask.glowMode = .forward
+            progressTask.set(colors: UIColor("E778F9"), UIColor("20BCED")) //gradient
+        } else {
+            progressTask.glowMode = .noGlow
+            progressTask.progressColors = [UIColor().hex("34C759")]
         }
         
         onReload()

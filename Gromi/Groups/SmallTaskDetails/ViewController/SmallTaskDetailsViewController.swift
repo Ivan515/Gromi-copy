@@ -40,6 +40,8 @@ class SmallTaskDetailsViewController: UIViewController {
     
     @IBOutlet weak var perDayMainView: UIView!
     
+    @IBOutlet weak var offerImg: UIImageView!
+    
     
     @IBOutlet weak var mainHeightConstraint: NSLayoutConstraint!
     @IBOutlet weak var imgHeightConstraint: NSLayoutConstraint!
@@ -106,6 +108,11 @@ class SmallTaskDetailsViewController: UIViewController {
         brTimeLbl.text = "Times".localized.lowercased()
         
         perDayMainView.isHidden = true
+        
+        offerImg.isHidden = model.id != 1000
+        offerImg.image = R.image.palmiraIc()
+        
+        imgView.isHidden = model.id == 1000
     }
 }
 

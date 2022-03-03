@@ -55,6 +55,8 @@ class TaskDetailsViewController: UIViewController {
     @IBOutlet weak var taskDetailsCountLbl: UILabel!
     @IBOutlet weak var taskDetailsDescrLbl: UILabel!
     
+    @IBOutlet weak var specialOfferImg: UIImageView!
+    
     
     @IBOutlet weak var topViewHeightConstraint: NSLayoutConstraint! // 73 - 97
     @IBOutlet weak var bigImgWidthConstraint: NSLayoutConstraint! //292 - 202
@@ -150,6 +152,9 @@ class TaskDetailsViewController: UIViewController {
         }
         
         perDayMainView.isHidden = true
+        
+        specialOfferImg.isHidden = model.id != 1000
+        specialOfferImg.image = R.image.palmiraIc()
     }
     
     func configureTaskDetails() {
@@ -242,6 +247,7 @@ class TaskDetailsViewController: UIViewController {
             return
         }
         NotificationCenter.default.post(name: .progressBreathChanged, object: nil) // для обновления
+        
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
 //            let mainVC = self.tabBarController?.children.first?.children.first as? MainViewController
 //            mainVC?.isNeedToCheckProgress = true

@@ -113,7 +113,7 @@ let AllTasksArray: [TaskModel] = [
         .init(id: 1000, affiramtionsRepeatCount: 10, breathRepeatCount: 10, seedsRewardCount: 50, treeCost: 0, minimalDaysCount: 5,
               availableAffirmationsPerDay: 2, availableBreathPerDay: 1,
               treeModel:
-                    .init(name: "Palmara", mainImgName: R.image.palmara.name, completedImgName: R.image.palmara.name, stageCount: 6,
+                    .init(name: "Palmara", mainImgName: R.image.palmiraIc.name, completedImgName: R.image.palmara.name, stageCount: 6,
                           growDurationsArr: [2.0, 2.0, 1.8, 1.88 , 2.0, 2.6, 3.16],
                           arrOfURLs: [
                             R.file.palm_01Gif()!, R.file.palm_01_idle_01Gif()!,

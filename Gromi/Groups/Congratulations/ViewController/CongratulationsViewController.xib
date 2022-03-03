@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="19455" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="19529" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
     <device id="retina6_1" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="19454"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="19519"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
@@ -19,6 +19,7 @@
                 <outlet property="daysView" destination="Cbh-Ag-mXt" id="5jI-ZA-Utr"/>
                 <outlet property="descrLbl" destination="ni4-Uk-au3" id="daZ-dQ-Wai"/>
                 <outlet property="mainView" destination="RIE-2I-ugk" id="hzY-j6-MIM"/>
+                <outlet property="offerImg" destination="rBW-q8-30L" id="EHl-Fv-ehx"/>
                 <outlet property="seedsView" destination="QOt-qL-d6E" id="nnW-Je-RxP"/>
                 <outlet property="titleLbl" destination="Ges-3n-Eiz" id="BPH-fK-TZD"/>
                 <outlet property="topSeparator" destination="aiD-Li-PHI" id="c27-am-3MD"/>
@@ -97,11 +98,18 @@
                                 <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="xUB-qW-1aF">
                                     <rect key="frame" x="10" y="10" width="110" height="110"/>
                                 </imageView>
+                                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="rBW-q8-30L">
+                                    <rect key="frame" x="0.0" y="0.0" width="130" height="130"/>
+                                </imageView>
                             </subviews>
                             <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                             <constraints>
                                 <constraint firstItem="uUz-nZ-UIE" firstAttribute="leading" secondItem="Jxw-NJ-5qI" secondAttribute="leading" id="29R-3d-DAV"/>
+                                <constraint firstAttribute="trailing" secondItem="rBW-q8-30L" secondAttribute="trailing" id="H1j-mH-p3i"/>
                                 <constraint firstAttribute="width" constant="130" id="OMc-9g-hNc"/>
+                                <constraint firstAttribute="bottom" secondItem="rBW-q8-30L" secondAttribute="bottom" id="RAW-tB-8Mv"/>
+                                <constraint firstItem="rBW-q8-30L" firstAttribute="top" secondItem="Jxw-NJ-5qI" secondAttribute="top" id="Rgv-Rp-kw4"/>
+                                <constraint firstItem="rBW-q8-30L" firstAttribute="leading" secondItem="Jxw-NJ-5qI" secondAttribute="leading" id="Sbx-a3-jPw"/>
                                 <constraint firstItem="xUB-qW-1aF" firstAttribute="top" secondItem="Jxw-NJ-5qI" secondAttribute="top" constant="10" id="Syx-dZ-Go8"/>
                                 <constraint firstAttribute="bottom" secondItem="uUz-nZ-UIE" secondAttribute="bottom" id="Wg2-kA-okb"/>
                                 <constraint firstAttribute="trailing" secondItem="xUB-qW-1aF" secondAttribute="trailing" constant="10" id="ijy-Uo-gpI"/>

@@ -25,6 +25,8 @@ class CongratulationsViewController: UIViewController {
     
     @IBOutlet weak var actionBtn: UIButton!
     
+    @IBOutlet weak var offerImg: UIImageView!
+    
     private var model: TaskModel!
     var isOnboard = true
 
@@ -137,5 +139,9 @@ extension CongratulationsViewController {
         if DatabaseManager.shared.getAllCompletedTasks().count == 1 {
             UserDefaults.standard.save(value: Date(), key: .firstCompletedTreeDate)
         }
+        
+        offerImg.isHidden = model.id != 1000
+        treeImgView.isHidden = model.id == 1000
+        offerImg.image = R.image.palmiraIc()
     }
 }

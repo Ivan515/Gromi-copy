@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="18122" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="19529" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
     <device id="retina6_1" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="18093"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="19519"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
@@ -25,7 +25,10 @@
                         </constraints>
                     </imageView>
                     <imageView userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="99b-GL-DD7">
-                        <rect key="frame" x="10" y="10" width="76" height="76"/>
+                        <rect key="frame" x="8" y="8" width="80" height="79"/>
+                    </imageView>
+                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="txZ-7P-TqY">
+                        <rect key="frame" x="0.0" y="0.0" width="96" height="95.5"/>
                     </imageView>
                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="HQu-hr-XrH">
                         <rect key="frame" x="0.0" y="95.5" width="96" height="19.5"/>
@@ -62,19 +65,23 @@
             </view>
             <viewLayoutGuide key="safeArea" id="ZTg-uK-7eu"/>
             <constraints>
-                <constraint firstItem="99b-GL-DD7" firstAttribute="leading" secondItem="gTV-IL-0wX" secondAttribute="leading" constant="10" id="0RH-jF-wtm"/>
-                <constraint firstItem="99b-GL-DD7" firstAttribute="top" secondItem="gTV-IL-0wX" secondAttribute="top" constant="10" id="18T-vX-lyr"/>
+                <constraint firstItem="99b-GL-DD7" firstAttribute="leading" secondItem="gTV-IL-0wX" secondAttribute="leading" constant="8" id="0RH-jF-wtm"/>
+                <constraint firstItem="99b-GL-DD7" firstAttribute="top" secondItem="gTV-IL-0wX" secondAttribute="top" constant="8" id="18T-vX-lyr"/>
                 <constraint firstAttribute="trailing" secondItem="HQu-hr-XrH" secondAttribute="trailing" id="74T-eV-p7r"/>
+                <constraint firstItem="txZ-7P-TqY" firstAttribute="leading" secondItem="gTV-IL-0wX" secondAttribute="leading" id="7J5-o5-JXw"/>
                 <constraint firstAttribute="trailing" secondItem="Y6a-6q-clm" secondAttribute="trailing" id="AYe-zT-YAO"/>
+                <constraint firstItem="txZ-7P-TqY" firstAttribute="top" secondItem="gTV-IL-0wX" secondAttribute="top" id="Evx-jY-AAZ"/>
                 <constraint firstItem="HQu-hr-XrH" firstAttribute="leading" secondItem="gTV-IL-0wX" secondAttribute="leading" id="KhG-eq-HzK"/>
-                <constraint firstAttribute="trailing" secondItem="99b-GL-DD7" secondAttribute="trailing" constant="10" id="LPl-jV-Nqs"/>
+                <constraint firstAttribute="trailing" secondItem="99b-GL-DD7" secondAttribute="trailing" constant="8" id="LPl-jV-Nqs"/>
                 <constraint firstItem="JRR-vZ-0rY" firstAttribute="top" secondItem="gTV-IL-0wX" secondAttribute="top" id="Mv4-SG-0aH"/>
                 <constraint firstItem="HQu-hr-XrH" firstAttribute="top" secondItem="Y6a-6q-clm" secondAttribute="bottom" constant="10" id="Phe-nD-Dsk"/>
+                <constraint firstAttribute="trailing" secondItem="txZ-7P-TqY" secondAttribute="trailing" id="WwW-13-ePQ"/>
+                <constraint firstItem="HQu-hr-XrH" firstAttribute="top" secondItem="txZ-7P-TqY" secondAttribute="bottom" id="eak-2B-ErI"/>
                 <constraint firstAttribute="trailing" secondItem="JRR-vZ-0rY" secondAttribute="trailing" id="k3B-Vm-apW"/>
                 <constraint firstItem="JRR-vZ-0rY" firstAttribute="leading" secondItem="gTV-IL-0wX" secondAttribute="leading" id="sII-Pj-p4b"/>
                 <constraint firstAttribute="bottom" secondItem="HQu-hr-XrH" secondAttribute="bottom" id="siz-uu-5To"/>
                 <constraint firstItem="HQu-hr-XrH" firstAttribute="top" secondItem="JRR-vZ-0rY" secondAttribute="bottom" constant="-0.5" id="vIM-Hb-5EK"/>
-                <constraint firstItem="99b-GL-DD7" firstAttribute="bottom" secondItem="JRR-vZ-0rY" secondAttribute="bottom" constant="-10" id="wtY-zK-zdV"/>
+                <constraint firstItem="99b-GL-DD7" firstAttribute="bottom" secondItem="JRR-vZ-0rY" secondAttribute="bottom" constant="-9" id="wtY-zK-zdV"/>
             </constraints>
             <size key="customSize" width="337" height="187"/>
             <connections>
@@ -83,6 +90,7 @@
                 <outlet property="counterView" destination="Y6a-6q-clm" id="0Hz-7l-DMf"/>
                 <outlet property="imageView" destination="JRR-vZ-0rY" id="Mk9-rb-bbi"/>
                 <outlet property="nameLbl" destination="HQu-hr-XrH" id="V7T-VC-zdl"/>
+                <outlet property="specOfferImg" destination="txZ-7P-TqY" id="Gwo-I2-B0X"/>
                 <outlet property="treeImgView" destination="99b-GL-DD7" id="tpU-mE-z6O"/>
             </connections>
             <point key="canvasLocation" x="343.47826086956525" y="198.54910714285714"/>

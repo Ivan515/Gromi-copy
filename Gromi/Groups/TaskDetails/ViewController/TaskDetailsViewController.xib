@@ -39,6 +39,7 @@
                 <outlet property="inarowLbl" destination="xWP-aC-zsh" id="I5h-HD-XJG"/>
                 <outlet property="perDayMainView" destination="fgs-5b-QgN" id="Wkz-Xd-thd"/>
                 <outlet property="priceTxtLbl" destination="b9M-Ky-Ha1" id="pLA-PI-5mk"/>
+                <outlet property="specialOfferImg" destination="ag5-KW-eOQ" id="LoT-ty-nr7"/>
                 <outlet property="taskBackView" destination="3p4-Fh-kwo" id="g8r-pd-VDL"/>
                 <outlet property="taskDetailsBackView" destination="nXl-U3-VaV" id="UgB-ku-m8I"/>
                 <outlet property="taskDetailsCountLbl" destination="U2c-UD-3d9" id="Swi-Cx-GJy"/>
@@ -101,12 +102,16 @@
                                 <constraint firstItem="s0j-4U-yxa" firstAttribute="centerX" secondItem="fgs-5b-QgN" secondAttribute="centerX" id="zbd-vL-qfQ"/>
                             </constraints>
                         </view>
+                        <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="ag5-KW-eOQ">
+                            <rect key="frame" x="0.0" y="0.0" width="292" height="292"/>
+                        </imageView>
                     </subviews>
                     <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                     <constraints>
                         <constraint firstItem="gnQ-bp-zne" firstAttribute="leading" secondItem="qvJ-mu-cIE" secondAttribute="leading" id="3QF-Qm-Lgv"/>
                         <constraint firstAttribute="bottom" secondItem="gnQ-bp-zne" secondAttribute="bottom" id="4xc-8N-DRC"/>
                         <constraint firstAttribute="bottom" secondItem="8FI-oG-oUK" secondAttribute="bottom" constant="20" id="7Zb-sq-n5W"/>
+                        <constraint firstItem="ag5-KW-eOQ" firstAttribute="top" secondItem="qvJ-mu-cIE" secondAttribute="top" id="7zO-R9-5z7"/>
                         <constraint firstItem="fgs-5b-QgN" firstAttribute="top" secondItem="qvJ-mu-cIE" secondAttribute="top" constant="8" id="8Hs-Y7-ENz"/>
                         <constraint firstAttribute="width" constant="292" id="GRf-vZ-h0l"/>
                         <constraint firstItem="8FI-oG-oUK" firstAttribute="leading" secondItem="qvJ-mu-cIE" secondAttribute="leading" constant="20" id="HiU-dl-rvr"/>
@@ -114,6 +119,9 @@
                         <constraint firstAttribute="trailing" secondItem="8FI-oG-oUK" secondAttribute="trailing" constant="20" id="TVY-jR-Jw5"/>
                         <constraint firstItem="gnQ-bp-zne" firstAttribute="top" secondItem="qvJ-mu-cIE" secondAttribute="top" id="VSi-LI-Ae5"/>
                         <constraint firstAttribute="trailing" secondItem="gnQ-bp-zne" secondAttribute="trailing" id="d6l-VH-YCY"/>
+                        <constraint firstAttribute="trailing" secondItem="ag5-KW-eOQ" secondAttribute="trailing" id="gDs-XL-2wT"/>
+                        <constraint firstAttribute="bottom" secondItem="ag5-KW-eOQ" secondAttribute="bottom" id="gUg-1u-aoh"/>
+                        <constraint firstItem="ag5-KW-eOQ" firstAttribute="leading" secondItem="qvJ-mu-cIE" secondAttribute="leading" id="qMg-jp-4mB"/>
                         <constraint firstAttribute="trailing" secondItem="fgs-5b-QgN" secondAttribute="trailing" constant="1" id="rQ7-aG-hTW"/>
                         <constraint firstItem="8FI-oG-oUK" firstAttribute="top" secondItem="qvJ-mu-cIE" secondAttribute="top" constant="20" id="uIT-Eb-S0B"/>
                     </constraints>

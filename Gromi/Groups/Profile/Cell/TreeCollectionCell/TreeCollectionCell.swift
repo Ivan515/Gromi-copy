@@ -18,6 +18,7 @@ class TreeCollectionCell: UICollectionViewCell {
     @IBOutlet weak var counterView: UIView!
     @IBOutlet weak var counterLbl: UILabel!
     @IBOutlet weak var counterSmallCircle: UIImageView!
+    @IBOutlet weak var specOfferImg: UIImageView!
     
     private var collectProgressView: KDCircularProgress!
     
@@ -42,6 +43,10 @@ class TreeCollectionCell: UICollectionViewCell {
             counterView.isHidden = seedsReward == 0
             counterLbl.text = "\(seedsReward)"
         }
+        
+        specOfferImg.isHidden = model.id != 1000
+        specOfferImg.image = R.image.palmiraIc()
+        
     }
 
 }

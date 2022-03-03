@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="19455" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="19529" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
     <device id="retina6_1" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="19454"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="19519"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
@@ -33,6 +33,7 @@
                 <outlet property="mainHeightConstraint" destination="E2A-9G-6Bg" id="KD4-dj-1ep"/>
                 <outlet property="mainLeadingConstraint" destination="3qi-ZI-6gH" id="gxv-xC-1Kh"/>
                 <outlet property="mainView" destination="oso-wf-Yr4" id="07t-Ep-QOJ"/>
+                <outlet property="offerImg" destination="0N2-ew-G7O" id="Jfb-jk-2cb"/>
                 <outlet property="perDayMainView" destination="DPk-br-DZU" id="abg-KH-ePc"/>
                 <outlet property="priceDotView" destination="IYY-Tb-zCR" id="jNp-qB-X1c"/>
                 <outlet property="priceLbl" destination="Ux8-Xh-fHx" id="aVZ-q6-ejU"/>
@@ -57,6 +58,9 @@
                             <constraints>
                                 <constraint firstAttribute="height" constant="292" id="o4x-4b-Kyi"/>
                             </constraints>
+                        </imageView>
+                        <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="0N2-ew-G7O">
+                            <rect key="frame" x="37" y="38" width="300" height="292"/>
                         </imageView>
                         <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="vOD-UY-4PD">
                             <rect key="frame" x="62" y="59" width="250" height="250"/>
@@ -367,8 +371,10 @@
                         <constraint firstItem="DPk-br-DZU" firstAttribute="top" secondItem="poR-RN-Pk3" secondAttribute="top" constant="8" id="3f9-B4-dpr"/>
                         <constraint firstItem="aY7-LX-vWP" firstAttribute="top" secondItem="3Nm-jN-h0o" secondAttribute="bottom" constant="2" id="5DR-3G-eIf"/>
                         <constraint firstItem="aY7-LX-vWP" firstAttribute="leading" secondItem="oso-wf-Yr4" secondAttribute="leading" constant="24" id="5qd-ii-nzM"/>
+                        <constraint firstItem="0N2-ew-G7O" firstAttribute="centerY" secondItem="poR-RN-Pk3" secondAttribute="centerY" id="7bW-wT-IvC"/>
                         <constraint firstItem="vOD-UY-4PD" firstAttribute="width" secondItem="vOD-UY-4PD" secondAttribute="height" multiplier="1:1" id="Bhc-LB-GEQ"/>
                         <constraint firstAttribute="height" constant="620" id="E2A-9G-6Bg"/>
+                        <constraint firstItem="0N2-ew-G7O" firstAttribute="width" secondItem="poR-RN-Pk3" secondAttribute="width" id="IDR-w3-MBi"/>
                         <constraint firstItem="SDx-u6-Jcz" firstAttribute="leading" secondItem="aY7-LX-vWP" secondAttribute="trailing" constant="2" id="Jka-AQ-hzS"/>
                         <constraint firstAttribute="bottom" secondItem="aY7-LX-vWP" secondAttribute="bottom" constant="22" id="NcY-DG-NM8"/>
                         <constraint firstItem="vOD-UY-4PD" firstAttribute="centerY" secondItem="poR-RN-Pk3" secondAttribute="centerY" id="Nej-56-SUE"/>
@@ -381,8 +387,10 @@
                         <constraint firstItem="3Nm-jN-h0o" firstAttribute="leading" secondItem="aY7-LX-vWP" secondAttribute="leading" id="hw2-Vn-JJI"/>
                         <constraint firstAttribute="trailing" secondItem="KDa-ss-Og2" secondAttribute="trailing" constant="11" id="idO-9W-0Ch"/>
                         <constraint firstItem="vOD-UY-4PD" firstAttribute="centerX" secondItem="poR-RN-Pk3" secondAttribute="centerX" id="kWg-OP-rLg"/>
+                        <constraint firstItem="0N2-ew-G7O" firstAttribute="centerX" secondItem="poR-RN-Pk3" secondAttribute="centerX" id="klt-c4-8Vq"/>
                         <constraint firstItem="poR-RN-Pk3" firstAttribute="centerX" secondItem="oso-wf-Yr4" secondAttribute="centerX" id="lGr-E4-iVL"/>
                         <constraint firstItem="3Nm-jN-h0o" firstAttribute="trailing" secondItem="SDx-u6-Jcz" secondAttribute="trailing" id="x2h-OX-0k0"/>
+                        <constraint firstItem="0N2-ew-G7O" firstAttribute="height" secondItem="poR-RN-Pk3" secondAttribute="height" id="z3T-nH-T8S"/>
                     </constraints>
                 </view>
             </subviews>
