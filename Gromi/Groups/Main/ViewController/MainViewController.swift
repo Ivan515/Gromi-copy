@@ -45,6 +45,13 @@ class MainViewController: UIViewController {
         NotificationCenter.default.addObserver(self, selector: #selector(updateTracker), name: .updateTracker, object: nil)
         NotificationCenter.default.addObserver(self, selector: #selector(rateUS), name: .rateUs, object: nil)
             
+        
+//        DispatchQueue.main.asyncAfter(deadline: .now() + 3) {
+//            let vc = DeadTreeAdViewController()
+//            vc.modalPresentationStyle = .overCurrentContext
+//            vc.modalTransitionStyle = .crossDissolve
+//            self.tabBarController?.present(vc, animated: true, completion: nil)
+//        }
     }
     
     override func viewWillAppear(_ animated: Bool) {

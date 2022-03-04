@@ -388,3 +388,8 @@
 "Feature3" = "No Ads and limits";
 "PriceForWeek" = "Only $4.99 per week";
 "Restore" = "Restore";
+
+"WatchVideo" = "Watch the video";
+"Skip" = "Skip";
+"BackToLife" = "Bring the tree back to life";
+"BackDescr" = "Watch the ad and bring the tree back to life";
