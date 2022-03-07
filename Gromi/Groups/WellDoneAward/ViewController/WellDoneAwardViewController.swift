@@ -33,7 +33,7 @@ class WellDoneAwardViewController: UIViewController {
         NotificationCenter.default.post(name: .seedsUpdate, object: nil)
         NotificationCenter.default.post(name: .updateTracker, object: nil)
         self.view.window!.rootViewController?.dismiss(animated: true, completion: nil)
-        if isTask { return }
+//        if isTask { return }
         if let model = affirmationModel {
 //            AnalyticsManager.shared.logEvent(name: "Affirmations", properties: [model.title.name: "Done"])
             AnalyticsManager.shared.logEvent(name: "Affirmations", properties: ["Task": "Done"])
