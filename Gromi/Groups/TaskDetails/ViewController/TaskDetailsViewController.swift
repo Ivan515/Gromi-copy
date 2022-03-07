@@ -210,7 +210,7 @@ class TaskDetailsViewController: UIViewController {
     
     func grow() {
         let currentSeeds = UserDefaults.standard.get(key: .seedsCount) as? Int ?? 0
-        AnalyticsManager.shared.logEvent(name: "Trees", properties: ["\(model.treeModel?.name ?? "")": "Started"])
+        AnalyticsManager.shared.logEvent(name: "Trees", properties: ["\(model.treeModel?.name ?? "")": "Started"]) //Analytycs#
         DatabaseManager.shared.saveInpProgress(task: model)
         
         //сбрасываем текущий прогресс
@@ -242,7 +242,7 @@ class TaskDetailsViewController: UIViewController {
         
         if self.isOnboard {
             UserDefaults.standard.save(value: true, key: .isOnboardingDone)
-            AnalyticsManager.shared.logEvent(name: "Onboarding", properties: ["finished":"1"])
+            AnalyticsManager.shared.logEvent(name: "Onboarding", properties: ["finished":"1"]) //Analytycs#
             openPaywall()
             return
         }

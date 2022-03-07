@@ -150,8 +150,8 @@ extension YourTableCell: UICollectionViewDelegate {
             UserDefaults.standard.save(value: inDayValue + seeds, key: .seedsInDay)
             NotificationCenter.default.post(name: .seedsUpdate, object: nil)
             
-            AnalyticsManager.shared.logEvent(name: "Collect seeds", properties: ["Collect" : 1])
-            AnalyticsManager.shared.logEvent(name: "Collect seeds", properties: ["Collect": "\(currentSeeds)-\(newValue)"])
+            AnalyticsManager.shared.logEvent(name: "Collect seeds", properties: ["Collect" : 1]) //Analytycs#
+            AnalyticsManager.shared.logEvent(name: "Collect seeds", properties: ["Collect": "\(currentSeeds)-\(newValue)"]) //Analytycs#
         
             TaskManager.shared.updateSeedCollectionReminder()
         }

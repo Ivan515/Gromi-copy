@@ -94,11 +94,11 @@ extension AllAffirmationsViewController: UICollectionViewDelegate {
             let alert = alert(title: "Are_you_sure".localized, message: "Change_affirmation_message".localized)
             alert.addAction(UIAlertAction(title: "Yes".localized, style: .default, handler: { _ in
                 self.changeAF(indexPath: indexPath)
-                AnalyticsManager.shared.logEvent(name: "Change affirmation", properties: ["Change_Affirmation": "Yes"])
+                AnalyticsManager.shared.logEvent(name: "Change affirmation", properties: ["Change_Affirmation": "Yes"]) //Analytycs#
             }))
             alert.addAction(UIAlertAction(title: "Cancel".localized, style: .default, handler: { _ in
 //                tableView.deselectRow(at: indexPath, animated: true)
-                AnalyticsManager.shared.logEvent(name: "Change affirmation", properties: ["Change_Affirmation": "No"])
+                AnalyticsManager.shared.logEvent(name: "Change affirmation", properties: ["Change_Affirmation": "No"]) //Analytycs#
             }))
             present(alert, animated: true, completion: nil)
             return

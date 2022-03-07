@@ -26,7 +26,7 @@ class WellDoneAwardViewController: UIViewController {
         super.viewDidLoad()
         configure()
         
-        AnalyticsManager.shared.logEvent(name: "ExpirimentAwardGroupA", properties: ["Award": "true"])
+        AnalyticsManager.shared.logEvent(name: "ExpirimentAwardGroupA", properties: ["Award": "true"]) // Analytycs#
     }
     
     @IBAction func doneAction(_ sender: Any) {
@@ -36,11 +36,11 @@ class WellDoneAwardViewController: UIViewController {
 //        if isTask { return }
         if let model = affirmationModel {
 //            AnalyticsManager.shared.logEvent(name: "Affirmations", properties: [model.title.name: "Done"])
-            AnalyticsManager.shared.logEvent(name: "Affirmations", properties: ["Task": "Done"])
+            AnalyticsManager.shared.logEvent(name: "Affirmations", properties: ["Task": "Done"]) //Analytycs#
         }
         if let model = breathModel {
 //            AnalyticsManager.shared.logEvent(name: "Breath", properties: [model.name: "Done"])
-            AnalyticsManager.shared.logEvent(name: "Breath", properties: ["Task": "Done"])
+            AnalyticsManager.shared.logEvent(name: "Breath", properties: ["Task": "Done"]) //Analytycs#
         }
         
     }

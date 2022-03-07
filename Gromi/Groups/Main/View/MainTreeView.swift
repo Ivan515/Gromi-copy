@@ -171,6 +171,7 @@ class MainTreeView: BaseNibView {
         checkBreathProgress()
         
         checkTaskName()
+        
         if model.isTreeDead() {
             deadState()
             if model.isDead == false {
@@ -179,6 +180,7 @@ class MainTreeView: BaseNibView {
             }
             return
         }
+        
         checkTaskStatus()
         updateTaskCount()
     }

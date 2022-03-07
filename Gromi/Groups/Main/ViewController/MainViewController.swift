@@ -283,7 +283,7 @@ extension MainViewController {
 
 extension MainViewController: MainActivityDelegate {
     func treeIsDead() {
-        AnalyticsManager.shared.logEvent(name: "Dead_Tree", properties: ["Shown": true])
+        AnalyticsManager.shared.logEvent(name: "Dead_Tree", properties: ["Shown": true]) //Analytycs#
         if let _ = UserDefaults.standard.get(key: .deadOverlayShowed) { return }
         router.openTreeDeadOverlay()
     }
@@ -432,5 +432,16 @@ extension MainViewController: TreeOfferDelegate {
             vc.isNeedTabAfterClose = true
             navigationController?.pushViewController(vc, animated: true)
         }
+    }
+}
+
+// MARK: -
+// MARK: - Alive delegate
+
+extension MainViewController: DeadTreeAdViewControllerDelegate {
+    func makeTreeAlive(model: TaskModel) {
+        DatabaseManager.shared.saveInpProgress(task: model)
+        progressTask = DatabaseManager.shared.getInProgressTask()
+        mainView.set(model: progressTask, isTrackerExp: isTrackerExpiriment)
     }
 }

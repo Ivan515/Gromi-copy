@@ -6,6 +6,11 @@
 //
 
 import UIKit
+import Appodeal
+
+protocol DeadTreeAdViewControllerDelegate: AnyObject {
+    func makeTreeAlive(model: TaskModel)
+}
 
 class DeadTreeAdViewController: UIViewController {
     
@@ -22,6 +27,9 @@ class DeadTreeAdViewController: UIViewController {
     
     
     private var isFirst = true
+    var model: TaskModel!
+    
+    weak var delegate: DeadTreeAdViewControllerDelegate?
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -42,7 +50,8 @@ class DeadTreeAdViewController: UIViewController {
     }
     
     @IBAction func videoAction(_ sender: Any) {
-        
+        Appodeal.showAd(.rewardedVideo, rootViewController: self)
+        Appodeal.setRewardedVideoDelegate(self)
     }
     
     @IBAction func skipAction(_ sender: Any) {
@@ -97,5 +106,12 @@ extension DeadTreeAdViewController {
         gradient.frame = CGRect(x: 0.0, y: 0.0, width: forView.frame.size.width, height: forView.frame.size.height)
         
         return gradient
+    }
+}
+
+extension DeadTreeAdViewController: AppodealRewardedVideoDelegate {
+    func rewardedVideoWillDismissAndWasFullyWatched(_ wasFullyWatched: Bool) {
+        delegate?.makeTreeAlive(model: model)
+        dismiss(animated: true)
     }
 }

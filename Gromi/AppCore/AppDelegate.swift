@@ -55,7 +55,9 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         Appodeal.initialize(withApiKey: "469ce8c19e3ec1fe43f20d7ac5815134b220f5bdb5d5b625", types: [.rewardedVideo])
 //        Appodeal.initialize(withApiKey: "469ce8c19e3ec1fe43f20d7ac5815134b220f5bdb5d5b625", types: [.rewardedVideo], hasConsent: consent)
 //        Appodeal.setTestingEnabled(true)
-        Appodeal.setLogLevel(.verbose)
+        Appodeal.setLogLevel(.off)
+        Appodeal.isAutocacheEnabled(.rewardedVideo)
+        Appodeal.setAutocache(true, types: .rewardedVideo)
 //        fetchConfig()
         //замедление анимаций
 //        window?.layer.speed = 0.1
@@ -223,7 +225,7 @@ extension AppDelegate {
         if UserDefaults.standard.get(key: .fistLaunch) == nil {
             UserDefaults.standard.save(value: false, key: .fistLaunch)
             
-            AnalyticsManager.shared.logEvent(name: "Launch first time", properties: ["Open": 1])
+            AnalyticsManager.shared.logEvent(name: "Launch first time", properties: ["Open": 1]) //Analytycs#
         }
         
         DatabaseManager.shared.updateLocalProfile()
@@ -278,7 +280,7 @@ extension AppDelegate {
          let options: UNAuthorizationOptions = [.alert, .sound, .badge]
          notificationCenter.requestAuthorization(options: options) { (didAllow, error) in
             print("User allow notification = \(didAllow)")
-            AnalyticsManager.shared.logEvent(name: "Notification", properties: ["Allow": didAllow])
+            AnalyticsManager.shared.logEvent(name: "Notification", properties: ["Allow": didAllow]) //Analytycs#
 //            if didAllow {
 //                self.configureLocalNotifications()
 //            }
@@ -423,7 +425,7 @@ extension AppDelegate: UNUserNotificationCenterDelegate {
     func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse, withCompletionHandler completionHandler: @escaping () -> Void) {
         let id = response.notification.request.identifier
         if id == "SeedsCollectionId" {
-            AnalyticsManager.shared.logEvent(name: "Notification", properties: ["Open": "Profile"])
+            AnalyticsManager.shared.logEvent(name: "Notification", properties: ["Open": "Profile"]) //Analytycs#
             // здесь не нужна задержка
             if let tab = UIApplication.topViewController()?.tabBarController {
                 DispatchQueue.main.async {
@@ -444,7 +446,7 @@ extension AppDelegate: UNUserNotificationCenterDelegate {
             }
             return
         }
-        AnalyticsManager.shared.logEvent(name: "Notification", properties: ["Open": "Main"])
+        AnalyticsManager.shared.logEvent(name: "Notification", properties: ["Open": "Main"]) //Analytycs#
         completionHandler()
     }
     

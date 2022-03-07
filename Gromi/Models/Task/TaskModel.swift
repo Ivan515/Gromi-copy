@@ -103,7 +103,7 @@ extension TaskModel {
     }
     
     func isTreeDead() -> Bool {
-        if isDead { //сначала проверяется по дате 
+        if isDead { //сначала проверяется по дате
             return true
         }
         guard let date = UserDefaults.standard.get(key: .lastTaskDate) as? Date else {return false}

@@ -90,6 +90,13 @@ extension DatabaseManager {
         }
     }
     
+    func makeTaskAlive(_ model: TaskModel) {
+        try! realm.write {
+            model.isDead = false
+            model.completeDate = nil
+        }
+    }
+    
     func getAllDeadTasks() -> [TaskModel] {
         if let a = realm.objects(DeadTreeTasks.self).first?.arrayOfModels {
             let result: [DeadTaskModel] = Array(a)

@@ -181,7 +181,7 @@ extension OnboardingViewController: UICollectionViewDataSource {
             cell = collectionView.dequeueReusableCell(ofType: OnboardCollectionCellV2.self, indexPath: indexPath)
             (cell as! OnboardCollectionCellV2).set(index: indexPath.row)
         }
-        AnalyticsManager.shared.logEvent(name: "Onboarding", properties: ["open":"\(indexPath.row)"])
+        AnalyticsManager.shared.logEvent(name: "Onboarding", properties: ["open":"\(indexPath.row)"]) //Analytycs#
         return cell
     }
 }

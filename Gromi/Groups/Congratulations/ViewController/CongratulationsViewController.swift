@@ -33,10 +33,10 @@ class CongratulationsViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         configure()
-        AnalyticsManager.shared.logEvent(name: "Trees", properties: ["\(model.treeModel?.name ?? "")": "Finished"])
+        AnalyticsManager.shared.logEvent(name: "Trees", properties: ["\(model.treeModel?.name ?? "")": "Finished"]) //Analytycs#
         if model.id == 2 {
             let isFree = UserDefaults.standard.get(key: .isFreeUser) as? Bool ?? false
-            AnalyticsManager.shared.logEvent(name: "PushistaFinished", properties: ["IsUserFreeForAction": "\(isFree)"])
+            AnalyticsManager.shared.logEvent(name: "PushistaFinished", properties: ["IsUserFreeForAction": "\(isFree)"]) //Analytycs#
         }
         enableTabbarItems()
     }
@@ -54,7 +54,7 @@ class CongratulationsViewController: UIViewController {
     @IBAction func profileAction(_ sender: Any) {
         if isOnboard {
             UserDefaults.standard.save(value: false, key: .firstCongratulations)
-            AnalyticsManager.shared.logEvent(name: "Tutorial", properties: ["Congratulations": "Ok"])
+            AnalyticsManager.shared.logEvent(name: "Tutorial", properties: ["Congratulations": "Ok"]) //Analytycs#
         }
         dismiss(animated: true) {
             UIApplication.topViewController()?.tabBarController?.selectedIndex = 2

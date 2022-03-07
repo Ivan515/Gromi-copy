@@ -154,9 +154,9 @@ extension BreathViewController {
         let allTaskCount = task?.breathRepeatCount ?? 0
         print(completedBR)
 //        AnalyticsManager.shared.logEvent(name: "Breath", properties: ["\(completedBR)": "\(allTaskCount)"])
-        AnalyticsManager.shared.logEvent(name: "Breath", properties: ["Done": "\(completedBR) - \(allTaskCount)"])
+        AnalyticsManager.shared.logEvent(name: "Breath", properties: ["Done": "\(completedBR) - \(allTaskCount)"])//Analytycs#
         
-        if isOnboard { AnalyticsManager.shared.logEvent(name: "Tutorial", properties: ["Breath_task":"Finished"])}
+        if isOnboard { AnalyticsManager.shared.logEvent(name: "Tutorial", properties: ["Breath_task":"Finished"])} //Analytycs#
     }
     
     func updateUDonEndPlay() {
@@ -237,7 +237,7 @@ extension BreathViewController: ChangeBreathModelDelegate {
         let tap = UITapGestureRecognizer(target: self, action: #selector(tapSelf))
         v.addGestureRecognizer(tap)
 
-        AnalyticsManager.shared.logEvent(name: "Breath", properties: ["Task": "Play"])
+        AnalyticsManager.shared.logEvent(name: "Breath", properties: ["Task": "Play"]) //Analytycs#
     }
     
     @objc func tapSelf() {
