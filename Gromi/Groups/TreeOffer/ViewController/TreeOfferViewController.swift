@@ -6,6 +6,7 @@
 //
 
 import UIKit
+import StoreKit
 
 protocol TreeOfferDelegate: AnyObject {
     func openPalmOffer()
@@ -25,10 +26,15 @@ class TreeOfferViewController: UIViewController {
     
     @IBOutlet weak var timeLbl: UILabel!
     
+    @IBOutlet weak var spinner: UIActivityIndicatorView!
+    
+    
     weak var delegate: TreeOfferDelegate?
+    
+    var product: SKProduct? = IAPManager.shared.products.first(where: {$0.productIdentifier == "gromi.palmira"})
 
     override func viewDidLoad() {
-        super.viewDidLoad()
+         super.viewDidLoad()
         configure()
     }
     
@@ -37,6 +43,26 @@ class TreeOfferViewController: UIViewController {
     }
     
     @IBAction func getAction(_ sender: Any) {
+        guard let product = product else {
+            return
+        }
+        spinner.startAnimating()
+        IAPManager.shared.buy(product: product) { result in
+            self.spinner.stopAnimating()
+            print(result)
+            do {
+                if try result.get() {
+                    self.accepted()
+                }
+            } catch {
+                let a = self.alert(title: "Ошибка", message: "Ошибка при покупке")
+                self.present(a, animated: true, completion: nil)
+            }
+        }
+        
+    }
+    
+    func accepted() {
         dismiss(animated: true)
         UserDefaults.standard.save(value: true, key: .isHavePalm) //вставить в после покупки
         delegate?.openPalmOffer() //изменить на покупку, а потом детали дерева
@@ -46,7 +72,13 @@ class TreeOfferViewController: UIViewController {
 
 extension TreeOfferViewController {
     func configure() {
+        if product == nil {
+            return
+        }
         view.backgroundColor = UIColor.black.withAlphaComponent(0.6)
+        
+        spinner.hidesWhenStopped = true
+        spinner.stopAnimating()
         
         mainView.makeCorners()
         mainView.backgroundColor = .mainColor
@@ -66,7 +98,7 @@ extension TreeOfferViewController {
         
         priceLbl.font = UIFont.systemFont(ofSize: 18)
         priceLbl.textColor = UIColor("3E4857")
-        priceLbl.text = "$2.99"
+        priceLbl.text = IAPManager.shared.getPriceFormatted(for: product!)
         
         topView.backgroundColor = .mainColor
         topView.layer.cornerRadius = 15
@@ -81,7 +113,7 @@ extension TreeOfferViewController {
         let minutes = UserDefaults.standard.get(key: .palmOfferMinutes) as? Int ?? 0
         let time = minutes.convertMinsToDaysHours()
         let str = "DD:hh".localized(arguments: ["\(time.days)", "\(time.hours)"])
-        timeLbl.text = str
+        timeLbl.text = str   
     }
     
     func makeGradient(forView: UIView) -> CAGradientLayer {        

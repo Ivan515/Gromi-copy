@@ -346,6 +346,8 @@
 		AB6D92AE261734F000C9DDB3 /* DatabaseManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB6D92AD261734F000C9DDB3 /* DatabaseManager.swift */; };
 		AB7004A525D571C40002D475 /* BaseNibView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB7004A425D571C40002D475 /* BaseNibView.swift */; };
 		AB72709725D5753A00C42871 /* UICollectionView+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB72709625D5753A00C42871 /* UICollectionView+Extension.swift */; };
+		AB7A34C727D7EAFE006F2360 /* IAP_ProductIDs.plist in Resources */ = {isa = PBXBuildFile; fileRef = AB7A34C627D7EAFE006F2360 /* IAP_ProductIDs.plist */; };
+		AB7A34CA27D7EB7E006F2360 /* IAPManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB7A34C927D7EB7E006F2360 /* IAPManager.swift */; };
 		AB7DA5CF26C170EB00F7B34D /* GifModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB7DA5CE26C170EB00F7B34D /* GifModel.swift */; };
 		AB7DA5D226C1717A00F7B34D /* TreeModelsConstants.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB7DA5D126C1717A00F7B34D /* TreeModelsConstants.swift */; };
 		AB7DA5D426C1718400F7B34D /* BreathModelsConstants.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB7DA5D326C1718400F7B34D /* BreathModelsConstants.swift */; };
@@ -762,6 +764,8 @@
 		AB6D92AD261734F000C9DDB3 /* DatabaseManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DatabaseManager.swift; sourceTree = "<group>"; };
 		AB7004A425D571C40002D475 /* BaseNibView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BaseNibView.swift; sourceTree = "<group>"; };
 		AB72709625D5753A00C42871 /* UICollectionView+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UICollectionView+Extension.swift"; sourceTree = "<group>"; };
+		AB7A34C627D7EAFE006F2360 /* IAP_ProductIDs.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = IAP_ProductIDs.plist; sourceTree = "<group>"; };
+		AB7A34C927D7EB7E006F2360 /* IAPManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IAPManager.swift; sourceTree = "<group>"; };
 		AB7DA5CE26C170EB00F7B34D /* GifModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GifModel.swift; sourceTree = "<group>"; };
 		AB7DA5D126C1717A00F7B34D /* TreeModelsConstants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TreeModelsConstants.swift; sourceTree = "<group>"; };
 		AB7DA5D326C1718400F7B34D /* BreathModelsConstants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BreathModelsConstants.swift; sourceTree = "<group>"; };
@@ -1789,6 +1793,7 @@
 				AB34281325D53E4B00C30B61 /* Info.plist */,
 				AB3A237225D6848100755EC7 /* R.generated.swift */,
 				AB4B4E60275A38B400F85558 /* RemoteConfigManager.swift */,
+				AB7A34C627D7EAFE006F2360 /* IAP_ProductIDs.plist */,
 			);
 			path = AppCore;
 			sourceTree = "<group>";
@@ -1825,6 +1830,7 @@
 		AB40144525D54D530081D004 /* Core */ = {
 			isa = PBXGroup;
 			children = (
+				AB7A34C827D7EB6E006F2360 /* IAP */,
 				AB32B7962714855500EEF591 /* View */,
 				AB7DA5D026C1716300F7B34D /* CONSTANTS */,
 				AB3A315426B94F9F002BA697 /* Analytics */,
@@ -2098,6 +2104,14 @@
 				AB6D92AD261734F000C9DDB3 /* DatabaseManager.swift */,
 			);
 			path = Realm;
+			sourceTree = "<group>";
+		};
+		AB7A34C827D7EB6E006F2360 /* IAP */ = {
+			isa = PBXGroup;
+			children = (
+				AB7A34C927D7EB7E006F2360 /* IAPManager.swift */,
+			);
+			path = IAP;
 			sourceTree = "<group>";
 		};
 		AB7DA5D026C1716300F7B34D /* CONSTANTS */ = {
@@ -2828,6 +2842,7 @@
 				AB3A24D825DC0B0C00755EC7 /* af_ru2_007_Деньги.mp3 in Resources */,
 				AB8D013D26023963006D6686 /* BreathSetView.xib in Resources */,
 				AB3A245125DAB2F800755EC7 /* af_en2_001_Success.mp3 in Resources */,
+				AB7A34C727D7EAFE006F2360 /* IAP_ProductIDs.plist in Resources */,
 				AB6D921D261200BD00C9DDB3 /* Tindoel_02.gif in Resources */,
 				AB5BA8B82695D24B00026FEA /* Willowost_idle_02.gif in Resources */,
 				AB9D831C275E2A2D00DD0792 /* WellDoneAwardViewController.xib in Resources */,
@@ -3029,6 +3044,7 @@
 				AB8D014326035485006D6686 /* AllBreathViewController.swift in Sources */,
 				ABCF687727BCF26200433C45 /* PaywallRestoreView.swift in Sources */,
 				AB20E69325F7755900159F06 /* BreathViewController.swift in Sources */,
+				AB7A34CA27D7EB7E006F2360 /* IAPManager.swift in Sources */,
 				AB3A24FD25DEBAA100755EC7 /* TotalProgressView.swift in Sources */,
 				AB20E71625FB67C300159F06 /* AffirmationVoiceCollectionCell.swift in Sources */,
 				AB1CF3BE27A7F06E007ADBA0 /* CustomAlertView.swift in Sources */,

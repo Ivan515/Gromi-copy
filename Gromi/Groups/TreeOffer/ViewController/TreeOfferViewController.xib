@@ -15,6 +15,7 @@
                 <outlet property="getBtn" destination="mJs-1Z-zB9" id="iqI-Bx-dzb"/>
                 <outlet property="mainView" destination="6wb-zl-NbQ" id="j8E-0c-b8y"/>
                 <outlet property="priceLbl" destination="513-RK-VZl" id="KW9-1u-vHC"/>
+                <outlet property="spinner" destination="ARB-jd-9Fi" id="bsx-2s-15t"/>
                 <outlet property="timeLbl" destination="6Ny-1e-m43" id="xbw-JC-AgA"/>
                 <outlet property="titleLbl" destination="9Km-hw-2HR" id="BLr-Pf-Sqq"/>
                 <outlet property="topGradientView" destination="cX5-NY-323" id="Lck-GB-Gyd"/>
@@ -104,6 +105,10 @@
                                 </label>
                             </subviews>
                         </stackView>
+                        <activityIndicatorView opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" style="large" translatesAutoresizingMaskIntoConstraints="NO" id="ARB-jd-9Fi">
+                            <rect key="frame" x="168.5" y="224.5" width="37" height="37"/>
+                            <color key="color" systemColor="systemTealColor"/>
+                        </activityIndicatorView>
                     </subviews>
                     <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                     <constraints>
@@ -111,6 +116,7 @@
                         <constraint firstItem="513-RK-VZl" firstAttribute="top" secondItem="9Km-hw-2HR" secondAttribute="bottom" constant="12" id="1dS-ed-wA5"/>
                         <constraint firstItem="cX5-NY-323" firstAttribute="top" secondItem="6wb-zl-NbQ" secondAttribute="top" id="4uC-CG-9sW"/>
                         <constraint firstItem="ld9-wA-h0i" firstAttribute="centerX" secondItem="6wb-zl-NbQ" secondAttribute="centerX" id="6IP-EL-Zld"/>
+                        <constraint firstItem="ARB-jd-9Fi" firstAttribute="centerY" secondItem="6wb-zl-NbQ" secondAttribute="centerY" id="Ifm-SL-Puq"/>
                         <constraint firstAttribute="height" constant="486" id="SwJ-uI-kHD"/>
                         <constraint firstAttribute="trailing" secondItem="cX5-NY-323" secondAttribute="trailing" id="Tol-I2-yJi"/>
                         <constraint firstItem="mJs-1Z-zB9" firstAttribute="leading" secondItem="6wb-zl-NbQ" secondAttribute="leading" constant="32" id="VQS-oX-FDJ"/>
@@ -124,6 +130,7 @@
                         <constraint firstItem="ld9-wA-h0i" firstAttribute="top" secondItem="6wb-zl-NbQ" secondAttribute="top" constant="27" id="qJp-rO-xfd"/>
                         <constraint firstItem="JSF-xW-0OH" firstAttribute="centerX" secondItem="6wb-zl-NbQ" secondAttribute="centerX" id="t1F-Od-J5h"/>
                         <constraint firstAttribute="bottom" secondItem="mJs-1Z-zB9" secondAttribute="bottom" constant="32" id="tyw-Te-1gP"/>
+                        <constraint firstItem="ARB-jd-9Fi" firstAttribute="centerX" secondItem="6wb-zl-NbQ" secondAttribute="centerX" id="yNR-w2-s5K"/>
                     </constraints>
                 </view>
                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="sMD-vm-OXl">
@@ -197,6 +204,9 @@
         <image name="clock" catalog="system" width="128" height="121"/>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+        <systemColor name="systemTealColor">
+            <color red="0.18823529411764706" green="0.69019607843137254" blue="0.7803921568627451" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </systemColor>
     </resources>
 </document>

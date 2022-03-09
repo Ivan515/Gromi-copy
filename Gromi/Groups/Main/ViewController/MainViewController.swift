@@ -28,6 +28,7 @@ class MainViewController: UIViewController {
     
     private var progressTask: TaskModel?
     
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         progressTask = DatabaseManager.shared.getInProgressTask()

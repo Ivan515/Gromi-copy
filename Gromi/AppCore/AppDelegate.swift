@@ -219,6 +219,7 @@ extension AppDelegate {
         configureReader()
         configureAnalytics()
         fetchConfig()
+        getProductsFromStore()
         
         UserDefaults.standard.save(value: true, key: .needToUseRemoteConfing)
         
@@ -229,6 +230,10 @@ extension AppDelegate {
         }
         
         DatabaseManager.shared.updateLocalProfile()
+    }
+    
+    func getProductsFromStore() {
+        IAPManager.shared.getSaveAllPRoducts()
     }
     
     func configureLimitedPalmOfferTime() {
