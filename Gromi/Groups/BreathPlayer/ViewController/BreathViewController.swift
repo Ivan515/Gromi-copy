@@ -237,7 +237,8 @@ extension BreathViewController: ChangeBreathModelDelegate {
         let tap = UITapGestureRecognizer(target: self, action: #selector(tapSelf))
         v.addGestureRecognizer(tap)
 
-        AnalyticsManager.shared.logEvent(name: "Breath", properties: ["Task": "Play"]) //Analytycs#
+        AnalyticsManager.shared.logEvent(name: "Breath", properties: ["Task": "Play"])
+        AnalyticsManager.shared.logEvent(name: "Breath", properties: ["Task": "Start"])
     }
     
     @objc func tapSelf() {
