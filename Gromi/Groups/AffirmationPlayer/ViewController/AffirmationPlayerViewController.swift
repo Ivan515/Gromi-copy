@@ -54,6 +54,7 @@ class AffirmationPlayerViewController: UIViewController {
         timer = Timer.scheduledTimer(timeInterval: 2, target: self, selector: #selector(timerAction), userInfo: nil, repeats: true)
         AnalyticsManager.shared.logEvent(name: "Affirmations", properties: ["\(model.title.name)": "Push play"])
         AnalyticsManager.shared.logEvent(name: "Affirmations", properties: ["Task": isTask])
+        AnalyticsManager.shared.logEvent(name: "Affirmations", properties: ["Task": "Start"])
     }
     
     @objc func timerAction() {
