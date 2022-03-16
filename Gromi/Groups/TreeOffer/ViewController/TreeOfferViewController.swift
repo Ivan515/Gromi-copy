@@ -9,7 +9,7 @@ import UIKit
 import StoreKit
 
 protocol TreeOfferDelegate: AnyObject {
-    func openPalmOffer()
+    func openByedTree()
 }
 
 class TreeOfferViewController: UIViewController {
@@ -47,6 +47,7 @@ class TreeOfferViewController: UIViewController {
             return
         }
         spinner.startAnimating()
+    
         IAPManager.shared.buy(product: product) { result in
             self.spinner.stopAnimating()
             print(result)
@@ -59,13 +60,13 @@ class TreeOfferViewController: UIViewController {
                 self.present(a, animated: true, completion: nil)
             }
         }
-        
+         
     }
     
     func accepted() {
         dismiss(animated: true)
         UserDefaults.standard.save(value: true, key: .isHavePalm) //вставить в после покупки
-        delegate?.openPalmOffer() //изменить на покупку, а потом детали дерева
+        delegate?.openByedTree() //изменить на покупку, а потом детали дерева
     }
 
 }

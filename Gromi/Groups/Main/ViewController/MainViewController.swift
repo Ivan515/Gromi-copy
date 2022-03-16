@@ -420,11 +420,8 @@ extension MainViewController: OfferMainViewDelegate {
 }
 
 extension MainViewController: TreeOfferDelegate {
-    func openPalmOffer() {
-        
-        // тут сначала функция покупки
-        treeOfferView.remove()
-        // после покупки открываем детали
+    func openByedTree() {
+        treeOfferView.remove(isBuy: true)
         
         let vc = TaskDetailsViewController()
         if let m = AllTasksArray.first(where: {$0.id == 1000}) {

@@ -58,6 +58,10 @@ class TreesCollectionTableCell: UITableViewCell {
         
         if UserDefaults.standard.get(key: .isHavePalm) == nil {
             res.removeAll(where: {$0.id == 1000})
+        } else {
+            res.removeAll(where: {$0.id == 1000})
+            let palm = AllTasksArray.first(where: {$0.id == 1000})!
+            res.insert(palm, at: 0)
         }
         
         return res

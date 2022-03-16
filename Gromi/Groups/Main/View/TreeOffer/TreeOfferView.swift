@@ -63,10 +63,12 @@ class TreeOfferView: BaseNibView {
         timer = nil
     }
     
-    func remove() {
+    func remove(isBuy: Bool = false) {
         stopTimer()
         NotificationCenter.default.removeObserver(self)
-        removeFromSuperview()
+        if isBuy {
+            removeFromSuperview()
+        }
     }
     
 }
@@ -74,7 +76,7 @@ class TreeOfferView: BaseNibView {
 extension TreeOfferView {
     func configure() {
         if let a = UserDefaults.standard.get(key: .isHavePalm) as? Bool, a {
-            remove()
+            remove(isBuy: true)
             return
         }
         

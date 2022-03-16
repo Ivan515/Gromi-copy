@@ -124,6 +124,7 @@ class IAPManager: NSObject {
     // MARK: - Purchase Products
     
     func buy(product: SKProduct, withHandler handler: @escaping ((_ result: Result<Bool, Error>) -> Void)) {
+        startObserving()
         let payment = SKPayment(product: product)
         SKPaymentQueue.default().add(payment)
 
@@ -133,6 +134,7 @@ class IAPManager: NSObject {
     
     
     func restorePurchases(withHandler handler: @escaping ((_ result: Result<Bool, Error>) -> Void)) {
+        startObserving()
         onBuyProductHandler = handler
         totalRestoredPurchases = 0
         SKPaymentQueue.default().restoreCompletedTransactions()

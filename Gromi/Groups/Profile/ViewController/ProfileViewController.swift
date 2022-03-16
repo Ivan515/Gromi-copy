@@ -153,6 +153,10 @@ extension ProfileViewController: UITableViewDataSource {
         
         if UserDefaults.standard.get(key: .isHavePalm) == nil {
             r.removeAll(where: {$0.id == 1000})
+        } else {
+            r.removeAll(where: {$0.id == 1000})
+            let palm = AllTasksArray.first(where: {$0.id == 1000})!
+            r.insert(palm, at: 0)
         }
         return r
         
