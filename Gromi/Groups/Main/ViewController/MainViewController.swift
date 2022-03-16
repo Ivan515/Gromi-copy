@@ -204,6 +204,7 @@ extension MainViewController {
         
     func configureView() {
         mainView.delegate = self
+        mainView.deadBtnsDelegate = self
         mainView.configureTexts()
     }
     
@@ -405,7 +406,9 @@ extension MainViewController: MainViewTrackerDelegate {
 
 extension MainViewController: AppodealRewardedVideoDelegate {
     func rewardedVideoWillDismissAndWasFullyWatched(_ wasFullyWatched: Bool) {
-        print(wasFullyWatched)
+        if let t = progressTask {
+            makeTreeAlive(model: t)
+        }
     }
 }
 
@@ -441,5 +444,25 @@ extension MainViewController: DeadTreeAdViewControllerDelegate {
         DatabaseManager.shared.saveInpProgress(task: model)
         progressTask = DatabaseManager.shared.getInProgressTask()
         mainView.set(model: progressTask, isTrackerExp: isTrackerExpiriment)
+    }
+}
+
+// MARK: -
+// MARK: - Dead btns delegate
+
+extension MainViewController: DeadBtnsViewDelegate {
+    func showAD() {
+        Appodeal.showAd(.rewardedVideo, rootViewController: self)
+        Appodeal.setRewardedVideoDelegate(self)
+    }
+    
+    func openPaywall() {
+        router.openPaywall()
+    }
+    
+    func makeAlive() {
+        if let t = progressTask {
+            makeTreeAlive(model: t)
+        }
     }
 }

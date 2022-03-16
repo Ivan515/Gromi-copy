@@ -393,3 +393,6 @@
 "Skip" = "Skip";
 "BackToLife" = "Bring the tree back to life";
 "BackDescr" = "Watch the ad and bring the tree back to life";
+
+"BackToLifeVideoDescr" = "Watch the VIDEO and bring the tree back to life";
+"OrChooseNew" = "Bring the tree back to life or choose new in profile";

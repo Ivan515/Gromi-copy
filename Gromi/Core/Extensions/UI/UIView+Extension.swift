@@ -301,8 +301,6 @@ extension UIView {
 
         layer.addSublayer(gradient)
     }
-    
-    
 }
 
 // MARK: -
@@ -346,4 +344,25 @@ extension UIView {
         layer.addSublayer(gradient)
     }
     
+}
+
+
+extension UIView {
+    func makeGradient(colors: [CGColor], isHorizontal: Bool) {
+        let gradient: CAGradientLayer = CAGradientLayer()
+
+        gradient.colors = colors
+        gradient.locations = [0.0 , 1.0]
+        if isHorizontal {
+            gradient.startPoint = CGPoint(x: 0.0, y: 1.0)
+            gradient.endPoint = CGPoint(x: 0.6, y: 1.0)
+        } else {
+            gradient.startPoint = CGPoint(x: 0.0, y: 0.1)
+            gradient.endPoint = CGPoint(x: 0.0, y: 1.0)
+        }
+        gradient.frame = CGRect(x: 0.0, y: 0.0, width: frame.size.width, height: frame.size.height)
+        gradient.cornerRadius = layer.cornerRadius
+        
+        layer.insertSublayer(gradient, at: 0)
+    }
 }

@@ -57,6 +57,9 @@ class TreeOfferViewController: UIViewController {
                 }
             } catch {
                 let a = self.alert(title: "Ошибка", message: "Ошибка при покупке")
+                a.addAction(UIAlertAction(title: "Ок", style: .default, handler: { _R in
+                    self.dismiss(animated: true, completion: nil)
+                }))
                 self.present(a, animated: true, completion: nil)
             }
         }

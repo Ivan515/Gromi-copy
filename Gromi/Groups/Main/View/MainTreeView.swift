@@ -56,6 +56,11 @@ class MainTreeView: BaseNibView {
     private var isFirst = true
     
     var delegate: MainActivityDelegate?
+    var deadBtnsDelegate: DeadBtnsViewDelegate? {
+        didSet {
+            deadBtnsView.delegate = deadBtnsDelegate
+        }
+    }
         
     private var taskModel: TaskModel!
     
@@ -266,6 +271,8 @@ class MainTreeView: BaseNibView {
         descrLbl.isHidden = false
         
         newBtnsView.isHidden = true
+        
+        deadBtnsView.isHidden = true
     }
     
     func deadState() {
@@ -281,19 +288,20 @@ class MainTreeView: BaseNibView {
         
         newBtnsView.isHidden = true
         
-        
         gifImageView.image = R.image.deadTree()
-        grwoNewBtn.setTitle("GrowNewTree".localized, for: .normal)
-        grwoNewBtn.titleLabel?.font = UIFont.systemFont(ofSize: 16, weight: .medium)
-        grwoNewBtn.backgroundColor = UIColor().hex("34C759")
-        grwoNewBtn.setTitleColor(.white, for: .normal)
+
         DispatchQueue.main.async {
             self.progressTask.animate(toAngle: 0, duration: 0.1, completion: nil)
 //            self.progressTask.progress = 0
         }
         
-        actionBackView.isHidden = false
-        descrLbl.text = "DeadDescription".localized
+        actionBackView.isHidden = true
+        descrLbl.text = ""
+        
+        currentTaskLbl.isHidden = true
+        title.text = "Tree_is_dead_one_line".localized
+        
+        deadBtnsView.isHidden = false
         
         delegate?.treeIsDead()
     }
@@ -317,6 +325,8 @@ class MainTreeView: BaseNibView {
         
         newBtnsView.isHidden = !isFreeUserExpiriment
         oldBtns.isHidden = isFreeUserExpiriment
+        
+        deadBtnsView.isHidden = true
     }
     
     func rectExpState() {
@@ -438,7 +448,6 @@ extension MainTreeView {
         btnBotConstraint.constant = UIDevice.current.hasNotch ? 124 : 80
         
         deadBtnsView.backgroundColor = .clear
-        deadBtnsView.isHidden = true
     }
     
     func configureTexts() {
