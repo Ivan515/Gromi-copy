@@ -148,11 +148,20 @@ extension ToolTipViewController {
         
         set(state: state)
         
-        mainBotCostraint.constant = SCREEN_SIZE.height == 812 ? 85 : 135                           // X
-        mainBotCostraint.constant = SCREEN_SIZE.height >= 844 ? 115 : mainBotCostraint.constant     // 13 pro
-        mainBotCostraint.constant = SCREEN_SIZE.height <= 736 ? 63 : mainBotCostraint.constant
-        mainBotCostraint.constant = SCREEN_SIZE.height <= 667 ? 87 : mainBotCostraint.constant      // 8 7 6
-        mainBotCostraint.constant = SCREEN_SIZE.height >= 900 ? 217 : mainBotCostraint.constant
-        mainBotCostraint.constant = SCREEN_SIZE.height == 896 ? 187 : mainBotCostraint.constant
+//        mainBotCostraint.constant = SCREEN_SIZE.height == 812 ? 85 : 135                           // X
+//        mainBotCostraint.constant = SCREEN_SIZE.height >= 844 ? 115 : mainBotCostraint.constant     // 13 pro
+//        mainBotCostraint.constant = SCREEN_SIZE.height <= 736 ? 63 : mainBotCostraint.constant
+//        mainBotCostraint.constant = SCREEN_SIZE.height <= 667 ? 87 : mainBotCostraint.constant      // 8 7 6
+//        mainBotCostraint.constant = SCREEN_SIZE.height >= 900 ? 217 : mainBotCostraint.constant
+//        mainBotCostraint.constant = SCREEN_SIZE.height == 896 ? 187 : mainBotCostraint.constant
+        switch SCREEN_SIZE.height {
+        case 568: mainBotCostraint.constant = 63
+        case 667: mainBotCostraint.constant = 87
+        case 812: mainBotCostraint.constant = 75
+        case 847, 844: mainBotCostraint.constant = 115
+        case 896: mainBotCostraint.constant = 187
+        case 926: mainBotCostraint.constant = 217
+        default:  mainBotCostraint.constant = 135
+        }
     }
 }
