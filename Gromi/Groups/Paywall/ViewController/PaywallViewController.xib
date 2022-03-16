@@ -17,6 +17,8 @@
                 <outlet property="btnTopConstraint" destination="4fm-Pp-Rhj" id="K6E-hX-WyW"/>
                 <outlet property="circleHeight" destination="4Lq-md-mIe" id="3gz-hX-jeO"/>
                 <outlet property="continueBtn" destination="sJx-3w-Row" id="djc-bK-dbh"/>
+                <outlet property="crownEN" destination="0vX-lb-93U" id="bRK-ID-rV0"/>
+                <outlet property="crownRU" destination="ckx-hq-v8r" id="JIz-4t-3C4"/>
                 <outlet property="priceLbl" destination="vZE-jY-tIB" id="SNw-J7-Mm4"/>
                 <outlet property="restoreBtn" destination="ZX3-rp-OS0" id="hmN-5X-vXB"/>
                 <outlet property="restoreView" destination="Q3a-Re-9qd" id="iuW-ct-X32"/>
@@ -177,6 +179,13 @@
                         <constraint firstAttribute="height" constant="42" id="aeq-J6-zwq"/>
                     </constraints>
                 </imageView>
+                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="Crown" translatesAutoresizingMaskIntoConstraints="NO" id="ckx-hq-v8r">
+                    <rect key="frame" x="117" y="436" width="42" height="42"/>
+                    <constraints>
+                        <constraint firstAttribute="width" constant="42" id="Vzc-7c-ktw"/>
+                        <constraint firstAttribute="height" constant="42" id="qnH-JN-Q2a"/>
+                    </constraints>
+                </imageView>
                 <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="PaywallTree" translatesAutoresizingMaskIntoConstraints="NO" id="RmO-RS-bI4">
                     <rect key="frame" x="0.0" y="0.0" width="414" height="455"/>
                     <constraints>
@@ -262,6 +271,7 @@
                 <constraint firstItem="KFo-tk-6SD" firstAttribute="top" secondItem="i5M-Pr-FkT" secondAttribute="top" constant="-38" id="Yj7-Wv-DrA"/>
                 <constraint firstItem="RmO-RS-bI4" firstAttribute="top" secondItem="i5M-Pr-FkT" secondAttribute="top" id="aY9-x7-SVg"/>
                 <constraint firstItem="PWw-9j-Qui" firstAttribute="top" secondItem="uz7-jz-PrO" secondAttribute="bottom" constant="30" id="ef5-rj-1uU"/>
+                <constraint firstItem="ckx-hq-v8r" firstAttribute="leading" secondItem="4PX-ij-hVa" secondAttribute="leading" constant="-7" id="gG3-wG-G6m"/>
                 <constraint firstItem="Q3a-Re-9qd" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="42" id="kSt-B5-wei"/>
                 <constraint firstItem="8cZ-im-CCH" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="-100" id="kfl-rV-PUQ"/>
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="RmO-RS-bI4" secondAttribute="trailing" id="lTV-hL-S8V"/>
@@ -270,6 +280,7 @@
                 <constraint firstItem="Q3a-Re-9qd" firstAttribute="centerX" secondItem="i5M-Pr-FkT" secondAttribute="centerX" id="qLa-Bb-grg"/>
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="8cZ-im-CCH" secondAttribute="trailing" constant="-100" id="qlG-wN-9U3"/>
                 <constraint firstItem="8cZ-im-CCH" firstAttribute="bottom" secondItem="hEh-d4-zJx" secondAttribute="bottom" constant="130" id="rzm-eU-15c"/>
+                <constraint firstItem="4PX-ij-hVa" firstAttribute="top" secondItem="ckx-hq-v8r" secondAttribute="bottom" constant="6" id="syt-4V-dTX"/>
                 <constraint firstItem="vZE-jY-tIB" firstAttribute="top" secondItem="PWw-9j-Qui" secondAttribute="bottom" constant="25" id="tJc-Ou-aBx"/>
                 <constraint firstItem="vZE-jY-tIB" firstAttribute="centerX" secondItem="i5M-Pr-FkT" secondAttribute="centerX" id="vcX-Mm-BAz"/>
                 <constraint firstItem="WvX-qo-ENy" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" id="xUY-fU-jgm"/>
