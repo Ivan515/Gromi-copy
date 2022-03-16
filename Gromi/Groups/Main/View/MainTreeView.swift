@@ -43,6 +43,9 @@ class MainTreeView: BaseNibView {
     @IBOutlet weak var newBtnsView: MainBtnsView!
     
     
+    @IBOutlet weak var deadBtnsView: DeadBtnsView!
+    
+    
     @IBOutlet weak var topConstraint: NSLayoutConstraint!
     @IBOutlet weak var viewTopConstraint: NSLayoutConstraint!
     @IBOutlet weak var btnBotConstraint: NSLayoutConstraint!
@@ -433,6 +436,9 @@ extension MainTreeView {
          topConstraint.constant = SCREEN_SIZE.height > 700 ? 127 : 63
         viewTopConstraint.constant = SCREEN_SIZE.height > 700 ? 199 : 105
         btnBotConstraint.constant = UIDevice.current.hasNotch ? 124 : 80
+        
+        deadBtnsView.backgroundColor = .clear
+        deadBtnsView.isHidden = true
     }
     
     func configureTexts() {

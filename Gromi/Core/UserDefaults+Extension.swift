@@ -106,7 +106,12 @@ enum UserDefaultKeys: String {
     
     case isFreeUser = "isFreeUser" // экспиримент: можно выполнять любые действия для роста дерева
     
+    // Дерево: пальма
     case isHavePalm = "isHavePalm"
+    
+    // Подписка
+    case premium = "premium"
+    
     
     var key: String {
         return rawValue

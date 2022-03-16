@@ -23,6 +23,7 @@
                 <outlet property="breathValueLbl" destination="X0d-dx-GKD" id="F55-zL-81L"/>
                 <outlet property="btnBotConstraint" destination="Ffm-9j-etf" id="hX3-it-faE"/>
                 <outlet property="currentTaskLbl" destination="ins-RD-qyS" id="IdK-dL-gU0"/>
+                <outlet property="deadBtnsView" destination="Wh3-HC-vbl" id="gsJ-7T-766"/>
                 <outlet property="descrLbl" destination="sdl-rg-HAA" id="0B7-9t-2Un"/>
                 <outlet property="gifImageView" destination="ixT-Ao-b5t" id="Zd5-OP-9f7"/>
                 <outlet property="greenCheck" destination="FKD-V8-vah" id="V0V-PK-hfR"/>
@@ -308,6 +309,13 @@
                         <constraint firstAttribute="height" constant="128" id="9ex-oN-CJ5"/>
                     </constraints>
                 </view>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Wh3-HC-vbl" customClass="DeadBtnsView" customModule="Gromi" customModuleProvider="target">
+                    <rect key="frame" x="0.0" y="531" width="414" height="210"/>
+                    <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="210" id="dlw-m1-a9M"/>
+                    </constraints>
+                </view>
             </subviews>
             <viewLayoutGuide key="safeArea" id="Jtg-bn-DPi"/>
             <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
@@ -317,12 +325,15 @@
                 <constraint firstItem="Jtg-bn-DPi" firstAttribute="trailing" secondItem="SzX-3V-lon" secondAttribute="trailing" id="D3h-d7-Set"/>
                 <constraint firstItem="SzX-3V-lon" firstAttribute="leading" secondItem="Jtg-bn-DPi" secondAttribute="leading" id="Edj-w8-xRV"/>
                 <constraint firstAttribute="bottom" secondItem="5xV-l0-AUX" secondAttribute="bottom" constant="124" id="Ffm-9j-etf"/>
+                <constraint firstItem="Wh3-HC-vbl" firstAttribute="top" secondItem="bhN-Bd-JSQ" secondAttribute="bottom" constant="2" id="Fgx-qA-1Yq"/>
                 <constraint firstAttribute="bottom" secondItem="SzX-3V-lon" secondAttribute="bottom" constant="131" id="I6n-NJ-g4C"/>
                 <constraint firstItem="AhO-Iq-At6" firstAttribute="centerX" secondItem="Jtg-bn-DPi" secondAttribute="centerX" id="TlM-Q3-7TQ"/>
+                <constraint firstItem="Wh3-HC-vbl" firstAttribute="leading" secondItem="Jtg-bn-DPi" secondAttribute="leading" id="ZWQ-W6-a2O"/>
                 <constraint firstItem="5xV-l0-AUX" firstAttribute="leading" secondItem="Jtg-bn-DPi" secondAttribute="leading" constant="43" id="iyQ-ZH-MgV"/>
                 <constraint firstItem="Jtg-bn-DPi" firstAttribute="trailing" secondItem="z9Y-3s-1hE" secondAttribute="trailing" id="pB3-BK-7ef"/>
                 <constraint firstItem="AhO-Iq-At6" firstAttribute="top" secondItem="naV-hp-2w9" secondAttribute="top" constant="127" id="pyP-Q0-Kix"/>
                 <constraint firstItem="z9Y-3s-1hE" firstAttribute="leading" secondItem="Jtg-bn-DPi" secondAttribute="leading" id="pyd-o8-W2R"/>
+                <constraint firstItem="Jtg-bn-DPi" firstAttribute="trailing" secondItem="Wh3-HC-vbl" secondAttribute="trailing" id="tAz-TW-LbK"/>
             </constraints>
             <freeformSimulatedSizeMetrics key="simulatedDestinationMetrics"/>
             <point key="canvasLocation" x="89.855072463768124" y="30.803571428571427"/>

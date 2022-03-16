@@ -282,6 +282,26 @@ extension UIView {
         layer.addSublayer(gradient)
     }
     
+    func makeGradientBorder() {
+        layer.cornerRadius = 8
+        clipsToBounds = true
+
+        let gradient = CAGradientLayer()
+        gradient.frame =  CGRect(origin: CGPoint.zero, size: frame.size)
+        gradient.colors =  [UIColor("1D68D9").cgColor, UIColor("09BDD6").cgColor]
+
+        let shape = CAShapeLayer()
+        shape.lineWidth = 1
+
+        shape.path = UIBezierPath(roundedRect: bounds, cornerRadius: layer.cornerRadius).cgPath
+
+        shape.strokeColor = UIColor.black.cgColor
+        shape.fillColor = UIColor.clear.cgColor
+        gradient.mask = shape
+
+        layer.addSublayer(gradient)
+    }
+    
     
 }
 
