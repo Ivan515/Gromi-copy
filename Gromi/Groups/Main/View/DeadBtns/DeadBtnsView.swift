@@ -39,8 +39,14 @@ class DeadBtnsView: BaseNibView {
         super.draw(rect)
         if isFirst == false {return}
         // если нет подписки
-        topView.makeGradientBorder()
-        botView.makeGradient(colors: [UIColor().hex("09BDD6").cgColor, UIColor().hex("1D68D9").cgColor], isHorizontal: false)
+        if let _ = UserDefaults.standard.get(key: .premium) as? Bool {
+            
+        } else {
+            topView.makeGradientBorder()
+            botView.makeGradient(colors: [UIColor().hex("09BDD6").cgColor,
+                                          UIColor().hex("1D68D9").cgColor],
+                                 isHorizontal: false)
+        }
         isFirst = false
     }
     
@@ -52,7 +58,11 @@ class DeadBtnsView: BaseNibView {
         //if subbscriber {
         // action1()
         // else action2()
-        delegate?.openPaywall()
+        if let _ = UserDefaults.standard.get(key: .premium) as? Bool {
+            delegate?.makeAlive()
+            return
+        }
+        delegate?.openPaywall() // no subscription
     }
 }
 
@@ -73,7 +83,11 @@ extension DeadBtnsView {
         botDescriptionLbl.text = "OrChooseNew".localized
         
         botView.baseConfig()
-        
+//        subscriberConfigure()
+        if let _ = UserDefaults.standard.get(key: .premium) as? Bool {
+            subscriberConfigure()
+            return
+        }
         noSubsConfigure()
     }
     
@@ -84,6 +98,15 @@ extension DeadBtnsView {
         botViewStack.isHidden = true
         makeAliveLbl.isHidden = false
         
+        makeAliveLbl.textColor = .white
+        makeAliveLbl.font = UIFont.systemFont(ofSize: 18, weight: .semibold)
+        makeAliveLbl.text = "MakeAliveSubs".localized
+        
+        botView.backgroundColor = UIColor("007AFF")
+        
+        topDescriptionLbl.textColor = UIColor("7987A2")
+        topDescriptionLbl.font = UIFont.systemFont(ofSize: 14)
+        topDescriptionLbl.text = "OrChooseNewSubs".localized
     }
     
     func noSubsConfigure() {
@@ -92,6 +115,5 @@ extension DeadBtnsView {
         topView.isHidden = false
         botViewStack.isHidden = false
         makeAliveLbl.isHidden = true
-        
     }
 }

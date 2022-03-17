@@ -396,3 +396,7 @@
 
 "BackToLifeVideoDescr" = "Watch the VIDEO and bring the tree back to life";
 "OrChooseNew" = "Bring the tree back to life or choose new in profile";
+"BackToLife" = " Bring the tree back to life";
+
+"OrChooseNewSubs" = "Bring the tree back to life\nor choose new in profile";
+"MakeAliveSubs" = "Bring the tree back to life";
