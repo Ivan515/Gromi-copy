@@ -96,7 +96,8 @@ class MainTreeView: BaseNibView {
         progressTask.startAngle = 90
         progressTask.progressThickness = 0.3
         progressTask.trackColor = .clear
-        progressTask.progressColors = [UIColor().hex("34C759")]
+        
+        progressTask.progressColors = makeProgressColor()
 //        progressTask.set(colors: UIColor("E778F9"), UIColor("20BCED")) //gradient
         progressTask.gradientRotateSpeed = 0.5
         progressTask.progressThickness = 0.3
@@ -154,7 +155,7 @@ class MainTreeView: BaseNibView {
             progressTask.set(colors: UIColor("E778F9"), UIColor("20BCED")) //gradient
         } else {
             progressTask.glowMode = .noGlow
-            progressTask.progressColors = [UIColor().hex("34C759")]
+            progressTask.progressColors = makeProgressColor()
         }
         
         onReload()
@@ -454,6 +455,13 @@ extension MainTreeView {
         affirmationsLbl.text = "Affirmations".localized
         breathLbl.text = "Breath".localized
         title.text = "MainTitle".localized
+    }
+    
+    func makeProgressColor() -> [UIColor] {
+        if let subscription = UserDefaults.standard.get(key: .premium) as? Bool, subscription {
+            return [UIColor("148ADF"), UIColor("06D2DF")]
+        }
+        return [UIColor().hex("34C759")]
     }
 }
 

@@ -58,7 +58,7 @@ class DeadBtnsView: BaseNibView {
         //if subbscriber {
         // action1()
         // else action2()
-        if let _ = UserDefaults.standard.get(key: .premium) as? Bool {
+        if let premium = UserDefaults.standard.get(key: .premium) as? Bool, premium {
             delegate?.makeAlive()
             return
         }
@@ -84,7 +84,7 @@ extension DeadBtnsView {
         
         botView.baseConfig()
 //        subscriberConfigure()
-        if let _ = UserDefaults.standard.get(key: .premium) as? Bool {
+        if let premium = UserDefaults.standard.get(key: .premium) as? Bool, premium {
             subscriberConfigure()
             return
         }

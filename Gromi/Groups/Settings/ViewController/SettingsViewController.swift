@@ -76,6 +76,7 @@ extension SettingsViewController: UITableViewDataSource {
         switch indexPath.row {
         case 0:
             let cell = tableView.dequeueReusableCell(ofType: GoPremiumTableCell.self)
+            cell.configure()
             cell.delegate = self
             return cell
         case 1:

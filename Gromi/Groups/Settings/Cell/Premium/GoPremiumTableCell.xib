@@ -13,7 +13,7 @@
         <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
         <tableViewCell contentMode="scaleToFill" selectionStyle="default" indentationWidth="10" rowHeight="267" id="KGk-i7-Jjw" customClass="GoPremiumTableCell" customModule="Gromi" customModuleProvider="target">
             <rect key="frame" x="0.0" y="0.0" width="375" height="267"/>
-            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
             <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="KGk-i7-Jjw" id="H2p-sc-9uM">
                 <rect key="frame" x="0.0" y="0.0" width="375" height="267"/>
                 <autoresizingMask key="autoresizingMask"/>
@@ -27,6 +27,10 @@
                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Btc-W7-XAG">
                         <rect key="frame" x="16" y="199" width="343" height="48"/>
                         <subviews>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="jGM-oL-jgi">
+                                <rect key="frame" x="0.0" y="0.0" width="343" height="48"/>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                            </view>
                             <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="4ZN-6h-eUj">
                                 <rect key="frame" x="16" y="8" width="32" height="32"/>
                                 <constraints>
@@ -67,15 +71,27 @@
                             <constraint firstItem="Wmv-uI-cAW" firstAttribute="centerY" secondItem="Btc-W7-XAG" secondAttribute="centerY" id="LAt-EY-y5v"/>
                             <constraint firstItem="QQY-x5-gtx" firstAttribute="leading" secondItem="Btc-W7-XAG" secondAttribute="leading" id="Lnl-V5-GiO"/>
                             <constraint firstAttribute="height" constant="48" id="MGF-qg-X1E"/>
+                            <constraint firstAttribute="bottom" secondItem="jGM-oL-jgi" secondAttribute="bottom" id="RQf-cL-rv9"/>
                             <constraint firstItem="4ZN-6h-eUj" firstAttribute="leading" secondItem="Btc-W7-XAG" secondAttribute="leading" constant="16" id="So7-QA-hyi"/>
                             <constraint firstAttribute="bottom" secondItem="QQY-x5-gtx" secondAttribute="bottom" id="cQH-Cn-0fv"/>
+                            <constraint firstItem="jGM-oL-jgi" firstAttribute="leading" secondItem="Btc-W7-XAG" secondAttribute="leading" id="edu-It-le6"/>
+                            <constraint firstAttribute="trailing" secondItem="jGM-oL-jgi" secondAttribute="trailing" id="ojR-Ob-s08"/>
+                            <constraint firstItem="jGM-oL-jgi" firstAttribute="top" secondItem="Btc-W7-XAG" secondAttribute="top" id="yLg-gy-kOO"/>
                         </constraints>
                     </view>
+                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="MeR-Px-1GM">
+                        <rect key="frame" x="315" y="171.5" width="42" height="20.5"/>
+                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                        <nil key="textColor"/>
+                        <nil key="highlightedColor"/>
+                    </label>
                 </subviews>
                 <constraints>
                     <constraint firstAttribute="trailing" secondItem="Btc-W7-XAG" secondAttribute="trailing" constant="16" id="3AP-2K-vsR"/>
                     <constraint firstItem="buC-eB-c4Q" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" constant="34" id="49D-bd-XaY"/>
                     <constraint firstItem="Btc-W7-XAG" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" constant="16" id="9u0-ka-4ik"/>
+                    <constraint firstItem="Btc-W7-XAG" firstAttribute="top" secondItem="MeR-Px-1GM" secondAttribute="bottom" constant="7" id="DXR-ax-I3e"/>
+                    <constraint firstAttribute="trailing" secondItem="MeR-Px-1GM" secondAttribute="trailing" constant="18" id="Hg7-FZ-mXo"/>
                     <constraint firstItem="buC-eB-c4Q" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" constant="10" id="Nza-vG-Jc0"/>
                     <constraint firstItem="Btc-W7-XAG" firstAttribute="top" secondItem="buC-eB-c4Q" secondAttribute="bottom" constant="6" id="gPj-5P-a5h"/>
                     <constraint firstAttribute="bottom" secondItem="Btc-W7-XAG" secondAttribute="bottom" constant="20" id="iV5-BU-UEj"/>
@@ -84,7 +100,9 @@
             <viewLayoutGuide key="safeArea" id="njF-e1-oar"/>
             <connections>
                 <outlet property="chevronIc" destination="Wmv-uI-cAW" id="5gh-PT-NbO"/>
+                <outlet property="endDateLbl" destination="MeR-Px-1GM" id="fjX-VA-4by"/>
                 <outlet property="iconImg" destination="4ZN-6h-eUj" id="3Lk-HQ-AKE"/>
+                <outlet property="mainShadowView" destination="jGM-oL-jgi" id="c9e-BE-oHp"/>
                 <outlet property="mainTitleLbl" destination="mjg-ec-EDq" id="aGP-rE-18R"/>
                 <outlet property="mainView" destination="Btc-W7-XAG" id="XAY-Nb-e9a"/>
                 <outlet property="titleLbl" destination="buC-eB-c4Q" id="1y9-cV-pYV"/>
