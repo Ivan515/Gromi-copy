@@ -129,8 +129,12 @@ extension YourTableCell: UICollectionViewDelegate {
 //            }
 //        })
         
-        let seeds = data[indexPath.row].seedsReward()
+        var seeds = data[indexPath.row].seedsReward()
         if seeds > 0 {
+            
+            if let p = UserDefaults.standard.get(key: .premium) as? Bool, p {
+                seeds = Int(Double(seeds) * 1.5)
+            }
             collectSeeds(indexPath: indexPath, seeds: seeds)
             return
         }

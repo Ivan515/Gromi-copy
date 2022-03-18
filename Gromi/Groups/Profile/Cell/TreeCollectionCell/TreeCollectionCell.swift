@@ -39,9 +39,12 @@ class TreeCollectionCell: UICollectionViewCell {
         counterSmallCircle.isHidden = isCompleted
         counterLbl.textColor = isCompleted ? .white : UIColor().hex("7986A2")
         if isCompleted {
-            let seedsReward = model.seedsReward()
+            var seedsReward = Double(model.seedsReward())
+            if let p = UserDefaults.standard.get(key: .premium) as? Bool, p {
+                seedsReward = seedsReward * 1.5
+            }
             counterView.isHidden = seedsReward == 0
-            counterLbl.text = "\(seedsReward)"
+            counterLbl.text = "\(Int(seedsReward))"
         }
         
         specOfferImg.isHidden = model.id != 1000
