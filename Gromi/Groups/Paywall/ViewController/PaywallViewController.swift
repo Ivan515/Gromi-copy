@@ -26,6 +26,7 @@ class PaywallViewController: UIViewController {
     @IBOutlet weak var priceLbl: UILabel!
     
     @IBOutlet weak var continueBtn: UIButton!
+    @IBOutlet weak var continueBackView: UIView!
     @IBOutlet weak var restoreView: PaywallRestoreView!
     
     @IBOutlet weak var crownEN: UIImageView!
@@ -44,6 +45,8 @@ class PaywallViewController: UIViewController {
     
     var product: SKProduct? = IAPManager.shared.products.first(where: {$0.productIdentifier == "subsccription.week"})
     
+    private var isFirst = true
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         configure()
@@ -51,11 +54,15 @@ class PaywallViewController: UIViewController {
     
     override func viewDidLayoutSubviews() {
         super.viewDidLayoutSubviews()
+        if isFirst == false {return}
         topView.layer.addSublayer(makeGradient(forView: topView))
         
         let circleGradient = makeGradient(forView: topCircle)
         circleGradient.cornerRadius = topCircle.frame.height / 2
         topCircle.layer.addSublayer(circleGradient)
+        
+        continueBackView.configureSmallShadow()
+        isFirst = false
     }
     
     @IBAction func closeAction(_ sender: Any) {

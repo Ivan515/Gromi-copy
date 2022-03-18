@@ -11,6 +11,9 @@
     <objects>
         <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="MainViewController" customModule="Gromi" customModuleProvider="target">
             <connections>
+                <outlet property="counterDotImg" destination="5f9-vz-Vpj" id="5jo-0R-7KX"/>
+                <outlet property="counterImg" destination="1CN-Mg-N3e" id="KhN-LR-X3n"/>
+                <outlet property="counterLbl" destination="bAt-yk-aiF" id="pYO-4A-H4R"/>
                 <outlet property="mainView" destination="xlv-vo-Mo5" id="7UH-21-CQr"/>
                 <outlet property="trackerView" destination="cl2-1b-67v" id="CkR-IQ-hKh"/>
                 <outlet property="treeOfferView" destination="Hjn-Bi-QXZ" id="jkN-qS-lJT"/>
@@ -41,10 +44,52 @@
                         <constraint firstAttribute="width" constant="151" id="rUy-7a-cgf"/>
                     </constraints>
                 </view>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="jTm-lD-Acr">
+                    <rect key="frame" x="290" y="74" width="104" height="30"/>
+                    <subviews>
+                        <imageView userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="CounterViewTap" translatesAutoresizingMaskIntoConstraints="NO" id="1CN-Mg-N3e">
+                            <rect key="frame" x="0.0" y="0.0" width="104" height="30"/>
+                        </imageView>
+                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="15435" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="bAt-yk-aiF">
+                            <rect key="frame" x="15" y="6" width="59" height="18"/>
+                            <fontDescription key="fontDescription" type="boldSystem" pointSize="15"/>
+                            <nil key="textColor"/>
+                            <nil key="highlightedColor"/>
+                        </label>
+                        <imageView userInteractionEnabled="NO" contentMode="center" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" image="GreenDot" translatesAutoresizingMaskIntoConstraints="NO" id="5f9-vz-Vpj">
+                            <rect key="frame" x="10" y="-6" width="20" height="20"/>
+                            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                        </imageView>
+                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="vbk-Is-iKL">
+                            <rect key="frame" x="0.0" y="0.0" width="104" height="30"/>
+                            <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                            <connections>
+                                <action selector="seedsAction:" destination="-1" eventType="touchUpInside" id="f20-ce-6Cq"/>
+                            </connections>
+                        </button>
+                    </subviews>
+                    <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="30" id="8OW-4A-Zzd"/>
+                        <constraint firstAttribute="bottom" secondItem="vbk-Is-iKL" secondAttribute="bottom" id="ARa-eC-7rn"/>
+                        <constraint firstAttribute="bottom" secondItem="1CN-Mg-N3e" secondAttribute="bottom" id="Cdr-T8-zbh"/>
+                        <constraint firstItem="vbk-Is-iKL" firstAttribute="leading" secondItem="jTm-lD-Acr" secondAttribute="leading" id="HL2-zc-0Qv"/>
+                        <constraint firstItem="1CN-Mg-N3e" firstAttribute="top" secondItem="jTm-lD-Acr" secondAttribute="top" id="OQ8-0z-hhO"/>
+                        <constraint firstItem="vbk-Is-iKL" firstAttribute="top" secondItem="jTm-lD-Acr" secondAttribute="top" id="ORp-5l-8BU"/>
+                        <constraint firstItem="1CN-Mg-N3e" firstAttribute="leading" secondItem="jTm-lD-Acr" secondAttribute="leading" id="Ud0-8z-RUV"/>
+                        <constraint firstItem="bAt-yk-aiF" firstAttribute="centerY" secondItem="1CN-Mg-N3e" secondAttribute="centerY" id="XcQ-Nd-j3E"/>
+                        <constraint firstAttribute="trailing" secondItem="bAt-yk-aiF" secondAttribute="trailing" constant="30" id="gBB-D3-Z6c"/>
+                        <constraint firstItem="bAt-yk-aiF" firstAttribute="leading" secondItem="jTm-lD-Acr" secondAttribute="leading" constant="15" id="r6C-TD-U5a"/>
+                        <constraint firstAttribute="trailing" secondItem="vbk-Is-iKL" secondAttribute="trailing" id="roe-hY-KGW"/>
+                        <constraint firstAttribute="trailing" secondItem="1CN-Mg-N3e" secondAttribute="trailing" id="uDR-Yf-f8P"/>
+                    </constraints>
+                </view>
             </subviews>
             <viewLayoutGuide key="safeArea" id="fnl-2z-Ty3"/>
             <color key="backgroundColor" systemColor="systemBackgroundColor"/>
             <constraints>
+                <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="jTm-lD-Acr" secondAttribute="trailing" constant="20" id="2uN-oK-OBs"/>
+                <constraint firstItem="jTm-lD-Acr" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" constant="30" id="8S3-al-l7H"/>
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="xlv-vo-Mo5" secondAttribute="trailing" id="Ghu-G7-yDD"/>
                 <constraint firstItem="cl2-1b-67v" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" id="Mtj-FJ-IB2"/>
                 <constraint firstItem="cl2-1b-67v" firstAttribute="top" secondItem="i5M-Pr-FkT" secondAttribute="top" id="NRl-iA-EqW"/>
@@ -59,6 +104,8 @@
         </view>
     </objects>
     <resources>
+        <image name="CounterViewTap" width="104" height="36"/>
+        <image name="GreenDot" width="36" height="36"/>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>

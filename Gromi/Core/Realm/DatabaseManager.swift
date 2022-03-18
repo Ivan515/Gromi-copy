@@ -69,6 +69,15 @@ extension DatabaseManager {
         
     }
     
+    func isHaveSeedsToCollect() -> Bool {
+        var s = 0
+        for m in getAllCompletedTasks() {
+            s += m.seedsReward()
+        }
+        
+        return s > 0
+    }
+    
     func saveDeadTask(_ model: TaskModel) {
         try! realm.write {
             if realm.objects(DeadTreeTasks.self).first == nil {

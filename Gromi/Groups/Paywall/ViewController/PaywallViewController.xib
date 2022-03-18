@@ -16,6 +16,7 @@
                 <outlet property="adLbl3" destination="ZGN-GP-V2M" id="7ym-AE-h4o"/>
                 <outlet property="btnTopConstraint" destination="4fm-Pp-Rhj" id="K6E-hX-WyW"/>
                 <outlet property="circleHeight" destination="4Lq-md-mIe" id="3gz-hX-jeO"/>
+                <outlet property="continueBackView" destination="foY-6q-AiJ" id="enm-I6-Rfz"/>
                 <outlet property="continueBtn" destination="sJx-3w-Row" id="djc-bK-dbh"/>
                 <outlet property="crownEN" destination="0vX-lb-93U" id="bRK-ID-rV0"/>
                 <outlet property="crownRU" destination="ckx-hq-v8r" id="JIz-4t-3C4"/>

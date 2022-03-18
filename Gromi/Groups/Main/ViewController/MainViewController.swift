@@ -19,14 +19,19 @@ class MainViewController: UIViewController {
     
     @IBOutlet weak var treeOfferView: TreeOfferView!
     
+    @IBOutlet weak var counterLbl: UILabel!
+    @IBOutlet weak var counterImg: UIImageView!
+    @IBOutlet weak var counterDotImg: UIImageView!
+    
     var router: MainVcRouter!
-    private var counterLbl: UILabel!
+//    private var counterLbl: UILabel!
     
     var isNeedToCheckProgress = false
     
     var isTrackerExpiriment = false
     
     private var progressTask: TaskModel?
+    private var isHaveSeedsToCollect = false
     
     
     override func viewDidLoad() {
@@ -59,9 +64,6 @@ class MainViewController: UIViewController {
         super.viewWillAppear(animated)
         progressTask = DatabaseManager.shared.getInProgressTask() ?? DatabaseManager.shared.getLastCompletedTask()
         
-        let seedsCount = UserDefaults.standard.get(key: .seedsCount) as? Int ?? 0
-        counterLbl.text = "\(seedsCount)"
-        
         navigationController?.setNavigationBarHidden(true, animated: false)
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
             if UIApplication.topViewController() == self {
@@ -69,6 +71,9 @@ class MainViewController: UIViewController {
                 if self.progressTask?.isTreeDead() ?? false {return}
             }
         }
+        
+        isHaveSeedsToCollect = DatabaseManager.shared.isHaveSeedsToCollect()
+        configureCounter()
     }
     
     @objc func rateUS() {
@@ -181,7 +186,6 @@ extension MainViewController {
         tabBarItem.title = "Main".localized
         view.backgroundColor = .mainColor
         configureView()
-        configureCounter()
         checkForOnboarding()
         checkForLoading()
         
@@ -209,27 +213,18 @@ extension MainViewController {
     }
     
     func configureCounter() {
-        let y: CGFloat = SCREEN_SIZE.height > 700 ? 82 : 30
-        let viewFN = UIView(frame: CGRect(x: SCREEN_SIZE.width - 100, y: y, width: 73,height: 35))
-        viewFN.backgroundColor = .clear
-        let button1 = UIButton(frame: viewFN.frame)
-        let img = UIImageView(image: R.image.counterView())
-        button1.addTarget(self, action: #selector(self.didTapOnRightButton), for: .touchUpInside)
-        counterLbl = UILabel(frame: CGRect(x: 0, y: -2, width: viewFN.frame.width - 24, height: viewFN.frame.height ))
-        counterLbl.textColor = UIColor().hex("23314B")//.textMainColor
-        counterLbl.font = UIFont.systemFont(ofSize: 15, weight: .bold)
-        counterLbl.textAlignment = .right
         let seedsCount = UserDefaults.standard.get(key: .seedsCount) as? Int ?? 0
         counterLbl.text = "\(seedsCount)"
         
-        viewFN.addSubview(img)
-        viewFN.addSubview(counterLbl)
-        viewFN.addSubview(button1)
-        
-        mainView.addSubview(viewFN)
+        counterImg.image = isHaveSeedsToCollect ? R.image.counterViewTap() : R.image.counterView()
+        counterDotImg.isHidden = !isHaveSeedsToCollect
     }
     
     @objc func didTapOnRightButton() {
+        tabBarController?.selectedIndex = 2
+    }
+    
+    @IBAction func seedsAction(_ sender: Any) {
         tabBarController?.selectedIndex = 2
     }
     
