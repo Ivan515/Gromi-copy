@@ -6,6 +6,7 @@
 //
 
 import UIKit
+import StoreKit
 
 class PaywallViewController: UIViewController {
     
@@ -37,8 +38,11 @@ class PaywallViewController: UIViewController {
     @IBOutlet weak var startBotConstraint: NSLayoutConstraint!
     @IBOutlet weak var btnTopConstraint: NSLayoutConstraint!
     
+    @IBOutlet weak var spiner: UIActivityIndicatorView!
     
     var isOnboard = false
+    
+    var product: SKProduct? = IAPManager.shared.products.first(where: {$0.productIdentifier == "subsccription.week"})
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -65,7 +69,32 @@ class PaywallViewController: UIViewController {
     }
     
     @IBAction func continueAction(_ sender: Any) {
-        
+        guard let p = product else { return }
+        spiner.startAnimating()
+        accepted()
+//        IAPManager.shared.buy(product: p) { result in
+//            self.spiner.stopAnimating()
+//            print(result)
+//            do {
+//                if try result.get() {
+//                    self.accepted()
+//                }
+//            } catch {
+//                let a = self.alert(title: "Ошибка", message: "Ошибка при покупке")
+//                a.addAction(UIAlertAction(title: "Ок", style: .default, handler: { _R in
+//                    self.dismiss(animated: true, completion: nil)
+//                }))
+//                self.present(a, animated: true, completion: nil)
+//            }
+//        }
+    }
+    
+    func accepted() {
+        UserDefaults.standard.save(value: true, key: .premium)
+        view.window!.rootViewController?.dismiss(animated: true, completion: {
+            let top = UIApplication.topViewController()
+            top?.tabBarController?.selectedIndex = 0
+        })
     }
 
 }
@@ -74,6 +103,9 @@ extension PaywallViewController {
     func configure() {
         configureConstraints()
         view.clipsToBounds = true
+        
+        spiner.hidesWhenStopped = true
+        spiner.stopAnimating()
         
         view.backgroundColor = UIColor(red: 0.9, green: 0.9, blue: 0.9, alpha: 1)
         restoreView.backgroundColor = .clear
@@ -104,7 +136,7 @@ extension PaywallViewController {
         adLbl2.text = "Feature2".localized
         adLbl3.text = "Feature3".localized
         
-        priceLbl.text = "PriceForWeek".localized
+        priceLbl.text = "PriceForWeek".localized(arguments: ["\(IAPManager.shared.getPriceFormatted(for: product!) ?? "")"])
         priceLbl.font = UIFont.systemFont(ofSize: 16, weight: .semibold)
         
         restoreBtn.titleLabel?.font = UIFont.systemFont(ofSize: 14, weight: .medium)

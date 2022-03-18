@@ -383,10 +383,10 @@
 
 "Subscription" = "Subscription";
 "GoPremium" = "Go Premium";
-"Feature1" = "Bring trees back to life for tree";
+"Feature1" = "Bring trees back to life for free";
 "Feature2" = "Access more seeds from the trees x1.5";
 "Feature3" = "No Ads and limits";
-"PriceForWeek" = "Only $4.99 per week";
+"PriceForWeek" = "Only %@ per week";
 "Restore" = "Restore";
 
 "WatchVideo" = "Watch the video";
@@ -400,3 +400,9 @@
 
 "OrChooseNewSubs" = "Bring the tree back to life\nor choose new in profile";
 "MakeAliveSubs" = "Bring the tree back to life";
+
+"SeedsCollected" = "Seeds are collected";
+"YourTreesRewarded" = "Trees have brought you\n%@ seeds";
+"CollectAllDescr" = "Premium version brings you more seeds daily";
+"CollectAllDescrPremium" = "You have a premium version and get more seeds daily";
+"MoreSeeds" = "More seeds";

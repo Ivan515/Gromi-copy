@@ -23,6 +23,7 @@
                 <outlet property="restoreBtn" destination="ZX3-rp-OS0" id="hmN-5X-vXB"/>
                 <outlet property="restoreView" destination="Q3a-Re-9qd" id="iuW-ct-X32"/>
                 <outlet property="rusTitleLbl" destination="4PX-ij-hVa" id="FNb-NH-uDe"/>
+                <outlet property="spiner" destination="5W2-MB-Did" id="frb-l7-eZh"/>
                 <outlet property="startBotConstraint" destination="tJc-Ou-aBx" id="35c-ef-InV"/>
                 <outlet property="startTopConstraint" destination="ef5-rj-1uU" id="Q6n-Zb-FUZ"/>
                 <outlet property="titleLbl" destination="dsf-u3-AuR" id="YeG-Bm-C3u"/>
@@ -67,6 +68,9 @@
                         <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="sJx-3w-Row">
                             <rect key="frame" x="0.0" y="0.0" width="330" height="64"/>
                             <state key="normal" title="Button"/>
+                            <connections>
+                                <action selector="continueAction:" destination="-1" eventType="touchUpInside" id="3Gk-1F-u6d"/>
+                            </connections>
                         </button>
                     </subviews>
                     <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
@@ -246,6 +250,10 @@
                         <constraint firstAttribute="bottom" secondItem="UAY-bY-rkU" secondAttribute="bottom" id="ndx-hR-826"/>
                     </constraints>
                 </view>
+                <activityIndicatorView opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" style="medium" translatesAutoresizingMaskIntoConstraints="NO" id="5W2-MB-Did">
+                    <rect key="frame" x="197" y="527" width="20" height="20"/>
+                    <color key="color" systemColor="systemTealColor"/>
+                </activityIndicatorView>
             </subviews>
             <viewLayoutGuide key="safeArea" id="fnl-2z-Ty3"/>
             <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
@@ -272,6 +280,7 @@
                 <constraint firstItem="RmO-RS-bI4" firstAttribute="top" secondItem="i5M-Pr-FkT" secondAttribute="top" id="aY9-x7-SVg"/>
                 <constraint firstItem="PWw-9j-Qui" firstAttribute="top" secondItem="uz7-jz-PrO" secondAttribute="bottom" constant="30" id="ef5-rj-1uU"/>
                 <constraint firstItem="ckx-hq-v8r" firstAttribute="leading" secondItem="4PX-ij-hVa" secondAttribute="leading" constant="-7" id="gG3-wG-G6m"/>
+                <constraint firstItem="5W2-MB-Did" firstAttribute="centerX" secondItem="i5M-Pr-FkT" secondAttribute="centerX" id="gvM-JN-0pV"/>
                 <constraint firstItem="Q3a-Re-9qd" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="42" id="kSt-B5-wei"/>
                 <constraint firstItem="8cZ-im-CCH" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="-100" id="kfl-rV-PUQ"/>
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="RmO-RS-bI4" secondAttribute="trailing" id="lTV-hL-S8V"/>
@@ -286,6 +295,7 @@
                 <constraint firstItem="WvX-qo-ENy" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" id="xUY-fU-jgm"/>
                 <constraint firstItem="uz7-jz-PrO" firstAttribute="centerX" secondItem="i5M-Pr-FkT" secondAttribute="centerX" id="yZZ-on-5cg"/>
                 <constraint firstItem="uz7-jz-PrO" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="42" id="yfM-oF-lrp"/>
+                <constraint firstItem="5W2-MB-Did" firstAttribute="top" secondItem="dsf-u3-AuR" secondAttribute="bottom" id="z1d-7X-p8S"/>
             </constraints>
             <point key="canvasLocation" x="137.68115942028987" y="125.89285714285714"/>
         </view>
@@ -301,6 +311,9 @@
         </systemColor>
         <systemColor name="systemBlueColor">
             <color red="0.0" green="0.47843137254901963" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="systemTealColor">
+            <color red="0.18823529411764706" green="0.69019607843137254" blue="0.7803921568627451" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </systemColor>
     </resources>
 </document>

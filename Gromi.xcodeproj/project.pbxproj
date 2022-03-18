@@ -412,6 +412,8 @@
 		ABD9405225D570D700834E83 /* NSObject+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABD9405125D570D700834E83 /* NSObject+Extension.swift */; };
 		ABDA03F627DF0F6700A8E549 /* DeadBtnsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABDA03F527DF0F6700A8E549 /* DeadBtnsView.swift */; };
 		ABDA03F827DF0F7100A8E549 /* DeadBtnsView.xib in Resources */ = {isa = PBXBuildFile; fileRef = ABDA03F727DF0F7100A8E549 /* DeadBtnsView.xib */; };
+		ABDA03FD27E3C63200A8E549 /* CollectAllViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABDA03FB27E3C63200A8E549 /* CollectAllViewController.swift */; };
+		ABDA03FE27E3C63200A8E549 /* CollectAllViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = ABDA03FC27E3C63200A8E549 /* CollectAllViewController.xib */; };
 		ABDD0BAE2791917F009E7832 /* OnboardingMotivationCollectionCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABDD0BAC2791917F009E7832 /* OnboardingMotivationCollectionCell.swift */; };
 		ABDD0BAF2791917F009E7832 /* OnboardingMotivationCollectionCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = ABDD0BAD2791917F009E7832 /* OnboardingMotivationCollectionCell.xib */; };
 		ABDD0BB42791BD4B009E7832 /* RegularityCollectionCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABDD0BB22791BD4B009E7832 /* RegularityCollectionCell.swift */; };
@@ -834,6 +836,8 @@
 		ABD9405125D570D700834E83 /* NSObject+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "NSObject+Extension.swift"; sourceTree = "<group>"; };
 		ABDA03F527DF0F6700A8E549 /* DeadBtnsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeadBtnsView.swift; sourceTree = "<group>"; };
 		ABDA03F727DF0F7100A8E549 /* DeadBtnsView.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = DeadBtnsView.xib; sourceTree = "<group>"; };
+		ABDA03FB27E3C63200A8E549 /* CollectAllViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CollectAllViewController.swift; sourceTree = "<group>"; };
+		ABDA03FC27E3C63200A8E549 /* CollectAllViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = CollectAllViewController.xib; sourceTree = "<group>"; };
 		ABDD0BAC2791917F009E7832 /* OnboardingMotivationCollectionCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingMotivationCollectionCell.swift; sourceTree = "<group>"; };
 		ABDD0BAD2791917F009E7832 /* OnboardingMotivationCollectionCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = OnboardingMotivationCollectionCell.xib; sourceTree = "<group>"; };
 		ABDD0BB22791BD4B009E7832 /* RegularityCollectionCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RegularityCollectionCell.swift; sourceTree = "<group>"; };
@@ -2272,6 +2276,7 @@
 		ABC60A8525D57681000A4323 /* Groups */ = {
 			isa = PBXGroup;
 			children = (
+				ABDA03F927E3C60F00A8E549 /* CollectAll */,
 				AB31ADEE27D209DB00BF3CA6 /* DeadTreeAd */,
 				AB460BE827C388BC00EDE0AC /* TreeOffer */,
 				ABCF686F27BCE75300433C45 /* Paywall */,
@@ -2547,6 +2552,23 @@
 			path = DeadBtns;
 			sourceTree = "<group>";
 		};
+		ABDA03F927E3C60F00A8E549 /* CollectAll */ = {
+			isa = PBXGroup;
+			children = (
+				ABDA03FA27E3C61700A8E549 /* ViewController */,
+			);
+			path = CollectAll;
+			sourceTree = "<group>";
+		};
+		ABDA03FA27E3C61700A8E549 /* ViewController */ = {
+			isa = PBXGroup;
+			children = (
+				ABDA03FB27E3C63200A8E549 /* CollectAllViewController.swift */,
+				ABDA03FC27E3C63200A8E549 /* CollectAllViewController.xib */,
+			);
+			path = ViewController;
+			sourceTree = "<group>";
+		};
 		ABDD0BAB27919166009E7832 /* Motivation */ = {
 			isa = PBXGroup;
 			children = (
@@ -2679,6 +2701,7 @@
 				AB3A24A025DAB35200755EC7 /* af_en3_006_Career.mp3 in Resources */,
 				AB3FC8A42604A18A00F0A36B /* OnboardingViewController.xib in Resources */,
 				AB32B78F27143AD300EEF591 /* OnboardCollectionCellV2.xib in Resources */,
+				ABDA03FE27E3C63200A8E549 /* CollectAllViewController.xib in Resources */,
 				AB3A24E925DE77AE00755EC7 /* StatisticsViewController.xib in Resources */,
 				AB3A24A825DAB35200755EC7 /* af_en3_017_Creator of life.mp3 in Resources */,
 				AB460C0B27C7BF5C00EDE0AC /* Palm_02.gif in Resources */,
@@ -3130,6 +3153,7 @@
 				AB3FC8A32604A18A00F0A36B /* OnboardingViewController.swift in Sources */,
 				AB40145625D551700081D004 /* UIColor+Extension.swift in Sources */,
 				ABD8074525E535DF001989C6 /* NewTreesTableCell.swift in Sources */,
+				ABDA03FD27E3C63200A8E549 /* CollectAllViewController.swift in Sources */,
 				AB20E5E225EF862100159F06 /* SettingsViewController.swift in Sources */,
 				AB20E71B25FB708000159F06 /* ReaderModel.swift in Sources */,
 				AB3139A326A82B1F00D19412 /* WellDoneViewController.swift in Sources */,

@@ -12,10 +12,14 @@ class ProfileViewController: UIViewController {
     @IBOutlet weak var tableView: UITableView!
     @IBOutlet weak var seedsNameLbl: UILabel!
     @IBOutlet weak var seedsCountLbl: UILabel!
+    @IBOutlet weak var collectAllView: UIView!
+    @IBOutlet weak var collectAllBtn: UIButton!
     
-    var data = [TaskModel]()
+    var completedTasks = [TaskModel]()
     
     var isHaveNewTree = true
+    
+    var allSeeds = 0
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -35,7 +39,15 @@ class ProfileViewController: UIViewController {
         super.viewWillAppear(animated)
         tabBarController?.setTabBar(hidden: false)
         navigationController?.setNavigationBarHidden(true, animated: false)
-        data = DatabaseManager.shared.getAllCompletedTasks()
+        completedTasks = DatabaseManager.shared.getAllCompletedTasks()
+        
+        allSeeds = 0
+        for m in completedTasks {
+            allSeeds += m.seedsReward()
+        }
+        
+        collectAllView.isHidden = allSeeds == 0
+        
         isHaveNewTree = checkNewTree()
         tableView.reloadData()
         
@@ -52,7 +64,7 @@ class ProfileViewController: UIViewController {
             UserDefaults.standard.save(value: true, key: .profileOverlayShowed)
         }
         
-        if data.count > 6, isHaveNewTree {
+        if completedTasks.count > 6, isHaveNewTree {
             tableView.contentInset = UIEdgeInsets(top: 0, left: 0, bottom: 40, right: 0)
         }
     }
@@ -89,6 +101,39 @@ class ProfileViewController: UIViewController {
         present(navig, animated: true, completion: nil)
     }
     
+    @IBAction func collectAllAction(_ sender: Any) {
+        collectAll()
+        let vc = CollectAllViewController()
+        vc.allSeeds = allSeeds
+        vc.modalTransitionStyle = .crossDissolve
+        vc.modalPresentationStyle = .overFullScreen
+        present(vc, animated: true)
+    }
+    
+    func collectAll() {
+        let seedsBeforeCollect = UserDefaults.standard.get(key: .seedsCount) as? Int ?? 0
+        for model in completedTasks {
+            DatabaseManager.shared.updateCollectDate(model: model)
+            let reward = model.seedsReward()
+            let currentSeeds = UserDefaults.standard.get(key: .seedsCount) as? Int ?? 0
+
+            UserDefaults.standard.save(value: currentSeeds + reward, key: .seedsCount)
+            let inDayValue = UserDefaults.standard.get(key: .seedsInDay) as? Int ?? 0
+            UserDefaults.standard.save(value: inDayValue + reward, key: .seedsInDay)
+        }
+        let seedsAffterCollect = UserDefaults.standard.get(key: .seedsCount) as? Int ?? 0
+        AnalyticsManager.shared.logEvent(name: "Collect seeds", properties: ["Collect" : 1]) //Analytycs#
+        AnalyticsManager.shared.logEvent(name: "Collect seeds", properties: ["Collect" : "All"]) //Analytycs#
+        AnalyticsManager.shared.logEvent(name: "Collect seeds", properties: ["Collect": "\(seedsBeforeCollect)-\(seedsAffterCollect)"]) //Analytycs#
+
+        TaskManager.shared.updateSeedCollectionReminder()
+        NotificationCenter.default.post(name: .seedsUpdate, object: nil)
+        
+        tableView.reloadData()
+        collectAllView.isHidden = true
+        allSeeds = 0
+     }
+    
 }
 
 extension ProfileViewController {
@@ -105,6 +150,15 @@ extension ProfileViewController {
         tableView.register(cellClass: NewTreesTableCell.self)
         tableView.register(cellClass: YourTableCell.self)
         tableView.dataSource = self
+        
+        collectAllView.baseConfig()
+        collectAllView.layer.cornerRadius = 15
+        collectAllView.backgroundColor = UIColor("34C759")
+        
+    
+        collectAllBtn.titleLabel?.font = UIFont.systemFont(ofSize: 15, weight: .bold)
+        collectAllBtn.setTitleColor(.white, for: .normal)
+        collectAllBtn.setTitle("CollectAll".localized, for: .normal)
     }
 }
 
@@ -125,13 +179,13 @@ extension ProfileViewController: UITableViewDataSource {
                 return cell
             }
             let cell = tableView.dequeueReusableCell(ofType: YourTableCell.self)
-            cell.set(data: data)
+            cell.set(data: completedTasks)
             cell.configure()
             cell.delegate = self
             return cell
         case 1:
             let cell = tableView.dequeueReusableCell(ofType: YourTableCell.self)
-            cell.set(data: data)
+            cell.set(data: completedTasks)
             cell.configure()
             cell.delegate = self
             return cell
@@ -194,7 +248,7 @@ extension ProfileViewController {
 extension ProfileViewController: ProfileOverlayDelegate {
     func seedCollection() {
         let tc = tableView.cellForRow(at: [0,1]) as! YourTableCell
-        tc.collectSeeds(indexPath: [0,0], seeds: data.first?.seedsRewardCount ?? 0)
+        tc.collectSeeds(indexPath: [0,0], seeds: completedTasks.first?.seedsRewardCount ?? 0)
         DispatchQueue.main.asyncAfter(deadline: .now() + 1.7) {
             self.openOverlay(mode: .newTree)
         }
