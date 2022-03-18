@@ -22,6 +22,7 @@ class MainViewController: UIViewController {
     @IBOutlet weak var counterLbl: UILabel!
     @IBOutlet weak var counterImg: UIImageView!
     @IBOutlet weak var counterDotImg: UIImageView!
+    @IBOutlet weak var premiumCrown: UIImageView!
     
     var router: MainVcRouter!
 //    private var counterLbl: UILabel!
@@ -218,6 +219,9 @@ extension MainViewController {
         
         counterImg.image = isHaveSeedsToCollect ? R.image.counterViewTap() : R.image.counterView()
         counterDotImg.isHidden = !isHaveSeedsToCollect
+        
+        let isPrem = UserDefaults.standard.get(key: .premium) as? Bool ?? false
+        premiumCrown.isHidden = !isPrem
     }
     
     @objc func didTapOnRightButton() {

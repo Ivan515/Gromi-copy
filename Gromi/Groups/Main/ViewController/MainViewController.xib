@@ -15,6 +15,7 @@
                 <outlet property="counterImg" destination="1CN-Mg-N3e" id="KhN-LR-X3n"/>
                 <outlet property="counterLbl" destination="bAt-yk-aiF" id="pYO-4A-H4R"/>
                 <outlet property="mainView" destination="xlv-vo-Mo5" id="7UH-21-CQr"/>
+                <outlet property="premiumCrown" destination="Dd0-mh-GQT" id="zn7-6w-Bke"/>
                 <outlet property="trackerView" destination="cl2-1b-67v" id="CkR-IQ-hKh"/>
                 <outlet property="treeOfferView" destination="Hjn-Bi-QXZ" id="jkN-qS-lJT"/>
                 <outlet property="view" destination="i5M-Pr-FkT" id="sfx-zR-JGt"/>
@@ -67,9 +68,17 @@
                                 <action selector="seedsAction:" destination="-1" eventType="touchUpInside" id="f20-ce-6Cq"/>
                             </connections>
                         </button>
+                        <imageView userInteractionEnabled="NO" contentMode="center" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="CrownPrem" translatesAutoresizingMaskIntoConstraints="NO" id="Dd0-mh-GQT">
+                            <rect key="frame" x="-37" y="-15" width="50" height="50"/>
+                            <constraints>
+                                <constraint firstAttribute="width" constant="50" id="lbs-6L-qSc"/>
+                                <constraint firstAttribute="height" constant="50" id="sa8-i6-akv"/>
+                            </constraints>
+                        </imageView>
                     </subviews>
                     <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                     <constraints>
+                        <constraint firstItem="bAt-yk-aiF" firstAttribute="leading" secondItem="Dd0-mh-GQT" secondAttribute="trailing" constant="2" id="43i-I5-uYp"/>
                         <constraint firstAttribute="height" constant="30" id="8OW-4A-Zzd"/>
                         <constraint firstAttribute="bottom" secondItem="vbk-Is-iKL" secondAttribute="bottom" id="ARa-eC-7rn"/>
                         <constraint firstAttribute="bottom" secondItem="1CN-Mg-N3e" secondAttribute="bottom" id="Cdr-T8-zbh"/>
@@ -81,6 +90,7 @@
                         <constraint firstAttribute="trailing" secondItem="bAt-yk-aiF" secondAttribute="trailing" constant="30" id="gBB-D3-Z6c"/>
                         <constraint firstItem="bAt-yk-aiF" firstAttribute="leading" secondItem="jTm-lD-Acr" secondAttribute="leading" constant="15" id="r6C-TD-U5a"/>
                         <constraint firstAttribute="trailing" secondItem="vbk-Is-iKL" secondAttribute="trailing" id="roe-hY-KGW"/>
+                        <constraint firstAttribute="bottom" secondItem="Dd0-mh-GQT" secondAttribute="bottom" constant="-5" id="tMl-wt-CgM"/>
                         <constraint firstAttribute="trailing" secondItem="1CN-Mg-N3e" secondAttribute="trailing" id="uDR-Yf-f8P"/>
                     </constraints>
                 </view>
@@ -105,6 +115,7 @@
     </objects>
     <resources>
         <image name="CounterViewTap" width="104" height="36"/>
+        <image name="CrownPrem" width="80" height="80"/>
         <image name="GreenDot" width="36" height="36"/>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
