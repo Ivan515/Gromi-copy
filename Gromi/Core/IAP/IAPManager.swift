@@ -139,6 +139,18 @@ class IAPManager: NSObject {
         totalRestoredPurchases = 0
         SKPaymentQueue.default().restoreCompletedTransactions()
     }
+    
+    func validate(withHandler handler: @escaping ((_ result: Result<Bool, Error>) -> Void)) {
+        startObserving()
+        let request = SKReceiptRefreshRequest()
+        request.delegate = self
+        request.start()
+        onBuyProductHandler = handler
+    }
+}
+
+extension IAPManager: SKRequestDelegate {
+//    requestDidFinish(<#T##SKRequest#>)
 }
 
 
@@ -221,6 +233,7 @@ extension IAPManager: SKProductsRequestDelegate {
     
     
     func requestDidFinish(_ request: SKRequest) {
+//        print(request)
         // Implement this method OPTIONALLY and add any custom logic
         // you want to apply when a product request is finished.
     }

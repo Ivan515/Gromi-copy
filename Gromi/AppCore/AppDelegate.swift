@@ -13,6 +13,7 @@ import Firebase
 import AppsFlyerLib
 import FBSDKCoreKit
 import Appodeal
+//import SwiftyStoreKit
 
 @main
 class AppDelegate: UIResponder, UIApplicationDelegate {
@@ -221,6 +222,8 @@ extension AppDelegate {
         fetchConfig()
         getProductsFromStore()
         
+        
+        
         UserDefaults.standard.save(value: true, key: .needToUseRemoteConfing)
         
         if UserDefaults.standard.get(key: .fistLaunch) == nil {
@@ -230,6 +233,21 @@ extension AppDelegate {
         }
         
         DatabaseManager.shared.updateLocalProfile()
+        
+//        SwiftyStoreKit.completeTransactions(atomically: true) { purchases in
+//                for purchase in purchases {
+//                    switch purchase.transaction.transactionState {
+//                    case .purchased, .restored:
+//                        if purchase.needsFinishTransaction {
+//                            // Deliver content from server, then:
+//                            SwiftyStoreKit.finishTransaction(purchase.transaction)
+//                        }
+//                        // Unlock content
+//                    case .failed, .purchasing, .deferred:
+//                        break // do nothing
+//                    }
+//                }
+//            }
     }
     
     func getProductsFromStore() {
