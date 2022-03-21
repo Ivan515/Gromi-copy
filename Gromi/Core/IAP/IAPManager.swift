@@ -239,6 +239,46 @@ extension IAPManager: SKProductsRequestDelegate {
     }
 }
 
+extension IAPManager {
+    func refreshSubscriptionsStatus() {
+        // save blocks for further use
+//        self.refreshSubscriptionSuccessBlock = callback
+//        self.refreshSubscriptionFailureBlock = failure
+        guard let receiptUrl = Bundle.main.appStoreReceiptURL else {
+//                refreshReceipt()
+                // do not call block yet
+                return
+        }
+        #if DEBUG
+            let urlString = "https://sandbox.itunes.apple.com/verifyReceipt"
+        #else
+            let urlString = "https://buy.itunes.apple.com/verifyReceipt"
+        #endif
+        let receiptData = try? Data(contentsOf: receiptUrl).base64EncodedString()
+        let requestData = ["receipt-data" : receiptData ?? "", "password" : "687343842f7d447999b8512ff6266f0d", "exclude-old-transactions" : true] as [String : Any]
+        var request = URLRequest(url: URL(string: urlString)!)
+        request.httpMethod = "POST"
+        request.setValue("Application/json", forHTTPHeaderField: "Content-Type")
+        let httpBody = try? JSONSerialization.data(withJSONObject: requestData, options: [])
+        request.httpBody = httpBody
+        URLSession.shared.dataTask(with: request)  { (data, response, error) in
+            DispatchQueue.main.async {
+                if data != nil {
+                    if let json = try? JSONSerialization.jsonObject(with: data!, options: .allowFragments){
+//                        self.parseReceipt(json as! Dictionary<String, Any>)
+                        print(json)
+                        return
+                    }
+                } else {
+                    print("error validating receipt: \(error?.localizedDescription ?? "")")
+                }
+//                self.refreshSubscriptionFailureBlock?(error)
+//                self.cleanUpRefeshReceiptBlocks()
+            }
+        }.resume()
+    }
+}
+
 
 
 

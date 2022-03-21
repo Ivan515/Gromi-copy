@@ -39,7 +39,7 @@ class DeadBtnsView: BaseNibView {
         super.draw(rect)
         if isFirst == false {return}
         // если нет подписки
-        if let _ = UserDefaults.standard.get(key: .premium) as? Bool {
+        if let isPrem = UserDefaults.standard.get(key: .premium) as? Bool, isPrem {
             
         } else {
             topView.makeGradientBorder()

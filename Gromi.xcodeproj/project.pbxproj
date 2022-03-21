@@ -414,6 +414,7 @@
 		ABDA03F827DF0F7100A8E549 /* DeadBtnsView.xib in Resources */ = {isa = PBXBuildFile; fileRef = ABDA03F727DF0F7100A8E549 /* DeadBtnsView.xib */; };
 		ABDA03FD27E3C63200A8E549 /* CollectAllViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABDA03FB27E3C63200A8E549 /* CollectAllViewController.swift */; };
 		ABDA03FE27E3C63200A8E549 /* CollectAllViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = ABDA03FC27E3C63200A8E549 /* CollectAllViewController.xib */; };
+		ABDA040127E86A9200A8E549 /* IAPManagerRef.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABDA040027E86A9200A8E549 /* IAPManagerRef.swift */; };
 		ABDD0BAE2791917F009E7832 /* OnboardingMotivationCollectionCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABDD0BAC2791917F009E7832 /* OnboardingMotivationCollectionCell.swift */; };
 		ABDD0BAF2791917F009E7832 /* OnboardingMotivationCollectionCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = ABDD0BAD2791917F009E7832 /* OnboardingMotivationCollectionCell.xib */; };
 		ABDD0BB42791BD4B009E7832 /* RegularityCollectionCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABDD0BB22791BD4B009E7832 /* RegularityCollectionCell.swift */; };
@@ -838,6 +839,7 @@
 		ABDA03F727DF0F7100A8E549 /* DeadBtnsView.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = DeadBtnsView.xib; sourceTree = "<group>"; };
 		ABDA03FB27E3C63200A8E549 /* CollectAllViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CollectAllViewController.swift; sourceTree = "<group>"; };
 		ABDA03FC27E3C63200A8E549 /* CollectAllViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = CollectAllViewController.xib; sourceTree = "<group>"; };
+		ABDA040027E86A9200A8E549 /* IAPManagerRef.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IAPManagerRef.swift; sourceTree = "<group>"; };
 		ABDD0BAC2791917F009E7832 /* OnboardingMotivationCollectionCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingMotivationCollectionCell.swift; sourceTree = "<group>"; };
 		ABDD0BAD2791917F009E7832 /* OnboardingMotivationCollectionCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = OnboardingMotivationCollectionCell.xib; sourceTree = "<group>"; };
 		ABDD0BB22791BD4B009E7832 /* RegularityCollectionCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RegularityCollectionCell.swift; sourceTree = "<group>"; };
@@ -2119,6 +2121,7 @@
 			isa = PBXGroup;
 			children = (
 				AB7A34C927D7EB7E006F2360 /* IAPManager.swift */,
+				ABDA040027E86A9200A8E549 /* IAPManagerRef.swift */,
 			);
 			path = IAP;
 			sourceTree = "<group>";
@@ -3098,6 +3101,7 @@
 				AB3FC90C260A3AA100F0A36B /* NotificationInfoView.swift in Sources */,
 				ABD8077D25E691A5001989C6 /* TaskDetailsViewController.swift in Sources */,
 				AB3A315626B94FB2002BA697 /* AnalyticsManager.swift in Sources */,
+				ABDA040127E86A9200A8E549 /* IAPManagerRef.swift in Sources */,
 				AB6D9225261373B200C9DDB3 /* TaskManager.swift in Sources */,
 				AB85E8122796A82D009110F6 /* OneBonusTableCell.swift in Sources */,
 				AB3FC906260A34B700F0A36B /* NotificationsPermissionViewController.swift in Sources */,

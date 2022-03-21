@@ -7,6 +7,7 @@
 
 import UIKit
 import StoreKit
+import SwiftyStoreKit
 
 class PaywallViewController: UIViewController {
     
@@ -78,22 +79,65 @@ class PaywallViewController: UIViewController {
     @IBAction func continueAction(_ sender: Any) {
         guard let p = product else { return }
         spiner.startAnimating()
-        accepted()
-//        IAPManager.shared.buy(product: p) { result in
-//            self.spiner.stopAnimating()
-//            print(result)
-//            do {
-//                if try result.get() {
-//                    self.accepted()
-//                }
-//            } catch {
-//                let a = self.alert(title: "Ошибка", message: "Ошибка при покупке")
-//                a.addAction(UIAlertAction(title: "Ок", style: .default, handler: { _R in
-//                    self.dismiss(animated: true, completion: nil)
-//                }))
-//                self.present(a, animated: true, completion: nil)
-//            }
-//        }
+        
+        SwiftyStoreKit.purchaseProduct(p) { result in
+            self.spiner.stopAnimating()
+            switch result {
+            case .success(let purchase):
+                self.accepted()
+            case .error(let error):
+                let a = self.alert(title: "Ошибка", message: "Ошибка при покупке")
+                a.addAction(UIAlertAction(title: "Ок", style: .default, handler: { _R in
+                    self.dismiss(animated: true, completion: nil)
+                }))
+                self.present(a, animated: true, completion: nil)
+            }
+        }
+    }
+    
+    @IBAction func restoreAction(_ sender: Any) {
+        spiner.startAnimating()
+        
+        var appleValidator: AppleReceiptValidator!
+#if DEBUG
+        appleValidator = AppleReceiptValidator(service: .sandbox, sharedSecret: "687343842f7d447999b8512ff6266f0d")
+#else
+        appleValidator = AppleReceiptValidator(service: .production, sharedSecret: "687343842f7d447999b8512ff6266f0d")
+#endif
+        SwiftyStoreKit.verifyReceipt(using: appleValidator) { result in
+            self.spiner.stopAnimating()
+            switch result {
+            case .success(let receipt):
+                let productId = "subsccription.week"
+                // Verify the purchase of a Subscription
+                let purchaseResult = SwiftyStoreKit.verifySubscription(
+                    ofType: .autoRenewable, // or .nonRenewing (see below)
+                    productId: productId,
+                    inReceipt: receipt)
+                    
+                switch purchaseResult {
+                case .purchased(let expiryDate, let items):
+                    self.accepted()
+                    print("\(productId) is valid until \(expiryDate)\n\(items)\n")
+                case .expired(let expiryDate, let items):
+                    let a = self.alert(title: "Ошибка", message: "Подписка закончилась")
+                    a.addAction(UIAlertAction(title: "Ок", style: .default, handler: { _R in
+                        self.dismiss(animated: true, completion: nil)
+                    }))
+                    print("\(productId) is expired since \(expiryDate)\n\(items)\n")
+                case .notPurchased:
+                    let a = self.alert(title: "Ошибка", message: "Ошибка при покупке")
+                    a.addAction(UIAlertAction(title: "Ок", style: .default, handler: { _R in
+                        self.dismiss(animated: true, completion: nil)
+                    }))
+                    print("The user has never purchased \(productId)")
+                }
+
+            case .error(let error):
+                print("Receipt verification failed: \(error)")
+            }
+        }
+
     }
     
     func accepted() {
@@ -192,11 +236,4 @@ extension PaywallViewController {
         gradient.endPoint = CGPoint(x: 0, y: 1)
         return gradient
     }
-
-//    let textView = UITextView(frame: CGRect(x: 0, y: 0, width: 400, height: 400))
-//    textView.font = UIFont.boldSystemFont(ofSize:50)
-//    textView.textAlignment = .center
-//    textView.text = "Hello World!"
-//    let gradient = getGradientLayer(bounds: textView.bounds)
-//    textView.textColor = gradientColor(bounds: textView.bounds, gradientLayer: gradient)
 }

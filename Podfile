@@ -22,7 +22,7 @@ pod 'Firebase/RemoteConfig'
 pod 'AppsFlyerFramework'
 pod 'TPKeyboardAvoiding'
 
-#pod 'SwiftyStoreKit'
+pod 'SwiftyStoreKit'
 
 #pod 'FBSDKCoreKit'
 #pod 'FBSDKLoginKit'

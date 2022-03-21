@@ -13,7 +13,7 @@ import Firebase
 import AppsFlyerLib
 import FBSDKCoreKit
 import Appodeal
-//import SwiftyStoreKit
+import SwiftyStoreKit
 
 @main
 class AppDelegate: UIResponder, UIApplicationDelegate {
@@ -26,7 +26,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         Thread.sleep(forTimeInterval: 1.0)
-
+//        UserDefaults.standard.save(value: false, key: .premium)
         #if DEVELOP
         IS_Production = false
         UserDefaults.standard.save(value: 1000, key: .seedsCount)
@@ -63,6 +63,21 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         //замедление анимаций
 //        window?.layer.speed = 0.1
 //        application.windows.first?.layer.speed = 0.1
+        
+        SwiftyStoreKit.completeTransactions(atomically: true) { purchases in
+            for purchase in purchases {
+                switch purchase.transaction.transactionState {
+                case .purchased, .restored:
+                    if purchase.needsFinishTransaction {
+                        // Deliver content from server, then:
+                        SwiftyStoreKit.finishTransaction(purchase.transaction)
+                    }
+                    // Unlock content
+                case .failed, .purchasing, .deferred:
+                    break // do nothing
+                }
+            }
+        }
         
         
         return true
@@ -109,11 +124,46 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         print()
     }
     
+    func validateSubscription() {
+        var appleValidator: AppleReceiptValidator!
+#if DEBUG
+        appleValidator = AppleReceiptValidator(service: .sandbox, sharedSecret: "687343842f7d447999b8512ff6266f0d")
+#else
+        appleValidator = AppleReceiptValidator(service: .production, sharedSecret: "687343842f7d447999b8512ff6266f0d")
+#endif
+        SwiftyStoreKit.verifyReceipt(using: appleValidator) { result in
+            switch result {
+            case .success(let receipt):
+                let productId = "subsccription.week"
+                // Verify the purchase of a Subscription
+                let purchaseResult = SwiftyStoreKit.verifySubscription(
+                    ofType: .autoRenewable, // or .nonRenewing (see below)
+                    productId: productId,
+                    inReceipt: receipt)
+                switch purchaseResult {
+                case .purchased(let expiryDate, let items):
+                    UserDefaults.standard.save(value: true, key: .premium)
+                    print("\(productId) is valid until \(expiryDate)\n\(items)\n")
+                case .expired(let expiryDate, let items):
+                    UserDefaults.standard.save(value: false, key: .premium)
+                    print("\(productId) is expired since \(expiryDate)\n\(items)\n")
+                case .notPurchased:
+                    UserDefaults.standard.save(value: false, key: .premium)
+                    print("The user has never purchased \(productId)")
+                }
+            case .error(let error):
+                print("Receipt verification failed: \(error)")
+            }
+            self.reloadMain()
+        }
+    }
+    
 }
 
 extension AppDelegate {
     func appBecomeActive() {
-        reloadMain()
+        validateSubscription()
+//        reloadMain() // переехал в подписку
         reloadProfile()
         checkDate() // дни подряд. Так как прилага редко выгружается
         palmOfferTimeConfig()
