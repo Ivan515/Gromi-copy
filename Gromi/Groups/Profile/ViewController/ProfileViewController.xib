@@ -65,13 +65,22 @@
                                     <nil key="textColor"/>
                                     <nil key="highlightedColor"/>
                                 </label>
+                                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="Seed" translatesAutoresizingMaskIntoConstraints="NO" id="xv7-g7-R9N">
+                                    <rect key="frame" x="75.5" y="73.5" width="18" height="18"/>
+                                    <constraints>
+                                        <constraint firstAttribute="width" constant="18" id="HII-IZ-Ncu"/>
+                                        <constraint firstAttribute="height" constant="18" id="lUU-0W-uvS"/>
+                                    </constraints>
+                                </imageView>
                             </subviews>
                             <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                             <constraints>
                                 <constraint firstAttribute="height" constant="100" id="Aec-01-gTY"/>
                                 <constraint firstAttribute="bottom" secondItem="rUH-65-50c" secondAttribute="bottom" id="Aom-wI-Bf3"/>
                                 <constraint firstAttribute="trailing" secondItem="360-dQ-Obj" secondAttribute="trailing" constant="30" id="BFS-SS-QcQ"/>
+                                <constraint firstAttribute="trailing" secondItem="xv7-g7-R9N" secondAttribute="trailing" constant="9" id="C2Y-ku-UIL"/>
                                 <constraint firstAttribute="width" constant="102.5" id="Es3-pe-JBe"/>
+                                <constraint firstItem="xv7-g7-R9N" firstAttribute="centerY" secondItem="rUH-65-50c" secondAttribute="centerY" id="Oh3-ZR-LjU"/>
                                 <constraint firstItem="rUH-65-50c" firstAttribute="leading" secondItem="hth-LS-TZC" secondAttribute="leading" id="S5Q-fL-bNm"/>
                                 <constraint firstItem="360-dQ-Obj" firstAttribute="centerY" secondItem="rUH-65-50c" secondAttribute="centerY" id="Uwf-T2-9MJ"/>
                                 <constraint firstItem="rUH-65-50c" firstAttribute="top" secondItem="MJl-8f-Xef" secondAttribute="bottom" constant="6" id="c2u-67-AEZ"/>
@@ -136,6 +145,7 @@
     </objects>
     <resources>
         <image name="CounterView" width="98" height="30"/>
+        <image name="Seed" width="18" height="18"/>
         <image name="Settings" width="28" height="28"/>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>

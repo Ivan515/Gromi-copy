@@ -22,6 +22,8 @@ class TreeCollectionCell: UICollectionViewCell {
     
     private var collectProgressView: KDCircularProgress!
     
+    var isHaveReward = false
+    
     override func awakeFromNib() {
         super.awakeFromNib()
         configure()
@@ -50,6 +52,7 @@ class TreeCollectionCell: UICollectionViewCell {
         specOfferImg.isHidden = model.id != 1000
         specOfferImg.image = R.image.palmiraIc()
         
+        isHaveReward = model.seedsReward() > 0
     }
 
 }

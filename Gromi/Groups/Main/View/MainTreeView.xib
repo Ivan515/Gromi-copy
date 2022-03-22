@@ -105,7 +105,7 @@
                             <nil key="highlightedColor"/>
                         </label>
                         <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="13H-fl-kN3">
-                            <rect key="frame" x="0.0" y="393" width="414" height="110"/>
+                            <rect key="frame" x="0.0" y="383" width="414" height="110"/>
                             <subviews>
                                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Mbx-gQ-aIV">
                                     <rect key="frame" x="286" y="-18" width="128" height="128"/>
@@ -269,7 +269,7 @@
                         <constraint firstItem="ins-RD-qyS" firstAttribute="centerX" secondItem="z9Y-3s-1hE" secondAttribute="centerX" id="Tz0-yn-a9S"/>
                         <constraint firstItem="bhN-Bd-JSQ" firstAttribute="centerX" secondItem="YzY-EV-6ni" secondAttribute="centerX" id="Xs1-0r-pC2"/>
                         <constraint firstItem="sdl-rg-HAA" firstAttribute="top" secondItem="ins-RD-qyS" secondAttribute="bottom" constant="5" id="ZMH-UM-XDz"/>
-                        <constraint firstAttribute="bottom" secondItem="13H-fl-kN3" secondAttribute="bottom" constant="-15" id="fQN-SD-xZi"/>
+                        <constraint firstAttribute="bottom" secondItem="13H-fl-kN3" secondAttribute="bottom" constant="-5" id="fQN-SD-xZi"/>
                         <constraint firstItem="13H-fl-kN3" firstAttribute="leading" secondItem="z9Y-3s-1hE" secondAttribute="leading" id="jhq-X7-Fhd"/>
                         <constraint firstAttribute="trailing" secondItem="YzY-EV-6ni" secondAttribute="trailing" constant="42" id="meg-pN-gTh"/>
                         <constraint firstItem="hi6-Zw-tNw" firstAttribute="centerX" secondItem="YzY-EV-6ni" secondAttribute="centerX" id="qRT-Xw-EVH"/>

@@ -105,7 +105,6 @@ class MainTreeView: BaseNibView {
 //        progressTask.glowMode = .reverse // gradient
         progressTask.roundedCorners = true
         
-        newBtnsBotConstraint.constant = SCREEN_SIZE.height > 700 ? 131 : 60
         
         actionBackView.configureBtnShadow(shadowRadius: 8)
         
@@ -403,6 +402,8 @@ extension MainTreeView {
     func configure() {
         backgroundColor = .mainColor
         
+        deadBtnsView.isHidden = true
+        
         tempAfBtn.setTitle("", for: .normal)
         tempBrBtn.setTitle("", for: .normal)
         
@@ -448,6 +449,8 @@ extension MainTreeView {
         topConstraint.constant = SCREEN_SIZE.height > 700 ? 137 : 63
         viewTopConstraint.constant = SCREEN_SIZE.height > 700 ?  210 : 105
         btnBotConstraint.constant = UIDevice.current.hasNotch ? 124 : 80
+        newBtnsBotConstraint.constant = SCREEN_SIZE.height > 700 ? 131 : 60
+        
         
         deadBtnsView.backgroundColor = .clear
     }

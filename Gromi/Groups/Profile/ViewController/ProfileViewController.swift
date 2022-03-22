@@ -21,6 +21,8 @@ class ProfileViewController: UIViewController {
     
     var allSeeds = 0
     
+    private var isCollectInProgress = false
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         configure()
@@ -102,24 +104,37 @@ class ProfileViewController: UIViewController {
     }
     
     @IBAction func collectAllAction(_ sender: Any) {
+        if isCollectInProgress {return}
         collectAll()
-        let vc = CollectAllViewController()
-        vc.allSeeds = allSeeds
-        vc.modalTransitionStyle = .crossDissolve
-        vc.modalPresentationStyle = .overFullScreen
-        present(vc, animated: true)
+        isCollectInProgress = true
     }
     
     func collectAll() {
+        let index = isHaveNewTree ? IndexPath(item: 1, section: 0) : IndexPath(item: 0, section: 0)
+        let tbc = tableView.cellForRow(at: index) as! YourTableCell
+        tbc.collectAll {
+            let vc = CollectAllViewController()
+            vc.allSeeds = self.allSeeds
+            vc.modalTransitionStyle = .crossDissolve
+            vc.modalPresentationStyle = .overFullScreen
+            self.present(vc, animated: true) {
+                self.collectFunc()
+                self.isCollectInProgress = false
+            }
+        }
+        
+     }
+    
+    func collectFunc() {
         let seedsBeforeCollect = UserDefaults.standard.get(key: .seedsCount) as? Int ?? 0
         for model in completedTasks {
-            DatabaseManager.shared.updateCollectDate(model: model)
             let reward = model.seedsReward()
             let currentSeeds = UserDefaults.standard.get(key: .seedsCount) as? Int ?? 0
 
             UserDefaults.standard.save(value: currentSeeds + reward, key: .seedsCount)
             let inDayValue = UserDefaults.standard.get(key: .seedsInDay) as? Int ?? 0
             UserDefaults.standard.save(value: inDayValue + reward, key: .seedsInDay)
+            DatabaseManager.shared.updateCollectDate(model: model)
         }
         let seedsAffterCollect = UserDefaults.standard.get(key: .seedsCount) as? Int ?? 0
         AnalyticsManager.shared.logEvent(name: "Collect seeds", properties: ["Collect" : 1]) //Analytycs#
@@ -128,11 +143,11 @@ class ProfileViewController: UIViewController {
 
         TaskManager.shared.updateSeedCollectionReminder()
         NotificationCenter.default.post(name: .seedsUpdate, object: nil)
-        
+
         tableView.reloadData()
         collectAllView.isHidden = true
         allSeeds = 0
-     }
+    }
     
 }
 
