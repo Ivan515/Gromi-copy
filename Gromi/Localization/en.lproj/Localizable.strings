@@ -410,3 +410,7 @@
 "LimitedEdition" = "Limited edition";
 "LimitedEditionDescr" = "Get tree from the limited edition";
 "GetTree" = "Get a tree";
+
+"Wait" = "Wait please";
+"VideoDownloading" = "the video is being uploaded";
+"Close" = "Close";

@@ -50,8 +50,15 @@ class DeadTreeAdViewController: UIViewController {
     }
     
     @IBAction func videoAction(_ sender: Any) {
-        Appodeal.showAd(.rewardedVideo, rootViewController: self)
-        Appodeal.setRewardedVideoDelegate(self)
+        if Appodeal.isReadyForShow(with: .rewardedVideo) {
+            Appodeal.showAd(.rewardedVideo, rootViewController: self)
+            Appodeal.setRewardedVideoDelegate(self)
+            return
+        }
+        
+        let alert = alert(title: "Wait".localized, message: "VideoDownloading".localized)
+        alert.addAction(UIAlertAction(title: "Close".localized, style: .cancel, handler: nil))
+        present(alert, animated: true, completion: nil)
     }
     
     @IBAction func skipAction(_ sender: Any) {

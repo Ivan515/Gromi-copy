@@ -182,6 +182,7 @@ class MainTreeView: BaseNibView {
         checkTaskName()
         
         if model.isTreeDead() {
+//        if true {
             deadState()
             if model.isDead == false {
                 DatabaseManager.shared.saveIsDead(m: model)

@@ -53,12 +53,13 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         
         ApplicationDelegate.shared.application(application, didFinishLaunchingWithOptions: launchOptions)
         
-        Appodeal.initialize(withApiKey: "469ce8c19e3ec1fe43f20d7ac5815134b220f5bdb5d5b625", types: [.rewardedVideo])
+        Appodeal.initialize(withApiKey: "469ce8c19e3ec1fe43f20d7ac5815134b220f5bdb5d5b625", types: [.rewardedVideo], hasConsent: true)
 //        Appodeal.initialize(withApiKey: "469ce8c19e3ec1fe43f20d7ac5815134b220f5bdb5d5b625", types: [.rewardedVideo], hasConsent: consent)
 //        Appodeal.setTestingEnabled(true)
         Appodeal.setLogLevel(.off)
         Appodeal.isAutocacheEnabled(.rewardedVideo)
         Appodeal.setAutocache(true, types: .rewardedVideo)
+        Appodeal.cacheAd(.rewardedVideo)
 //        fetchConfig()
         //замедление анимаций
 //        window?.layer.speed = 0.1
@@ -306,7 +307,7 @@ extension AppDelegate {
     
     func configureLimitedPalmOfferTime() {
         if let _ = UserDefaults.standard.get(key: .palmOfferMinutes) as? Int {
-            palmOfferTimeConfig()
+//            palmOfferTimeConfig()
             return
         }
         UserDefaults.standard.save(value: PALM_OFFER_TIME, key: .palmOfferMinutes)

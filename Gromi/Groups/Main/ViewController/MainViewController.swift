@@ -457,8 +457,15 @@ extension MainViewController: DeadTreeAdViewControllerDelegate {
 
 extension MainViewController: DeadBtnsViewDelegate {
     func showAD() {
-        Appodeal.showAd(.rewardedVideo, rootViewController: self)
-        Appodeal.setRewardedVideoDelegate(self)
+        if Appodeal.isReadyForShow(with: .rewardedVideo) {
+            Appodeal.showAd(.rewardedVideo, rootViewController: self)
+            Appodeal.setRewardedVideoDelegate(self)
+            return
+        }
+        
+        let alert = alert(title: "Wait".localized, message: "VideoDownloading".localized)
+        alert.addAction(UIAlertAction(title: "Close".localized, style: .cancel, handler: nil))
+        present(alert, animated: true, completion: nil)
     }
     
     func openPaywall() {
