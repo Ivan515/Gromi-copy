@@ -84,21 +84,22 @@ extension TreeOfferViewController {
         spinner.hidesWhenStopped = true
         spinner.stopAnimating()
         
-        mainView.makeCorners()
+        mainView.layer.cornerRadius = 18
         mainView.backgroundColor = .mainColor
         mainView.clipsToBounds = true
         
         getBtn.baseConfig()
         getBtn.backgroundColor = UIColor("007AFF")
         getBtn.titleLabel?.font = UIFont.systemFont(ofSize: 18, weight: .semibold)
-        getBtn.setTitle("Получить", for: .normal)
+        getBtn.setTitle("GetTree".localized, for: .normal)
         getBtn.setTitleColor(.white, for: .normal)
+        
         
         topGradientView.layer.addSublayer(makeGradient(forView: topGradientView))
         
         titleLbl.font = UIFont.systemFont(ofSize: 16, weight: .semibold)
         titleLbl.textColor = .titleTextColor
-        titleLbl.text = "Получи дерево из лимитированной коллекции"
+        titleLbl.text = "LimitedEditionDescr".localized
         
         priceLbl.font = UIFont.systemFont(ofSize: 18)
         priceLbl.textColor = UIColor("3E4857")
@@ -108,7 +109,7 @@ extension TreeOfferViewController {
         topView.layer.cornerRadius = 15
         
         topLbl.font = UIFont.systemFont(ofSize: 14, weight: .semibold)
-        topLbl.text = "РЕДКАЯ НАХОДКА"
+        topLbl.text = "LimitedEdition".localized.uppercased()
         topLbl.textColor = UIColor("23314B")
         
         timeLbl.font = UIFont.systemFont(ofSize: 16, weight: .semibold)

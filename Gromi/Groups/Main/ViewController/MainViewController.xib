@@ -38,7 +38,7 @@
                     </constraints>
                 </view>
                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Hjn-Bi-QXZ" customClass="TreeOfferView" customModule="Gromi" customModuleProvider="target">
-                    <rect key="frame" x="17" y="61" width="151" height="73"/>
+                    <rect key="frame" x="17" y="58" width="151" height="73"/>
                     <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                     <constraints>
                         <constraint firstAttribute="height" constant="73" id="Vcj-Fb-3d9"/>
@@ -46,7 +46,7 @@
                     </constraints>
                 </view>
                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="jTm-lD-Acr">
-                    <rect key="frame" x="290" y="74" width="104" height="30"/>
+                    <rect key="frame" x="290" y="80.5" width="104" height="30"/>
                     <subviews>
                         <imageView userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="CounterViewTap" translatesAutoresizingMaskIntoConstraints="NO" id="1CN-Mg-N3e">
                             <rect key="frame" x="0.0" y="0.0" width="104" height="30"/>
@@ -99,16 +99,16 @@
             <color key="backgroundColor" systemColor="systemBackgroundColor"/>
             <constraints>
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="jTm-lD-Acr" secondAttribute="trailing" constant="20" id="2uN-oK-OBs"/>
-                <constraint firstItem="jTm-lD-Acr" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" constant="30" id="8S3-al-l7H"/>
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="xlv-vo-Mo5" secondAttribute="trailing" id="Ghu-G7-yDD"/>
                 <constraint firstItem="cl2-1b-67v" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" id="Mtj-FJ-IB2"/>
                 <constraint firstItem="cl2-1b-67v" firstAttribute="top" secondItem="i5M-Pr-FkT" secondAttribute="top" id="NRl-iA-EqW"/>
                 <constraint firstItem="xlv-vo-Mo5" firstAttribute="top" secondItem="i5M-Pr-FkT" secondAttribute="top" id="ZbN-WS-uxC"/>
                 <constraint firstItem="xlv-vo-Mo5" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" id="b5T-Ly-MGv"/>
                 <constraint firstItem="Hjn-Bi-QXZ" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="17" id="gh8-m0-WyU"/>
-                <constraint firstItem="Hjn-Bi-QXZ" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" constant="17" id="n0c-ij-Mwc"/>
+                <constraint firstItem="Hjn-Bi-QXZ" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" constant="14" id="n0c-ij-Mwc"/>
                 <constraint firstAttribute="bottom" secondItem="xlv-vo-Mo5" secondAttribute="bottom" id="nFQ-fx-hvB"/>
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="cl2-1b-67v" secondAttribute="trailing" id="rU4-FT-5Gn"/>
+                <constraint firstItem="jTm-lD-Acr" firstAttribute="centerY" secondItem="Hjn-Bi-QXZ" secondAttribute="centerY" constant="1" id="vTv-91-dCt"/>
             </constraints>
             <point key="canvasLocation" x="137.68115942028987" y="152.67857142857142"/>
         </view>

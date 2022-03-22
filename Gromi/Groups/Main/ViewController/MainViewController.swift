@@ -88,6 +88,9 @@ class MainViewController: UIViewController {
         title = "MainTitle".localized
         tabBarItem.title = "Main".localized
         
+        if let tov = treeOfferView {
+            tov.timerAction()
+        }
         mainView.configureTexts()
     }
     
@@ -402,6 +405,9 @@ extension MainViewController: MainViewTrackerDelegate {
         router.openTrackDetails(state: state)
     }
 }
+
+// MARK: -
+// MARK: - AD Appodeal delegate
 
 extension MainViewController: AppodealRewardedVideoDelegate {
     func rewardedVideoWillDismissAndWasFullyWatched(_ wasFullyWatched: Bool) {

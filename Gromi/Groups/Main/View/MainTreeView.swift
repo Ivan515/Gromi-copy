@@ -444,8 +444,8 @@ extension MainTreeView {
         let isFreeUser = UserDefaults.standard.get(key: .isFreeUser) as? Bool ?? false
         descrLbl.text = isFreeUser ? "FreeDescr".localized : "MainTreeDesrText".localized
         
-        topConstraint.constant = SCREEN_SIZE.height > 700 ? 127 : 63
-        viewTopConstraint.constant = SCREEN_SIZE.height > 700 ? 199 : 105
+        topConstraint.constant = SCREEN_SIZE.height > 700 ? 137 : 63
+        viewTopConstraint.constant = SCREEN_SIZE.height > 700 ?  210 : 105
         btnBotConstraint.constant = UIDevice.current.hasNotch ? 124 : 80
         
         deadBtnsView.backgroundColor = .clear
@@ -455,6 +455,8 @@ extension MainTreeView {
         affirmationsLbl.text = "Affirmations".localized
         breathLbl.text = "Breath".localized
         title.text = "MainTitle".localized
+        grwoNewBtn.setTitle("Grow_new".localized, for: .normal)
+        deadBtnsView.configure()
     }
     
     func makeProgressColor() -> [UIColor] {

@@ -406,3 +406,7 @@
 "CollectAllDescr" = "Premium version brings you more seeds daily";
 "CollectAllDescrPremium" = "You have a premium version and get more seeds daily";
 "MoreSeeds" = "More seeds";
+
+"LimitedEdition" = "Limited edition";
+"LimitedEditionDescr" = "Get tree from the limited edition";
+"GetTree" = "Get a tree";
