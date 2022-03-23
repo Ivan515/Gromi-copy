@@ -416,3 +416,9 @@
 "Close" = "Close";
 
 "CollectAll" = "Collect all seeds";
+
+"NoSeeds" = "Not enough seeds";
+"WatchNget" = "Watch the video and get\n%@ seeds";
+"ChooseAnotherTree" = "Choose another tree";
+
+"SeedsReceive" = "You got the seeds";
