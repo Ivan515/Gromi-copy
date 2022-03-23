@@ -70,6 +70,8 @@ extension DeadBtnsView {
     func configure() {
         topView.backgroundColor = .clear
         
+        topView.backgroundColor = UIColor("ECF2F8")
+        
         topViewDescrLbl.font = UIFont.systemFont(ofSize: 13, weight: .bold)
         topViewDescrLbl.textColor = UIColor("3E4857")
         topViewDescrLbl.text = "BackToLifeVideoDescr".localized.uppercased()

@@ -90,7 +90,7 @@
                             <nil key="highlightedColor"/>
                         </label>
                         <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Jxw-NJ-5qI">
-                            <rect key="frame" x="21" y="145" width="130" height="130"/>
+                            <rect key="frame" x="27" y="145" width="130" height="130"/>
                             <subviews>
                                 <imageView userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="BigCircle" translatesAutoresizingMaskIntoConstraints="NO" id="uUz-nZ-UIE">
                                     <rect key="frame" x="0.0" y="0.0" width="130" height="130"/>
@@ -203,7 +203,7 @@
                         <constraint firstItem="ni4-Uk-au3" firstAttribute="top" secondItem="Ges-3n-Eiz" secondAttribute="bottom" constant="13" id="jSi-sI-bHH"/>
                         <constraint firstItem="Ges-3n-Eiz" firstAttribute="top" secondItem="RIE-2I-ugk" secondAttribute="top" constant="38" id="rG8-LT-21q"/>
                         <constraint firstAttribute="trailing" secondItem="aiD-Li-PHI" secondAttribute="trailing" id="vza-oi-sHN"/>
-                        <constraint firstItem="Jxw-NJ-5qI" firstAttribute="leading" secondItem="RIE-2I-ugk" secondAttribute="leading" constant="21" id="wOp-3I-VVN"/>
+                        <constraint firstItem="Jxw-NJ-5qI" firstAttribute="leading" secondItem="RIE-2I-ugk" secondAttribute="leading" constant="27" id="wOp-3I-VVN"/>
                         <constraint firstAttribute="trailing" secondItem="Xx6-GM-Ml2" secondAttribute="trailing" id="wvr-ae-ySN"/>
                     </constraints>
                 </view>

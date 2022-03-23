@@ -53,11 +53,12 @@ class MainViewController: UIViewController {
         NotificationCenter.default.addObserver(self, selector: #selector(rateUS), name: .rateUs, object: nil)
             
         
-//        DispatchQueue.main.asyncAfter(deadline: .now() + 3) {
-//            let vc = DeadTreeAdViewController()
+//        DispatchQueue.main.asyncAfter(deadline: .now() + 5) {
+//            let vc = CollectAllViewController()
 //            vc.modalPresentationStyle = .overCurrentContext
 //            vc.modalTransitionStyle = .crossDissolve
 //            self.tabBarController?.present(vc, animated: true, completion: nil)
+//            self.router.openCongratulations(model: self.progressTask!, isOnboard: false)
 //        }
     }
     

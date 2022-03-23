@@ -29,12 +29,22 @@ class CongratsStatView: BaseNibView {
             case .seeds: return "Seeds".localized
             }
         }
+        
+        var icon: UIImage {
+            switch self {
+            case .affirm: return R.image.congratAf()!
+            case .breath: return R.image.congratBreath()!
+            case .seeds: return R.image.congratSeeds()!
+            }
+        }
     }
     
     @IBOutlet weak var mainView: UIView!
     @IBOutlet weak var minsCountLbl: UILabel!
     @IBOutlet weak var titleLbl: UILabel!
     @IBOutlet weak var minsLbl: UILabel!
+    
+    @IBOutlet weak var iconImg: UIImageView!
     
     override func awakeFromNib() {
         super.awakeFromNib()
@@ -43,9 +53,9 @@ class CongratsStatView: BaseNibView {
     
     func set(mode: Mode, timesCount: Int) {
         mainView.backgroundColor = mode.color
-        minsCountLbl.text = "\(timesCount)"
-        minsLbl.isHidden = mode == .seeds
-        titleLbl.text = mode.title
+        titleLbl.text = "\(timesCount)"
+//        minsLbl.isHidden = mode == .seeds
+//        titleLbl.text = mode.title
         
         if timesCount > 1, timesCount < 5 {
             minsLbl.text = "Timess".localized.lowercased()
@@ -56,6 +66,10 @@ class CongratsStatView: BaseNibView {
                 minsLbl.text = "time"
             }
         }
+        if mode == .seeds {
+            minsLbl.text = "Seedss".localized.lowercased()
+        }
+        iconImg.image = mode.icon
     }
 }
 
@@ -66,6 +80,11 @@ extension CongratsStatView {
         mainView.layer.borderColor = UIColor.white.withAlphaComponent(0.2).cgColor
         
         backgroundColor = .mainColor
+        
+        titleLbl.font = UIFont.systemFont(ofSize: 22)
+        titleLbl.textColor = UIColor("23314B")
+        
+        minsLbl.font = UIFont.systemFont(ofSize: 12)
     }
 }
 

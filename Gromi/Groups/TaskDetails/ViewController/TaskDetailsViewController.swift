@@ -272,11 +272,16 @@ class TaskDetailsViewController: UIViewController {
     }
     
     func showNoSeedsAlert() {
-        let alert = UIAlertController(title: "Not_enough_seeds".localized, message: "Choose_another".localized, preferredStyle: .alert)
-        alert.view.subviews.first?.subviews.first?.subviews.first?.backgroundColor = UIColor().hex("E3EDF7")
+//        let alert = UIAlertController(title: "Not_enough_seeds".localized, message: "Choose_another".localized, preferredStyle: .alert)
+//        alert.view.subviews.first?.subviews.first?.subviews.first?.backgroundColor = UIColor().hex("E3EDF7")
+//
+//        alert.addAction(UIAlertAction(title: "Ok".localized, style: .default, handler: nil))
+//        present(alert, animated: true, completion: nil)
         
-        alert.addAction(UIAlertAction(title: "Ok".localized, style: .default, handler: nil))
-        present(alert, animated: true, completion: nil)
+        let vc = NoSeedsViewController()
+        vc.modalTransitionStyle = .crossDissolve
+        vc.modalPresentationStyle = .overFullScreen
+        present(vc, animated: true)
     }
 }
 

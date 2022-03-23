@@ -89,8 +89,11 @@ extension CollectAllViewController {
         descrLbl.changeFont(ofText: "\(allSeeds)", with: UIFont.systemFont(ofSize: 16, weight: .bold))
         
         currentSeedsLbl.text = "\(allSeeds)"
+        currentSeedsLbl.textColor = UIColor("23314B")
+        
         let aS = Double(allSeeds) * 1.5
         allSeedsCountLbl.text = "\(Int(aS))"
+        allSeedsCountLbl.textColor = UIColor("0E97CD")
         
         windowDescrLbl.font = UIFont.systemFont(ofSize: 14)
         windowDescrLbl.textColor = UIColor("7987A2")

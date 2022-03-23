@@ -259,7 +259,6 @@
 		AB4B4E61275A38B400F85558 /* RemoteConfigManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB4B4E60275A38B400F85558 /* RemoteConfigManager.swift */; };
 		AB4BFB8F27206A6600A57919 /* MainTreeView.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB4BFB8E27206A6600A57919 /* MainTreeView.xib */; };
 		AB4BFB9127206A7900A57919 /* MainTreeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB4BFB9027206A7900A57919 /* MainTreeView.swift */; };
-		AB4BFB932721638500A57919 /* OldMainvVCViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB4BFB922721638500A57919 /* OldMainvVCViewController.swift */; };
 		AB4C08872785CABB006ACE64 /* ProfileModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB4C08862785CABB006ACE64 /* ProfileModel.swift */; };
 		AB53EAED26BC172C005C3614 /* CommingSoon.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB53EAEC26BC172C005C3614 /* CommingSoon.swift */; };
 		AB53EAEF26BC1735005C3614 /* CommingSoon.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB53EAEE26BC1735005C3614 /* CommingSoon.xib */; };
@@ -421,6 +420,8 @@
 		ABDD0BB52791BD4B009E7832 /* RegularityCollectionCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = ABDD0BB32791BD4B009E7832 /* RegularityCollectionCell.xib */; };
 		ABEDC554276B465000A81032 /* HardUpdateViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABEDC552276B465000A81032 /* HardUpdateViewController.swift */; };
 		ABEDC555276B465000A81032 /* HardUpdateViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = ABEDC553276B465000A81032 /* HardUpdateViewController.xib */; };
+		ABEFD38827EAFF5600595653 /* NoSeedsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABEFD38627EAFF5600595653 /* NoSeedsViewController.swift */; };
+		ABEFD38927EAFF5600595653 /* NoSeedsViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = ABEFD38727EAFF5600595653 /* NoSeedsViewController.xib */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -682,7 +683,6 @@
 		AB4B4E60275A38B400F85558 /* RemoteConfigManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteConfigManager.swift; sourceTree = "<group>"; };
 		AB4BFB8E27206A6600A57919 /* MainTreeView.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = MainTreeView.xib; sourceTree = "<group>"; };
 		AB4BFB9027206A7900A57919 /* MainTreeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainTreeView.swift; sourceTree = "<group>"; };
-		AB4BFB922721638500A57919 /* OldMainvVCViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OldMainvVCViewController.swift; sourceTree = "<group>"; };
 		AB4C08862785CABB006ACE64 /* ProfileModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileModel.swift; sourceTree = "<group>"; };
 		AB53EAEC26BC172C005C3614 /* CommingSoon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommingSoon.swift; sourceTree = "<group>"; };
 		AB53EAEE26BC1735005C3614 /* CommingSoon.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = CommingSoon.xib; sourceTree = "<group>"; };
@@ -846,6 +846,8 @@
 		ABDD0BB32791BD4B009E7832 /* RegularityCollectionCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = RegularityCollectionCell.xib; sourceTree = "<group>"; };
 		ABEDC552276B465000A81032 /* HardUpdateViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HardUpdateViewController.swift; sourceTree = "<group>"; };
 		ABEDC553276B465000A81032 /* HardUpdateViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = HardUpdateViewController.xib; sourceTree = "<group>"; };
+		ABEFD38627EAFF5600595653 /* NoSeedsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoSeedsViewController.swift; sourceTree = "<group>"; };
+		ABEFD38727EAFF5600595653 /* NoSeedsViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = NoSeedsViewController.xib; sourceTree = "<group>"; };
 		C2B846B7075945774FE7C517 /* Pods-Gromi.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Gromi.debug.xcconfig"; path = "Target Support Files/Pods-Gromi/Pods-Gromi.debug.xcconfig"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -2279,6 +2281,7 @@
 		ABC60A8525D57681000A4323 /* Groups */ = {
 			isa = PBXGroup;
 			children = (
+				ABEFD38427EAFF2D00595653 /* NoSeeds */,
 				ABDA03F927E3C60F00A8E549 /* CollectAll */,
 				AB31ADEE27D209DB00BF3CA6 /* DeadTreeAd */,
 				AB460BE827C388BC00EDE0AC /* TreeOffer */,
@@ -2352,7 +2355,6 @@
 			children = (
 				ABC60A8A25D57886000A4323 /* MainViewController.swift */,
 				ABC60A8B25D57886000A4323 /* MainViewController.xib */,
-				AB4BFB922721638500A57919 /* OldMainvVCViewController.swift */,
 			);
 			path = ViewController;
 			sourceTree = "<group>";
@@ -2603,6 +2605,23 @@
 			children = (
 				ABEDC552276B465000A81032 /* HardUpdateViewController.swift */,
 				ABEDC553276B465000A81032 /* HardUpdateViewController.xib */,
+			);
+			path = ViewController;
+			sourceTree = "<group>";
+		};
+		ABEFD38427EAFF2D00595653 /* NoSeeds */ = {
+			isa = PBXGroup;
+			children = (
+				ABEFD38527EAFF3400595653 /* ViewController */,
+			);
+			path = NoSeeds;
+			sourceTree = "<group>";
+		};
+		ABEFD38527EAFF3400595653 /* ViewController */ = {
+			isa = PBXGroup;
+			children = (
+				ABEFD38627EAFF5600595653 /* NoSeedsViewController.swift */,
+				ABEFD38727EAFF5600595653 /* NoSeedsViewController.xib */,
 			);
 			path = ViewController;
 			sourceTree = "<group>";
@@ -2957,6 +2976,7 @@
 				AB3A247625DAB32A00755EC7 /* af_en1_008_Mindfullness.mp3 in Resources */,
 				AB3A24AB25DAB35200755EC7 /* af_en3_007_Money.mp3 in Resources */,
 				AB5BA8E72695D2F000026FEA /* Willowa_idle_04.gif in Resources */,
+				ABEFD38927EAFF5600595653 /* NoSeedsViewController.xib in Resources */,
 				AB460C0F27C7BF5C00EDE0AC /* Palm_01_idle_01.gif in Resources */,
 				AB3A247E25DAB32A00755EC7 /* af_en1_003_Relieve Anxiety.mp3 in Resources */,
 				AB0F694B26DF873100679EBB /* Activation.mp3 in Resources */,
@@ -3180,10 +3200,10 @@
 				AB20E5EA25EF866100159F06 /* SettingsPersonalTableCell.swift in Sources */,
 				AB7DA5D226C1717A00F7B34D /* TreeModelsConstants.swift in Sources */,
 				AB20E71F25FB9CDB00159F06 /* Int+Extension.swift in Sources */,
-				AB4BFB932721638500A57919 /* OldMainvVCViewController.swift in Sources */,
 				AB3A250E25DFC6B200755EC7 /* ChangeAffirmationViewController.swift in Sources */,
 				AB4BFB9127206A7900A57919 /* MainTreeView.swift in Sources */,
 				ABC60A8C25D57886000A4323 /* MainViewController.swift in Sources */,
+				ABEFD38827EAFF5600595653 /* NoSeedsViewController.swift in Sources */,
 				AB3FC8F32609F9C500F0A36B /* CongratsStatView.swift in Sources */,
 				AB85E8092796A7EE009110F6 /* OnboardBonusCollectionCell.swift in Sources */,
 				ABC7459E25D5835D0099E848 /* Constants.swift in Sources */,
