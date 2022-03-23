@@ -53,13 +53,12 @@ class MainViewController: UIViewController {
         NotificationCenter.default.addObserver(self, selector: #selector(rateUS), name: .rateUs, object: nil)
             
         
-//        DispatchQueue.main.asyncAfter(deadline: .now() + 5) {
-//            let vc = CollectAllViewController()
+        DispatchQueue.main.asyncAfter(deadline: .now() + 5) {
+//            let vc = DeadTreeOverlayViewController()
 //            vc.modalPresentationStyle = .overCurrentContext
 //            vc.modalTransitionStyle = .crossDissolve
 //            self.tabBarController?.present(vc, animated: true, completion: nil)
-//            self.router.openCongratulations(model: self.progressTask!, isOnboard: false)
-//        }
+        }
     }
     
     override func viewWillAppear(_ animated: Bool) {
@@ -447,6 +446,7 @@ extension MainViewController: TreeOfferDelegate {
 
 extension MainViewController: DeadTreeAdViewControllerDelegate {
     func makeTreeAlive(model: TaskModel) {
+        UserDefaults.standard.save(value: Date(), key: .lastTaskDate)
         DatabaseManager.shared.saveInpProgress(task: model)
         progressTask = DatabaseManager.shared.getInProgressTask()
         mainView.set(model: progressTask, isTrackerExp: isTrackerExpiriment)

@@ -60,8 +60,7 @@ extension DatabaseManager {
                 let m = TaskModel(completedTask: r)
                 models.append(m)
             }
-            print("\n\n\n All completed tasks")
-            print(models)
+            print("\n\n#####\n All completed tasks count: \(models.count)\n###")
             return Array(models)
         }
         return []

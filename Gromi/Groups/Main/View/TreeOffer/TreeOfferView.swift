@@ -49,7 +49,7 @@ class TreeOfferView: BaseNibView {
         UserDefaults.standard.save(value: minutes ?? 0, key: .palmOfferMinutes)
         var str = ""
         let time = minutes.convertMinsToDaysHours()
-        if time.hours == 0 {
+        if time.hours == 0, time.days == 0 {
             let ttime = minutes.convertMinsTo()
             str = "HH:mm".localized(arguments: ["\(ttime.hours)", "\(ttime.minutes)"])
         } else {
