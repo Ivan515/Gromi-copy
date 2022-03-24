@@ -179,6 +179,13 @@ class MainTreeView: BaseNibView {
         checkBreathProgress()
         
         checkTaskName()
+
+        // иногда происходит лишнее сохранение
+        // это фикс
+        if model.isDead {
+            deadState()
+            return
+        }
         
         if model.isTreeDead() {
 //        if true {
@@ -319,6 +326,8 @@ class MainTreeView: BaseNibView {
          
         progressBreath.isHidden = false
         progressAffirmation.isHidden = false
+        
+        title.text = "MainTitle".localized
         
         let isFreeUser = UserDefaults.standard.get(key: .isFreeUser) as? Bool ?? false
         descrLbl.text = isFreeUser ? "FreeDescr".localized : "MainTreeDesrText".localized
@@ -461,6 +470,7 @@ extension MainTreeView {
         title.text = "MainTitle".localized
         grwoNewBtn.setTitle("Grow_new".localized, for: .normal)
         deadBtnsView.configure()
+        newBtnsView.updateText()
     }
     
     func makeProgressColor() -> [UIColor] {

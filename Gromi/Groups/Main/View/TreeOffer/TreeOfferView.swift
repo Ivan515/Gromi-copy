@@ -66,9 +66,14 @@ class TreeOfferView: BaseNibView {
     func remove(isBuy: Bool = false) {
         stopTimer()
         NotificationCenter.default.removeObserver(self)
+#if TESTFLIGHT
+        // вьюшка в тф версии пропадает только после покупки
         if isBuy {
             removeFromSuperview()
         }
+#else
+        removeFromSuperview()
+#endif
     }
     
 }

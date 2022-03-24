@@ -45,7 +45,7 @@ extension RemoteConfigManager {
     func isNeedToHardUpdate() -> Bool {
         if let json = remoteConfig[RemoteConfigKeys.hardVersion.value].jsonValue as? NSDictionary {
             let number = json["number"] as! Int
-            var currentVersion = GET_VERSION()
+            let currentVersion = GET_VERSION()
             if Int(currentVersion.digits) ?? 0 < number {
                 return true
             }

@@ -137,7 +137,7 @@
                             </connections>
                         </button>
                         <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Xx6-GM-Ml2">
-                            <rect key="frame" x="210" y="146" width="164" height="131"/>
+                            <rect key="frame" x="210" y="144.5" width="164" height="131"/>
                             <subviews>
                                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="nLB-0a-qik" customClass="CongratsStatView" customModule="Gromi" customModuleProvider="target">
                                     <rect key="frame" x="0.0" y="0.0" width="164" height="40"/>
@@ -184,9 +184,9 @@
                         <constraint firstItem="Ges-3n-Eiz" firstAttribute="centerX" secondItem="RIE-2I-ugk" secondAttribute="centerX" id="67Y-Ym-W5g"/>
                         <constraint firstAttribute="bottom" secondItem="aiD-Li-PHI" secondAttribute="bottom" constant="244" id="AwC-I3-Cx9"/>
                         <constraint firstAttribute="bottom" secondItem="LFO-u5-FQR" secondAttribute="bottom" id="BvF-Pn-ji5"/>
+                        <constraint firstItem="Xx6-GM-Ml2" firstAttribute="centerY" secondItem="Jxw-NJ-5qI" secondAttribute="centerY" id="DsX-bm-nMT"/>
                         <constraint firstItem="yxl-dW-Of3" firstAttribute="top" secondItem="RIE-2I-ugk" secondAttribute="top" id="EXE-2h-Qqw"/>
                         <constraint firstItem="LFO-u5-FQR" firstAttribute="leading" secondItem="RIE-2I-ugk" secondAttribute="leading" id="GOc-Th-sWp"/>
-                        <constraint firstItem="Xx6-GM-Ml2" firstAttribute="top" secondItem="Cbh-Ag-mXt" secondAttribute="bottom" constant="14" id="I5y-QU-VVL"/>
                         <constraint firstItem="JRw-lC-Qig" firstAttribute="centerX" secondItem="SAE-wx-oLW" secondAttribute="centerX" id="MNe-Fa-rXI"/>
                         <constraint firstItem="4uY-MK-Fmz" firstAttribute="leading" secondItem="RIE-2I-ugk" secondAttribute="leading" id="OSl-Ag-siN"/>
                         <constraint firstAttribute="trailing" secondItem="ni4-Uk-au3" secondAttribute="trailing" constant="16" id="P3h-jV-ch6"/>

@@ -145,10 +145,13 @@ extension NoSeedsViewController: AppodealRewardedVideoDelegate {
         
         if let aLabel = countLbl, countLbl.text != "\(seedsCount + 10)" {
             aLabel.pushTransition(0.4) // Invoke before changing content
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
                 self.countLbl.text = "\(seedsCount + 10)"
             }
-            
         }
+    }
+    
+    func rewardedVideoDidFailToPresentWithError(_ error: Error) {
+        print(error)
     }
 }

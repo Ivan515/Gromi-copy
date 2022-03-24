@@ -96,6 +96,9 @@ extension MainVcRouter {
     
     func openTaskDetails(task: TaskModel) {
         if task.isTreeDead() {
+            if let prem = UserDefaults.standard.get(key: .premium) as? Bool, prem {
+                return
+            }
             openDeadTreeDetails(model: task)
             return
         }

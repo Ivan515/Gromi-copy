@@ -47,6 +47,11 @@ class MainBtnsView: BaseNibView {
         taskCountLbl.isHidden = true
         taskCountLbl.text = ""
     }
+    
+    func updateText() {
+        afLbl.text = "Affirmations".localized
+        brLbl.text = "Breath".localized
+    }
 }
 
 extension MainBtnsView {
