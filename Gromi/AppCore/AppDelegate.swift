@@ -126,6 +126,10 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     }
     
     func validateSubscription() {
+        if SwiftyStoreKit.localReceiptData == nil {
+            return
+        }
+        
         var appleValidator: AppleReceiptValidator!
 #if DEBUG
         appleValidator = AppleReceiptValidator(service: .sandbox, sharedSecret: "687343842f7d447999b8512ff6266f0d")
