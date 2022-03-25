@@ -243,6 +243,7 @@ class TaskDetailsViewController: UIViewController {
         if self.isOnboard {
             UserDefaults.standard.save(value: true, key: .isOnboardingDone)
             AnalyticsManager.shared.logEvent(name: "Onboarding", properties: ["finished":"1"]) //Analytycs#
+            AnalyticsManager.shared.logEvent(name: "PayWall", properties: ["Onboarding":"Show"]) //Analytycs#
             openPaywall()
             return
         }

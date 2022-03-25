@@ -412,6 +412,7 @@ extension MainViewController: MainViewTrackerDelegate {
 
 extension MainViewController: AppodealRewardedVideoDelegate {
     func rewardedVideoWillDismissAndWasFullyWatched(_ wasFullyWatched: Bool) {
+        AnalyticsManager.shared.logEvent(name: "Ads", properties: ["Withered tree": "Done"])
         if let t = progressTask {
             makeTreeAlive(model: t)
         }
@@ -460,11 +461,12 @@ extension MainViewController: DeadTreeAdViewControllerDelegate {
 extension MainViewController: DeadBtnsViewDelegate {
     func showAD() {
         if Appodeal.isReadyForShow(with: .rewardedVideo) {
+            AnalyticsManager.shared.logEvent(name: "Ads", properties: ["Withered tree": "Press"])
             Appodeal.showAd(.rewardedVideo, rootViewController: self)
             Appodeal.setRewardedVideoDelegate(self)
             return
         }
-        
+        AnalyticsManager.shared.logEvent(name: "Ads", properties: ["Withered tree": "Error"])
         let alert = alert(title: "Wait".localized, message: "VideoDownloading".localized)
         alert.addAction(UIAlertAction(title: "Close".localized, style: .cancel, handler: nil))
         present(alert, animated: true, completion: nil)

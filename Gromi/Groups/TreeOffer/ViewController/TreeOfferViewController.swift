@@ -34,8 +34,9 @@ class TreeOfferViewController: UIViewController {
     var product: SKProduct? = IAPManager.shared.products.first(where: {$0.productIdentifier == "gromi.palmira"})
 
     override func viewDidLoad() {
-         super.viewDidLoad()
+        super.viewDidLoad()
         configure()
+        AnalyticsManager.shared.logEvent(name: "Limited collection", properties: ["Palmira": "Show"])
     }
     
     @IBAction func closeAction(_ sender: Any) {
@@ -47,6 +48,7 @@ class TreeOfferViewController: UIViewController {
             return
         }
         spinner.startAnimating()
+        AnalyticsManager.shared.logEvent(name: "Limited collection", properties: ["Palmira": "Presss"])
     
         IAPManager.shared.buy(product: product) { result in
             self.spinner.stopAnimating()
@@ -61,12 +63,14 @@ class TreeOfferViewController: UIViewController {
                     self.dismiss(animated: true, completion: nil)
                 }))
                 self.present(a, animated: true, completion: nil)
+                AnalyticsManager.shared.logEvent(name: "Limited collection", properties: ["Palmira": "Error"])
             }
         }
          
     }
     
     func accepted() {
+        AnalyticsManager.shared.logEvent(name: "Limited collection", properties: ["Palmira": "Done"])
         dismiss(animated: true)
         UserDefaults.standard.save(value: true, key: .isHavePalm) //вставить в после покупки
         delegate?.openByedTree() //изменить на покупку, а потом детали дерева

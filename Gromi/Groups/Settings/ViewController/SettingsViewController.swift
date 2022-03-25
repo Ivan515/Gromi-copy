@@ -173,7 +173,9 @@ extension SettingsViewController: SettingsPersonalDelegate {
 
 extension SettingsViewController: GoPremiumTableCellDelegate {
     func openPaywall() {
+        AnalyticsManager.shared.logEvent(name: "PayWall", properties: ["Go Premium": "Show"])
         let vc = PaywallViewController()
+        vc.isSettings = true
         vc.modalPresentationStyle = .fullScreen
         vc.modalTransitionStyle = .crossDissolve
         present(vc, animated: true, completion: nil)

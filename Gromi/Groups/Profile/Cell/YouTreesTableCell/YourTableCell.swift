@@ -165,9 +165,11 @@ extension YourTableCell: UICollectionViewDelegate {
         let cells = collectionView.visibleCells
         for (index, cell) in cells.enumerated() {
             let c = cell as! TreeCollectionCell
-            c.collectSeeds { isEnd in
-                if index == cells.count - 1 {
-                    completion()
+            if c.isHaveReward {
+                c.collectSeeds { isEnd in
+//                    if index == cells.count - 1 {
+                        completion()
+//                    }
                 }
             }
         }

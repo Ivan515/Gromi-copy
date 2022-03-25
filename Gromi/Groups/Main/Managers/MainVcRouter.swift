@@ -218,7 +218,9 @@ extension MainVcRouter {
     }
     
     func openPaywall() {
+        AnalyticsManager.shared.logEvent(name: "PayWall", properties: ["Withered tree": "Show"])
         let vc = PaywallViewController()
+        vc.isWithered = true
         vc.modalPresentationStyle = .fullScreen
         vc.modalTransitionStyle = .crossDissolve
         UserDefaults.standard.save(value: true, key: .paywallAutoShow)

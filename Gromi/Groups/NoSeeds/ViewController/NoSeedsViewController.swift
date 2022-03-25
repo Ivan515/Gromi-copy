@@ -51,6 +51,7 @@ class NoSeedsViewController: UIViewController {
     
     @IBAction func videoAction(_ sender: Any) {
         if Appodeal.isReadyForShow(with: .rewardedVideo) {
+            AnalyticsManager.shared.logEvent(name: "Ads", properties: ["More Seeds": "Press"])
             Appodeal.showAd(.rewardedVideo, rootViewController: self)
             Appodeal.setRewardedVideoDelegate(self)
             DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
@@ -58,7 +59,7 @@ class NoSeedsViewController: UIViewController {
             }
             return
         }
-        
+        AnalyticsManager.shared.logEvent(name: "Ads", properties: ["More Seeds": "Error"])
         let alert = alert(title: "Wait".localized, message: "VideoDownloading".localized)
         alert.addAction(UIAlertAction(title: "Close".localized, style: .cancel, handler: nil))
         present(alert, animated: true, completion: nil)
@@ -139,6 +140,7 @@ extension NoSeedsViewController {
 
 extension NoSeedsViewController: AppodealRewardedVideoDelegate {
     func rewardedVideoWillDismissAndWasFullyWatched(_ wasFullyWatched: Bool) {
+        AnalyticsManager.shared.logEvent(name: "Ads", properties: ["More Seeds": "Done"])
         let seedsCount = UserDefaults.standard.get(key: .seedsCount) as? Int ?? 0
         UserDefaults.standard.save(value: seedsCount + 10, key: .seedsCount)
         

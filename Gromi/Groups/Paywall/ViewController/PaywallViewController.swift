@@ -43,6 +43,9 @@ class PaywallViewController: UIViewController {
     @IBOutlet weak var spiner: UIActivityIndicatorView!
     
     var isOnboard = false
+    var isMoreSeeds = false
+    var isWithered = false
+    var isSettings = false
     
     var product: SKProduct? = IAPManager.shared.products.first(where: {$0.productIdentifier == "subsccription.week"})
     
@@ -79,6 +82,19 @@ class PaywallViewController: UIViewController {
     @IBAction func continueAction(_ sender: Any) {
         guard let p = product else { return }
         spiner.startAnimating()
+        if isOnboard {
+            AnalyticsManager.shared.logEvent(name: "PayWall", properties: ["Onboarding": "Press"])
+        }
+        if isMoreSeeds {
+            AnalyticsManager.shared.logEvent(name: "PayWall", properties: ["More Seeds": "Press"])
+        }
+        if isWithered {
+            AnalyticsManager.shared.logEvent(name: "PayWall", properties: ["Withered tree": "Press"])
+        }
+        if isSettings {
+            AnalyticsManager.shared.logEvent(name: "PayWall", properties: ["Go Premium": "Press"])
+        }
+        
         
         SwiftyStoreKit.purchaseProduct(p) { result in
             self.spiner.stopAnimating()
@@ -141,6 +157,19 @@ class PaywallViewController: UIViewController {
     }
     
     func accepted() {
+        if isOnboard {
+            AnalyticsManager.shared.logEvent(name: "PayWall", properties: ["Onboarding": "Done"])
+        }
+        if isMoreSeeds {
+            AnalyticsManager.shared.logEvent(name: "PayWall", properties: ["More Seeds": "Done"])
+        }
+        if isWithered {
+            AnalyticsManager.shared.logEvent(name: "PayWall", properties: ["Withered tree": "Done"])
+        }
+        if isSettings {
+            AnalyticsManager.shared.logEvent(name: "PayWall", properties: ["Go Premium": "Done"])
+        }
+        
         UserDefaults.standard.save(value: true, key: .premium)
         view.window!.rootViewController?.dismiss(animated: true, completion: {
             let top = UIApplication.topViewController()

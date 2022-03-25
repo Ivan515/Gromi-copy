@@ -61,7 +61,9 @@ class CollectAllViewController: UIViewController {
         }
         //open paywall
         dismiss(animated: true) {
+            AnalyticsManager.shared.logEvent(name: "PayWall", properties: ["More Seeds": "Show"])
             let vc = PaywallViewController()
+            vc.isMoreSeeds = true
             vc.modalTransitionStyle = .crossDissolve
             vc.modalPresentationStyle = .overFullScreen
             UIApplication.topViewController()?.present(vc, animated: true, completion: nil)
