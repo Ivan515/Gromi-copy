@@ -60,6 +60,12 @@ class CollectAllViewController: UIViewController {
             return
         }
         //open paywall
+        dismiss(animated: true) {
+            let vc = PaywallViewController()
+            vc.modalTransitionStyle = .crossDissolve
+            vc.modalPresentationStyle = .overFullScreen
+            UIApplication.topViewController()?.present(vc, animated: true, completion: nil)
+        }
     }
     
     @IBAction func closeAction(_ sender: Any) {
