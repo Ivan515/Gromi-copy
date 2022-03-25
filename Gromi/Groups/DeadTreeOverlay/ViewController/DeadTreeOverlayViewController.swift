@@ -56,7 +56,7 @@ extension DeadTreeOverlayViewController {
      
         titleLbl.text = ""//"Tree_is_dead_one_line".localized
         
-        topConstraint.constant = SCREEN_SIZE.height <= 667 ? 100 : 195
+        topConstraint.constant = SCREEN_SIZE.height <= 667 ? 120 : 195
         topConstraint.constant = SCREEN_SIZE.height >= 840 ? 166 : topConstraint.constant
     }
 }

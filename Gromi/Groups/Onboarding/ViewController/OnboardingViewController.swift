@@ -63,7 +63,7 @@ class OnboardingViewController: UIViewController {
     }
     
     @objc func remoteConfigUpdate() {
-        isExp = RemoteConfigManager.shared.getBoolValue(.newOnboarding)
+        isExp = true
 
         actionBtn.isHidden = isExp
         actionView.isHidden = isExp

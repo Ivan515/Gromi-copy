@@ -156,7 +156,7 @@ extension ToolTipViewController {
 //        mainBotCostraint.constant = SCREEN_SIZE.height == 896 ? 187 : mainBotCostraint.constant
         switch SCREEN_SIZE.height {
         case 568: mainBotCostraint.constant = 63
-        case 667: mainBotCostraint.constant = 87
+        case 667: mainBotCostraint.constant = 57
         case 812: mainBotCostraint.constant = 75
         case 847, 844: mainBotCostraint.constant = 109
         case 896: mainBotCostraint.constant = 187

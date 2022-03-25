@@ -23,6 +23,7 @@
                 <outlet property="breathValueLbl" destination="X0d-dx-GKD" id="F55-zL-81L"/>
                 <outlet property="btnBotConstraint" destination="Ffm-9j-etf" id="hX3-it-faE"/>
                 <outlet property="currentTaskLbl" destination="ins-RD-qyS" id="IdK-dL-gU0"/>
+                <outlet property="deadBtnsTopConstraint" destination="Fgx-qA-1Yq" id="bDM-Sh-jfP"/>
                 <outlet property="deadBtnsView" destination="Wh3-HC-vbl" id="gsJ-7T-766"/>
                 <outlet property="descrLbl" destination="sdl-rg-HAA" id="0B7-9t-2Un"/>
                 <outlet property="gifImageView" destination="ixT-Ao-b5t" id="Zd5-OP-9f7"/>
@@ -32,11 +33,13 @@
                 <outlet property="newBtnsBotConstraint" destination="I6n-NJ-g4C" id="UBh-sb-hJ1"/>
                 <outlet property="newBtnsView" destination="SzX-3V-lon" id="cFb-Kq-Hlh"/>
                 <outlet property="oldBtns" destination="13H-fl-kN3" id="EPr-mb-shi"/>
+                <outlet property="oldBtnsBotConstraint" destination="fQN-SD-xZi" id="wv9-tb-Ig9"/>
                 <outlet property="progressAffirmation" destination="ELj-yl-L2o" id="Mdg-da-Gcw"/>
                 <outlet property="progressBreath" destination="BqR-Wf-0xU" id="Bix-z8-zha"/>
                 <outlet property="progressTask" destination="bhN-Bd-JSQ" id="ny4-Hf-Zaq"/>
                 <outlet property="tempAfBtn" destination="OCr-ab-WKw" id="905-Mw-w7I"/>
                 <outlet property="tempBrBtn" destination="eh7-uf-zHr" id="MLR-rf-sle"/>
+                <outlet property="textTopConstraint" destination="SvL-g6-z64" id="WIL-QP-ab6"/>
                 <outlet property="title" destination="AhO-Iq-At6" id="2wY-eq-SPW"/>
                 <outlet property="topConstraint" destination="pyP-Q0-Kix" id="whv-EZ-QGD"/>
                 <outlet property="viewForAnimation" destination="hi6-Zw-tNw" id="ee3-QB-MQJ"/>

@@ -145,6 +145,7 @@ class PaywallViewController: UIViewController {
         view.window!.rootViewController?.dismiss(animated: true, completion: {
             let top = UIApplication.topViewController()
             top?.tabBarController?.selectedIndex = 0
+            top?.viewWillAppear(true)
         })
     }
 

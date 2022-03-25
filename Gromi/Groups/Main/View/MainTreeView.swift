@@ -51,6 +51,10 @@ class MainTreeView: BaseNibView {
     @IBOutlet weak var btnBotConstraint: NSLayoutConstraint!
     @IBOutlet weak var newBtnsBotConstraint: NSLayoutConstraint!
     
+    @IBOutlet weak var deadBtnsTopConstraint: NSLayoutConstraint!
+    @IBOutlet weak var oldBtnsBotConstraint: NSLayoutConstraint!
+    
+    @IBOutlet weak var textTopConstraint: NSLayoutConstraint!
     
     
     private var isFirst = true
@@ -455,10 +459,15 @@ extension MainTreeView {
         let isFreeUser = UserDefaults.standard.get(key: .isFreeUser) as? Bool ?? false
         descrLbl.text = isFreeUser ? "FreeDescr".localized : "MainTreeDesrText".localized
         
-        topConstraint.constant = SCREEN_SIZE.height > 700 ? 137 : 63
-        viewTopConstraint.constant = SCREEN_SIZE.height > 700 ?  210 : 105
+        topConstraint.constant = SCREEN_SIZE.height > 700 ? 137 : 103
+        viewTopConstraint.constant = SCREEN_SIZE.height > 700 ?  210 : 135
         btnBotConstraint.constant = UIDevice.current.hasNotch ? 124 : 80
         newBtnsBotConstraint.constant = SCREEN_SIZE.height > 700 ? 131 : 60
+        
+        deadBtnsTopConstraint.constant = SCREEN_SIZE.height > 700 ? 2 : -20
+        oldBtnsBotConstraint.constant = SCREEN_SIZE.height > 700 ? -5 : 10
+        
+        textTopConstraint.constant = SCREEN_SIZE.height > 700 ? 16 : 0
         
         
         deadBtnsView.backgroundColor = .clear
