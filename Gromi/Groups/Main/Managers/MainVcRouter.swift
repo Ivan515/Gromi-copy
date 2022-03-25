@@ -226,6 +226,14 @@ extension MainVcRouter {
         UserDefaults.standard.save(value: true, key: .paywallAutoShow)
         present(vc: vc)
     }
+    
+    func openCongratAfterAlive(t: TaskModel) {
+        let vc = TreeAliveViewController()
+        vc.model = t
+        vc.modalPresentationStyle = .overCurrentContext
+        vc.modalTransitionStyle = .crossDissolve
+        present(vc: vc)
+    }
 }
 
 // MARK: -

@@ -469,6 +469,7 @@ extension AppDelegate {
         content.title = type.title
         content.body = type.text
         content.sound = UNNotificationSound.default
+        content.badge = 1
         
         let request = UNNotificationRequest(identifier: type.id, content: content, trigger: trigger)
 
@@ -501,6 +502,7 @@ extension AppDelegate {
 
 extension AppDelegate: UNUserNotificationCenterDelegate {
     func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse, withCompletionHandler completionHandler: @escaping () -> Void) {
+        UIApplication.shared.applicationIconBadgeNumber = 0
         let id = response.notification.request.identifier
         if id == "SeedsCollectionId" {
             AnalyticsManager.shared.logEvent(name: "Notification", properties: ["Open": "Profile"]) //Analytycs#

@@ -58,6 +58,7 @@ extension ChangeLanguageViewController {
         
         intefaceTopView.set(title: "English", isEnabled: currentLang == "en") {
             //set en app lang
+            AnalyticsManager.shared.logEvent(name: "Settings", properties: ["Language": "Change to English"])
             UserDefaults.standard.save(value: "en", key: .appLanguage)// get(key: .appLanguage)
             UserDefaults.standard.synchronize()
             self.intefaceTopView.changeDot(isEnabled: true)
@@ -68,6 +69,7 @@ extension ChangeLanguageViewController {
         
         interfaceBotView.set(title: "Russian", isEnabled: currentLang == "ru") {
             //set en app lang
+            AnalyticsManager.shared.logEvent(name: "Settings", properties: ["Language": "Change to Russian"])
             UserDefaults.standard.save(value: "ru", key: .appLanguage)
             UserDefaults.standard.synchronize()
             self.intefaceTopView.changeDot(isEnabled: false)

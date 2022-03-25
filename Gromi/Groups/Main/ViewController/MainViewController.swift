@@ -53,13 +53,13 @@ class MainViewController: UIViewController {
         NotificationCenter.default.addObserver(self, selector: #selector(rateUS), name: .rateUs, object: nil)
             
         
-//        DispatchQueue.main.asyncAfter(deadline: .now() + 5) {
-//            let vc = ToolTipViewController()
-//            vc.state = .affirm
+        DispatchQueue.main.asyncAfter(deadline: .now() + 5) {
+//            let vc = TreeAliveViewController()
+//            vc.model = self.progressTask!
 //            vc.modalPresentationStyle = .overCurrentContext
 //            vc.modalTransitionStyle = .crossDissolve
 //            self.tabBarController?.present(vc, animated: true, completion: nil)
-//        }
+        }
     }
     
     override func viewWillAppear(_ animated: Bool) {
@@ -99,8 +99,6 @@ class MainViewController: UIViewController {
         progressTask = DatabaseManager.shared.getInProgressTask()
         reload()
         
-            
-         
         if UserDefaults.standard.get(key: .pushPermissionShowed) == nil {
             router.openPushPermissions()
             return
@@ -415,6 +413,9 @@ extension MainViewController: AppodealRewardedVideoDelegate {
         AnalyticsManager.shared.logEvent(name: "Ads", properties: ["Withered tree": "Done"])
         if let t = progressTask {
             makeTreeAlive(model: t)
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
+                self.router.openCongratAfterAlive(t: t)
+            }
         }
     }
 }

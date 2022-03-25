@@ -422,3 +422,5 @@
 "ChooseAnotherTree" = "Choose another tree";
 
 "SeedsReceive" = "You got the seeds";
+
+"YouMakeAlive" = "You revived the tree\n%@";
