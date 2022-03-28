@@ -99,14 +99,13 @@ extension CollectAllViewController {
         currentSeedsLbl.text = "\(allSeeds)"
         currentSeedsLbl.textColor = UIColor("23314B")
         
-        let aS = Double(allSeeds) * 1.5
-        allSeedsCountLbl.text = "\(Int(aS))"
+        
         allSeedsCountLbl.textColor = UIColor("0E97CD")
         
         windowDescrLbl.font = UIFont.systemFont(ofSize: 14)
         windowDescrLbl.textColor = UIColor("7987A2")
         
-        windowDescrLbl.text = isPremium ? "CollectAllDescr".localized : "CollectAllDescrPremium".localized
+        windowDescrLbl.text = isPremium ? "CollectAllDescrPremium".localized : "CollectAllDescr".localized
         
         moreSeedsLbl.font = UIFont.systemFont(ofSize: 18, weight: .semibold)
         moreSeedsLbl.textColor = .white
@@ -127,8 +126,21 @@ extension CollectAllViewController {
         btnLbl.isHidden = !isPremium
         btnStackVIew.isHidden = isPremium
         closeView.isHidden = isPremium
-        
-        
+        configureAllSeeds()
+    }
+    
+    func configureAllSeeds() {
+        let aS = Int(Double(allSeeds) * 1.5)
+        if isPremium {
+            allSeedsCountLbl.attributedText = nil
+            allSeedsCountLbl.text = "\(aS)"
+        } else {
+            let attributeString: NSMutableAttributedString = NSMutableAttributedString(string: "\(aS)")
+            attributeString.addAttribute(NSAttributedString.Key.strikethroughStyle, value: 1, range: NSMakeRange(0, attributeString.length))
+            attributeString.addAttribute(NSAttributedString.Key.strikethroughColor, value: UIColor("23314B"), range: NSMakeRange(0, attributeString.length))
+
+            allSeedsCountLbl.attributedText = attributeString
+        }
     }
 }
 

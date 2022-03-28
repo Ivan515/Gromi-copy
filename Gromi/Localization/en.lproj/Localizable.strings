@@ -425,3 +425,7 @@
 "SeedsReceive" = "You got the seeds";
 
 "YouMakeAlive" = "You revived the tree\n%@";
+
+"GromiPremiumMember" = "Gromi Premium Member";
+
+"SubscriptionIsOn" = "Subscription is on";

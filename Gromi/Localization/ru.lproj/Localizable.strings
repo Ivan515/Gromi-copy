@@ -425,3 +425,6 @@
 "SeedsReceive" = "Ты получил семена";
 
 "YouMakeAlive" = "Ты оживил дерево\n%@";
+
+"GromiPremiumMember" = "Gromi Премиум версия";
+"SubscriptionIsOn" = "Подписка оформлена";

@@ -39,6 +39,7 @@ class ProfileViewController: UIViewController {
     
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
+        UIApplication.shared.applicationIconBadgeNumber = 0
         tabBarController?.setTabBar(hidden: false)
         navigationController?.setNavigationBarHidden(true, animated: false)
         completedTasks = DatabaseManager.shared.getAllCompletedTasks()

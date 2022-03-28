@@ -96,10 +96,10 @@ extension GoPremiumTableCell {
     
     func subscriberConfig() {
 //        mainView.backgroundColor = .red
-        titleLbl.text = "Подписка оформлена"
+        titleLbl.text = "SubscriptionIsOn".localized
         mainTitleLbl.font = UIFont.systemFont(ofSize: 16)
         mainTitleLbl.textColor = .black
-        mainTitleLbl.text = "Gromi Premium Member"
+        mainTitleLbl.text = "GromiPremiumMember".localized
         iconImg.image = R.image.crownGradient()
         chevronIc.tintColor = UIColor("7987A2")
         endDateLbl.isHidden = false
