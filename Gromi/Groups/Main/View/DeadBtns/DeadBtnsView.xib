@@ -33,7 +33,7 @@
                     <nil key="highlightedColor"/>
                 </label>
                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="VvC-H7-KVe">
-                    <rect key="frame" x="10" y="171.5" width="394" height="20.5"/>
+                    <rect key="frame" x="10" y="179.5" width="394" height="20.5"/>
                     <fontDescription key="fontDescription" type="system" pointSize="17"/>
                     <nil key="textColor"/>
                     <nil key="highlightedColor"/>
@@ -132,7 +132,7 @@
                 <constraint firstItem="eol-Sh-TEv" firstAttribute="leading" secondItem="UHF-21-a2q" secondAttribute="leading" constant="42" id="43k-88-gf5"/>
                 <constraint firstItem="eol-Sh-TEv" firstAttribute="top" secondItem="n4y-3C-U8d" secondAttribute="bottom" constant="16" id="630-ew-q7T"/>
                 <constraint firstItem="UHF-21-a2q" firstAttribute="trailing" secondItem="VvC-H7-KVe" secondAttribute="trailing" constant="10" id="9LG-V8-7zB"/>
-                <constraint firstItem="UHF-21-a2q" firstAttribute="bottom" secondItem="VvC-H7-KVe" secondAttribute="bottom" constant="18" id="FzP-aX-XOZ"/>
+                <constraint firstItem="UHF-21-a2q" firstAttribute="bottom" secondItem="VvC-H7-KVe" secondAttribute="bottom" constant="10" id="FzP-aX-XOZ"/>
                 <constraint firstItem="n4y-3C-U8d" firstAttribute="leading" secondItem="UHF-21-a2q" secondAttribute="leading" constant="42" id="XSO-jj-3BV"/>
                 <constraint firstItem="5mo-ID-g5V" firstAttribute="leading" secondItem="UHF-21-a2q" secondAttribute="leading" constant="10" id="bUM-Fw-Y2W"/>
                 <constraint firstItem="UHF-21-a2q" firstAttribute="trailing" secondItem="n4y-3C-U8d" secondAttribute="trailing" constant="42" id="ba9-4x-Ngd"/>

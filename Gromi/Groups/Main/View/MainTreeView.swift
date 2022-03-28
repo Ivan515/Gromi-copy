@@ -464,7 +464,7 @@ extension MainTreeView {
         btnBotConstraint.constant = UIDevice.current.hasNotch ? 124 : 80
         newBtnsBotConstraint.constant = SCREEN_SIZE.height > 700 ? 131 : 60
         
-        deadBtnsTopConstraint.constant = SCREEN_SIZE.height > 700 ? 2 : -20
+        deadBtnsTopConstraint.constant = SCREEN_SIZE.height > 700 ? -25 : -20
         oldBtnsBotConstraint.constant = SCREEN_SIZE.height > 700 ? -5 : 10
         
         textTopConstraint.constant = SCREEN_SIZE.height > 700 ? 16 : 0

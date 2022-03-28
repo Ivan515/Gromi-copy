@@ -94,7 +94,8 @@
 "Your_trees" = "Your trees";
 "Seeds" = "Seeds";
 "Seedss" = "Seeds";
-"Choose_tree_description" = "Choose a tree to relax and keep a clean state of mind";
+"SeedssInDay" = "Seeds in day";
+"Choose_tree_description" = "Choose the tree to find better yourself";
 "Times_a_day" = "Times a day";
 "Time_a_day" = "Time a day";
 "Timess_a_day" = "Times a day";
@@ -136,7 +137,7 @@
 
 "Sec" = "Sec";
 
-"Affirm_descr" = "Choose a positive statement that can help you ";
+"Affirm_descr" = "Focus on the most important thing";
 "Breath_descr" = "Powerful breathing exercises to help you relax and keep a clean state of mind";
 
 //Breath

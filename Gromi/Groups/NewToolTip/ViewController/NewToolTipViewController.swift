@@ -57,7 +57,7 @@ class NewToolTipViewController: UIViewController {
 
 extension NewToolTipViewController {
     func configure() {
-        topConstraint.constant = SCREEN_SIZE.height > 700 ? 209 : 135
+        topConstraint.constant = SCREEN_SIZE.height > 700 ? 211 : 135
         viewWithAlertHeight.constant = SCREEN_SIZE.height > 700 ? 270 : 220
         btnsBotConstraint.constant = SCREEN_SIZE.height > 700 ? 95 : 60
         view.backgroundColor = UIColor.black.withAlphaComponent(0.4)

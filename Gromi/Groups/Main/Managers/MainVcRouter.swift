@@ -232,7 +232,8 @@ extension MainVcRouter {
         vc.model = t
         vc.modalPresentationStyle = .overCurrentContext
         vc.modalTransitionStyle = .crossDissolve
-        present(vc: vc)
+        viewController.tabBarController?.present(vc, animated: true, completion: nil)
+//        present(vc: vc)
     }
 }
 

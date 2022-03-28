@@ -117,6 +117,9 @@ extension NoSeedsViewController {
         descrLbl.text = "WatchNget".localized(arguments: ["+10"])
         
         descrLbl.changeFont(ofText: "+10", with: UIFont.systemFont(ofSize: 16, weight: .bold))
+        
+        let seeds = UserDefaults.standard.get(key: .seedsCount) as? Int ?? 0
+        countLbl.text = "\(seeds)"
     }
     
     func afterVideoConfig() {

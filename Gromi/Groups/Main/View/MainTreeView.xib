@@ -313,7 +313,7 @@
                     </constraints>
                 </view>
                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Wh3-HC-vbl" customClass="DeadBtnsView" customModule="Gromi" customModuleProvider="target">
-                    <rect key="frame" x="0.0" y="531" width="414" height="210"/>
+                    <rect key="frame" x="0.0" y="499" width="414" height="210"/>
                     <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                     <constraints>
                         <constraint firstAttribute="height" constant="210" id="dlw-m1-a9M"/>
@@ -328,7 +328,7 @@
                 <constraint firstItem="Jtg-bn-DPi" firstAttribute="trailing" secondItem="SzX-3V-lon" secondAttribute="trailing" id="D3h-d7-Set"/>
                 <constraint firstItem="SzX-3V-lon" firstAttribute="leading" secondItem="Jtg-bn-DPi" secondAttribute="leading" id="Edj-w8-xRV"/>
                 <constraint firstAttribute="bottom" secondItem="5xV-l0-AUX" secondAttribute="bottom" constant="124" id="Ffm-9j-etf"/>
-                <constraint firstItem="Wh3-HC-vbl" firstAttribute="top" secondItem="bhN-Bd-JSQ" secondAttribute="bottom" constant="2" id="Fgx-qA-1Yq"/>
+                <constraint firstItem="Wh3-HC-vbl" firstAttribute="top" secondItem="bhN-Bd-JSQ" secondAttribute="bottom" constant="-30" id="Fgx-qA-1Yq"/>
                 <constraint firstAttribute="bottom" secondItem="SzX-3V-lon" secondAttribute="bottom" constant="131" id="I6n-NJ-g4C"/>
                 <constraint firstItem="AhO-Iq-At6" firstAttribute="centerX" secondItem="Jtg-bn-DPi" secondAttribute="centerX" id="TlM-Q3-7TQ"/>
                 <constraint firstItem="Wh3-HC-vbl" firstAttribute="leading" secondItem="Jtg-bn-DPi" secondAttribute="leading" id="ZWQ-W6-a2O"/>

@@ -34,10 +34,7 @@ class GoPremiumTableCell: UITableViewCell {
     
     override func draw(_ rect: CGRect) {
         if isFirst == false {return}
-        if isPremium {
-            mainView.configureSmallShadow()
-            mainShadowView.backgroundColor = .mainColor
-        }
+        mainView.configureSmallShadow()
         isFirst = false
     }
     
@@ -45,6 +42,13 @@ class GoPremiumTableCell: UITableViewCell {
         if isPremium == false {
             delegate?.openPaywall()
         }
+    }
+    
+    func updateDate(date: Date) {
+        let formatter = DateFormatter()
+        formatter.dateFormat = "dd.MM.yyyy"
+        let ds = formatter.string(from: date)
+        endDateLbl.text = ds
     }
 }
 
@@ -62,6 +66,11 @@ extension GoPremiumTableCell {
         
         endDateLbl.font = UIFont.systemFont(ofSize: 12)
         endDateLbl.textColor = UIColor("7987A2")
+        endDateLbl.text = ""
+        
+        if isPremium {
+            mainShadowView.backgroundColor = .mainColor
+        }
         
         // проверка на мембера
         if isPremium {
@@ -75,11 +84,11 @@ extension GoPremiumTableCell {
         titleLbl.text = "Subscription".localized
         mainTitleLbl.font = UIFont.systemFont(ofSize: 18, weight: .semibold)
         mainTitleLbl.textColor = .white
-        mainTitleLbl.text = "Go Premium"
+        mainTitleLbl.text = "GoPremium".localized
         iconImg.image = R.image.crownWhite()
         chevronIc.tintColor = .white
         mainView.layer.insertSublayer(makeGradient(forView: mainView), at: 0)
-        mainView.clipsToBounds = true
+        mainView.clipsToBounds = false
         endDateLbl.isHidden = true
         
         chevronIc.isHidden = false
@@ -94,7 +103,6 @@ extension GoPremiumTableCell {
         iconImg.image = R.image.crownGradient()
         chevronIc.tintColor = UIColor("7987A2")
         endDateLbl.isHidden = false
-        endDateLbl.text = "30.10.2022"
         
         chevronIc.isHidden = true
     }
@@ -102,6 +110,7 @@ extension GoPremiumTableCell {
     func makeGradient(forView: UIView) -> CAGradientLayer {
         let gradient: CAGradientLayer = CAGradientLayer()
 
+        gradient.cornerRadius = forView.layer.cornerRadius
         gradient.colors = [UIColor().hex("09BDD6").cgColor, UIColor().hex("1D68D9").cgColor]
         gradient.locations = [0.0 , 1.0]
         gradient.startPoint = CGPoint(x: 0.0, y: 0.0)

@@ -357,7 +357,7 @@ extension TaskDetailsViewController {
         
         givesSeedsLbl.font = UIFont.systemFont(ofSize: 12, weight: .medium)
         givesSeedsLbl.textColor = UIColor().hex("7987A2")
-        givesSeedsLbl.text = "Seedss".localized.lowercased()
+        givesSeedsLbl.text = "SeedssInDay".localized.lowercased()
         
 
         givesRoundView.backgroundColor = .clear

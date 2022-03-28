@@ -6,12 +6,14 @@
 //
 
 import UIKit
+import SwiftyStoreKit
 
 class SettingsViewController: UIViewController {
 
     @IBOutlet weak var tableView: UITableView!
     
     private let titleLBl = UILabel(frame: CGRect(x: 0, y: 0, width: SCREEN_SIZE.width, height: 60))
+    private var expDate: Date?
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -37,7 +39,7 @@ class SettingsViewController: UIViewController {
 extension SettingsViewController {
     func configure() {
         view.backgroundColor = .mainColor
-        
+        validateSubscription()
         configureTitle()
         
         tableView.backgroundColor = .mainColor
@@ -173,11 +175,64 @@ extension SettingsViewController: SettingsPersonalDelegate {
 
 extension SettingsViewController: GoPremiumTableCellDelegate {
     func openPaywall() {
+        if let p = UserDefaults.standard.get(key: .premium) as? Bool, p {
+            let formatter = DateFormatter()
+            formatter.dateFormat = "dd.MM.yyyy"
+            let expDateStr = formatter.string(from: expDate ?? Date())
+            let a = alert(title: "SubscriptionEnabled", message: "Until".localized(arguments: [expDateStr]))
+            a.addAction(UIAlertAction(title: "Ok".localized, style: .cancel))
+            return
+        }
+        
         AnalyticsManager.shared.logEvent(name: "PayWall", properties: ["Go Premium": "Show"])
         let vc = PaywallViewController()
         vc.isSettings = true
         vc.modalPresentationStyle = .fullScreen
         vc.modalTransitionStyle = .crossDissolve
         present(vc, animated: true, completion: nil)
+    }
+}
+
+extension SettingsViewController {
+    func validateSubscription() {
+        if SwiftyStoreKit.localReceiptData == nil {
+            return
+        }
+        
+        var appleValidator: AppleReceiptValidator!
+#if DEBUG
+        appleValidator = AppleReceiptValidator(service: .sandbox, sharedSecret: "687343842f7d447999b8512ff6266f0d")
+#else
+        appleValidator = AppleReceiptValidator(service: .production, sharedSecret: "687343842f7d447999b8512ff6266f0d")
+#endif
+        SwiftyStoreKit.verifyReceipt(using: appleValidator) { result in
+            switch result {
+            case .success(let receipt):
+                let productId = "subsccription.week"
+                // Verify the purchase of a Subscription
+                let purchaseResult = SwiftyStoreKit.verifySubscription(
+                    ofType: .autoRenewable, // or .nonRenewing (see below)
+                    productId: productId,
+                    inReceipt: receipt)
+                switch purchaseResult {
+                case .purchased(let expiryDate, let items):
+                    print("\(productId) is valid until \(expiryDate)\n\(items)\n")
+                    guard let d = items.first?.subscriptionExpirationDate else {return}
+                    self.expDate = d
+                    self.updateExpDate(date: d)
+                case .expired(let expiryDate, let items):
+                    print("\(productId) is expired since \(expiryDate)\n\(items)\n")
+                case .notPurchased:
+                    print("The user has never purchased \(productId)")
+                }
+            case .error(let error):
+                print("Receipt verification failed: \(error)")
+            }
+        }
+    }
+    
+    func updateExpDate(date: Date) {
+        let cell = tableView.cellForRow(at: [0,0]) as! GoPremiumTableCell
+        cell.updateDate(date: date)
     }
 }
