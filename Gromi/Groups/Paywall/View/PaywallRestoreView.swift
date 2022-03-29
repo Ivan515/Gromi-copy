@@ -12,17 +12,24 @@ class PaywallRestoreView: BaseNibView {
     @IBOutlet weak var termsBtn: UIButton!
     @IBOutlet weak var privacyBtn: UIButton!
 
+    let lang = UserDefaults.standard.get(key: .appLanguage) as? String ?? "en"
+    
     override func awakeFromNib() {
         super.awakeFromNib()
         configure()
     }
     
     @IBAction func termsAction(_ sender: Any) {
-        
+        if let url = lang == "en" ? URL(string: termsEnURL) : URL(string: termsRuURL)  {
+            UIApplication.shared.open(url)
+        }
+
     }
     
     @IBAction func privacyAction(_ sender: Any) {
-        
+        if let url = lang == "en" ? URL(string: privacyEnURL) : URL(string: privacyRuURL)  {
+            UIApplication.shared.open(url)
+        }
     }
     
 

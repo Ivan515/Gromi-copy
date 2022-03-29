@@ -424,7 +424,7 @@
 
 "SeedsReceive" = "You got the seeds";
 
-"YouMakeAlive" = "You revived the tree\n%@";
+"YouMakeAlive" = "You revived tree%@";
 
 "GromiPremiumMember" = "Gromi Premium Member";
 
