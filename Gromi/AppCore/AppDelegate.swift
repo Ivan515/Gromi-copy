@@ -76,6 +76,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
                     // Unlock content
                 case .failed, .purchasing, .deferred:
                     break // do nothing
+                default: break
                 }
             }
         }

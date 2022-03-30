@@ -23,6 +23,7 @@ pod 'AppsFlyerFramework'
 pod 'TPKeyboardAvoiding'
 
 pod 'SwiftyStoreKit'
+pod 'SwiftLint'
 
 #pod 'FBSDKCoreKit'
 #pod 'FBSDKLoginKit'

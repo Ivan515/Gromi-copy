@@ -8,7 +8,7 @@
 import UIKit
 import MediaPlayer
 
-protocol AffirmationsSettingsDelegate: class {
+protocol AffirmationsSettingsDelegate: AnyObject {
     func readerSelected(model: ReaderModel, volume: Float)
     func volumeChanged(lvl: Float)
     func showDefState()

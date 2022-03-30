@@ -186,8 +186,8 @@ extension TaskManager {
             appDelegate.removePendingNotification(type: .deadReminder)
             return
         }
-        let brDayCount = UserDefaults.standard.get(key: .completedBreathInDay) as? Int ?? 0
-        let afDayCount = UserDefaults.standard.get(key: .completedAffirmationInDay) as? Int ?? 0
+//        let brDayCount = UserDefaults.standard.get(key: .completedBreathInDay) as? Int ?? 0
+//        let afDayCount = UserDefaults.standard.get(key: .completedAffirmationInDay) as? Int ?? 0
 
 //        if afDayCount == model.availableAffirmationsPerDay, brDayCount == model.availableBreathPerDay {
 //            TIME_TO_TREE_DEAD = TIME_TO_DEAD_AFTER_DAYLI_TASK
