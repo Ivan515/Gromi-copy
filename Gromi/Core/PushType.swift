@@ -9,41 +9,16 @@ import Foundation
 
 enum PushType {
     case seedsCollection
+    case seedsCollectionSecond
     case treeReminders
     case newTree
     case taskBreak
     case deadReminder
     
-    var title: String {
-//        switch self {
-//        case .seedsCollection: return "SeedCollectionTitle".localized
-//        case .treeReminders, .taskBreak: return "TreeReminderTitle".localized
-//        case .newTree: return "NewTreePushTitle".localized
-//        case .deadReminder: return "DeadTreeTitle".localized
-//        }
-        let newtitle = makeText().title
-        return newtitle.localized
-    }
-    
-    var text: String {
-//        switch self {
-//        case .seedsCollection: return "SeedsCollectionText".localized
-//        case .treeReminders, .taskBreak: return "TreeRemindersText".localized
-//        case .newTree: return "NewTreePushText".localized
-//        case .deadReminder: return "DeadTreeText".localized
-//        }
-        let newText = makeText().text
-        if self == .seedsCollection {
-            if newText == "SeedCollectionText2" {
-                return newText.localized(arguments: ["",""])
-            }
-        }
-        return newText.localized
-    }
-    
     var id: String {
         switch self {
         case .seedsCollection: return "SeedsCollectionId"
+        case .seedsCollectionSecond: return "SeedsCollectionSecondID"
         case .treeReminders: return "TreeReminderId"
         case .newTree: return "NewTreePushId"
         case .taskBreak: return "TaskBreak"
@@ -61,13 +36,18 @@ enum PushType {
         } else if notLocText.text == "TreeRemindersText1" {
             result = (notLocText.title.localized,
                       notLocText.text.localized(arguments: ["\(model.treeModel?.name.localized ?? "")"]))
-        } else if notLocText.text == "TreeReminderTitle4" {
+        } else if notLocText.title == "TreeReminderTitle4" {
             result = (notLocText.title.localized(arguments: ["\(model.treeModel?.name.localized ?? "")"]),
                       notLocText.text.localized)
-        } else if notLocText.text == "" {
-            
-        } else if notLocText.text == "" {
-            
+        } else if notLocText.title == "NewTreePushTitle2" {
+            result = (notLocText.title.localized(arguments: ["\(model.treeModel?.name.localized ?? "")"]),
+                      notLocText.text.localized)
+        } else if notLocText.text == "NewTreePushText3" {
+            result = (notLocText.title.localized,
+                      notLocText.text.localized(arguments: ["\(model.treeModel?.name.localized ?? "")"]))
+        } else if notLocText.text == "DeadTreePushText5" {
+            result = (notLocText.title.localized,
+                      notLocText.text.localized(arguments: ["\(model.treeModel?.name.localized ?? "")"]))
         } else {
             result = (notLocText.title.localized, notLocText.text.localized)
         }
@@ -77,7 +57,7 @@ enum PushType {
     
     func makeText() -> (title: String, text: String) {
         switch self {
-        case .seedsCollection:
+        case .seedsCollection, .seedsCollectionSecond:
             let arr = [["SeedCollectionTitle1", "SeedCollectionText1"],
                        ["SeedCollectionTitle2", "SeedCollectionText2"],
                        ["SeedCollectionTitle3", "SeedCollectionText3"],
@@ -101,39 +81,35 @@ enum PushType {
             }
             return (rand.first!, rand.last!)
         case .newTree:
-            break
+            let arr = [["NewTreePushTitle1", "NewTreePushText1"],
+                       ["NewTreePushTitle2", "NewTreePushText2"],
+                       ["NewTreePushTitle3", "NewTreePushText3"],
+                       ["NewTreePushTitle4", "NewTreePushText4"]]
+            var rand = arr.randomElement()!
+            while checkIsRepeat(type: .treeReminders, value: rand.first!) {
+                rand = arr.randomElement()!
+            }
+            return (rand.first!, rand.last!)
         case .taskBreak:
             break
         case .deadReminder:
-            break
+            let arr = [["DeadTreePushTitle1", "DeadTreePushText1"],
+                       ["DeadTreePushTitle2", "DeadTreePushText2"],
+                       ["DeadTreePushTitle3", "DeadTreePushText3"],
+                       ["DeadTreePushTitle4", "DeadTreePushText4"],
+                       ["DeadTreePushTitle5", "DeadTreePushText5"]]
+            var rand = arr.randomElement()!
+            while checkIsRepeat(type: .treeReminders, value: rand.first!) {
+                rand = arr.randomElement()!
+            }
+            return (rand.first!, rand.last!)
         }
         return ("", "")
     }
     
-    var newTitles: String {
-        switch self {
-        case .seedsCollection:
-            let arr = ["SeedCollectionTitle1", "SeedCollectionTitle2", "SeedCollectionTitle3", "SeedCollectionTitle4", "SeedCollectionTitle5"]
-            var rand = arr.randomElement()!
-            while checkIsRepeat(type: .seedsCollection, value: rand) {
-                rand = arr.randomElement()!
-            }
-            return rand
-        case .treeReminders:
-            break
-        case .newTree:
-            break
-        case .taskBreak:
-            break
-        case .deadReminder:
-            break
-        }
-        return ""
-    }
-    
     private func checkIsRepeat(type: PushType, value: String) -> Bool {
         switch type {
-        case .seedsCollection:
+        case .seedsCollection, .seedsCollectionSecond:
             if let currentValue1 = UserDefaults.standard.get(key: .seedCollectionPushTitle1) as? String {
                 if currentValue1 == value {return true}
             }
@@ -150,11 +126,17 @@ enum PushType {
 //            }
             return false
         case .newTree:
-            break
+            if let currentValue1 = UserDefaults.standard.get(key: .newTreePushTitle1) as? String {
+                if currentValue1 == value {return true}
+            }
+            return false
         case .taskBreak:
             break
         case .deadReminder:
-            break
+            if let currentValue1 = UserDefaults.standard.get(key: .deadReminderPushTitle1) as? String {
+                if currentValue1 == value {return true}
+            }
+            return false
         }
         return true
     }

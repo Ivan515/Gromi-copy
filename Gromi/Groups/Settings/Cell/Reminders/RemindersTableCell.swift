@@ -65,6 +65,7 @@ extension RemindersTableCell {
                 let date = Calendar.current.date(byAdding: .minute, value: PUSH_SEEDS_COLLECTION_TIME_LAG, to: firstCompletedTask?.lastCollectDate ?? Date()) ?? Date()
 //                appDel.configureLocalNotifications(type: .seedsCollection, date: date, repeats: false)
                 let text = PushType.seedsCollection.makeLocalizedText(model: (firstCompletedTask ?? AllTasksArray.first!))
+                UserDefaults.standard.save(value: text.title, key: .seedCollectionPushTitle1)
                 appDel.configureLocalNotifications(type: .seedsCollection, date: date, repeats: false, title: text.title,  text: text.text)
             default: break
             }

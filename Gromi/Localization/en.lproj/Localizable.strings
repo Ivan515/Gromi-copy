@@ -241,6 +241,35 @@
 "NewTreePushTitle" = "Grow new tree today!";
 "NewTreePushText" = "Listen affirmation and breath in order to feel better";
 
+"NewTreePushTitle1" = "Continue now";
+"NewTreePushText1" = "Your garden will be bigger and you will be better with every grown tree.";
+
+"NewTreePushTitle2" = "%@ tree has grown and yields results.";
+"NewTreePushText2" = "A new tree is waiting for you";
+
+"NewTreePushTitle3" = "Well done!";
+"NewTreePushText3" = "You have grown %@ tree. Now you are ready for new victories!";
+
+"NewTreePushTitle4" = "Come in now";
+"NewTreePushText4" = "Choose a new tree for your garden";
+
+"DeadTreePushTitle1" = "Your Tree will wither";
+"DeadTreePushText1" = "If you don't keep growing it!";
+
+"DeadTreePushTitle2" = "Warning!";
+"DeadTreePushText2" = "Continue to grow the tree, otherwise it will wither.";
+
+"DeadTreePushTitle3" = "Who does not go forward, goes back!";
+"DeadTreePushText3" = "Continue to grow the tree, otherwise it will wither.";
+
+"DeadTreePushTitle4" = "Don't forget to complete the task.";
+"DeadTreePushText4" = "Otherwise your progress will be updated and the tree will wither.";
+
+"DeadTreePushTitle5" = "Hurry up!";
+"DeadTreePushText5" = "%@ tree may wither if you you will not complete the task";
+
+
+
 "Quit_session" = "Are you sure you want to quit the session?";
 "Quit_session_af" = "Affirmation won't be added in your progress if you quit now";
 "Quit_session_br" = "Breath session  won't be added in your progress if you quit now";

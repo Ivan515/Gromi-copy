@@ -15,9 +15,9 @@ let SCREEN_SIZE = UIScreen.main.bounds
 let REALM_SCHEME_NUMBER = 6
 
 let PUSH_SEEDS_COLLECTION_TIME_LAG = IS_Production ? 1440 : 9//10
-let PUSH_NEW_TREE_TIME_LAG =  IS_Production ? 1380 : 10//10 // 1380 = 23 hours
-let PUSH_TREE_REMINDER_TIMELAG = IS_Production ? 1440: 10//10
-let PUSH_TREE_REMINDER_AFTER_TASK_TIMELAG = IS_Production ? 1380 : 10//10
+let PUSH_NEW_TREE_TIME_LAG =  IS_Production ? 1200 : 10//10 // 1380 = 23 hours
+let PUSH_TREE_REMINDER_TIMELAG = IS_Production ? 1380: 10//10
+let PUSH_TREE_REMINDER_AFTER_TASK_TIMELAG = IS_Production ? 180 : 10//10
 //let PUSH_FIRST_SEED_COLLECTION = IS_Production ? 180: 2//10
 
 let MINUTES_TO_UNLOCK_TASKS = IS_Production ? 1440 : 10 // for 24 hours use 1440

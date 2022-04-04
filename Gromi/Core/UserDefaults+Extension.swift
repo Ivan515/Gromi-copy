@@ -116,6 +116,9 @@ enum UserDefaultKeys: String {
     case seedCollectionPushTitle1 = "seedCollectionPushTitle1"
     case seedCollectionPushTitle2 = "seedCollectionPushTitle2"
     case treeReminderPushTitle1 = "treeReminderPushTitle1"
+    case newTreePushTitle1 = "newTreePushTitle1"
+    case deadReminderPushTitle1 = "deadReminderPushTitle1"
+    
     
     
     var key: String {
