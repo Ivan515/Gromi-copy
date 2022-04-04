@@ -14,6 +14,8 @@ import AppsFlyerLib
 import FBSDKCoreKit
 import Appodeal
 import SwiftyStoreKit
+import AppTrackingTransparency
+
 
 @main
 class AppDelegate: UIResponder, UIApplicationDelegate {
@@ -80,7 +82,14 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
             }
         }
         
-        
+        DispatchQueue.main.asyncAfter(deadline: .now() + 3) {
+            if #available(iOS 15.0, *) {
+                ATTrackingManager.requestTrackingAuthorization(completionHandler: { status in
+                    print(status)
+                })
+            }
+        }
+      
         return true
     }
     
