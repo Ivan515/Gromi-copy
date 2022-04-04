@@ -217,7 +217,6 @@ extension TaskManager {
         }
 //        appDel.configureLocalNotifications(type: .treeReminders, date: date, repeats: false)
         let text = PushType.treeReminders.makeLocalizedText(model: progressTask!)
-        UserDefaults.standard.save(value: text.title, key: .treeReminderPushTitle1)
         appDel.configureLocalNotifications(type: .treeReminders, date: date, repeats: false, title: text.title, text: text.text)
 
         // проверка на количество выполенных в день
@@ -250,12 +249,10 @@ extension TaskManager {
         appDel.removePendingNotification(type: .treeReminders)
         
         let textR = PushType.treeReminders.makeLocalizedText(model: model)
-        UserDefaults.standard.save(value: textR.title, key: .treeReminderPushTitle1)
 //        appDel.configureLocalNotifications(type: .treeReminders, date: date, repeats: true)
         appDel.configureLocalNotifications(type: .treeReminders, date: date, repeats: true, title: textR.title, text: textR.text)
         
         let textD = PushType.deadReminder.makeLocalizedText(model: model)
-        UserDefaults.standard.save(value: textD.title, key: .deadReminderPushTitle1)
         // пуш на засыхание
         let d = Calendar.current.date(byAdding: .minute, value: TIME_TO_DEAD_AFTER_TASK - 180, to: Date())!
 //        appDel.configureLocalNotifications(type: .deadReminder, date: d, repeats: false)
@@ -275,7 +272,7 @@ extension TaskManager {
         let appDelegate = UIApplication.shared.delegate as! AppDelegate
         
         let texts = PushType.seedsCollection.makeLocalizedText(model: model)
-        UserDefaults.standard.save(value: texts.title, key: .seedCollectionPushTitle1)
+//        UserDefaults.standard.save(value: texts.title, key: .seedCollectionPushTitle1)
         
         appDelegate.removePendingNotification(type: .seedsCollection)
         appDelegate.configureLocalNotifications(type: .seedsCollection, date: notificationDate, repeats: false, title: texts.title, text: texts.text)
@@ -296,7 +293,6 @@ extension TaskManager {
 //        date = Calendar.current.date(byAdding: .day, value: 1, to: date)!
         
         let text = PushType.deadReminder.makeLocalizedText(model: model)
-        UserDefaults.standard.save(value: text.title, key: .deadReminderPushTitle1)
         
         let appDelegate = UIApplication.shared.delegate as! AppDelegate
         

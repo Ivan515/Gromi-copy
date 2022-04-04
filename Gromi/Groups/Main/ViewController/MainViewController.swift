@@ -170,7 +170,6 @@ class MainViewController: UIViewController {
         appDelegate.removePendingNotification(type: .newTree)
 //        appDelegate.configureLocalNotifications(type: .newTree, date: notificationDate, repeats: true)
         let text = PushType.newTree.makeLocalizedText(model: (progressTask ?? AllTasksArray.first!))
-        UserDefaults.standard.save(value: text.title, key: .newTreePushTitle1)
         appDelegate.configureLocalNotifications(type: .newTree, date: notificationDate, repeats: true, title: text.title, text: text.text)
     }
     
@@ -455,6 +454,7 @@ extension MainViewController: DeadTreeAdViewControllerDelegate {
         DatabaseManager.shared.saveInpProgress(task: model)
         progressTask = DatabaseManager.shared.getInProgressTask()
         mainView.set(model: progressTask, isTrackerExp: isTrackerExpiriment)
+        TaskManager.shared.configureDeadTreeReminder(model: model)
     }
 }
 

@@ -29,7 +29,7 @@ enum PushType {
     func makeLocalizedText(model: TaskModel) -> (title: String, text: String) {
         let notLocText = makeText()
         var result = ("", "")
-        if notLocText.text == "SeedCollectionText2" {
+        if notLocText.text == "SeedsCollectionText2" {
             result = (notLocText.title.localized,
                       notLocText.text.localized(arguments: ["\(model.treeModel?.name.localized ?? "")",
                                                             "\(model.seedsRewardCount)"]))
@@ -109,13 +109,23 @@ enum PushType {
     
     private func checkIsRepeat(type: PushType, value: String) -> Bool {
         switch type {
-        case .seedsCollection, .seedsCollectionSecond:
+        case .seedsCollection:
             if let currentValue1 = UserDefaults.standard.get(key: .seedCollectionPushTitle1) as? String {
                 if currentValue1 == value {return true}
             }
             if let currentValue2 = UserDefaults.standard.get(key: .seedCollectionPushTitle2) as? String {
                 if currentValue2 == value {return true}
             }
+            UserDefaults.standard.save(value: value, key: .seedCollectionPushTitle1)
+            return false
+        case .seedsCollectionSecond:
+            if let currentValue1 = UserDefaults.standard.get(key: .seedCollectionPushTitle1) as? String {
+                if currentValue1 == value {return true}
+            }
+            if let currentValue2 = UserDefaults.standard.get(key: .seedCollectionPushTitle2) as? String {
+                if currentValue2 == value {return true}
+            }
+            UserDefaults.standard.save(value: value, key: .seedCollectionPushTitle2)
             return false
         case .treeReminders:
             if let currentValue1 = UserDefaults.standard.get(key: .treeReminderPushTitle1) as? String {
@@ -124,11 +134,13 @@ enum PushType {
 //            if let currentValue2 = UserDefaults.standard.get(key: .seedCollectionPushTitle2) as? String {
 //                if currentValue2 == value {return true}
 //            }
+            UserDefaults.standard.save(value: value, key: .treeReminderPushTitle1)
             return false
         case .newTree:
             if let currentValue1 = UserDefaults.standard.get(key: .newTreePushTitle1) as? String {
                 if currentValue1 == value {return true}
             }
+            UserDefaults.standard.save(value: value, key: .newTreePushTitle1)
             return false
         case .taskBreak:
             break
@@ -136,6 +148,7 @@ enum PushType {
             if let currentValue1 = UserDefaults.standard.get(key: .deadReminderPushTitle1) as? String {
                 if currentValue1 == value {return true}
             }
+            UserDefaults.standard.save(value: value, key: .deadReminderPushTitle1)
             return false
         }
         return true
