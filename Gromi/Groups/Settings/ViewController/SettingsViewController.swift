@@ -68,7 +68,7 @@ extension SettingsViewController: UITableViewDataSource {
 //        return IS_Production ? 3 : 4
         
         #if TESTFLIGHT
-        return 5
+        return 6
         #else
         return 4
         #endif
@@ -100,6 +100,12 @@ extension SettingsViewController: UITableViewDataSource {
             cell.devConfig()
             cell.delegate = self
             return cell
+        case 5: //develop
+            let cell = tableView.dequeueReusableCell(ofType: SettingsPersonalTableCell.self)
+            cell.configure()
+            cell.notificationsConfig()
+            cell.delegate = self
+            return cell
 //            let cell = tableView.dequeueReusableCell(ofType: SyncTableCell.self)
 //            cell.configure()
 //            return cell
@@ -116,6 +122,11 @@ extension SettingsViewController: UITableViewDataSource {
 // MARK: - Delegates
 
 extension SettingsViewController: SettingsPersonalDelegate {
+    func openNotifications() {
+        let vc = DevNotificationsViewController()
+        navigationController?.pushViewController(vc, animated: true)
+    }
+    
     func openProfile() {
         let vc = ProfileInfoViewController.loadFromNib()
         navigationController?.pushViewController(vc, animated: true)
@@ -128,40 +139,7 @@ extension SettingsViewController: SettingsPersonalDelegate {
             return
         }
         
-        
         openOnboard()
-        // дэв инфа: нотификации, ud
-        
-//        let defs = UserDefaults.standard.dictionaryRepresentation()
-//        var res = ""
-//
-//        for a in UserDefaultKeys.allCases {
-//            res.append("\(a.key): \(UserDefaults.standard.get(key: a) ?? "")\n")
-//        }
-//
-//        UNUserNotificationCenter.current().getPendingNotificationRequests { notifArr in
-//            print("\n\n\n*****\nPENDING NOTIFICATIONS\n*****\n\n\n")
-//            for n in notifArr {
-//                print(n.identifier)
-//                print(n.trigger)
-//                res.append(n.identifier.description)
-//                res.append(n.trigger?.description ?? "")
-//                res.append("\n")
-////                d[n.identifier] = n.trigger
-//            }
-//            res.append("\n\n\n\n\n")
-//        }
-//
-//        DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
-//            if let p = DatabaseManager.shared.getInProgressTask() {
-//                res.append(p.description)
-//            } else {
-//                res.append(DatabaseManager.shared.getLastCompletedTask()?.description ?? "")
-//            }
-//
-//            UIPasteboard.general.string = res
-//        }
-        
     }
     
     func openOnboard() {

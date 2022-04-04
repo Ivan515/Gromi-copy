@@ -390,6 +390,10 @@
 		ABC7459A25D581570099E848 /* AllAffirmationsViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = ABC7459825D581570099E848 /* AllAffirmationsViewController.xib */; };
 		ABC7459E25D5835D0099E848 /* Constants.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABC7459D25D5835D0099E848 /* Constants.swift */; };
 		ABC745A125D585320099E848 /* UIViewController+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABC745A025D585320099E848 /* UIViewController+Extension.swift */; };
+		ABC87BDD27FB33BA00714EDA /* DevNotificationsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABC87BDB27FB33BA00714EDA /* DevNotificationsViewController.swift */; };
+		ABC87BDE27FB33BA00714EDA /* DevNotificationsViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = ABC87BDC27FB33BA00714EDA /* DevNotificationsViewController.xib */; };
+		ABC87BE227FB34F300714EDA /* DevNotificationTableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABC87BE027FB34F300714EDA /* DevNotificationTableViewCell.swift */; };
+		ABC87BE327FB34F300714EDA /* DevNotificationTableViewCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = ABC87BE127FB34F300714EDA /* DevNotificationTableViewCell.xib */; };
 		ABCD94B025D5761000CDD383 /* UITableView+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABCD94AF25D5761000CDD383 /* UITableView+Extension.swift */; };
 		ABCF687327BCE76B00433C45 /* PaywallViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABCF687127BCE76B00433C45 /* PaywallViewController.swift */; };
 		ABCF687427BCE76B00433C45 /* PaywallViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = ABCF687227BCE76B00433C45 /* PaywallViewController.xib */; };
@@ -817,6 +821,10 @@
 		ABC7459825D581570099E848 /* AllAffirmationsViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = AllAffirmationsViewController.xib; sourceTree = "<group>"; };
 		ABC7459D25D5835D0099E848 /* Constants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Constants.swift; sourceTree = "<group>"; };
 		ABC745A025D585320099E848 /* UIViewController+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIViewController+Extension.swift"; sourceTree = "<group>"; };
+		ABC87BDB27FB33BA00714EDA /* DevNotificationsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DevNotificationsViewController.swift; sourceTree = "<group>"; };
+		ABC87BDC27FB33BA00714EDA /* DevNotificationsViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = DevNotificationsViewController.xib; sourceTree = "<group>"; };
+		ABC87BE027FB34F300714EDA /* DevNotificationTableViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DevNotificationTableViewCell.swift; sourceTree = "<group>"; };
+		ABC87BE127FB34F300714EDA /* DevNotificationTableViewCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = DevNotificationTableViewCell.xib; sourceTree = "<group>"; };
 		ABCD94AF25D5761000CDD383 /* UITableView+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UITableView+Extension.swift"; sourceTree = "<group>"; };
 		ABCF687127BCE76B00433C45 /* PaywallViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaywallViewController.swift; sourceTree = "<group>"; };
 		ABCF687227BCE76B00433C45 /* PaywallViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = PaywallViewController.xib; sourceTree = "<group>"; };
@@ -958,6 +966,7 @@
 		AB20E5DE25EF860E00159F06 /* Settings */ = {
 			isa = PBXGroup;
 			children = (
+				ABC87BDA27FB339E00714EDA /* DevNotificationVC */,
 				AB20E5EE25EF8DFC00159F06 /* View */,
 				AB20E5E525EF863100159F06 /* Cell */,
 				AB20E5DF25EF861200159F06 /* ViewController */,
@@ -2436,6 +2445,25 @@
 			path = ViewController;
 			sourceTree = "<group>";
 		};
+		ABC87BDA27FB339E00714EDA /* DevNotificationVC */ = {
+			isa = PBXGroup;
+			children = (
+				ABC87BDF27FB34DF00714EDA /* Cell */,
+				ABC87BDB27FB33BA00714EDA /* DevNotificationsViewController.swift */,
+				ABC87BDC27FB33BA00714EDA /* DevNotificationsViewController.xib */,
+			);
+			path = DevNotificationVC;
+			sourceTree = "<group>";
+		};
+		ABC87BDF27FB34DF00714EDA /* Cell */ = {
+			isa = PBXGroup;
+			children = (
+				ABC87BE027FB34F300714EDA /* DevNotificationTableViewCell.swift */,
+				ABC87BE127FB34F300714EDA /* DevNotificationTableViewCell.xib */,
+			);
+			path = Cell;
+			sourceTree = "<group>";
+		};
 		ABCF686F27BCE75300433C45 /* Paywall */ = {
 			isa = PBXGroup;
 			children = (
@@ -2738,6 +2766,7 @@
 			files = (
 				AB1CF3B527A3EDBC007ADBA0 /* MainBtnsView.xib in Resources */,
 				AB20E5F425EF8E1600159F06 /* InfoView.xib in Resources */,
+				ABC87BDE27FB33BA00714EDA /* DevNotificationsViewController.xib in Resources */,
 				AB5BA8D22695D28F00026FEA /* Pushista_fin.gif in Resources */,
 				AB3A247C25DAB32A00755EC7 /* af_en1_007_Money.mp3 in Resources */,
 				AB3A24D325DC0B0C00755EC7 /* af_ru2_014_Счастье.mp3 in Resources */,
@@ -2845,6 +2874,7 @@
 				ABCF687927BCF26D00433C45 /* PaywallRestoreView.xib in Resources */,
 				AB3A240125DAAFFB00755EC7 /* af_ru1_019_Ум.mp3 in Resources */,
 				AB5BA8F8269855C700026FEA /* Scalindo_idle_04.gif in Resources */,
+				ABC87BE327FB34F300714EDA /* DevNotificationTableViewCell.xib in Resources */,
 				AB5BA8E92695D2F000026FEA /* Willowa_idle_06.gif in Resources */,
 				AB3A238725D6A08200755EC7 /* MainActivityTableCell.xib in Resources */,
 				AB5BA9152698562100026FEA /* Skalinara_03.gif in Resources */,
@@ -3127,6 +3157,7 @@
 				AB9D83282762342100DD0792 /* LoadingMainViewController.swift in Sources */,
 				AB8D014326035485006D6686 /* AllBreathViewController.swift in Sources */,
 				ABCF687727BCF26200433C45 /* PaywallRestoreView.swift in Sources */,
+				ABC87BDD27FB33BA00714EDA /* DevNotificationsViewController.swift in Sources */,
 				AB20E69325F7755900159F06 /* BreathViewController.swift in Sources */,
 				AB7A34CA27D7EB7E006F2360 /* IAPManager.swift in Sources */,
 				AB3A24FD25DEBAA100755EC7 /* TotalProgressView.swift in Sources */,
@@ -3233,6 +3264,7 @@
 				ABC7459E25D5835D0099E848 /* Constants.swift in Sources */,
 				AB3FC8C32604DB0600F0A36B /* TaskDescriptionView.swift in Sources */,
 				AB3FC8CF260899F300F0A36B /* TaskTreeView.swift in Sources */,
+				ABC87BE227FB34F300714EDA /* DevNotificationTableViewCell.swift in Sources */,
 				AB1CF3B327A3EDB7007ADBA0 /* MainBtnsView.swift in Sources */,
 				ABEDC554276B465000A81032 /* HardUpdateViewController.swift in Sources */,
 				AB9D831B275E2A2D00DD0792 /* WellDoneAwardViewController.swift in Sources */,

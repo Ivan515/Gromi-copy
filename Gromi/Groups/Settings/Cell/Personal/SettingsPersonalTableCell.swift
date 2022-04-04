@@ -10,6 +10,7 @@ import UIKit
 protocol SettingsPersonalDelegate: class {
     func openProfile()
     func openChangeLanguage(isLang: Bool)
+    func openNotifications()
 }
 
 class SettingsPersonalTableCell: UITableViewCell {
@@ -37,6 +38,13 @@ class SettingsPersonalTableCell: UITableViewCell {
         titleLbl.text = "DEVELOP"
         botInfoView.set(title: "Onboarding".localized, state: .action) { isOn in
             self.delegate?.openChangeLanguage(isLang: false)
+        }
+    }
+    
+    func notificationsConfig() {
+        titleLbl.text = "DEVELOP"
+        botInfoView.set(title: "Show planned notifications", state: .action) { isOn in
+            self.delegate?.openNotifications()
         }
     }
 }

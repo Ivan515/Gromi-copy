@@ -471,7 +471,10 @@ extension AppDelegate {
         if notificationCenter.delegate == nil {
             notificationCenter.delegate = self
         }
-        let dateInfo = Calendar.current.dateComponents([.day, .hour, .minute], from: date)
+        var dateInfo = Calendar.current.dateComponents([.day, .hour, .minute], from: date)
+        if repeats {
+            dateInfo = Calendar.current.dateComponents([.hour, .minute], from: date)
+        }
         let trigger = UNCalendarNotificationTrigger(dateMatching: dateInfo, repeats: repeats)
         
         let content = UNMutableNotificationContent()

@@ -58,11 +58,11 @@ enum PushType {
     func makeText() -> (title: String, text: String) {
         switch self {
         case .seedsCollection, .seedsCollectionSecond:
-            let arr = [["SeedCollectionTitle1", "SeedCollectionText1"],
-                       ["SeedCollectionTitle2", "SeedCollectionText2"],
-                       ["SeedCollectionTitle3", "SeedCollectionText3"],
-                       ["SeedCollectionTitle4", "SeedCollectionText4"],
-                       ["SeedCollectionTitle5", "SeedCollectionText5"]]
+            let arr = [["SeedCollectionTitle1", "SeedsCollectionText1"],
+                       ["SeedCollectionTitle2", "SeedsCollectionText2"],
+                       ["SeedCollectionTitle3", "SeedsCollectionText3"],
+                       ["SeedCollectionTitle4", "SeedsCollectionText4"],
+                       ["SeedCollectionTitle5", "SeedsCollectionText5"]]
             var rand = arr.randomElement()!
             while checkIsRepeat(type: .seedsCollection, value: rand.first!) {
                 rand = arr.randomElement()!
