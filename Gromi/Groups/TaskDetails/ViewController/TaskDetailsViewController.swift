@@ -238,7 +238,7 @@ class TaskDetailsViewController: UIViewController {
         
         NotificationCenter.default.post(name: .seedsUpdate, object: nil)
         
-        TaskManager.shared.configureNewTreeReminderPush()
+        TaskManager.shared.configureNewTreeReminderPush(model: model)
         
         if self.isOnboard {
             UserDefaults.standard.save(value: true, key: .isOnboardingDone)

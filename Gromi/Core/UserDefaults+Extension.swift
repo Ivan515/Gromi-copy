@@ -112,6 +112,11 @@ enum UserDefaultKeys: String {
     // Подписка
     case premium = "premium"
     
+    // Запущенные тайтлы пушей
+    case seedCollectionPushTitle1 = "seedCollectionPushTitle1"
+    case seedCollectionPushTitle2 = "seedCollectionPushTitle2"
+    case treeReminderPushTitle1 = "treeReminderPushTitle1"
+    
     
     var key: String {
         return rawValue

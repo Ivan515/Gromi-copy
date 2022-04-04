@@ -195,7 +195,7 @@ extension TaskManager {
 //        } else {
             TIME_TO_TREE_DEAD = TIME_TO_DEAD_AFTER_TASK
             UserDefaults.standard.save(value: TIME_TO_DEAD_AFTER_TASK, key: .minutesToDeaadTree)
-        configureDeadTreeReminder()
+        configureDeadTreeReminder(model: model)
 //        }
     }
     
@@ -215,7 +215,9 @@ extension TaskManager {
         if completedAf == progressTask?.affiramtionsRepeatCount, completedBreath == progressTask?.breathRepeatCount {
             return
         }
-        appDel.configureLocalNotifications(type: .treeReminders, date: date, repeats: false)
+//        appDel.configureLocalNotifications(type: .treeReminders, date: date, repeats: false)
+        let text = PushType.treeReminders.makeLocalizedText(model: progressTask!)
+        appDel.configureLocalNotifications(type: .treeReminders, date: date, repeats: false, title: text.title, text: text.text)
 
         // проверка на количество выполенных в день
         let completedDayAF = UserDefaults.standard.get(key: .completedAffirmationInDay) as? Int ?? 0
@@ -237,7 +239,7 @@ extension TaskManager {
 //        appDel.configureLocalNotifications(type: .taskBreak, date: date, repeats: false)
     }
     
-    func configureNewTreeReminderPush() { //при выборе нового дерева
+    func configureNewTreeReminderPush(model: TaskModel) { //при выборе нового дерева
         guard let date = Calendar.current.date(byAdding: .minute, value: PUSH_TREE_REMINDER_TIMELAG, to: Date()),
               let appDel = UIApplication.shared.delegate as? AppDelegate else {return}
         // Убираем нотификацию при любом раскладе
@@ -245,11 +247,18 @@ extension TaskManager {
         appDel.removePendingNotification(type: .newTree)
         appDel.removePendingNotification(type: .taskBreak)
         appDel.removePendingNotification(type: .treeReminders)
-        appDel.configureLocalNotifications(type: .treeReminders, date: date, repeats: true)
+        
+        let textR = PushType.treeReminders.makeLocalizedText(model: model)
+        
+//        appDel.configureLocalNotifications(type: .treeReminders, date: date, repeats: true)
+        appDel.configureLocalNotifications(type: .treeReminders, date: date, repeats: true, title: textR.title, text: textR.text)
+        
+        let textD = PushType.deadReminder.makeLocalizedText(model: model)
         
         // пуш на засыхание
         let d = Calendar.current.date(byAdding: .minute, value: TIME_TO_DEAD_AFTER_TASK - 180, to: Date())!
-        appDel.configureLocalNotifications(type: .deadReminder, date: d, repeats: false)
+//        appDel.configureLocalNotifications(type: .deadReminder, date: d, repeats: false)
+        appDel.configureLocalNotifications(type: .deadReminder, date: d, repeats: false, title: textD.title, text: textD.title)
     }
     
 //    func configureFirstSeedCollectionPush() { // вызывается на congratulations
@@ -259,27 +268,32 @@ extension TaskManager {
 //        appDel.configureLocalNotifications(type: .seedsCollection, date: date, repeats: false)
 //    }
     
-    func updateSeedCollectionReminder() {
+    func updateSeedCollectionReminder(model: TaskModel) {
         let date = Date()
         let notificationDate = Calendar.current.date(byAdding: .minute, value: PUSH_SEEDS_COLLECTION_TIME_LAG, to: date)!
         let appDelegate = UIApplication.shared.delegate as! AppDelegate
         
+        let texts = PushType.seedsCollection.makeLocalizedText(model: model)
+        
         appDelegate.removePendingNotification(type: .seedsCollection)
-        appDelegate.configureLocalNotifications(type: .seedsCollection, date: notificationDate, repeats: false)
+        appDelegate.configureLocalNotifications(type: .seedsCollection, date: notificationDate, repeats: false, title: texts.title, text: texts.text)
         UserDefaults.standard.remove(key: .seedsCollectionPushDate)
         UserDefaults.standard.save(value: date, key: .seedsCollectionPushDate)
     }
     
-    func configureDeadTreeReminder() {
+    func configureDeadTreeReminder(model: TaskModel) {
         let m = IS_Production ? 1380 : 0 // 23 часа до того как дерево умрет или 25 часов после запуска таймера
         let value = TIME_TO_TREE_DEAD - m
         let date = Calendar.current.date(byAdding: .minute, value: value, to: Date())!
 //        date = Calendar.current.date(byAdding: .day, value: 1, to: date)!
         
+        let text = PushType.deadReminder.makeLocalizedText(model: model)
+        
         let appDelegate = UIApplication.shared.delegate as! AppDelegate
         
         appDelegate.removePendingNotification(type: .deadReminder)
-        appDelegate.configureLocalNotifications(type: .deadReminder, date: date, repeats: false)
+//        appDelegate.configureLocalNotifications(type: .deadReminder, date: date, repeats: false)
+        appDelegate.configureLocalNotifications(type: .deadReminder, date: date, repeats: false, title: text.title, text: text.title)
     }
 }
 

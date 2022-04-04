@@ -345,16 +345,16 @@ extension AppDelegate {
         UserDefaults.standard.save(value: "en", key: .appLanguage)
     }
     
-    func configureLocalNotifications(type: PushType, date: Date, repeats: Bool) {
+    func configureLocalNotifications(type: PushType, date: Date, repeats: Bool, title: String, text: String) {
         UNUserNotificationCenter.current().getNotificationSettings { (settings) in
             if settings.authorizationStatus == UNAuthorizationStatus.authorized {
-                self.planNotifiaction(type: type, date: date, repeats: repeats)
+                self.planNotifiaction(type: type, date: date, repeats: repeats, title: title, text: text)
                 return
             }
             if self.notificationCenter.delegate != nil {return}
             self.requestAuthForLocalNotifications { isAllow in
                 if isAllow {
-                    self.planNotifiaction(type: type, date: date, repeats: repeats)
+                    self.planNotifiaction(type: type, date: date, repeats: repeats, title: title, text: text)
                 }
             }
         }
@@ -467,7 +467,7 @@ extension AppDelegate {
 // MARK: - про пуши
 
 extension AppDelegate {
-    func planNotifiaction(type: PushType, date: Date, repeats: Bool) {
+    func planNotifiaction(type: PushType, date: Date, repeats: Bool, title: String, text: String) {
         if notificationCenter.delegate == nil {
             notificationCenter.delegate = self
         }
@@ -475,8 +475,8 @@ extension AppDelegate {
         let trigger = UNCalendarNotificationTrigger(dateMatching: dateInfo, repeats: repeats)
         
         let content = UNMutableNotificationContent()
-        content.title = type.title
-        content.body = type.text
+        content.title = title
+        content.body = text
         content.sound = UNNotificationSound.default
         content.badge = 1
         

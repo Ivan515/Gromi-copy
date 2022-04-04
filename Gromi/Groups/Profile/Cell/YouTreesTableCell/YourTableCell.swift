@@ -157,7 +157,7 @@ extension YourTableCell: UICollectionViewDelegate {
             AnalyticsManager.shared.logEvent(name: "Collect seeds", properties: ["Collect" : 1]) //Analytycs#
             AnalyticsManager.shared.logEvent(name: "Collect seeds", properties: ["Collect": "\(currentSeeds)-\(newValue)"]) //Analytycs#
         
-            TaskManager.shared.updateSeedCollectionReminder()
+            TaskManager.shared.updateSeedCollectionReminder(model: model)
         }
     }
     

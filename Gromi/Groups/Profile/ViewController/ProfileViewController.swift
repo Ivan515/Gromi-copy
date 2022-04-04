@@ -42,14 +42,7 @@ class ProfileViewController: UIViewController {
         UIApplication.shared.applicationIconBadgeNumber = 0
         tabBarController?.setTabBar(hidden: false)
         navigationController?.setNavigationBarHidden(true, animated: false)
-        completedTasks = DatabaseManager.shared.getAllCompletedTasks()
-        
-        allSeeds = 0
-        for m in completedTasks {
-            allSeeds += m.seedsReward()
-        }
-        
-        collectAllView.isHidden = allSeeds == 0
+        checkSeedsForCollection()
         
         isHaveNewTree = checkNewTree()
         tableView.reloadData()
@@ -70,6 +63,15 @@ class ProfileViewController: UIViewController {
         if completedTasks.count > 6, isHaveNewTree {
             tableView.contentInset = UIEdgeInsets(top: 0, left: 0, bottom: 40, right: 0)
         }
+    }
+    
+    func checkSeedsForCollection() {
+        completedTasks = DatabaseManager.shared.getAllCompletedTasks()
+        allSeeds = 0
+        for m in completedTasks {
+            allSeeds += m.seedsReward()
+        }
+        collectAllView.isHidden = allSeeds == 0
     }
     
     func reload() {
@@ -93,6 +95,7 @@ class ProfileViewController: UIViewController {
             aLabel.pushTransition(0.4) // Invoke before changing content
             aLabel.text = "\(seedsCount)"
         }
+        checkSeedsForCollection()
     }
 
     
@@ -142,7 +145,7 @@ class ProfileViewController: UIViewController {
         AnalyticsManager.shared.logEvent(name: "Collect seeds", properties: ["Collect" : "All"]) //Analytycs#
         AnalyticsManager.shared.logEvent(name: "Collect seeds", properties: ["Collect": "\(seedsBeforeCollect)-\(seedsAffterCollect)"]) //Analytycs#
 
-        TaskManager.shared.updateSeedCollectionReminder()
+        TaskManager.shared.updateSeedCollectionReminder(model: (completedTasks.last ?? AllTasksArray.first)!)
         NotificationCenter.default.post(name: .seedsUpdate, object: nil)
 
         tableView.reloadData()

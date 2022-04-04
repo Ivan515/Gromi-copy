@@ -138,7 +138,7 @@ class MainViewController: UIViewController {
             let isOnboard = UserDefaults.standard.get(key: .firstCongratulations) as? Bool ?? true
             router.openCongratulations(model: localTask, isOnboard: isOnboard)
             addGrowNewTreeNotification()
-            TaskManager.shared.updateSeedCollectionReminder()
+            TaskManager.shared.updateSeedCollectionReminder(model: localTask)
         }
     }
     
@@ -168,7 +168,9 @@ class MainViewController: UIViewController {
         let appDelegate = UIApplication.shared.delegate as! AppDelegate
         appDelegate.removePendingNotification(type: .treeReminders)
         appDelegate.removePendingNotification(type: .newTree)
-        appDelegate.configureLocalNotifications(type: .newTree, date: notificationDate, repeats: true)
+//        appDelegate.configureLocalNotifications(type: .newTree, date: notificationDate, repeats: true)
+        let text = PushType.newTree.makeLocalizedText(model: (progressTask ?? AllTasksArray.first!))
+        appDelegate.configureLocalNotifications(type: .newTree, date: notificationDate, repeats: true, title: text.title, text: text.text)
     }
     
     func reload() {

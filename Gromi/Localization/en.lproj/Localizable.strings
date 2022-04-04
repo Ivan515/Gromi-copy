@@ -200,11 +200,43 @@
 "Simple_affirmation_text" = "Well done! Your affirmation session is over";
 
 //Push
-"SeedCollectionTitle" = "Time to collect seeds!";
-"SeedsCollectionText" = "Go to your profile page and collect all the seeds from your trees";
+"SeedCollectionTitle1" = "Time to collect seeds!";
+"SeedsCollectionText1" = "Go to your profile page and collect all the seeds from your trees";
+
+"SeedCollectionTitle2" = "Find time to collect seeds!";
+"SeedsCollectionText2" = "Tree %@ is waiting for you to collect %@ seeds!";
+
+"SeedCollectionTitle3" = "Grow more trees!";
+"SeedsCollectionText3" = "The more seeds you collect, the more interesting tasks you get";
+
+"SeedCollectionTitle4" = "Hooray! Your garden has brought a harvest.";
+"SeedsCollectionText4" = "Don't skip the seed collection to accumulate more";
+
+"SeedCollectionTitle5" = "3..2..1..";
+"SeedsCollectionText5" = "Your seeds are ready for harvesting";
+
 
 "TreeReminderTitle" = "Time to grow a tree!";
 "TreeRemindersText" = "Find one minute for yourself! Listen affirmation or breath to fell better";
+
+"TreeReminderTitle1" = "Regularity is the key to success!";
+"TreeRemindersText1" = "Will continue to grow a tree and improve itself";
+
+"TreeReminderTitle2" = "Find a minute for yourself!";
+"TreeRemindersText2" = "Listen to the affirmation to focus on the most important thing";
+
+"TreeReminderTitle3" = "Find a minute for yourself";
+"TreeRemindersText3" = "Breathe with the app to concentrate on yourself";
+
+"TreeReminderTitle4" = "Keep growing %@ tree.";
+"TreeRemindersText4" = "Any goal requires time and attention";
+
+"TreeReminderTitle5" = "New tasks are waiting for you!";
+"TreeRemindersText5" = "Remember that every time you get better!";
+
+"TreeReminderTitle6" = "The magic has already begun!";
+"TreeRemindersText6" = "Do the exercises and you will definitely achieve the result!";
+
 
 "NewTreePushTitle" = "Grow new tree today!";
 "NewTreePushText" = "Listen affirmation and breath in order to feel better";
