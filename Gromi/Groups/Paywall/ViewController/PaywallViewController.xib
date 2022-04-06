@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="19529" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="20037" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
     <device id="retina6_1" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="19519"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="20020"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
@@ -16,6 +16,7 @@
                 <outlet property="adLbl3" destination="ZGN-GP-V2M" id="7ym-AE-h4o"/>
                 <outlet property="btnTopConstraint" destination="4fm-Pp-Rhj" id="K6E-hX-WyW"/>
                 <outlet property="circleHeight" destination="4Lq-md-mIe" id="3gz-hX-jeO"/>
+                <outlet property="closeView" destination="WvX-qo-ENy" id="LhN-BB-985"/>
                 <outlet property="continueBackView" destination="foY-6q-AiJ" id="enm-I6-Rfz"/>
                 <outlet property="continueBtn" destination="sJx-3w-Row" id="djc-bK-dbh"/>
                 <outlet property="crownEN" destination="0vX-lb-93U" id="bRK-ID-rV0"/>

@@ -151,6 +151,7 @@ class MainTreeView: BaseNibView {
             UserDefaults.standard.remove(key: .lastTaskDate)
             let appDelegate = UIApplication.shared.delegate as! AppDelegate
             appDelegate.removePendingNotification(type: .deadReminder)
+            appDelegate.removePendingNotification(type: .deadPush)
         }
         
         if model.id == 1000 {
@@ -277,6 +278,7 @@ class MainTreeView: BaseNibView {
         UserDefaults.standard.remove(key: .lastTaskDate)
         let appDelegate = UIApplication.shared.delegate as! AppDelegate
         appDelegate.removePendingNotification(type: .deadReminder)
+        appDelegate.removePendingNotification(type: .deadPush)
         
         // tracker exp
         title.isHidden = isTrackerExp

@@ -33,6 +33,9 @@ class PaywallViewController: UIViewController {
     @IBOutlet weak var crownEN: UIImageView!
     @IBOutlet weak var crownRU: UIImageView!
     
+    
+    @IBOutlet weak var closeView: UIView!
+    
     @IBOutlet weak var circleHeight: NSLayoutConstraint!
     @IBOutlet weak var treeHeight: NSLayoutConstraint!
     @IBOutlet weak var topViewHeight: NSLayoutConstraint!
@@ -231,6 +234,12 @@ extension PaywallViewController {
         
         crownEN.isHidden = lang != "en"
         crownRU.isHidden = lang == "en"
+        
+        closeView.isHidden = true
+        
+        DispatchQueue.main.asyncAfter(deadline: .now() + 4) {
+            self.closeView.isHidden = false
+        }
     }
     
     func configureConstraints() {

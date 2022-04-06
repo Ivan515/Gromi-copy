@@ -13,7 +13,8 @@ enum PushType {
     case treeReminders
     case newTree
     case taskBreak
-    case deadReminder
+    case deadReminder // скоро засохнет
+    case deadPush // уже засохло
     
     var id: String {
         switch self {
@@ -23,6 +24,7 @@ enum PushType {
         case .newTree: return "NewTreePushId"
         case .taskBreak: return "TaskBreak"
         case .deadReminder: return "DeadReminder"
+        case .deadPush: return "DeadPush"
         }
     }
     
@@ -103,6 +105,14 @@ enum PushType {
                 rand = arr.randomElement()!
             }
             return (rand.first!, rand.last!)
+        case .deadPush:
+            let arr = [["DeadPushTitle1", "DeadPushText1"],
+                       ["DeadPushTitle2", "DeadPushText2"]]
+            var rand = arr.randomElement()!
+            while checkIsRepeat(type: .treeReminders, value: rand.first!) {
+                rand = arr.randomElement()!
+            }
+            return (rand.first!, rand.last!)
         }
         return ("", "")
     }
@@ -149,6 +159,12 @@ enum PushType {
                 if currentValue1 == value {return true}
             }
             UserDefaults.standard.save(value: value, key: .deadReminderPushTitle1)
+            return false
+        case .deadPush:
+            if let currentValue1 = UserDefaults.standard.get(key: .deadPushTitle1) as? String {
+                if currentValue1 == value {return true}
+            }
+            UserDefaults.standard.save(value: value, key: .deadPushTitle1)
             return false
         }
         return true

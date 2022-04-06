@@ -268,6 +268,11 @@
 "DeadTreePushTitle5" = "Hurry up!";
 "DeadTreePushText5" = "%@ tree may wither if you you will not complete the task";
 
+"DeadPushTitle1" = "Your tree is withered";
+"DeadPushText1" = "You can still revive it, go into the app and I'll show you how";
+
+"DeadPushTitle2" = "Warning! Your tree is withered";
+"DeadPushText2" = "Choose a new tree for your garden.";
 
 
 "Quit_session" = "Are you sure you want to quit the session?";
@@ -485,8 +490,9 @@
 
 "SeedsReceive" = "You got the seeds";
 
-"YouMakeAlive" = "You revived tree%@";
+"YouMakeAlive" = "You revived tree %@";
 
 "GromiPremiumMember" = "Gromi Premium Member";
 
 "SubscriptionIsOn" = "Subscription is on";
+

@@ -184,6 +184,7 @@ extension TaskManager {
             UserDefaults.standard.remove(key: .lastTaskDate)
             let appDelegate = UIApplication.shared.delegate as! AppDelegate
             appDelegate.removePendingNotification(type: .deadReminder)
+            appDelegate.removePendingNotification(type: .deadPush)
             return
         }
         let brDayCount = UserDefaults.standard.get(key: .completedBreathInDay) as? Int ?? 0
@@ -244,6 +245,7 @@ extension TaskManager {
               let appDel = UIApplication.shared.delegate as? AppDelegate else {return}
         // Убираем нотификацию при любом раскладе
         appDel.removePendingNotification(type: .deadReminder)
+        appDel.removePendingNotification(type: .deadPush)
         appDel.removePendingNotification(type: .newTree)
         appDel.removePendingNotification(type: .taskBreak)
         appDel.removePendingNotification(type: .treeReminders)
@@ -297,8 +299,13 @@ extension TaskManager {
         let appDelegate = UIApplication.shared.delegate as! AppDelegate
         
         appDelegate.removePendingNotification(type: .deadReminder)
+        appDelegate.removePendingNotification(type: .deadPush)
 //        appDelegate.configureLocalNotifications(type: .deadReminder, date: date, repeats: false)
-        appDelegate.configureLocalNotifications(type: .deadReminder, date: date, repeats: false, title: text.title, text: text.title)
+        appDelegate.configureLocalNotifications(type: .deadReminder, date: date, repeats: false, title: text.title, text: text.text)
+        
+        let dateOfDead = Calendar.current.date(byAdding: .minute, value: TIME_TO_TREE_DEAD, to: Date())!
+        let newTreeText = PushType.deadPush.makeLocalizedText(model: model)
+        appDelegate.configureLocalNotifications(type: .deadPush, date: dateOfDead, repeats: false, title: newTreeText.title, text: newTreeText.text)
     }
 }
 

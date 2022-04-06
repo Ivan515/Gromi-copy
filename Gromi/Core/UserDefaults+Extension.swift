@@ -118,6 +118,7 @@ enum UserDefaultKeys: String {
     case treeReminderPushTitle1 = "treeReminderPushTitle1"
     case newTreePushTitle1 = "newTreePushTitle1"
     case deadReminderPushTitle1 = "deadReminderPushTitle1"
+    case deadPushTitle1 = "deadPushTitle1"
     
     
     
