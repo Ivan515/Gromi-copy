@@ -277,7 +277,7 @@ extension TaskManager {
 //        UserDefaults.standard.save(value: texts.title, key: .seedCollectionPushTitle1)
         
         appDelegate.removePendingNotification(type: .seedsCollection)
-        appDelegate.configureLocalNotifications(type: .seedsCollection, date: notificationDate, repeats: false, title: texts.title, text: texts.text)
+        appDelegate.configureLocalNotifications(type: .seedsCollection, date: notificationDate, repeats: true, title: texts.title, text: texts.text)
         UserDefaults.standard.remove(key: .seedsCollectionPushDate)
         UserDefaults.standard.save(value: date, key: .seedsCollectionPushDate)
         
@@ -285,7 +285,7 @@ extension TaskManager {
         let secondDate = Calendar.current.date(byAdding: .hour, value: 3, to: notificationDate)!
         let secondText = PushType.seedsCollection.makeLocalizedText(model: model)
         UserDefaults.standard.save(value: secondText.title, key: .seedCollectionPushTitle2)
-        appDelegate.configureLocalNotifications(type: .seedsCollectionSecond, date: secondDate, repeats: false, title: secondText.title, text: secondText.text)
+        appDelegate.configureLocalNotifications(type: .seedsCollectionSecond, date: secondDate, repeats: true, title: secondText.title, text: secondText.text)
     }
     
     func configureDeadTreeReminder(model: TaskModel) {
