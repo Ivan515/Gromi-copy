@@ -332,6 +332,7 @@
 		AB5BA920269F453200026FEA /* CompletedTaskModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB5BA91F269F453200026FEA /* CompletedTaskModel.swift */; };
 		AB5FC00E25E3FFE60065FD27 /* ProfileViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB5FC00C25E3FFE60065FD27 /* ProfileViewController.swift */; };
 		AB5FC00F25E3FFE60065FD27 /* ProfileViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB5FC00D25E3FFE60065FD27 /* ProfileViewController.xib */; };
+		AB64BD2A280023B700080B04 /* Tasks.json in Resources */ = {isa = PBXBuildFile; fileRef = AB64BD2927FF27B000080B04 /* Tasks.json */; };
 		AB6D92092611DA7B00C9DDB3 /* TreeModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB6D92082611DA7B00C9DDB3 /* TreeModel.swift */; };
 		AB6D920E2611E80300C9DDB3 /* TaskModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB6D920D2611E80300C9DDB3 /* TaskModel.swift */; };
 		AB6D9219261200BD00C9DDB3 /* Tindoel_idle_01.gif in Resources */ = {isa = PBXBuildFile; fileRef = AB6D9212261200BD00C9DDB3 /* Tindoel_idle_01.gif */; };
@@ -762,6 +763,7 @@
 		AB5BA91F269F453200026FEA /* CompletedTaskModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompletedTaskModel.swift; sourceTree = "<group>"; };
 		AB5FC00C25E3FFE60065FD27 /* ProfileViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileViewController.swift; sourceTree = "<group>"; };
 		AB5FC00D25E3FFE60065FD27 /* ProfileViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = ProfileViewController.xib; sourceTree = "<group>"; };
+		AB64BD2927FF27B000080B04 /* Tasks.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Tasks.json; sourceTree = "<group>"; };
 		AB6D92082611DA7B00C9DDB3 /* TreeModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TreeModel.swift; sourceTree = "<group>"; };
 		AB6D920D2611E80300C9DDB3 /* TaskModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskModel.swift; sourceTree = "<group>"; };
 		AB6D9212261200BD00C9DDB3 /* Tindoel_idle_01.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = Tindoel_idle_01.gif; sourceTree = "<group>"; };
@@ -1819,6 +1821,7 @@
 				AB3A237225D6848100755EC7 /* R.generated.swift */,
 				AB4B4E60275A38B400F85558 /* RemoteConfigManager.swift */,
 				AB7A34C627D7EAFE006F2360 /* IAP_ProductIDs.plist */,
+				AB64BD2927FF27B000080B04 /* Tasks.json */,
 			);
 			path = AppCore;
 			sourceTree = "<group>";
@@ -2823,6 +2826,7 @@
 				AB20E69425F7755900159F06 /* BreathViewController.xib in Resources */,
 				AB3A23FD25DAAFFB00755EC7 /* af_ru1_002_Для себя.mp3 in Resources */,
 				AB3A245B25DAB2F800755EC7 /* af_en2_008_Mindfullness.mp3 in Resources */,
+				AB64BD2A280023B700080B04 /* Tasks.json in Resources */,
 				AB5BA8CE2695D28F00026FEA /* Pushista_idle_01.gif in Resources */,
 				AB3A23FF25DAAFFB00755EC7 /* af_ru1_014_Счастье.mp3 in Resources */,
 				AB3A23FB25DAAFFB00755EC7 /* af_ru1_015_Правильное питание.mp3 in Resources */,

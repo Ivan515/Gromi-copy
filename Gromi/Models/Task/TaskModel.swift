@@ -95,7 +95,76 @@ class TaskModel: Object {
         
         super.init()
     }
+    
+    required init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        id = try container.decode(Int.self, forKey: .id)
+        affiramtionsRepeatCount = try container.decode(Int.self, forKey: .affiramtionsRepeatCount)
+        breathRepeatCount = try container.decode(Int.self, forKey: .breathRepeatCount)
+        seedsRewardCount = try container.decode(Int.self, forKey: .seedsRewardCount)
+        treeCost = try container.decode(Int.self, forKey: .treeCost)
+        minimalDaysCount = try container.decode(Int.self, forKey: .minimalDaysCount)
+        isInProgress = try container.decode(Bool.self, forKey: .isInProgress)
+        isComplete = try container.decode(Bool.self, forKey: .isComplete)
+        isDead = try container.decode(Bool.self, forKey: .isDead)
+//        completeDate = try container.decode(Date.self, forKey: .completeDate)
+//        lastCollectDate = try container.decode(Date.self, forKey: .lastCollectDate)
+        availableAffirmationsPerDay = try container.decode(Int.self, forKey: .availableAffirmationsPerDay)
+        availableBreathPerDay = try container.decode(Int.self, forKey: .availableBreathPerDay)
+        treeModel = try container.decode(TreeModel.self, forKey: .treeModel)
+        
+        
+        if let stepForChangeImg = try container.decodeIfPresent([Int].self, forKey: .stepForChangeImg) {
+            self.stepForChangeImg.append(objectsIn: stepForChangeImg)
+        }
+    }
 }
+
+// MARK: -
+// MARK: - Codable
+
+extension TaskModel: Codable {
+    enum CodingKeys: String, CodingKey {
+        case id
+        case affiramtionsRepeatCount
+        case breathRepeatCount
+        case seedsRewardCount
+        case treeCost
+        case minimalDaysCount
+        case isInProgress
+        case isComplete
+        case isDead
+        case completeDate
+        case lastCollectDate
+        case availableAffirmationsPerDay
+        case availableBreathPerDay
+        case treeModel
+        case stepForChangeImg
+    }
+    
+    func encode(to encoder: Encoder) throws {
+        var container = encoder.container(keyedBy: CodingKeys.self)
+        try container.encodeIfPresent(id, forKey: .id)
+        try container.encodeIfPresent(affiramtionsRepeatCount, forKey: .affiramtionsRepeatCount)
+        try container.encodeIfPresent(breathRepeatCount, forKey: .breathRepeatCount)
+        try container.encodeIfPresent(seedsRewardCount, forKey: .seedsRewardCount)
+        try container.encodeIfPresent(treeCost, forKey: .treeCost)
+        try container.encodeIfPresent(minimalDaysCount, forKey: .minimalDaysCount)
+        try container.encodeIfPresent(isInProgress, forKey: .isInProgress)
+        try container.encodeIfPresent(isComplete, forKey: .isComplete)
+        try container.encodeIfPresent(isDead, forKey: .isDead)
+        try container.encodeIfPresent(completeDate, forKey: .completeDate)
+        try container.encodeIfPresent(lastCollectDate, forKey: .lastCollectDate)
+        try container.encodeIfPresent(availableAffirmationsPerDay, forKey: .availableAffirmationsPerDay)
+        try container.encodeIfPresent(availableBreathPerDay, forKey: .availableBreathPerDay)
+        try container.encodeIfPresent(treeModel, forKey: .treeModel)
+        try container.encodeIfPresent(stepForChangeImg, forKey: .stepForChangeImg)
+    }
+}
+
+
+// MARK: -
+// MARK: - HELPERS
 
 extension TaskModel {
     func getAllTaskCount() -> Int {

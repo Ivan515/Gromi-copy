@@ -1,0 +1,374 @@
+[
+  {
+    "id": 1,
+    "breathRepeatCount": 1,
+    "stepForChangeImg": [
+      0,
+      1,
+      2
+    ],
+    "isDead": false,
+    "minimalDaysCount": 1,
+    "treeCost": 0,
+    "isInProgress": false,
+    "affiramtionsRepeatCount": 1,
+    "availableAffirmationsPerDay": 1,
+    "availableBreathPerDay": 1,
+    "treeModel": {
+      "arrOfFiles": [
+        "Tindoel_01.gif",
+        "Tindoel_idle_01.gif",
+        "Tindoel_02.gif",
+        "Tindoel_idle_02.gif",
+        "Tindoel_03.gif",
+        "Tindoel_idle_03.gif",
+        "Tindoel_fin.gif"
+      ],
+      "stageCount": 3,
+      "growDurations": [
+        1.24,
+        1.24,
+        1.5,
+        1.8
+      ],
+      "name": "Tindoel",
+      "completedImgName": "TindoelCompleted",
+      "mainImgName": "TindoelNotDone"
+    },
+    "isComplete": false,
+    "seedsRewardCount": 30
+  },
+  {
+    "id": 2,
+    "breathRepeatCount": 5,
+    "stepForChangeImg": [
+      0,
+      3,
+      6,
+      10
+    ],
+    "isDead": false,
+    "minimalDaysCount": 3,
+    "treeCost": 30,
+    "isInProgress": false,
+    "affiramtionsRepeatCount": 5,
+    "availableAffirmationsPerDay": 3,
+    "availableBreathPerDay": 3,
+    "treeModel": {
+      "arrOfFiles": [
+        "Pushista_01.gif",
+        "Pushista_idle_01.gif",
+        "Pushista_02.gif",
+        "Pushista_idle_02.gif",
+        "Pushista_03.gif",
+        "Pushista_idle_03.gif",
+        "Pushista_04.gif",
+        "Pushista_idle_04.gif",
+        "Pushista_fin.gif"
+      ],
+      "stageCount": 4,
+      "growDurations": [
+        1,
+        1.2,
+        1.2,
+        1.4,
+        2.4
+      ],
+      "name": "Pushista",
+      "completedImgName": "Pushista_Completed",
+      "mainImgName": "Pushista"
+    },
+    "isComplete": false,
+    "seedsRewardCount": 30
+  },
+  {
+    "id": 3,
+    "breathRepeatCount": 15,
+    "stepForChangeImg": [
+      0,
+      6,
+      12,
+      18,
+      24,
+      30
+    ],
+    "isDead": false,
+    "minimalDaysCount": 5,
+    "treeCost": 50,
+    "isInProgress": false,
+    "affiramtionsRepeatCount": 15,
+    "availableAffirmationsPerDay": 3,
+    "availableBreathPerDay": 3,
+    "treeModel": {
+      "arrOfFiles": [
+        "Pushildo_01.gif",
+        "Pushildo_idle_01.gif",
+        "Pushildo_02.gif",
+        "Pushildo_idle_02.gif",
+        "Pushildo_03.gif",
+        "Pushildo_idle_03.gif",
+        "Pushildo_04.gif",
+        "Pushildo_idle_04.gif",
+        "Pushildo_05.gif",
+        "Pushildo_idle_05.gif",
+        "Pushildo_06.gif",
+        "Pushildo_idle_06.gif",
+        "Pushildo_fin.gif"
+      ],
+      "stageCount": 6,
+      "growDurations": [
+        1,
+        1,
+        1,
+        1.3,
+        1.3,
+        1.3,
+        2.5
+      ],
+      "name": "Pushildo",
+      "completedImgName": "Pushildo_completed",
+      "mainImgName": "Pushildo"
+    },
+    "isComplete": false,
+    "seedsRewardCount": 50
+  },
+  {
+    "id": 4,
+    "breathRepeatCount": 50,
+    "stepForChangeImg": [
+      0,
+      33,
+      66,
+      100
+    ],
+    "isDead": false,
+    "minimalDaysCount": 2,
+    "treeCost": 2000,
+    "isInProgress": false,
+    "affiramtionsRepeatCount": 50,
+    "availableAffirmationsPerDay": 3,
+    "availableBreathPerDay": 3,
+    "treeModel": {
+      "arrOfFiles": [
+        "Willowost_01.gif",
+        "Willowost_idle_01.gif",
+        "Willowost_02.gif",
+        "Willowost_idle_02.gif",
+        "Willowost_03.gif",
+        "Willowost_idle_03.gif",
+        "Willowost_04.gif",
+        "Willowost_idle_04.gif",
+        "Willowost_fin.gif"
+      ],
+      "stageCount": 4,
+      "growDurations": [
+        1.3,
+        1.3,
+        1.3,
+        1.3,
+        2.5
+      ],
+      "name": "Willowost",
+      "completedImgName": "WillowostCompleted",
+      "mainImgName": "Willowost"
+    },
+    "isComplete": false,
+    "seedsRewardCount": 50
+  },
+  {
+    "id": 6,
+    "breathRepeatCount": 12,
+    "stepForChangeImg": [
+      0,
+      8,
+      16,
+      24
+    ],
+    "isDead": false,
+    "minimalDaysCount": 3,
+    "treeCost": 250,
+    "isInProgress": false,
+    "affiramtionsRepeatCount": 12,
+    "availableAffirmationsPerDay": 4,
+    "availableBreathPerDay": 4,
+    "treeModel": {
+      "arrOfFiles": [
+        "Scalindo_01.gif",
+        "Scalindo_idle_01.gif",
+        "Scalindo_02.gif",
+        "Scalindo_idle_02.gif",
+        "Scalindo_03.gif",
+        "Scalindo_idle_03.gif",
+        "Scalindo_04.gif",
+        "Scalindo_idle_04.gif",
+        "Scalindo_fin.gif"
+      ],
+      "stageCount": 4,
+      "growDurations": [
+        1.1,
+        1.3,
+        1.3,
+        1.3,
+        3.6
+      ],
+      "name": "Scalindo",
+      "completedImgName": "Scalindo_completed",
+      "mainImgName": "Scalindo"
+    },
+    "isComplete": false,
+    "seedsRewardCount": 70
+  },
+  {
+    "id": 7,
+    "breathRepeatCount": 20,
+    "stepForChangeImg": [
+      0,
+      8,
+      16,
+      24,
+      32,
+      40
+    ],
+    "isDead": false,
+    "minimalDaysCount": 5,
+    "treeCost": 400,
+    "isInProgress": false,
+    "affiramtionsRepeatCount": 20,
+    "availableAffirmationsPerDay": 2,
+    "availableBreathPerDay": 2,
+    "treeModel": {
+      "arrOfFiles": [
+        "Skalinara_01.gif",
+        "Skalinara_idle_01.gif",
+        "Skalinara_02.gif",
+        "Skalinara_idle_02.gif",
+        "Skalinara_03.gif",
+        "Skalinara_idle_03.gif",
+        "Skalinara_04.gif",
+        "Skalinara_idle_04.gif",
+        "Skalinara_05.gif",
+        "Skalinara_idle_05.gif",
+        "Skalinara_06.gif",
+        "Skalinara_idle_06.gif",
+        "Skalinara_fin.gif"
+      ],
+      "stageCount": 6,
+      "growDurations": [
+        1.3,
+        1.3,
+        1.3,
+        1.3,
+        1.3,
+        1.3,
+        3.5
+      ],
+      "name": "Skalinara",
+      "completedImgName": "Skalinara_completed",
+      "mainImgName": "Skalinara"
+    },
+    "isComplete": false,
+    "seedsRewardCount": 90
+  },
+  {
+    "id": 5,
+    "breathRepeatCount": 30,
+    "stepForChangeImg": [
+      0,
+      12,
+      24,
+      36,
+      48,
+      60
+    ],
+    "isDead": false,
+    "minimalDaysCount": 5,
+    "treeCost": 1000,
+    "isInProgress": false,
+    "affiramtionsRepeatCount": 30,
+    "availableAffirmationsPerDay": 2,
+    "availableBreathPerDay": 1,
+    "treeModel": {
+      "arrOfFiles": [
+        "Willowa_01.gif",
+        "Willowa_idle_01.gif",
+        "Willowa_02.gif",
+        "Willowa_idle_02.gif",
+        "Willowa_03.gif",
+        "Willowa_idle_03.gif",
+        "Willowa_04.gif",
+        "Willowa_idle_04.gif",
+        "Willowa_05.gif",
+        "Willowa_idle_05.gif",
+        "Willowa_06.gif",
+        "Willowa_idle_06.gif",
+        "Willowa_fin.gif"
+      ],
+      "stageCount": 6,
+      "growDurations": [
+        1.2,
+        0.8,
+        0.8,
+        1,
+        1.3,
+        1.3,
+        2.5
+      ],
+      "name": "Willowa",
+      "completedImgName": "WillowaCompleted",
+      "mainImgName": "Willowa"
+    },
+    "isComplete": false,
+    "seedsRewardCount": 100
+  },
+  {
+    "id": 1000,
+    "breathRepeatCount": 10,
+    "stepForChangeImg": [
+      0,
+      4,
+      8,
+      12,
+      16,
+      20
+    ],
+    "isDead": false,
+    "minimalDaysCount": 5,
+    "treeCost": 0,
+    "isInProgress": false,
+    "affiramtionsRepeatCount": 10,
+    "availableAffirmationsPerDay": 2,
+    "availableBreathPerDay": 1,
+    "treeModel": {
+      "arrOfFiles": [
+        "Palm_01.gif",
+        "Palm_01_idle_01.gif",
+        "Palm_02.gif",
+        "Palm_01_idle_02.gif",
+        "Palm_03.gif",
+        "Palm_01_idle_03.gif",
+        "Palm_04.gif",
+        "Palm_01_idle_04.gif",
+        "Palm_05.gif",
+        "Palm_01_idle_05.gif",
+        "Palm_06.gif",
+        "Palm_01_idle_06.gif",
+        "Palm_01_fin.gif"
+      ],
+      "stageCount": 6,
+      "growDurations": [
+        2,
+        2,
+        1.8,
+        1.88,
+        2,
+        2.6,
+        3.16
+      ],
+      "name": "Palmara",
+      "completedImgName": "Palmara",
+      "mainImgName": "PalmiraIc"
+    },
+    "isComplete": false,
+    "seedsRewardCount": 50
+  }
+]
