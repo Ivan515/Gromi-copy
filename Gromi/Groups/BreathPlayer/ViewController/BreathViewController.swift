@@ -10,7 +10,7 @@ import AVKit
 
 class BreathViewController: UIViewController {
     
-    @IBOutlet weak var animationView: BreathAnimationView!
+    @IBOutlet weak var animationView: FocusAnimation!
     @IBOutlet weak var infoView: BreathInfoView!
     @IBOutlet weak var setCountView: BreathSetView!
     @IBOutlet weak var breathPlayerView: PlayerView!
