@@ -7,14 +7,16 @@
 
 import UIKit
 import AVKit
+import AVFoundation
 
-protocol OnboardingDelegate: class {
+protocol OnboardingDelegate: AnyObject {
     func affirmationIsDone()
     func breathIsDone()
 }
 
 class AffirmationPlayerViewController: UIViewController {
     
+    @IBOutlet weak var titleLbl: UILabel!
     @IBOutlet weak var affirmationView: UIView!
     @IBOutlet weak var affirmationImg: UIImageView!
     @IBOutlet weak var playerView: PlayerView!
@@ -25,6 +27,10 @@ class AffirmationPlayerViewController: UIViewController {
     @IBOutlet weak var tempCloseBtn: UIButton!
     @IBOutlet weak var topBarView: UIView!
     
+    @IBOutlet weak var setsView: BreathSetView!
+    @IBOutlet weak var durationLbl: UILabel!
+    @IBOutlet weak var timeLbl: UILabel!
+    
     @IBOutlet weak var centerViewHConstraint: NSLayoutConstraint! //-120
     @IBOutlet weak var topViewConstraint: NSLayoutConstraint!
     
@@ -34,12 +40,19 @@ class AffirmationPlayerViewController: UIViewController {
     private var reader: ReaderModel!
     
     private var timer: Timer?
+    private var timerForMakeTime: Timer?
     
     private var isFirst = true
     
     var isTask: Bool = false
     
     var isOnboard = false
+    
+    private var currentSetCount = 1
+    private var trackDurationSeconds = 0
+    private var currentSecond = 0
+    
+    private var v: UIView
     
     private var isNeedUpdateWithTaskComplete = false
     
@@ -71,10 +84,7 @@ class AffirmationPlayerViewController: UIViewController {
         timer = nil
         
         if isNeedUpdateWithTaskComplete {
-//            TaskManager.shared.affrmationLissened()
             delegate?.affirmationIsDone()
-//            let value = UserDefaults.standard.get(key: .taskCountAffirmations) as? Int ?? 0
-//            UserDefaults.standard.save(value: value + 1 , key: .taskCountAffirmations)
             NotificationCenter.default.post(name: .progressChanged, object: nil)
         }
     }
@@ -93,7 +103,6 @@ class AffirmationPlayerViewController: UIViewController {
     @IBAction func settingsAction(_ sender: Any) {
         topViewConstraint.constant = -200
         view.animate()
-//        player?.pause()
         
         let vc = AffirmationsSettingsViewController.loadFromNib()
         vc.delegate = self
@@ -111,54 +120,60 @@ class AffirmationPlayerViewController: UIViewController {
         }))
         alert.addAction(UIAlertAction(title: "Cancel".localized, style: .default, handler: nil))
         present(alert, animated: true, completion: nil)
-        
     }
 
 }
 
 extension AffirmationPlayerViewController {
     func configure() {
-//        viewWithImg.baseConfig()
         readerPhotoImg.makeRound()
         configureReaderPhoto()
         view.backgroundColor = .mainColor
         
         affirmationView.baseConfig(isRound: true)
         
-        player = PlayerManager(mode: .affirmation)
-        player?.delegate = self
-        
         affirmationImg.image = model.image
         
-        player?.playSound(fileName: model.makeFilePath())
-        player?.setVolume(value: 0.5)
-        
         playerView.delegate = self
-        let time = player?.getTimeDuration(fileName: model.makeFilePath())
-        let seconds = Int(time ?? 0)
+        let time = getTimeDuration(fileName: model.makeFilePath())
+        let seconds = Int(time)
+        trackDurationSeconds = seconds
+        currentSecond = seconds
         playerView.configure(title: model.title.name.localized, totalSeconds: seconds, mode: .affirmation)
-        hiddenState(isAnimation: false)
+//        hiddenState(isAnimation: false)
         
-        let v = UIView()
-        v.frame = view.frame
-        v.isUserInteractionEnabled = true
-        view.insertSubview(v, at: view.subviews.count - 3)
-
-        let tap = UITapGestureRecognizer(target: self, action: #selector(tapSelf))
-        v.addGestureRecognizer(tap)
+        durationLbl.textColor = .affirmationsColor
+        updateTimeString()
+        
+        timeLbl.text = "Time".localized
+        
+        titleLbl.font = UIFont.systemFont(ofSize: 28, weight: .bold)
+        titleLbl.textColor = .affirmationsColor
+        titleLbl.text = model.title.name.localized
+        
+        setsView.affirmationsState()
+        setsView.delegate = self
     }
     
     @objc func tapSelf() {
-        tempCloseBtn.alpha = 1
-        UIView.animate(withDuration: 1) {
-            self.topBarView.alpha = 1
-            self.playerView.alpha = 1
-            self.centerViewHConstraint.constant = -120
-            self.view.layoutIfNeeded()
-        } completion: { _ in
+        showHidden {
             DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
                 self.hiddenState(isAnimation: true)
             }
+        }
+    }
+    
+    func showHidden(completion: @escaping (() -> ())) {
+        tempCloseBtn.alpha = 1
+        UIView.animate(withDuration: 1) {
+            self.topBarView.alpha = 1
+//            self.playerView.alpha = 1
+//            self.centerViewHConstraint.constant = -120
+            self.titleLbl.alpha = 1
+//            self.setsView.alpha = 1
+            self.view.layoutIfNeeded()
+        } completion: { _ in
+            completion()
         }
 
     }
@@ -167,48 +182,59 @@ extension AffirmationPlayerViewController {
         tempCloseBtn.alpha = 0
         UIView.animate(withDuration: 1.5) {
             self.topBarView.alpha = 0
-            self.playerView.alpha = 0
-            self.centerViewHConstraint.constant = 0
+//            self.playerView.alpha = 0
+//            self.centerViewHConstraint.constant = 0
+            self.setsView.alpha = 0
+            self.titleLbl.alpha = 0
             if isAnimation {
             self.view.layoutIfNeeded()
             }
         }
     }
     
+    
     func configureReaderPhoto() {
         let readerId = UserDefaults.standard.get(key: .selectedVoiceId) as! String
         reader = GetReaders(id: readerId).first(where: {$0.id.rawValue == readerId})
-        
-//        readerPhotoImg.image = reader.photo
     }
     
     
     func addCircless() {
         let fCircle = UIView()
         fCircle.frame.size = affirmationView.frame.size
-//        fCircle.center = affirmationView.center
+
         fCircle.backgroundColor = .clear
         fCircle.makeRound()
         fCircle.layer.borderWidth = 1
         fCircle.layer.borderColor = UIColor.white.cgColor
-//        view.addSubview(fCircle)
+
         affirmationView.addSubview(fCircle)
         fCircle.pulse(scale: 1.3)
         
         let secCircle = UIView()
         secCircle.frame.size = affirmationView.frame.size
-//        secCircle.center = affirmationView.center
+
         secCircle.backgroundColor = .clear
         secCircle.makeRound()
         secCircle.layer.borderWidth = 1
         secCircle.layer.borderColor = UIColor.white.withAlphaComponent(0.6).cgColor
-//        view.addSubview(secCircle)
+
         affirmationView.addSubview(secCircle)
         secCircle.pulse(scale: 1.7)
     }
     
     func topViewVisibility(isShow: Bool) {
         
+    }
+    
+    func addTapForHide() {
+        v = UIView()
+        v.frame = view.frame
+        v.isUserInteractionEnabled = true
+        view.insertSubview(v, at: view.subviews.count - 7)
+
+        let tap = UITapGestureRecognizer(target: self, action: #selector(tapSelf))
+        v.addGestureRecognizer(tap)
     }
     
     func openWellDone() {
@@ -222,10 +248,20 @@ extension AffirmationPlayerViewController {
 }
 
 // MARK: -
-// MARK: - Delegates
+// MARK: - PlayerDelegate
 
 extension AffirmationPlayerViewController: PlayerDelegate {
     func finishPlay(fileName: String) {
+        currentSetCount -= 1
+        if currentSetCount > 0 {
+            player?.stopAction()
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
+                self.player?.playSound(fileName: self.model.makeFilePath())
+            }
+            return
+        }
+        currentSecond -= 1
+        updateTimeString()
         if UIApplication.topViewController() != self {
             UIApplication.topViewController()?.dismiss(animated: true, completion: nil)
         }
@@ -267,18 +303,39 @@ extension AffirmationPlayerViewController: PlayerDelegate {
     func progressChanged(value: Float, currentTime: Double) {
         let time = Int(currentTime)
         playerView.update(currentSecond: time, progress: value)
+        currentSecond -= 1
+        updateTimeString()
     }
 }
+
+// MARK: -
+// MARK: - Play view delegate
 
 extension AffirmationPlayerViewController: PlayerViewDelegate {
     func chnageState(isPlaing: Bool, isReplay: Bool) {
         if isReplay {
-//            player?.play()
             play()
             player?.playSound(fileName: model.makeFilePath())
             return
         }
-        isPlaing ? player?.play() : player?.pause()
+        guard let player = player else {
+            player = PlayerManager(mode: .affirmation)
+            player?.delegate = self
+            player?.playSound(fileName: model.makeFilePath())
+            player?.setVolume(value: 0.5)
+            addTapForHide()
+            hiddenState(isAnimation: true)
+            return
+        }
+        isPlaing ? player.play() : player.pause()
+        v.isUserInteractionEnabled = isPlaing
+        if isPlaing == false {
+            showHidden {
+                
+            }
+        } else {
+            hiddenState(isAnimation: true)
+        }
     }
     
     func pause() {
@@ -287,10 +344,12 @@ extension AffirmationPlayerViewController: PlayerViewDelegate {
     }
     
     func play() {
-//        addCircless()
         timer = Timer.scheduledTimer(timeInterval: 2, target: self, selector: #selector(timerAction), userInfo: nil, repeats: true)
     }
 }
+
+// MARK: -
+// MARK: - Settings
 
 extension AffirmationPlayerViewController: AffirmationsSettingsDelegate {
     func showDefState() {
@@ -316,5 +375,25 @@ extension AffirmationPlayerViewController: AffirmationsSettingsDelegate {
         let time = player?.getTimeDuration(fileName: self.model.makeFilePath())
         let timeInt = Int(time ?? 0)
         playerView.updateTotalTime(seconds: timeInt)
+    }
+}
+
+extension AffirmationPlayerViewController: BreathSetDelegate {
+    func setCountChanged(newCount: Int) {
+        currentSetCount = newCount
+        let allTrackSeconnds = Int(trackDurationSeconds * currentSetCount)
+        currentSecond = allTrackSeconnds + newCount - 1
+        updateTimeString()
+    }
+    
+    func getTimeDuration(fileName: String) -> TimeInterval {
+        guard let url = Bundle.main.url(forResource: fileName, withExtension: "mp3") else { return 0 }
+        let audioPlayer = try? AVAudioPlayer(contentsOf: url, fileTypeHint: AVFileType.mp3.rawValue)
+        return audioPlayer?.duration ?? 0
+    }
+    
+    func updateTimeString() {
+        let t = currentSecond.secondsToMinutesSeconds()
+        durationLbl.text = "\(t.0):\(t.1)"
     }
 }

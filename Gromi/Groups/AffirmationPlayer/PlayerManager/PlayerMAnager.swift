@@ -49,7 +49,7 @@ class PlayerManager: NSObject {
     func playSound(fileName: String, ext: String = "mp3", breathSetsCount: Int = 0) {
         guard let url = Bundle.main.url(forResource: fileName, withExtension: ext) else { return }
         currentFileName = fileName
-        timer = Timer.scheduledTimer(timeInterval: 0.05, target: self, selector:
+        timer = Timer.scheduledTimer(timeInterval: 1, target: self, selector:
                                     #selector(timerAction), userInfo: nil, repeats: true)
         do {
             try AVAudioSession.sharedInstance().setCategory(.playback, mode: .default)
@@ -61,7 +61,7 @@ class PlayerManager: NSObject {
             player.delegate = self
 
             player.play()
-            player.numberOfLoops = breathSetsCount
+            player.numberOfLoops = breathSetsCount > 0 ? breathSetsCount - 1 : breathSetsCount
         } catch let error {
             print(error.localizedDescription)
         }

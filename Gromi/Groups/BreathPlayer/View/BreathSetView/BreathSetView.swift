@@ -7,7 +7,7 @@
 
 import UIKit
 
-protocol BreathSetDelegate: class {
+protocol BreathSetDelegate: AnyObject {
     func setCountChanged(newCount: Int)
 }
 
@@ -54,6 +54,11 @@ class BreathSetView: BaseNibView {
         plusIc.image = setCount < 10 ? R.image.plus() : R.image.grayPlus()
         
         delegate?.setCountChanged(newCount: setCount)
+    }
+    
+    func affirmationsState() {
+        plusIc.tintColor = .affirmationsColor
+        minusIc.tintColor = .affirmationsColor
     }
 }
 

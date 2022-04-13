@@ -7,7 +7,7 @@
 
 import UIKit
 
-protocol PlayerViewDelegate: class {
+protocol PlayerViewDelegate: AnyObject {
     func chnageState(isPlaing: Bool, isReplay: Bool)
 }
 
@@ -45,7 +45,7 @@ class PlayerView: BaseNibView {
     @IBOutlet weak var currentTimeLbl: UILabel!
     @IBOutlet weak var totalTimeLbl: UILabel!
     
-    private var state: State = .plaing
+    private var state: State = .pause
     
     weak var delegate: PlayerViewDelegate?
     
@@ -78,6 +78,12 @@ class PlayerView: BaseNibView {
 extension PlayerView {
     func configure(title: String, totalSeconds: Int, mode: Mode = .affirmation) {
         let time = totalSeconds.secondsToMinutesSeconds()
+        if mode == .affirmation {
+            titleLbl.isHidden = true
+            progressView.isHidden = true
+            totalTimeLbl.isHidden = true
+            currentTimeLbl.isHidden = true
+        }
         titleLbl.configure(config: .viewControllerTitle)
         progressView.progressTintColor = mode.color
         titleLbl.text = title
