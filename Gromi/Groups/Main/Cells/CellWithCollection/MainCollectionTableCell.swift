@@ -26,7 +26,7 @@ enum ContentState {
     }
 }
 
-protocol CollectionDelegate: class {
+protocol CollectionDelegate: AnyObject {
     func seeAllAction(state: ContentState)
     func playAffirmation(model: AffirmationModel)
     func openBreathing(model: BreathBaseModel)

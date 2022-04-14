@@ -7,7 +7,7 @@
 
 import UIKit
 
-protocol SettingsPersonalDelegate: class {
+protocol SettingsPersonalDelegate: AnyObject {
     func openProfile()
     func openChangeLanguage(isLang: Bool)
     func openNotifications()

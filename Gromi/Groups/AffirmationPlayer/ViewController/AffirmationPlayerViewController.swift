@@ -52,20 +52,20 @@ class AffirmationPlayerViewController: UIViewController {
     private var trackDurationSeconds = 0
     private var currentSecond = 0
     
-    private var v: UIView
+    private var v: UIView!
     
     private var isNeedUpdateWithTaskComplete = false
     
     weak var delegate: OnboardingDelegate?
     
-
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         UIApplication.shared.isIdleTimerDisabled = true
         navigationController?.setNavigationBarHidden(true, animated: false)
         configure()
         timer = Timer.scheduledTimer(timeInterval: 2, target: self, selector: #selector(timerAction), userInfo: nil, repeats: true)
-
+        
         AnalyticsManager.shared.logEvent(name: "Affirmations", properties: ["\(model.title.name)": "Push play"])
         AnalyticsManager.shared.logEvent(name: "Affirmations", properties: ["Task": isTask])
         AnalyticsManager.shared.logEvent(name: "Affirmations", properties: ["Task": "Start"])
@@ -115,13 +115,13 @@ class AffirmationPlayerViewController: UIViewController {
     @IBAction func closeAction(_ sender: Any) {
         let alert = alert(title: "Quit_session".localized, message: "Quit_session_af".localized)
         alert.addAction(UIAlertAction(title: "Ok".localized, style: .default, handler: { _ in
-//            self.isForceClose = true
+            //            self.isForceClose = true
             self.dismiss(animated: true, completion: nil)
         }))
         alert.addAction(UIAlertAction(title: "Cancel".localized, style: .default, handler: nil))
         present(alert, animated: true, completion: nil)
     }
-
+    
 }
 
 extension AffirmationPlayerViewController {
@@ -133,14 +133,14 @@ extension AffirmationPlayerViewController {
         affirmationView.baseConfig(isRound: true)
         
         affirmationImg.image = model.image
-        
+         
         playerView.delegate = self
         let time = getTimeDuration(fileName: model.makeFilePath())
         let seconds = Int(time)
         trackDurationSeconds = seconds
         currentSecond = seconds
         playerView.configure(title: model.title.name.localized, totalSeconds: seconds, mode: .affirmation)
-//        hiddenState(isAnimation: false)
+        //        hiddenState(isAnimation: false)
         
         durationLbl.textColor = .affirmationsColor
         updateTimeString()
@@ -167,27 +167,27 @@ extension AffirmationPlayerViewController {
         tempCloseBtn.alpha = 1
         UIView.animate(withDuration: 1) {
             self.topBarView.alpha = 1
-//            self.playerView.alpha = 1
-//            self.centerViewHConstraint.constant = -120
+            //            self.playerView.alpha = 1
+            //            self.centerViewHConstraint.constant = -120
             self.titleLbl.alpha = 1
-//            self.setsView.alpha = 1
+            //            self.setsView.alpha = 1
             self.view.layoutIfNeeded()
         } completion: { _ in
             completion()
         }
-
+        
     }
     
     func hiddenState(isAnimation: Bool) {
         tempCloseBtn.alpha = 0
         UIView.animate(withDuration: 1.5) {
             self.topBarView.alpha = 0
-//            self.playerView.alpha = 0
-//            self.centerViewHConstraint.constant = 0
+            //            self.playerView.alpha = 0
+            //            self.centerViewHConstraint.constant = 0
             self.setsView.alpha = 0
             self.titleLbl.alpha = 0
             if isAnimation {
-            self.view.layoutIfNeeded()
+                self.view.layoutIfNeeded()
             }
         }
     }
@@ -202,23 +202,23 @@ extension AffirmationPlayerViewController {
     func addCircless() {
         let fCircle = UIView()
         fCircle.frame.size = affirmationView.frame.size
-
+        
         fCircle.backgroundColor = .clear
         fCircle.makeRound()
         fCircle.layer.borderWidth = 1
         fCircle.layer.borderColor = UIColor.white.cgColor
-
+        
         affirmationView.addSubview(fCircle)
         fCircle.pulse(scale: 1.3)
         
         let secCircle = UIView()
         secCircle.frame.size = affirmationView.frame.size
-
+        
         secCircle.backgroundColor = .clear
         secCircle.makeRound()
         secCircle.layer.borderWidth = 1
         secCircle.layer.borderColor = UIColor.white.withAlphaComponent(0.6).cgColor
-
+        
         affirmationView.addSubview(secCircle)
         secCircle.pulse(scale: 1.7)
     }
@@ -232,7 +232,7 @@ extension AffirmationPlayerViewController {
         v.frame = view.frame
         v.isUserInteractionEnabled = true
         view.insertSubview(v, at: view.subviews.count - 7)
-
+        
         let tap = UITapGestureRecognizer(target: self, action: #selector(tapSelf))
         v.addGestureRecognizer(tap)
     }
@@ -280,7 +280,7 @@ extension AffirmationPlayerViewController: PlayerDelegate {
         let completedAF = UserDefaults.standard.get(key: .taskCountAffirmations) ?? 0
         let task = DatabaseManager.shared.getInProgressTask()
         let allTaskCount = task?.affiramtionsRepeatCount ?? 0
-//        AnalyticsManager.shared.logEvent(name: "Affirmations", properties: ["\(completedAF)": "\(allTaskCount)"])
+        //        AnalyticsManager.shared.logEvent(name: "Affirmations", properties: ["\(completedAF)": "\(allTaskCount)"])
         AnalyticsManager.shared.logEvent(name: "Affirmations", properties: ["Done": "\(completedAF) - \(allTaskCount)"])//Analytycs#
         
         if isOnboard { AnalyticsManager.shared.logEvent(name: "Tutorial", properties: ["Affirmation_task":"Finished"])} //Analytycs#
