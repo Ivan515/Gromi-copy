@@ -429,6 +429,8 @@
 		ABEDC555276B465000A81032 /* HardUpdateViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = ABEDC553276B465000A81032 /* HardUpdateViewController.xib */; };
 		ABEFD38827EAFF5600595653 /* NoSeedsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABEFD38627EAFF5600595653 /* NoSeedsViewController.swift */; };
 		ABEFD38927EAFF5600595653 /* NoSeedsViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = ABEFD38727EAFF5600595653 /* NoSeedsViewController.xib */; };
+		ABF028102808628A005F77AC /* OneFeatureView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABF0280F2808628A005F77AC /* OneFeatureView.swift */; };
+		ABF0281228086290005F77AC /* OneFeatureView.xib in Resources */ = {isa = PBXBuildFile; fileRef = ABF0281128086290005F77AC /* OneFeatureView.xib */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -862,6 +864,8 @@
 		ABEDC553276B465000A81032 /* HardUpdateViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = HardUpdateViewController.xib; sourceTree = "<group>"; };
 		ABEFD38627EAFF5600595653 /* NoSeedsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoSeedsViewController.swift; sourceTree = "<group>"; };
 		ABEFD38727EAFF5600595653 /* NoSeedsViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = NoSeedsViewController.xib; sourceTree = "<group>"; };
+		ABF0280F2808628A005F77AC /* OneFeatureView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OneFeatureView.swift; sourceTree = "<group>"; };
+		ABF0281128086290005F77AC /* OneFeatureView.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = OneFeatureView.xib; sourceTree = "<group>"; };
 		C2B846B7075945774FE7C517 /* Pods-Gromi.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Gromi.debug.xcconfig"; path = "Target Support Files/Pods-Gromi/Pods-Gromi.debug.xcconfig"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -2470,6 +2474,7 @@
 		ABCF686F27BCE75300433C45 /* Paywall */ = {
 			isa = PBXGroup;
 			children = (
+				ABF0280E28086278005F77AC /* FeatureView */,
 				ABCF687527BCF23A00433C45 /* View */,
 				ABCF687027BCE75900433C45 /* ViewController */,
 			);
@@ -2679,6 +2684,15 @@
 			path = ViewController;
 			sourceTree = "<group>";
 		};
+		ABF0280E28086278005F77AC /* FeatureView */ = {
+			isa = PBXGroup;
+			children = (
+				ABF0280F2808628A005F77AC /* OneFeatureView.swift */,
+				ABF0281128086290005F77AC /* OneFeatureView.xib */,
+			);
+			path = FeatureView;
+			sourceTree = "<group>";
+		};
 		ABF155502774955200DAFE04 /* SDK */ = {
 			isa = PBXGroup;
 			children = (
@@ -2779,6 +2793,7 @@
 				AB32B78F27143AD300EEF591 /* OnboardCollectionCellV2.xib in Resources */,
 				ABDA03FE27E3C63200A8E549 /* CollectAllViewController.xib in Resources */,
 				AB3A24E925DE77AE00755EC7 /* StatisticsViewController.xib in Resources */,
+				ABF0281228086290005F77AC /* OneFeatureView.xib in Resources */,
 				AB3A24A825DAB35200755EC7 /* af_en3_017_Creator of life.mp3 in Resources */,
 				AB460C0B27C7BF5C00EDE0AC /* Palm_02.gif in Resources */,
 				AB3DA06D27905E06003D3F2D /* OnboardingBreathCollectionCell.xib in Resources */,
@@ -3246,6 +3261,7 @@
 				ABD8074C25E559E5001989C6 /* YourTableCell.swift in Sources */,
 				ABCF687327BCE76B00433C45 /* PaywallViewController.swift in Sources */,
 				AB20E5F025EF8E0D00159F06 /* InfoView.swift in Sources */,
+				ABF028102808628A005F77AC /* OneFeatureView.swift in Sources */,
 				AB3A250525DEC1F600755EC7 /* AffirmationViewModel.swift in Sources */,
 				AB3FC8BE2604DAB700F0A36B /* TaskViewController.swift in Sources */,
 				AB8D014D26035C43006D6686 /* TitleInfoCollectionCell.swift in Sources */,

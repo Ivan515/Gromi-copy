@@ -190,6 +190,7 @@ extension UIView {
         firstLayer.shadowOffset = .zero
         firstLayer.shadowOpacity = blackOpacity
         firstLayer.shadowColor = UIColor.darkShadowColor.cgColor
+        firstLayer.cornerRadius = layer.cornerRadius
 //        firstLayer.cornerRadius = 100
         
         
@@ -208,6 +209,7 @@ extension UIView {
         secLayer.shadowOffset = .zero
         secLayer.shadowOpacity = 1
         secLayer.shadowColor = UIColor.white.withAlphaComponent(0.9).cgColor
+        secLayer.cornerRadius = layer.cornerRadius
         
         
         layer.insertSublayer(secLayer, at: 1)

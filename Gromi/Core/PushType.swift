@@ -15,6 +15,7 @@ enum PushType {
     case taskBreak
     case deadReminder // скоро засохнет
     case deadPush // уже засохло
+    case trialRemider
     
     var id: String {
         switch self {
@@ -25,6 +26,7 @@ enum PushType {
         case .taskBreak: return "TaskBreak"
         case .deadReminder: return "DeadReminder"
         case .deadPush: return "DeadPush"
+        case .trialRemider: return "TrialRemider"
         }
     }
     
@@ -113,7 +115,9 @@ enum PushType {
                 rand = arr.randomElement()!
             }
             return (rand.first!, rand.last!)
+        default: return ("", "")
         }
+        
         return ("", "")
     }
     
@@ -166,6 +170,7 @@ enum PushType {
             }
             UserDefaults.standard.save(value: value, key: .deadPushTitle1)
             return false
+        default: return false
         }
         return true
     }

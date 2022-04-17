@@ -89,7 +89,7 @@ enum UserDefaultKeys: String {
     case paywallAutoShow = "paywallAutoShow"
     
     case palmOfferMinutes = "palmOfferMinutes"  // оставшиеся минуты предложения
-    case closeDate = "closeDate"
+    case closeDate = "closeDate"                // дата закрытия
     
     
     // MARK: -

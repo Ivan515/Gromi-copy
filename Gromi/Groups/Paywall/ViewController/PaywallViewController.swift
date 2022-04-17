@@ -19,11 +19,7 @@ class PaywallViewController: UIViewController {
     
     @IBOutlet weak var titleLbl: UILabel!
     @IBOutlet weak var rusTitleLbl: UILabel!
-    
-    @IBOutlet weak var adLbl1: UILabel!
-    @IBOutlet weak var adLbl2: UILabel!
-    @IBOutlet weak var adLbl3: UILabel!
-    
+
     @IBOutlet weak var priceLbl: UILabel!
     
     @IBOutlet weak var continueBtn: UIButton!
@@ -31,17 +27,25 @@ class PaywallViewController: UIViewController {
     @IBOutlet weak var restoreView: PaywallRestoreView!
     
     @IBOutlet weak var crownEN: UIImageView!
-    @IBOutlet weak var crownRU: UIImageView!
-    
     
     @IBOutlet weak var closeView: UIView!
     
+    @IBOutlet weak var feature1: OneFeatureView!
+    @IBOutlet weak var feature2: OneFeatureView!
+    @IBOutlet weak var feature3: OneFeatureView!
+    @IBOutlet weak var feature4: OneFeatureView!
+    @IBOutlet weak var feature5: OneFeatureView!
+    @IBOutlet weak var feature6: OneFeatureView!
+    
+    @IBOutlet weak var reminderLbl: UILabel!
+    @IBOutlet weak var reminderSwitch: UISwitch!
+    @IBOutlet weak var trialLbl: UILabel!
+    
+    @IBOutlet weak var topDescrLbl: UILabel!
+    
+    
     @IBOutlet weak var circleHeight: NSLayoutConstraint!
-    @IBOutlet weak var treeHeight: NSLayoutConstraint!
     @IBOutlet weak var topViewHeight: NSLayoutConstraint!
-    @IBOutlet weak var startTopConstraint: NSLayoutConstraint!
-    @IBOutlet weak var startBotConstraint: NSLayoutConstraint!
-    @IBOutlet weak var btnTopConstraint: NSLayoutConstraint!
     
     @IBOutlet weak var spiner: UIActivityIndicatorView!
     
@@ -62,12 +66,16 @@ class PaywallViewController: UIViewController {
     override func viewDidLayoutSubviews() {
         super.viewDidLayoutSubviews()
         if isFirst == false {return}
-        topView.layer.addSublayer(makeGradient(forView: topView))
+        topView.layer.addSublayer(makeGradient(forView: topView,
+                                               colors: [UIColor("09BDD6").cgColor, UIColor("1D68D9").cgColor],
+                                               locations: [0.4, 0.9]))
         
-        let circleGradient = makeGradient(forView: topCircle)
+        let circleGradient = makeGradient(forView: topCircle,
+                                          colors: [ UIColor("09BDD6").cgColor, UIColor("1D68D9").cgColor],
+                                          locations: [0.0, 0.6])
         circleGradient.cornerRadius = topCircle.frame.height / 2
         topCircle.layer.addSublayer(circleGradient)
-        
+         
         continueBackView.configureSmallShadow()
         isFirst = false
     }
@@ -81,6 +89,7 @@ class PaywallViewController: UIViewController {
         }
         dismiss(animated: true)
     }
+     
     
     @IBAction func continueAction(_ sender: Any) {
         guard let p = product else { return }
@@ -159,6 +168,22 @@ class PaywallViewController: UIViewController {
 
     }
     
+    @IBAction func remiderAction(_ sender: Any) {
+        let isPushEnabled = UserDefaults.standard.get(key: .pushIsEnabled) as? Bool ?? false
+        if isPushEnabled == true { return }
+        
+        guard let settingsUrl = URL(string: UIApplication.openSettingsURLString) else {
+            return
+        }
+        
+        if UIApplication.shared.canOpenURL(settingsUrl) {
+            UIApplication.shared.open(settingsUrl, completionHandler: { (success) in
+                print("Settings opened: \(success)") // Prints
+            })
+        }
+    }
+    
+    
     func accepted() {
         if isOnboard {
             AnalyticsManager.shared.logEvent(name: "PayWall", properties: ["Onboarding": "Done"])
@@ -173,12 +198,27 @@ class PaywallViewController: UIViewController {
             AnalyticsManager.shared.logEvent(name: "PayWall", properties: ["Go Premium": "Done"])
         }
         
+        
+        configureTrialReminder()
         UserDefaults.standard.save(value: true, key: .premium)
         view.window!.rootViewController?.dismiss(animated: true, completion: {
             let top = UIApplication.topViewController()
             top?.tabBarController?.selectedIndex = 0
             top?.viewWillAppear(true)
         })
+    }
+    
+    func configureTrialReminder() {
+        if reminderSwitch.isOn == false {
+            return
+        }
+        let remindDate = Calendar.current.date(byAdding: .hour, value: 67, to: Date())!
+        let appDel = UIApplication.shared.delegate as! AppDelegate
+        appDel.configureLocalNotifications(type: .trialRemider,
+                                           date: remindDate,
+                                           repeats: false,
+                                           title: "TrialEndTitle".localized,
+                                           text: "TriallEndText".localized)
     }
 
 }
@@ -187,16 +227,18 @@ extension PaywallViewController {
     func configure() {
         configureConstraints()
         view.clipsToBounds = true
+        view.backgroundColor = .mainColor
+        
         
         spiner.hidesWhenStopped = true
         spiner.stopAnimating()
         
-        view.backgroundColor = UIColor(red: 0.9, green: 0.9, blue: 0.9, alpha: 1)
+        
         restoreView.backgroundColor = .clear
         
-//        topRoundView.layer.cornerRadius = 120
+
         topRoundView.layer.cornerRadius = 270
-        topRoundView.backgroundColor = UIColor(red: 0.9, green: 0.9, blue: 0.9, alpha: 1)
+        topRoundView.backgroundColor = .mainColor
         
         topCircle.makeRound()
         
@@ -206,22 +248,18 @@ extension PaywallViewController {
         continueBtn.setTitle("Continue".localized, for: .normal)
         continueBtn.setTitleColor(.white, for: .normal)
         
-//        titleLbl.text = "Go Premium"
-//
-//        rusTitleLbl.text = "Премиум"
-        
         let gradient = getGradientLayer(bounds: titleLbl.bounds)
         titleLbl.textColor = gradientColor(bounds: titleLbl.bounds, gradientLayer: gradient)
         
         let gradient2 = getGradientLayer(bounds: rusTitleLbl.bounds)
         rusTitleLbl.textColor = gradientColor(bounds: rusTitleLbl.bounds, gradientLayer: gradient2)
         
-        adLbl1.text = "Feature1".localized
-        adLbl2.text = "Feature2".localized
-        adLbl3.text = "Feature3".localized
+        let gradient3 = getGradientLayer(bounds: trialLbl.bounds)
+        trialLbl.textColor = gradientColor(bounds: trialLbl.bounds, gradientLayer: gradient3)
+        trialLbl.text = "TrialText".localized.uppercased()
         
         priceLbl.text = "PriceForWeek".localized(arguments: ["\(IAPManager.shared.getPriceFormatted(for: product!) ?? "")"])
-        priceLbl.font = UIFont.systemFont(ofSize: 16, weight: .semibold)
+        priceLbl.font = UIFont.systemFont(ofSize: 15, weight: .regular)
         
         restoreBtn.titleLabel?.font = UIFont.systemFont(ofSize: 14, weight: .medium)
         restoreBtn.setTitle("Restore".localized, for: .normal)
@@ -232,29 +270,45 @@ extension PaywallViewController {
         titleLbl.isHidden = lang != "en"
         rusTitleLbl.isHidden = lang == "en"
         
-        crownEN.isHidden = lang != "en"
-        crownRU.isHidden = lang == "en"
-        
         closeView.isHidden = true
+        closeView.alpha = 0.5
+        
         
         DispatchQueue.main.asyncAfter(deadline: .now() + 4) {
             self.closeView.isHidden = false
         }
+        
+        feature1.set(img: UIImage(named: "Feature1")!, title: "Affirmations".localized)
+        feature2.set(img: UIImage(named: "Feature2")!, title: "Breath".localized)
+        feature3.set(img: UIImage(named: "Feature3")!, title: "Tasks".localized)
+        feature4.set(img: UIImage(named: "Feature4")!, title: "Seeds".localized)
+        feature5.set(img: UIImage(named: "Feature5")!, title: "Trees".localized)
+        feature6.set(img: UIImage(named: "Feature6")!, title: "Progress".localized)
+        
+        reminderSwitch.backgroundColor = .mainColor
+        reminderSwitch.onTintColor = UIColor("007AFF")
+        let isPushEnabled = UserDefaults.standard.get(key: .pushIsEnabled) as? Bool ?? false
+        reminderSwitch.isOn = isPushEnabled
+        
+        reminderLbl.font = UIFont.systemFont(ofSize: 15, weight: .medium)
+        reminderLbl.textColor = UIColor("7987A2")
+        reminderLbl.text = "TrialReminder".localized
+        
+        topDescrLbl.textColor = UIColor("23314B")
+        topDescrLbl.font = UIFont.systemFont(ofSize: 16, weight: .bold)
+        topDescrLbl.text = "Enjoy".localized
     }
     
     func configureConstraints() {
-        circleHeight .constant = SCREEN_SIZE.height > 800 ? 263 : 200
-        treeHeight.constant = SCREEN_SIZE.height > 800 ? 455 : 350
-        topViewHeight.constant = SCREEN_SIZE.height > 800 ? 350 : 255
-        startTopConstraint.constant = SCREEN_SIZE.height > 800 ? 30 : 15
-        startBotConstraint.constant = SCREEN_SIZE.height > 800 ? 25 : 13
-        btnTopConstraint.constant = SCREEN_SIZE.height > 800 ? 20 : 10
+        circleHeight .constant = 230//SCREEN_SIZE.height > 800 ? 263 : 200
+        topViewHeight.constant = 250//SCREEN_SIZE.height > 800 ? 350 : 255
     }
     
-    func makeGradient(forView: UIView) -> CAGradientLayer {
+    func makeGradient(forView: UIView, colors: [CGColor], locations: [NSNumber]) -> CAGradientLayer {
         let gradient = CAGradientLayer()
         gradient.frame =  CGRect(origin: CGPoint.zero, size: forView.frame.size)
-        gradient.colors =  [UIColor().hex("09BDD6").cgColor, UIColor().hex("1D68D9").cgColor]
+        gradient.locations = locations
+        gradient.colors = colors
         return gradient
     }
     
@@ -266,6 +320,7 @@ extension PaywallViewController {
         UIGraphicsEndImageContext()
         return UIColor(patternImage: image!)
     }
+    
     func getGradientLayer(bounds : CGRect) -> CAGradientLayer{
         let gradient = CAGradientLayer()
         gradient.frame = bounds
