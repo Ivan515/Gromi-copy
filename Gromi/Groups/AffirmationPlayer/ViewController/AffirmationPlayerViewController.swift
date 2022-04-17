@@ -252,7 +252,11 @@ extension AffirmationPlayerViewController {
 
 extension AffirmationPlayerViewController: PlayerDelegate {
     func finishPlay(fileName: String) {
-        currentSetCount -= 1
+        UIView.animate(withDuration: 0.3) {
+            self.playerView.alpha = 0
+        }
+
+        currentSetCount = currentSetCount > 0 ? currentSetCount - 1 : 0
         if currentSetCount > 0 {
             player?.stopAction()
             DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
@@ -260,7 +264,6 @@ extension AffirmationPlayerViewController: PlayerDelegate {
             }
             return
         }
-        currentSecond -= 1
         updateTimeString()
         if UIApplication.topViewController() != self {
             UIApplication.topViewController()?.dismiss(animated: true, completion: nil)
