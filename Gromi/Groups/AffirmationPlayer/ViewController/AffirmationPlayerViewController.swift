@@ -58,6 +58,8 @@ class AffirmationPlayerViewController: UIViewController {
     
     weak var delegate: OnboardingDelegate?
     
+    private var isPause = true
+    
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -166,7 +168,7 @@ extension AffirmationPlayerViewController {
         tempCloseBtn.alpha = 1
         UIView.animate(withDuration: 1) {
             self.topBarView.alpha = 1
-            //            self.playerView.alpha = 1
+            self.playerView.alpha = 1
             //            self.centerViewHConstraint.constant = -120
             self.titleLbl.alpha = 1
             //            self.setsView.alpha = 1
@@ -178,13 +180,13 @@ extension AffirmationPlayerViewController {
     }
     
     func hiddenState(isAnimation: Bool) {
+        if isPause {return}
         tempCloseBtn.alpha = 0
         UIView.animate(withDuration: 1.5) {
             self.topBarView.alpha = 0
-            //            self.playerView.alpha = 0
-            //            self.centerViewHConstraint.constant = 0
             self.setsView.alpha = 0
             self.titleLbl.alpha = 0
+            self.playerView.alpha = 0
             if isAnimation {
                 self.view.layoutIfNeeded()
             }
@@ -321,6 +323,7 @@ extension AffirmationPlayerViewController: PlayerViewDelegate {
             return
         }
         guard let player = player else {
+            isPause = false
             player = PlayerManager(mode: .affirmation)
             player?.delegate = self
             player?.playSound(fileName: model.makeFilePath())
@@ -332,6 +335,7 @@ extension AffirmationPlayerViewController: PlayerViewDelegate {
             return
         }
         isPlaing ? player.play() : player.pause()
+        isPause = !isPlaing
         v.isUserInteractionEnabled = isPlaing
         if isPlaing == false {
             showHidden {
