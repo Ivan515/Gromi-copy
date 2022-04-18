@@ -13,14 +13,6 @@ class MainTreeView: BaseNibView {
     
     @IBOutlet weak var bigCircleImgView: UIImageView!
     @IBOutlet weak var mainBackView: UIView!
-    @IBOutlet weak var backAffirmationsView: UIView!
-    @IBOutlet weak var backBreathView: UIView!
-    @IBOutlet weak var affirmationsLbl: UILabel!
-    @IBOutlet weak var breathLbl: UILabel!
-    @IBOutlet weak var affirmationsValueLbl: UILabel!
-    @IBOutlet weak var breathValueLbl: UILabel!
-    @IBOutlet weak var affirmCheckIcon: UIImageView!
-    @IBOutlet weak var breathCheckIcon: UIImageView!
     @IBOutlet weak var viewForAnimation: UIView!
     @IBOutlet weak var currentTaskLbl: UILabel!
     @IBOutlet weak var gifImageView: UIImageView!
@@ -31,15 +23,6 @@ class MainTreeView: BaseNibView {
     @IBOutlet weak var title: UILabel!
     @IBOutlet weak var descrLbl: UILabel!
     
-    @IBOutlet weak var tempAfBtn: UIButton!
-    @IBOutlet weak var tempBrBtn: UIButton!
-    
-    
-    @IBOutlet weak var progressAffirmation: KDCircularProgress!
-    @IBOutlet weak var progressBreath: KDCircularProgress!
-    
-    
-    @IBOutlet weak var oldBtns: UIView!
     @IBOutlet weak var newBtnsView: MainBtnsView!
     
     
@@ -52,7 +35,6 @@ class MainTreeView: BaseNibView {
     @IBOutlet weak var newBtnsBotConstraint: NSLayoutConstraint!
     
     @IBOutlet weak var deadBtnsTopConstraint: NSLayoutConstraint!
-    @IBOutlet weak var oldBtnsBotConstraint: NSLayoutConstraint!
     
     @IBOutlet weak var textTopConstraint: NSLayoutConstraint!
     
@@ -82,31 +64,20 @@ class MainTreeView: BaseNibView {
         super.awakeFromNib()
         configure()
     
-        let affirmTap = UITapGestureRecognizer(target: self, action: #selector(affirmTapAction))
-        progressAffirmation.addGestureRecognizer(affirmTap)
-        
-        let breathTap = UITapGestureRecognizer(target: self, action: #selector(breathTapAction))
-        progressBreath.addGestureRecognizer(breathTap)
-                
         gifImageView.makeRound()
-        
     }
     
     override func draw(_ rect: CGRect) {
         if isFirst == false {return}
-        configureProgressView(progressView: progressAffirmation, fillColor: #colorLiteral(red: 1, green: 0.434017539, blue: 0, alpha: 1))
-        configureProgressView(progressView: progressBreath, fillColor: #colorLiteral(red: 0, green: 0.4710169435, blue: 1, alpha: 1))
         
         progressTask.startAngle = 90
         progressTask.progressThickness = 0.3
         progressTask.trackColor = .clear
         
         progressTask.progressColors = makeProgressColor()
-//        progressTask.set(colors: UIColor("E778F9"), UIColor("20BCED")) //gradient
         progressTask.gradientRotateSpeed = 0.5
         progressTask.progressThickness = 0.3
         progressTask.glowMode = .noGlow
-//        progressTask.glowMode = .reverse // gradient
         progressTask.roundedCorners = true
         
         
@@ -167,12 +138,6 @@ class MainTreeView: BaseNibView {
         // tracker exp
         title.isHidden = isTrackerExp
         
-//        affirmationsValueLbl.text = "\(model.availableAffirmationsPerDay)"
-//        breathValueLbl.text = "\(model.availableBreathPerDay)"
-        
-        //no limits
-        affirmationsValueLbl.text = "\(model.affiramtionsRepeatCount)"
-        breathValueLbl.text = "\(model.breathRepeatCount)"
         
         currentTaskLbl.isHidden = false
         currentTaskLbl.text = model.treeModel!.name.localized
@@ -193,7 +158,6 @@ class MainTreeView: BaseNibView {
         }
         
         if model.isTreeDead() {
-//        if true {
             deadState()
             if model.isDead == false {
                 DatabaseManager.shared.saveIsDead(m: model)
@@ -207,9 +171,7 @@ class MainTreeView: BaseNibView {
     }
     
     func onReload() {
-        isFreeUserExpiriment = UserDefaults.standard.get(key: .isFreeUser) as? Bool ?? false
-        oldBtns.isHidden = isFreeUserExpiriment
-        newBtnsView.isHidden = !isFreeUserExpiriment
+        newBtnsView.isHidden = false// !isFreeUserExpiriment
     }
     
     func updateTaskCount() {
@@ -256,20 +218,9 @@ class MainTreeView: BaseNibView {
     // MARK: - States
 
     func completeState() {
-        tempAfBtn.isHidden = true
-        tempBrBtn.isHidden = true
-        
-        backBreathView.isHidden = true
-        backAffirmationsView.isHidden = true
-        
         greenCheck.isHidden = false
-        
-        progressBreath.isHidden = true
-        progressAffirmation.isHidden = true
-        
         grwoNewBtn.setTitleColor(.darkTextColor, for: .normal)
         grwoNewBtn.backgroundColor = .mainColor
-//        grwoNewBtn.setTitleColor(.white, for: .normal)
         actionBackView.isHidden = false
         
         
@@ -290,15 +241,7 @@ class MainTreeView: BaseNibView {
     }
     
     func deadState() {
-        tempAfBtn.isHidden = true
-        tempBrBtn.isHidden = true
-        
-        backBreathView.isHidden = true
-        backAffirmationsView.isHidden = true
-        
-        greenCheck.isHidden = true
-        progressBreath.isHidden = true
-        progressAffirmation.isHidden = true
+       greenCheck.isHidden = true
         
         newBtnsView.isHidden = true
         
@@ -306,7 +249,6 @@ class MainTreeView: BaseNibView {
 
         DispatchQueue.main.async {
             self.progressTask.animate(toAngle: 0, duration: 0.1, completion: nil)
-//            self.progressTask.progress = 0
         }
         
         actionBackView.isHidden = true
@@ -321,37 +263,15 @@ class MainTreeView: BaseNibView {
     }
     
     func progressState() {
-        tempAfBtn.isHidden = true
-        tempBrBtn.isHidden = true
-        
         greenCheck.isHidden = true
-        backBreathView.isHidden = false
-        backAffirmationsView.isHidden = false
-        
         actionBackView.isHidden = true
-         
-        progressBreath.isHidden = false
-        progressAffirmation.isHidden = false
-        
         title.text = "MainTitle".localized
-        
-        let isFreeUser = UserDefaults.standard.get(key: .isFreeUser) as? Bool ?? false
-        descrLbl.text = isFreeUser ? "FreeDescr".localized : "MainTreeDesrText".localized
-        
-        
-        newBtnsView.isHidden = !isFreeUserExpiriment
-        oldBtns.isHidden = isFreeUserExpiriment
-        
+        descrLbl.text = "FreeDescr".localized
+        newBtnsView.isHidden = false
         deadBtnsView.isHidden = true
     }
     
     func rectExpState() {
-        tempAfBtn.isHidden = true
-        tempBrBtn.isHidden = true
-        
-        backBreathView.isHidden = true
-        backAffirmationsView.isHidden = true
-        
         currentTaskLbl.isHidden = true
         descrLbl.isHidden = true
         greenCheck.isHidden = true
@@ -418,25 +338,10 @@ extension MainTreeView {
         backgroundColor = .mainColor
         
         deadBtnsView.isHidden = true
-        
-        tempAfBtn.setTitle("", for: .normal)
-        tempBrBtn.setTitle("", for: .normal)
-        
         currentTaskLbl.text = ""
         greenCheck.isHidden = true
 
-        affirmationsValueLbl.text = "-"
-        breathValueLbl.text = "-"
-        
         mainBackView.backgroundColor = .mainColor
-        
-        affirmationsLbl.font = UIFont.systemFont(ofSize: 14, weight: .medium)
-        affirmationsLbl.textColor = .textMainColor
-        
-        breathLbl.font = UIFont.systemFont(ofSize: 14, weight: .medium)
-        breathLbl.textColor = .textMainColor
-       
-
         viewForAnimation.backgroundColor = UIColor.white.withAlphaComponent(0.6)
         viewForAnimation.makeRound()
         viewForAnimation.layer.borderWidth = 1
@@ -444,10 +349,6 @@ extension MainTreeView {
         
         currentTaskLbl.textColor = .darkTextColor
         currentTaskLbl.font = UIFont.systemFont(ofSize: 22, weight: .semibold)
-        
-        affirmCheckIcon.isHidden = true
-        breathCheckIcon.isHidden = true
-        
         actionBackView.baseConfig()
         grwoNewBtn.mainConfig(title: "Grow_new".localized)
         
@@ -458,8 +359,8 @@ extension MainTreeView {
         actionBackView.isHidden = true
         
         descrLbl.textColor = UIColor().hex("7987A2")
-        let isFreeUser = UserDefaults.standard.get(key: .isFreeUser) as? Bool ?? false
-        descrLbl.text = isFreeUser ? "FreeDescr".localized : "MainTreeDesrText".localized
+
+        descrLbl.text = "FreeDescr".localized
         
         topConstraint.constant = SCREEN_SIZE.height > 700 ? 137 : 103
         viewTopConstraint.constant = SCREEN_SIZE.height > 700 ?  210 : 135
@@ -467,17 +368,12 @@ extension MainTreeView {
         newBtnsBotConstraint.constant = SCREEN_SIZE.height > 700 ? 131 : 60
         
         deadBtnsTopConstraint.constant = SCREEN_SIZE.height > 700 ? -25 : -20
-        oldBtnsBotConstraint.constant = SCREEN_SIZE.height > 700 ? -5 : 10
         
         textTopConstraint.constant = SCREEN_SIZE.height > 700 ? 16 : 0
-        
-        
         deadBtnsView.backgroundColor = .clear
     }
     
     func configureTexts() {
-        affirmationsLbl.text = "Affirmations".localized
-        breathLbl.text = "Breath".localized
         title.text = "MainTitle".localized
         grwoNewBtn.setTitle("Grow_new".localized, for: .normal)
         deadBtnsView.configure()
@@ -495,20 +391,11 @@ extension MainTreeView {
 
 extension MainTreeView {
     func checkAffirmationProgress() {
-        progressAffirmation.isHidden = false //true - когда заполняется полностью
-        
         if let completedAffirmValue = UserDefaults.standard.get(key: .taskCountAffirmations) as? Int {
-//            let completedInDay = UserDefaults.standard.get(key: .completedAffirmationInDay) as? Int ?? 0
             let completedInDay = UserDefaults.standard.get(key: .taskCountAffirmations) as? Int ?? 0
             currentAffirmationCount = completedAffirmValue
             if currentAffirmationCount == 0 {
                 // задание не выполнялось
-                UIView.transition(with: self.affirmCheckIcon, duration: 0.4,
-                                  options: .transitionFlipFromTop,
-                                  animations: {
-                    self.affirmCheckIcon.isHidden = true
-                })
-                progressAffirmation.animate(toAngle: 0, duration: 1, completion: nil)
                 return
             }
             
@@ -517,46 +404,11 @@ extension MainTreeView {
             //            if completedInDay >= taskModel.availableAffirmationsPerDay, afBlDate != nil {
             if completedInDay >= taskModel.affiramtionsRepeatCount, afBlDate != nil {
 
-                affirmationsValueLbl.text = ""
-                if affirmCheckIcon.isHidden == false {
-                    //чтобы не перерисовываелся
-                    return
-                }
-                progressAffirmation.animate(toAngle: 360, duration: 1) { (_) in
-                    UIView.transition(with: self.affirmCheckIcon, duration: 0.4,
-                                      options: .transitionFlipFromTop,
-                                      animations: {
-                        self.affirmCheckIcon.isHidden = false
-                    })
-                    DispatchQueue.main.async {
-                        self.tempAfBtn.isHidden = false
-                        self.progressAffirmation.isHidden = true
-                        self.progressAffirmation.animate(toAngle: 0, duration: 0, completion: nil)
-                    }
-                 }
-                return
+               return
             }
             
             // когда все выполенно (должна стоять именно на этом месте)
             if completedAffirmValue >= taskModel.affiramtionsRepeatCount {
-                affirmationsValueLbl.text = ""
-                if affirmCheckIcon.isHidden == false {
-                    //чтобы не перерисовываелся
-                    return
-                }
-                progressAffirmation.animate(toAngle: 360, duration: 1) { (_) in
-                    UIView.transition(with: self.affirmCheckIcon, duration: 0.4,
-                                      options: .transitionFlipFromTop,
-                                      animations: {
-                        self.affirmCheckIcon.isHidden = false
-                    })
-                    
-                     DispatchQueue.main.async {
-                         self.tempAfBtn.isHidden = false
-                         self.progressAffirmation.isHidden = true
-                         self.progressAffirmation.animate(toAngle: 0, duration: 0, completion: nil)
-                     }
-                }
                 return
             }
             
@@ -564,99 +416,35 @@ extension MainTreeView {
             let progress: Double = Double(completedInDay)/Double(taskModel.affiramtionsRepeatCount)
             
             let value = 360 * progress
-            affirmCheckIcon.isHidden = value == 0
-            self.affirmCheckIcon.isHidden = true
-            progressAffirmation.animate(toAngle: value, duration: 1) { (_) in
-                //count of left tasks
-            }
-//            let a = taskModel.availableAffirmationsPerDay
             let a = taskModel.affiramtionsRepeatCount
             let afTaskValue = a - completedInDay
-            affirmationsValueLbl.text = "\(afTaskValue)"
-//            progressAffirmation.progress = progress
             return
         }
-        
-        progressAffirmation.progress = 0
     }
     
     func checkBreathProgress() {
         if let breathValue = UserDefaults.standard.get(key: .taskCountBreath) as? Int {
-//            let completedBreathInDay = UserDefaults.standard.get(key: .completedBreathInDay) as? Int ?? 0
             let completedBreathInDay = UserDefaults.standard.get(key: .taskCountBreath) as? Int ?? 0
             currentBreathCount = breathValue
             if currentBreathCount == 0 {
-                UIView.transition(with: self.breathCheckIcon, duration: 0.4,
-                                  options: .transitionFlipFromTop,
-                                  animations: {
-                    self.breathCheckIcon.isHidden = true
-                })
-                progressBreath.animate(toAngle: 0, duration: 1, completion: nil)
                 return
             }
             
             let brBlDate = UserDefaults.standard.get(key: .breathTaskBlockDate) as? Date ?? nil
-//            if completedBreathInDay >= taskModel.availableBreathPerDay, brBlDate != nil {
             if completedBreathInDay >= taskModel.breathRepeatCount, brBlDate != nil {
-                breathValueLbl.text = ""
-                if breathCheckIcon.isHidden == false {
-                    //чтобы не перерисовываелся
-                    return
-                }
-                progressBreath.animate(toAngle: 360, duration: 1) { (_) in
-                    UIView.transition(with: self.breathCheckIcon, duration: 0.4,
-                                      options: .transitionFlipFromTop,
-                                      animations: {
-                        self.breathCheckIcon.isHidden = false
-                    })
-                    DispatchQueue.main.async {
-                        self.tempBrBtn.isHidden = false
-                        self.progressBreath.isHidden = true
-                        self.progressBreath.animate(toAngle: 0, duration: 0, completion: nil)
-                    }
-                }
                 return
             }
             
             // когда все выполенно (должна стоять именно на этом месте)
             if breathValue >= taskModel.breathRepeatCount {
-                breathValueLbl.text = ""
-                if breathCheckIcon.isHidden == false {
-                    //чтобы не перерисовываелся
-                    return
-                }
-                progressBreath.animate(toAngle: 360, duration: 1) { (_) in
-                    UIView.transition(with: self.breathCheckIcon, duration: 0.4,
-                                      options: .transitionFlipFromTop,
-                                      animations: {
-                        self.breathCheckIcon.isHidden = false
-                    })
-                    DispatchQueue.main.async {
-                        self.tempBrBtn.isHidden = false
-                        self.progressBreath.isHidden = true
-                        self.progressBreath.animate(toAngle: 0, duration: 0, completion: nil)
-                    }
-                }
                 return
             }
             
-//            let progress: Double = Double(completedBreathInDay) / Double(taskModel.availableBreathPerDay)
             let progress: Double = Double(completedBreathInDay) / Double(taskModel.breathRepeatCount)
             let value = 360 * progress
-            breathCheckIcon.isHidden = value == 0
-            self.breathValueLbl.isHidden = false
-            self.breathCheckIcon.isHidden = true
-            progressBreath.animate(toAngle: value, duration: 1) { (_) in
-                //count of left tasks
-            }
-//            let breathTaskValue = taskModel.availableBreathPerDay - completedBreathInDay
             let breathTaskValue = taskModel.breathRepeatCount - completedBreathInDay
-            breathValueLbl.text = "\(breathTaskValue)"
-//            progressBreath.progress = progress
             return
         }
-         
-        progressBreath.progress = 0
     }
     
     // MARK: -
@@ -672,7 +460,6 @@ extension MainTreeView {
         print(gifsArr)
         print("\n\n\n\n*******\nCURRENT STAGE \(currentStage)\n*******\n\n")
         let percent = taskManager.getPercentOfTask(model: localTaskObj)
-//        currentTaskDescrLbl.text = "\(Int((percent * 100).rounded()))%"
         
         progressTask.startAngle = 90
         let ag: Double = 360
@@ -684,8 +471,7 @@ extension MainTreeView {
             return
         }
         
-        if gifsArr.count == 3 { // 3 гифки только у выращенного
-//            UIApplication.topViewController()?.disableAllTabbarItems()
+        if gifsArr.count == 3 { // 3 гифки только у выращенного 
             let vc = (UIApplication.shared.delegate as! AppDelegate).window?.rootViewController?.children[0].children.first
             vc?.disableAllTabbarItems()
         }

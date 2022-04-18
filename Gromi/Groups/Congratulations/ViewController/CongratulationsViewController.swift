@@ -35,8 +35,7 @@ class CongratulationsViewController: UIViewController {
         configure()
         AnalyticsManager.shared.logEvent(name: "Trees", properties: ["\(model.treeModel?.name ?? "")": "Finished"]) //Analytycs#
         if model.id == 2 {
-            let isFree = UserDefaults.standard.get(key: .isFreeUser) as? Bool ?? false
-            AnalyticsManager.shared.logEvent(name: "PushistaFinished", properties: ["IsUserFreeForAction": "\(isFree)"]) //Analytycs#
+            AnalyticsManager.shared.logEvent(name: "PushistaFinished", properties: ["IsUserFreeForAction": "\(true)"]) //Analytycs#
         }
         enableTabbarItems()
     }

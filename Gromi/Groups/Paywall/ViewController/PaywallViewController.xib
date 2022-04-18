@@ -30,7 +30,7 @@
                 <outlet property="restoreView" destination="Q3a-Re-9qd" id="iuW-ct-X32"/>
                 <outlet property="rusTitleLbl" destination="4PX-ij-hVa" id="FNb-NH-uDe"/>
                 <outlet property="spiner" destination="5W2-MB-Did" id="frb-l7-eZh"/>
-                <outlet property="stackTopConstaint" destination="xPn-gg-MMo" id="6h4-gL-7wd"/>
+                <outlet property="stackCentralConstraint" destination="F9h-zy-RPb" id="U7k-8P-8uD"/>
                 <outlet property="titleLbl" destination="dsf-u3-AuR" id="YeG-Bm-C3u"/>
                 <outlet property="topCircle" destination="KFo-tk-6SD" id="Hhx-PS-kCS"/>
                 <outlet property="topDescrLbl" destination="Qt4-T4-QJW" id="2Cf-Ms-j8y"/>
@@ -153,11 +153,11 @@
                     </constraints>
                 </view>
                 <activityIndicatorView opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" style="medium" translatesAutoresizingMaskIntoConstraints="NO" id="5W2-MB-Did">
-                    <rect key="frame" x="197" y="547.5" width="20" height="20"/>
+                    <rect key="frame" x="197" y="542.5" width="20" height="20"/>
                     <color key="color" systemColor="systemTealColor"/>
                 </activityIndicatorView>
                 <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="top" spacing="1" translatesAutoresizingMaskIntoConstraints="NO" id="LnW-xd-ulr">
-                    <rect key="frame" x="72" y="378.5" width="270" height="149"/>
+                    <rect key="frame" x="72" y="373.5" width="270" height="149"/>
                     <subviews>
                         <stackView opaque="NO" contentMode="scaleToFill" alignment="top" spacing="24" translatesAutoresizingMaskIntoConstraints="NO" id="jwh-o9-cXk">
                             <rect key="frame" x="0.0" y="0.0" width="270" height="74"/>
@@ -297,9 +297,11 @@
                 <constraint firstItem="Qt4-T4-QJW" firstAttribute="top" secondItem="dsf-u3-AuR" secondAttribute="bottom" constant="5" id="E3b-EB-IKs"/>
                 <constraint firstItem="Q3a-Re-9qd" firstAttribute="top" secondItem="foY-6q-AiJ" secondAttribute="bottom" constant="11" id="ECj-cE-QoP"/>
                 <constraint firstItem="LnW-xd-ulr" firstAttribute="centerX" secondItem="fnl-2z-Ty3" secondAttribute="centerX" id="Ed1-vV-lng"/>
+                <constraint firstItem="LnW-xd-ulr" firstAttribute="centerY" secondItem="i5M-Pr-FkT" secondAttribute="centerY" id="F9h-zy-RPb"/>
                 <constraint firstAttribute="trailing" secondItem="RmO-RS-bI4" secondAttribute="trailing" constant="59" id="GpC-cC-Ffo"/>
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="hEh-d4-zJx" secondAttribute="trailing" id="Ieb-XH-cNZ"/>
                 <constraint firstItem="0vX-lb-93U" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" constant="160" id="Kff-UE-rdR"/>
+                <constraint firstItem="LnW-xd-ulr" firstAttribute="centerX" secondItem="i5M-Pr-FkT" secondAttribute="centerX" id="MTD-yd-V9D"/>
                 <constraint firstItem="4PX-ij-hVa" firstAttribute="centerY" secondItem="dsf-u3-AuR" secondAttribute="centerY" id="MZk-3i-A0W"/>
                 <constraint firstItem="KFo-tk-6SD" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" constant="-50" id="Mth-7c-dyZ"/>
                 <constraint firstItem="vle-oI-Cr7" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" id="QD3-Bg-WTQ"/>
@@ -325,7 +327,6 @@
                 <constraint firstItem="8cZ-im-CCH" firstAttribute="bottom" secondItem="hEh-d4-zJx" secondAttribute="bottom" constant="130" id="rzm-eU-15c"/>
                 <constraint firstItem="0vX-lb-93U" firstAttribute="centerX" secondItem="fnl-2z-Ty3" secondAttribute="centerX" id="t4T-cZ-FVR"/>
                 <constraint firstItem="5W2-MB-Did" firstAttribute="centerX" secondItem="i5M-Pr-FkT" secondAttribute="centerX" id="wmN-Yx-WXh"/>
-                <constraint firstItem="LnW-xd-ulr" firstAttribute="top" secondItem="Qt4-T4-QJW" secondAttribute="bottom" constant="74" id="xPn-gg-MMo"/>
                 <constraint firstItem="WvX-qo-ENy" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" id="xUY-fU-jgm"/>
             </constraints>
             <point key="canvasLocation" x="137.68115942028987" y="125.89285714285714"/>

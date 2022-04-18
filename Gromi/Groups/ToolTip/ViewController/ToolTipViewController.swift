@@ -160,7 +160,7 @@ extension ToolTipViewController {
         case 812: mainBotCostraint.constant = 75
         case 847, 844: mainBotCostraint.constant = 109
         case 896: mainBotCostraint.constant = 187
-        case 926: mainBotCostraint.constant = 217
+        case 926: mainBotCostraint.constant = 188
         default:  mainBotCostraint.constant = 135
         }
     }

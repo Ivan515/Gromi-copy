@@ -49,7 +49,7 @@ class PaywallViewController: UIViewController {
     
     @IBOutlet weak var treeHeightConstraint: NSLayoutConstraint!
     @IBOutlet weak var crownTopConstraint: NSLayoutConstraint!
-    @IBOutlet weak var stackTopConstaint: NSLayoutConstraint!
+    @IBOutlet weak var stackCentralConstraint: NSLayoutConstraint!
     
     @IBOutlet weak var spiner: UIActivityIndicatorView!
     
@@ -308,7 +308,8 @@ extension PaywallViewController {
         topViewHeight.constant = SCREEN_SIZE.height > 800 ? 250 : 155
         treeHeightConstraint.constant = SCREEN_SIZE.height > 800 ? 199 : 163
         crownTopConstraint.constant = SCREEN_SIZE.height > 800 ? 160 : 90
-        stackTopConstaint.constant = SCREEN_SIZE.height > 800 ? 60 : 0
+        stackCentralConstraint.constant = SCREEN_SIZE.height > 800 ? 0 : -30
+        
     }
     
     func makeGradient(forView: UIView, colors: [CGColor], locations: [NSNumber]) -> CAGradientLayer {

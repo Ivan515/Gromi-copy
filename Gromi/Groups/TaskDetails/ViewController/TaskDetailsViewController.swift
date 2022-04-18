@@ -303,12 +303,11 @@ extension TaskDetailsViewController {
         
         configureLbls()
         
-        let isFree = UserDefaults.standard.get(key: .isFreeUser) as? Bool ?? false
-        breathBackView.isHidden = isFree
-        affirmBackView.isHidden = isFree
-        taskDetailsBackView.isHidden = !isFree
+        breathBackView.isHidden = true
+        affirmBackView.isHidden = true
+        taskDetailsBackView.isHidden = false
         
-        if isFree { configureTaskDetails() }
+        configureTaskDetails()
     }
     
     func configureLbls() {
