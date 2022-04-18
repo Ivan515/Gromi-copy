@@ -24,23 +24,14 @@ class SmallTaskDetailsViewController: UIViewController {
     @IBOutlet weak var giveDotView: UIView!
     @IBOutlet weak var giveValueLbl: UILabel!
     
-    @IBOutlet weak var afView: UIView!
-    @IBOutlet weak var afViewMain: UIView!
-    @IBOutlet weak var afDotView: UIView!
-    @IBOutlet weak var afTitleLbl: UILabel!
-    @IBOutlet weak var afValueLbl: UILabel!
-    @IBOutlet weak var afTimeLbl: UILabel!
-    
-    @IBOutlet weak var brView: UIView!
-    @IBOutlet weak var brViewMain: UIView!
-    @IBOutlet weak var brDotView: UIView!
-    @IBOutlet weak var brTitleLbl: UILabel!
-    @IBOutlet weak var brValueLbl: UILabel!
-    @IBOutlet weak var brTimeLbl: UILabel!
-    
     @IBOutlet weak var perDayMainView: UIView!
     
     @IBOutlet weak var offerImg: UIImageView!
+    
+    @IBOutlet weak var taskBackView: UIView!
+    @IBOutlet weak var taskMainView: UIView!
+    @IBOutlet weak var taskCountLbl: UILabel!
+    @IBOutlet weak var taskDescrLbl: UILabel!
     
     
     @IBOutlet weak var mainHeightConstraint: NSLayoutConstraint!
@@ -61,8 +52,7 @@ class SmallTaskDetailsViewController: UIViewController {
         if isFirst == false {return}
         DispatchQueue.main.async {
             self.topView.configureSmallShadow(blackOpacity: 0.7)
-            self.afView.configureSmallShadow(blackOpacity: 0.7)
-            self.brView.configureSmallShadow(blackOpacity: 0.7)
+            self.taskBackView.configureSmallShadow(blackOpacity: 0.7)
         }
         
         view.layoutIfNeeded()
@@ -83,12 +73,6 @@ class SmallTaskDetailsViewController: UIViewController {
         
         daysLbl.text = model.daysString()
         
-//        afValueLbl.text = "\(model.availableAffirmationsPerDay)"
-//        brValueLbl.text = "\(model.availableBreathPerDay)"
-        
-        afValueLbl.text = "\(model.affiramtionsRepeatCount)"
-        brValueLbl.text = "\(model.breathRepeatCount)"
-        
         imgView.layoutIfNeeded()
         imgView.makeRound()
         
@@ -100,12 +84,6 @@ class SmallTaskDetailsViewController: UIViewController {
         
         giveValueLbl.changeFont(ofText: "Seeds".localized.lowercased(), with: UIFont.systemFont(ofSize: 12, weight: .medium))
         giveValueLbl.changeTextColor(ofText: "Seeds".localized.lowercased(), with: UIColor().hex("7987A2"))
-        
-//        afTimeLbl.text = model.availableAffirmationsPerDay > 1 ? "Times_a_day".localized.lowercased() : "Time_a_day".localized.lowercased()
-//        brTimeLbl.text = model.availableBreathPerDay > 1 ? "Times_a_day".localized.lowercased() : "Time_a_day".localized.lowercased()
-        
-        afTimeLbl.text = "Times".localized.lowercased()
-        brTimeLbl.text = "Times".localized.lowercased()
         
         perDayMainView.isHidden = true
         
@@ -128,26 +106,19 @@ extension SmallTaskDetailsViewController {
         topView.customCorners(corners: [.layerMinXMinYCorner, .layerMaxXMinYCorner])
         topViewMain.customCorners(corners: [.layerMinXMinYCorner, .layerMaxXMinYCorner])
         
-        afView.customCorners(corners: [.layerMinXMaxYCorner])
-        afViewMain.customCorners(corners: [.layerMinXMaxYCorner])
-        
-        brView.customCorners(corners: [.layerMaxXMaxYCorner])
-        brViewMain.customCorners(corners: [.layerMaxXMaxYCorner])
-        
+       
         giveDotView.backgroundColor = .clear
         
         priceDotView.backgroundColor = .clear
-        
-        afDotView.baseConfig(isRound: true)
-        afDotView.backgroundColor = .affirmationsColor
-        
-        brDotView.baseConfig(isRound: true)
-        brDotView.backgroundColor = .breathColor
         
         imgView.makeRound()
         imgView.backgroundColor = .white
         
         configureLbls()
+        
+        taskBackView.backgroundColor = .mainColor
+        taskBackView.customCorners(corners: [.layerMinXMaxYCorner, .layerMaxXMaxYCorner])
+        taskMainView.customCorners(corners: [.layerMinXMaxYCorner, .layerMaxXMaxYCorner])
         
         mainHeightConstraint.constant = SCREEN_SIZE.height > 800 ? 620 : 540
         imgHeightConstraint.constant = SCREEN_SIZE.height > 800 ? 260 : 180
@@ -156,34 +127,30 @@ extension SmallTaskDetailsViewController {
     }
     
     func configureLbls() {
-        afTitleLbl.text = "Affirmations".localized
-        afTitleLbl.textColor = .titleTextColor
-        afValueLbl.textColor = .titleTextColor
-        afTimeLbl.textColor = .textMainColor
-        
-        brTitleLbl.text = "Breath".localized
-        brTitleLbl.textColor = .titleTextColor
-        brValueLbl.textColor = .titleTextColor
-        brTimeLbl.textColor = .textMainColor
-        
-        rowLbl.textColor = UIColor().hex("7987A2")
+        rowLbl.textColor = UIColor("7987A2")
         rowLbl.text = "In_a_row".localized.lowercased()
         
         priceLbl.font = UIFont.systemFont(ofSize: 15, weight: .medium)
-        priceLbl.textColor = UIColor().hex("7987A2")
+        priceLbl.textColor = UIColor("7987A2")
         priceLbl.text = "Price".localized
         
         priceValueLbl.font = UIFont.systemFont(ofSize: 18, weight: .bold)
-        priceValueLbl.textColor = UIColor().hex("23314B")
+        priceValueLbl.textColor = UIColor("23314B")
         
         giveLbl.font = UIFont.systemFont(ofSize: 15, weight: .medium)
-        giveLbl.textColor = UIColor().hex("7987A2")
+        giveLbl.textColor = UIColor("7987A2")
         giveLbl.text = "Gives".localized
         
         giveValueLbl.font = UIFont.systemFont(ofSize: 18, weight: .bold)
-        giveValueLbl.textColor = UIColor().hex("23314B")
+        giveValueLbl.textColor = UIColor("23314B")
         
+        taskCountLbl.font = UIFont.systemFont(ofSize: 36, weight: .light)
+        taskCountLbl.textColor = UIColor("3E4857")
+        let c = model.affiramtionsRepeatCount + model.breathRepeatCount
+        taskCountLbl.text = "\(c)"
         
-        
+        taskDescrLbl.font = UIFont.systemFont(ofSize: 15, weight: .medium)
+        taskDescrLbl.textColor = UIColor("7987A2")
+        taskDescrLbl.text = "TaskCount".localized
     }
 }
