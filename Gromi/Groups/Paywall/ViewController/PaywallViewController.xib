@@ -16,6 +16,7 @@
                 <outlet property="continueBackView" destination="foY-6q-AiJ" id="enm-I6-Rfz"/>
                 <outlet property="continueBtn" destination="sJx-3w-Row" id="djc-bK-dbh"/>
                 <outlet property="crownEN" destination="0vX-lb-93U" id="bRK-ID-rV0"/>
+                <outlet property="crownTopConstraint" destination="Kff-UE-rdR" id="JWS-0v-3vh"/>
                 <outlet property="feature1" destination="kRY-bb-u1S" id="NML-rE-1aG"/>
                 <outlet property="feature2" destination="EKe-k2-QvH" id="z32-3W-rjN"/>
                 <outlet property="feature3" destination="ewL-lX-mK7" id="dI1-OP-qCV"/>
@@ -29,12 +30,14 @@
                 <outlet property="restoreView" destination="Q3a-Re-9qd" id="iuW-ct-X32"/>
                 <outlet property="rusTitleLbl" destination="4PX-ij-hVa" id="FNb-NH-uDe"/>
                 <outlet property="spiner" destination="5W2-MB-Did" id="frb-l7-eZh"/>
+                <outlet property="stackTopConstaint" destination="xPn-gg-MMo" id="6h4-gL-7wd"/>
                 <outlet property="titleLbl" destination="dsf-u3-AuR" id="YeG-Bm-C3u"/>
                 <outlet property="topCircle" destination="KFo-tk-6SD" id="Hhx-PS-kCS"/>
                 <outlet property="topDescrLbl" destination="Qt4-T4-QJW" id="2Cf-Ms-j8y"/>
                 <outlet property="topRoundView" destination="8cZ-im-CCH" id="at7-Cu-57S"/>
                 <outlet property="topView" destination="hEh-d4-zJx" id="PpF-4q-SEi"/>
                 <outlet property="topViewHeight" destination="Yhh-Kf-vuA" id="tCu-ge-Ico"/>
+                <outlet property="treeHeightConstraint" destination="NbS-A1-MlM" id="OXy-Aj-OJ7"/>
                 <outlet property="trialLbl" destination="VHw-bf-eFh" id="zLa-re-v8p"/>
                 <outlet property="view" destination="i5M-Pr-FkT" id="sfx-zR-JGt"/>
             </connections>
@@ -51,19 +54,19 @@
                         <constraint firstAttribute="height" constant="350" id="Yhh-Kf-vuA"/>
                     </constraints>
                 </view>
-                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="8cZ-im-CCH">
-                    <rect key="frame" x="-100" y="280" width="614" height="200"/>
-                    <color key="backgroundColor" systemColor="systemBlueColor"/>
-                    <constraints>
-                        <constraint firstAttribute="height" constant="200" id="xHl-4O-M9t"/>
-                    </constraints>
-                </view>
                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="KFo-tk-6SD">
                     <rect key="frame" x="-50" y="-38" width="263" height="263"/>
                     <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                     <constraints>
                         <constraint firstAttribute="height" constant="263" id="4Lq-md-mIe"/>
                         <constraint firstAttribute="width" secondItem="KFo-tk-6SD" secondAttribute="height" multiplier="1:1" id="jRC-je-4Ng"/>
+                    </constraints>
+                </view>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="8cZ-im-CCH">
+                    <rect key="frame" x="-100" y="280" width="614" height="200"/>
+                    <color key="backgroundColor" systemColor="systemBlueColor"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="200" id="xHl-4O-M9t"/>
                     </constraints>
                 </view>
                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="foY-6q-AiJ">
@@ -308,7 +311,6 @@
                 <constraint firstItem="RmO-RS-bI4" firstAttribute="top" secondItem="i5M-Pr-FkT" secondAttribute="top" constant="17" id="Z7r-re-7MS"/>
                 <constraint firstItem="8ZX-m6-RWg" firstAttribute="top" secondItem="PWw-9j-Qui" secondAttribute="bottom" constant="19" id="b3s-vV-Hht"/>
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="Qt4-T4-QJW" secondAttribute="trailing" constant="20" id="dGo-84-Is5"/>
-                <constraint firstItem="LnW-xd-ulr" firstAttribute="centerY" secondItem="fnl-2z-Ty3" secondAttribute="centerY" id="e0o-d3-dBc"/>
                 <constraint firstItem="8ZX-m6-RWg" firstAttribute="leading" secondItem="sJx-3w-Row" secondAttribute="leading" id="i0X-az-KLG"/>
                 <constraint firstItem="Q3a-Re-9qd" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="42" id="kSt-B5-wei"/>
                 <constraint firstItem="8cZ-im-CCH" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="-100" id="kfl-rV-PUQ"/>
@@ -323,6 +325,7 @@
                 <constraint firstItem="8cZ-im-CCH" firstAttribute="bottom" secondItem="hEh-d4-zJx" secondAttribute="bottom" constant="130" id="rzm-eU-15c"/>
                 <constraint firstItem="0vX-lb-93U" firstAttribute="centerX" secondItem="fnl-2z-Ty3" secondAttribute="centerX" id="t4T-cZ-FVR"/>
                 <constraint firstItem="5W2-MB-Did" firstAttribute="centerX" secondItem="i5M-Pr-FkT" secondAttribute="centerX" id="wmN-Yx-WXh"/>
+                <constraint firstItem="LnW-xd-ulr" firstAttribute="top" secondItem="Qt4-T4-QJW" secondAttribute="bottom" constant="74" id="xPn-gg-MMo"/>
                 <constraint firstItem="WvX-qo-ENy" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" id="xUY-fU-jgm"/>
             </constraints>
             <point key="canvasLocation" x="137.68115942028987" y="125.89285714285714"/>
