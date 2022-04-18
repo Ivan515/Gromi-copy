@@ -64,7 +64,6 @@ class AffirmationPlayerViewController: UIViewController {
         UIApplication.shared.isIdleTimerDisabled = true
         navigationController?.setNavigationBarHidden(true, animated: false)
         configure()
-        timer = Timer.scheduledTimer(timeInterval: 2, target: self, selector: #selector(timerAction), userInfo: nil, repeats: true)
         
         AnalyticsManager.shared.logEvent(name: "Affirmations", properties: ["\(model.title.name)": "Push play"])
         AnalyticsManager.shared.logEvent(name: "Affirmations", properties: ["Task": isTask])
@@ -92,7 +91,7 @@ class AffirmationPlayerViewController: UIViewController {
     override func viewDidLayoutSubviews() {
         super.viewDidLayoutSubviews()
         if isFirst == false {return}
-        addCircless()
+//        addCircless()
         isFirst = false
     }
     
@@ -328,6 +327,8 @@ extension AffirmationPlayerViewController: PlayerViewDelegate {
             player?.setVolume(value: 0.5)
             addTapForHide()
             hiddenState(isAnimation: true)
+            timer = Timer.scheduledTimer(timeInterval: 2, target: self, selector: #selector(timerAction), userInfo: nil, repeats: true)
+            addCircless()
             return
         }
         isPlaing ? player.play() : player.pause()
