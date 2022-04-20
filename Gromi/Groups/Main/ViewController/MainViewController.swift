@@ -11,11 +11,9 @@ import Appodeal
 
 class MainViewController: UIViewController {
 
-//    @IBOutlet weak var tableView: UITableView!
     @IBOutlet weak var mainView: MainTreeView!
     
     @IBOutlet weak var trackerView: MainViewTracker!
-//    @IBOutlet weak var rectangleBtnsView: RectangleBtnsView!
     
     @IBOutlet weak var treeOfferView: TreeOfferView!
     
@@ -25,7 +23,6 @@ class MainViewController: UIViewController {
     @IBOutlet weak var premiumCrown: UIImageView!
     
     var router: MainVcRouter!
-//    private var counterLbl: UILabel!
     
     var isNeedToCheckProgress = false
     
@@ -52,6 +49,7 @@ class MainViewController: UIViewController {
         NotificationCenter.default.addObserver(self, selector: #selector(updateTracker), name: .updateTracker, object: nil)
         NotificationCenter.default.addObserver(self, selector: #selector(rateUS), name: .rateUs, object: nil)
             
+        // для тестов
         
 //        DispatchQueue.main.asyncAfter(deadline: .now() + 5) {
 //            let vc = CollectAllViewController()
@@ -168,7 +166,6 @@ class MainViewController: UIViewController {
         let appDelegate = UIApplication.shared.delegate as! AppDelegate
         appDelegate.removePendingNotification(type: .treeReminders)
         appDelegate.removePendingNotification(type: .newTree)
-//        appDelegate.configureLocalNotifications(type: .newTree, date: notificationDate, repeats: true)
         let text = PushType.newTree.makeLocalizedText(model: (progressTask ?? AllTasksArray.first!))
         appDelegate.configureLocalNotifications(type: .newTree, date: notificationDate, repeats: true, title: text.title, text: text.text)
     }
@@ -251,7 +248,6 @@ extension MainViewController {
                let model = progressTask, model.isTreeDead() == false {
                 let state: ToolTipState = UserDefaults.standard.get(key: .taskCountAffirmations) as? Int ?? 0 > 0 ? .breath : .affirm
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
-//                    if UIApplication.topViewController() != self {return}
                     self.router.openToolTips(state: state)
                 }
                 
@@ -300,10 +296,6 @@ extension MainViewController: MainActivityDelegate {
     
     // Affirmation circle btn
     func openAffirmationTask(isOnboard: Bool) {
-//        Appodeal.showAd(.rewardedVideo, rootViewController: self)
-//        Appodeal.setRewardedVideoDelegate(self)
-//        return
-        
         guard let progressTask = DatabaseManager.shared.getInProgressTask() else {return}
         if let isFreeUserExp = UserDefaults.standard.get(key: .isFreeUser) as? Bool, isFreeUserExp == false { // экспиримент
             let affDoneTasks = UserDefaults.standard.get(key: .taskCountAffirmations) as? Int ?? 0
@@ -313,20 +305,6 @@ extension MainViewController: MainActivityDelegate {
                 return
             }
         }
-        
-//        if progressTask.checkAfTasksBlocked() {
-//            //перерыв между днями
-//            let blockMinutes = progressTask.getAfBlockTime()
-//            router.openAFUnavailable(time: blockMinutes)
-//            return
-//        }
-
-//        if progressTask.checkIsBreakTask(mode: .affirmation) {
-//            //перерыв между заданиями
-//            let blockMinutes = progressTask.getBreakTime(mode: .affirmation)
-//            router.openAFUnavailable(time: blockMinutes)
-//            return
-//        }
         
         router.seeAll(state: .affirmations, isTask: true, isOnboard: isOnboard)
     } 
@@ -341,19 +319,7 @@ extension MainViewController: MainActivityDelegate {
                 return
             }
         }
-//        if progressTask?.checkBreathTasksBlocked() ?? false {
-//            //перерыв между заданиями дневной
-//            let blockMinutes = progressTask?.getBreathBlockTime() ?? 0
-//            router.openBreathUnavailable(time: blockMinutes)
-//            return
-//        }
-        
-//        if progressTask?.checkIsBreakTask(mode: .breath) ?? false {
-//            //перерыв между заданиями
-//            let blockMinutes = progressTask?.getBreakTime(mode: .breath) ?? 1
-//            router.openAFUnavailable(time: blockMinutes)
-//            return
-//        }
+
         router.seeAll(state: .breath, isTask: true, isOnboard: isOnboard)
     }
     

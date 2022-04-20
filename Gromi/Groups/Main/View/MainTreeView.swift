@@ -147,8 +147,6 @@ class MainTreeView: BaseNibView {
         updateBlockedState()
         checkAffirmationProgress()
         checkBreathProgress()
-        
-        checkTaskName()
 
         // иногда происходит лишнее сохранение
         // это фикс
@@ -192,7 +190,6 @@ class MainTreeView: BaseNibView {
         let completedBr = UserDefaults.standard.get(key: .taskCountBreath) as? Int ?? 0
         let isAfBlocked = taskModel.checkAfTasksBlocked()
         let isBreathBlocked = taskModel.checkBreathTasksBlocked()
-        var isNeedAlert = false
         
         if isAfBlocked == false, completedAf < taskModel.affiramtionsRepeatCount {
             UserDefaults.standard.remove(key: .affiramationTaskBlockDate)
@@ -280,12 +277,6 @@ class MainTreeView: BaseNibView {
     // MARK: -
     // MARK: -
     
-    func checkTaskName() {
-        let affirmFileName = UserDefaults.standard.get(key: .selectedAffirmationFileName) as? String
-        let afModel = Affirmations_Array.first(where: {$0.fileName.rawValue == affirmFileName})
-        
-    }
-    
 
     func configureProgressView(progressView: KDCircularProgress, fillColor: UIColor) {
         progressView.backgroundColor = .clear
@@ -310,7 +301,6 @@ class MainTreeView: BaseNibView {
     }
     
     @objc func progressChangedAction() {
-        checkTaskName()
         DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
             self.checkAffirmationProgress()
             self.checkBreathProgress()
@@ -329,7 +319,7 @@ class MainTreeView: BaseNibView {
     }
     
     func reloadAffirmationName() {
-        checkTaskName()
+        
     }
 }
 
@@ -412,12 +402,6 @@ extension MainTreeView {
                 return
             }
             
-//            let progress: Double = Double(completedInDay)/Double(taskModel.availableAffirmationsPerDay)
-            let progress: Double = Double(completedInDay)/Double(taskModel.affiramtionsRepeatCount)
-            
-            let value = 360 * progress
-            let a = taskModel.affiramtionsRepeatCount
-            let afTaskValue = a - completedInDay
             return
         }
     }
@@ -440,9 +424,6 @@ extension MainTreeView {
                 return
             }
             
-            let progress: Double = Double(completedBreathInDay) / Double(taskModel.breathRepeatCount)
-            let value = 360 * progress
-            let breathTaskValue = taskModel.breathRepeatCount - completedBreathInDay
             return
         }
     }
