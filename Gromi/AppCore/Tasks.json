@@ -356,13 +356,13 @@
       ],
       "stageCount": 6,
       "growDurations": [
-        2,
-        2,
         1.8,
-        1.88,
-        2,
-        2.6,
-        3.16
+        1.75,
+        1.6,
+        1.6,
+        1.75,
+        2.35,
+        2.8
       ],
       "name": "Palmara",
       "completedImgName": "Palmara",

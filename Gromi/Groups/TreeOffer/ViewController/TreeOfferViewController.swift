@@ -32,6 +32,7 @@ class TreeOfferViewController: UIViewController {
     weak var delegate: TreeOfferDelegate?
     
     var product: SKProduct? = IAPManager.shared.products.first(where: {$0.productIdentifier == "gromi.palmira"})
+    private var isBuingInProgress = false
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -47,10 +48,16 @@ class TreeOfferViewController: UIViewController {
         guard let product = product else {
             return
         }
+        if isBuingInProgress {
+            return
+        }
+        isBuingInProgress = true
         spinner.startAnimating()
         AnalyticsManager.shared.logEvent(name: "Limited collection", properties: ["Palmira": "Presss"])
     
-        IAPManager.shared.buy(product: product) { result in
+        IAPManager.shared.buy(product: product) { [weak self] result in
+            guard let self = self else {return}
+            self.isBuingInProgress = false
             self.spinner.stopAnimating()
             print(result)
             do {
