@@ -32,7 +32,9 @@ class NewToolTipViewController: UIViewController {
     @IBOutlet weak var arrowLeadingConstraint: NSLayoutConstraint!
     
     @IBOutlet weak var topConstraint: NSLayoutConstraint!
-    @IBOutlet weak var btnsBotConstraint: NSLayoutConstraint! 
+    @IBOutlet weak var btnsBotConstraint: NSLayoutConstraint!
+    
+    @IBOutlet weak var toolTipBotConstraint: NSLayoutConstraint!
     
     var state: CustomAlertView.State!
     var toolTipState: ToolTipState?
@@ -58,7 +60,9 @@ class NewToolTipViewController: UIViewController {
 extension NewToolTipViewController {
     func configure() {
         topConstraint.constant = SCREEN_SIZE.height > 700 ? 211 : 135
+        topConstraint.constant = SCREEN_SIZE.height == 812 ? 170 : topConstraint.constant
         viewWithAlertHeight.constant = SCREEN_SIZE.height > 700 ? 270 : 220
+//        viewWithAlertHeight.constant = SCREEN_SIZE.height == 812 ? 320 : viewWithAlertHeight.constant
         btnsBotConstraint.constant = SCREEN_SIZE.height > 700 ? 95 : 60
         view.backgroundColor = UIColor.black.withAlphaComponent(0.4)
         confiugreAfBr()
@@ -141,13 +145,15 @@ extension NewToolTipViewController: CustomAlertViewDelegate {
             configureToolTipAF()
             circleView.alpha = 0
             counterLbl.isHidden = false
-            viewWithAlertHeight.constant = SCREEN_SIZE.height > 812 ? 350 : 330
+            viewWithAlertHeight.constant = SCREEN_SIZE.height >= 812 ? 340 : 330
+//            toolTipBotConstraint.constant = SCREEN_SIZE.height <= 812 ? -100 : -10
         case .af:
             viewWithAfBr.isHidden = false
             afView.alpha = 1
             afView.isHidden = false
             viewWithAfBr.alpha = 1
             counterLbl.alpha = 0
+//            toolTipBotConstraint.constant = -10
         case .treeEnd:
             configureToolTipBR()
             UIView.animate(withDuration: 0.3) {

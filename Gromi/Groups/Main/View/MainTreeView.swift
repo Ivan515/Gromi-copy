@@ -354,6 +354,7 @@ extension MainTreeView {
         
         topConstraint.constant = SCREEN_SIZE.height > 700 ? 137 : 103
         viewTopConstraint.constant = SCREEN_SIZE.height > 700 ?  210 : 135
+        viewTopConstraint.constant = SCREEN_SIZE.height == 812 ? 170 : viewTopConstraint.constant
         btnBotConstraint.constant = UIDevice.current.hasNotch ? 124 : 80
         newBtnsBotConstraint.constant = SCREEN_SIZE.height > 700 ? 131 : 60
         

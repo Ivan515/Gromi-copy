@@ -100,7 +100,10 @@ class MainViewController: UIViewController {
             router.openPushPermissions()
             return
         }
-        router.openToolTips(state: .affirm)
+        DispatchQueue.main.async {
+            self.router.openToolTips(state: .affirm)
+        }
+//        router.openToolTips(state: .affirm)
     }
     
     @objc func paywallClosed() {

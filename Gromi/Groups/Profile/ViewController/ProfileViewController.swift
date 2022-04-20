@@ -133,7 +133,9 @@ class ProfileViewController: UIViewController {
     func collectFunc() {
         let seedsBeforeCollect = UserDefaults.standard.get(key: .seedsCount) as? Int ?? 0
         for model in completedTasks {
-            let reward = model.seedsReward()
+            var reward = model.seedsReward()
+            let isPrem = UserDefaults.standard.get(key: .premium) as? Bool ?? false
+            reward = isPrem ? Int(Double(reward) * 1.5) : reward
             let currentSeeds = UserDefaults.standard.get(key: .seedsCount) as? Int ?? 0
 
             UserDefaults.standard.save(value: currentSeeds + reward, key: .seedsCount)
