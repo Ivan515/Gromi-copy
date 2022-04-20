@@ -7,6 +7,16 @@
 
 import UIKit
 
+protocol MainActivityDelegate: AnyObject {
+    func openTasks()
+    func openTaskDetails(model: TaskModel)
+    func openAffirmationTask(isOnboard: Bool)
+    func openBreathTask(isOnboard: Bool)
+    func showResetAlert()
+    func treeIsDead()
+}
+
+
 class MainBtnsView: BaseNibView {
     
     @IBOutlet weak var afLbl: UILabel!
@@ -40,7 +50,6 @@ class MainBtnsView: BaseNibView {
                 self.taskCountLbl.transform = .identity
             })
         }
-//        taskCountLbl.text = "\(count)"
     }
     
     func hideCount() {

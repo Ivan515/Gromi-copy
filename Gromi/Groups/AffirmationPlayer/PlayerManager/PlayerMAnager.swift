@@ -8,7 +8,7 @@
 import Foundation
 import AVFoundation
 
-protocol PlayerDelegate: class {
+protocol PlayerDelegate: AnyObject {
     func finishPlay(fileName: String)
     func progressChanged(value: Float, currentTime: Double)
     func pause()

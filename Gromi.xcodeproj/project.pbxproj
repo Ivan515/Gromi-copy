@@ -93,10 +93,6 @@
 		AB3A237B25D68CF700755EC7 /* AffirmationCollectionCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB3A237925D68CF700755EC7 /* AffirmationCollectionCell.swift */; };
 		AB3A237C25D68CF700755EC7 /* AffirmationCollectionCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB3A237A25D68CF700755EC7 /* AffirmationCollectionCell.xib */; };
 		AB3A238025D69B4B00755EC7 /* UIImage+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB3A237F25D69B4B00755EC7 /* UIImage+Extension.swift */; };
-		AB3A238625D6A08200755EC7 /* MainActivityTableCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB3A238425D6A08200755EC7 /* MainActivityTableCell.swift */; };
-		AB3A238725D6A08200755EC7 /* MainActivityTableCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB3A238525D6A08200755EC7 /* MainActivityTableCell.xib */; };
-		AB3A238D25D6CD7200755EC7 /* MainCollectionTableCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB3A238B25D6CD7200755EC7 /* MainCollectionTableCell.swift */; };
-		AB3A238E25D6CD7200755EC7 /* MainCollectionTableCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = AB3A238C25D6CD7200755EC7 /* MainCollectionTableCell.xib */; };
 		AB3A239425DA806C00755EC7 /* AffirmationModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB3A239325DA806C00755EC7 /* AffirmationModel.swift */; };
 		AB3A239C25DAA19A00755EC7 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = AB3A239E25DAA19A00755EC7 /* Localizable.strings */; };
 		AB3A23F425DAAFFB00755EC7 /* af_ru1_010_Друзья и семья.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = AB3A23E125DAAFF900755EC7 /* af_ru1_010_Друзья и семья.mp3 */; };
@@ -525,10 +521,6 @@
 		AB3A237925D68CF700755EC7 /* AffirmationCollectionCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AffirmationCollectionCell.swift; sourceTree = "<group>"; };
 		AB3A237A25D68CF700755EC7 /* AffirmationCollectionCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = AffirmationCollectionCell.xib; sourceTree = "<group>"; };
 		AB3A237F25D69B4B00755EC7 /* UIImage+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIImage+Extension.swift"; sourceTree = "<group>"; };
-		AB3A238425D6A08200755EC7 /* MainActivityTableCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainActivityTableCell.swift; sourceTree = "<group>"; };
-		AB3A238525D6A08200755EC7 /* MainActivityTableCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = MainActivityTableCell.xib; sourceTree = "<group>"; };
-		AB3A238B25D6CD7200755EC7 /* MainCollectionTableCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainCollectionTableCell.swift; sourceTree = "<group>"; };
-		AB3A238C25D6CD7200755EC7 /* MainCollectionTableCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = MainCollectionTableCell.xib; sourceTree = "<group>"; };
 		AB3A239325DA806C00755EC7 /* AffirmationModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AffirmationModel.swift; sourceTree = "<group>"; };
 		AB3A239D25DAA19A00755EC7 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
 		AB3A23A025DAA1B800755EC7 /* ru */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ru; path = ru.lproj/Localizable.strings; sourceTree = "<group>"; };
@@ -1340,25 +1332,6 @@
 				AB3A237A25D68CF700755EC7 /* AffirmationCollectionCell.xib */,
 			);
 			path = Cell;
-			sourceTree = "<group>";
-		};
-		AB3A238225D6A05A00755EC7 /* Cells */ = {
-			isa = PBXGroup;
-			children = (
-				AB3A238A25D6CD4D00755EC7 /* CellWithCollection */,
-				AB3A238425D6A08200755EC7 /* MainActivityTableCell.swift */,
-				AB3A238525D6A08200755EC7 /* MainActivityTableCell.xib */,
-			);
-			path = Cells;
-			sourceTree = "<group>";
-		};
-		AB3A238A25D6CD4D00755EC7 /* CellWithCollection */ = {
-			isa = PBXGroup;
-			children = (
-				AB3A238B25D6CD7200755EC7 /* MainCollectionTableCell.swift */,
-				AB3A238C25D6CD7200755EC7 /* MainCollectionTableCell.xib */,
-			);
-			path = CellWithCollection;
 			sourceTree = "<group>";
 		};
 		AB3A239225DA805000755EC7 /* Models */ = {
@@ -2364,7 +2337,6 @@
 				AB9D8324276233D700DD0792 /* LoadingVC */,
 				AB4BFB8D27206A5600A57919 /* View */,
 				AB3FC912260B40CD00F0A36B /* Managers */,
-				AB3A238225D6A05A00755EC7 /* Cells */,
 				ABC60A8925D57878000A4323 /* ViewController */,
 			);
 			path = Main;
@@ -2895,7 +2867,6 @@
 				AB5BA8F8269855C700026FEA /* Scalindo_idle_04.gif in Resources */,
 				ABC87BE327FB34F300714EDA /* DevNotificationTableViewCell.xib in Resources */,
 				AB5BA8E92695D2F000026FEA /* Willowa_idle_06.gif in Resources */,
-				AB3A238725D6A08200755EC7 /* MainActivityTableCell.xib in Resources */,
 				AB5BA9152698562100026FEA /* Skalinara_03.gif in Resources */,
 				AB3A23FC25DAAFFB00755EC7 /* af_ru1_003_От тревоги.mp3 in Resources */,
 				AB5BA8992695C12300026FEA /* Pushildo_03.gif in Resources */,
@@ -3002,7 +2973,6 @@
 				AB1B9D4D27030A1100DA27A0 /* DeadTreeOverlayViewController.xib in Resources */,
 				AB3FC922260B483200F0A36B /* Awaking.mp3 in Resources */,
 				AB31ADF327D209F300BF3CA6 /* DeadTreeAdViewController.xib in Resources */,
-				AB3A238E25D6CD7200755EC7 /* MainCollectionTableCell.xib in Resources */,
 				ABC6294E2770D790001D7FEF /* TrackDetailsViewController.xib in Resources */,
 				AB53EAEF26BC1735005C3614 /* CommingSoon.xib in Resources */,
 				ABEDC555276B465000A81032 /* HardUpdateViewController.xib in Resources */,
@@ -3245,7 +3215,6 @@
 				AB4B4E61275A38B400F85558 /* RemoteConfigManager.swift in Sources */,
 				ABD8076625E66A3F001989C6 /* NewTreesViewController.swift in Sources */,
 				AB20E6B625F8C9E100159F06 /* BreathAnimationView.swift in Sources */,
-				AB3A238625D6A08200755EC7 /* MainActivityTableCell.swift in Sources */,
 				AB3A238025D69B4B00755EC7 /* UIImage+Extension.swift in Sources */,
 				AB20E63125F0D78A00159F06 /* ViewWithDot.swift in Sources */,
 				AB3FC8A32604A18A00F0A36B /* OnboardingViewController.swift in Sources */,
@@ -3291,7 +3260,6 @@
 				AB31399C26A59CD200D19412 /* PushType.swift in Sources */,
 				ABC629462770BD6E001D7FEF /* TrackDetailView.swift in Sources */,
 				AB53EAED26BC172C005C3614 /* CommingSoon.swift in Sources */,
-				AB3A238D25D6CD7200755EC7 /* MainCollectionTableCell.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -7,6 +7,26 @@
 
 import UIKit
 
+enum ContentState {
+    case affirmations
+    case breath
+    
+    func title() -> String {
+        switch self {
+        case .affirmations: return "Affirmations".localized
+        case .breath: return "Breath".localized
+        }
+    }
+    
+    func color() -> UIColor {
+        switch self {
+        case .affirmations: return .affirmationsColor
+        case .breath: return .breathColor
+        }
+    }
+}
+
+
 class MainVcRouter: NSObject {
     
     private let viewController: MainViewController!
@@ -44,11 +64,11 @@ extension MainVcRouter {
     }
     
     func openToolTips(state: ToolTipState) {
-        var vc = NewToolTipViewController.loadFromNib()
-        (vc as! NewToolTipViewController).delegate = viewController
-        (vc as! NewToolTipViewController).toolTipState = state
+        let vc = NewToolTipViewController.loadFromNib()
+        vc.delegate = viewController
+        vc.toolTipState = state
         if state == .breath {
-            (vc as! NewToolTipViewController).state = .treeEnd
+            vc.state = .treeEnd
         }
         vc.modalPresentationStyle = .overFullScreen
         vc.modalTransitionStyle = .crossDissolve
