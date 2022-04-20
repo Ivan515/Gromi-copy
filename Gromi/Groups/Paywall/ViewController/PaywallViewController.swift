@@ -61,6 +61,7 @@ class PaywallViewController: UIViewController {
     var product: SKProduct? = IAPManager.shared.products.first(where: {$0.productIdentifier == "subsccription.week"})
     
     private var isFirst = true
+    private var isProcessed = false
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -97,6 +98,8 @@ class PaywallViewController: UIViewController {
     
     @IBAction func continueAction(_ sender: Any) {
         guard let p = product else { return }
+        if isProcessed {return}
+        isProcessed = true
         spiner.startAnimating()
         if isOnboard {
             AnalyticsManager.shared.logEvent(name: "PayWall", properties: ["Onboarding": "Press"])
@@ -112,7 +115,9 @@ class PaywallViewController: UIViewController {
         }
         
         
-        SwiftyStoreKit.purchaseProduct(p) { result in
+        SwiftyStoreKit.purchaseProduct(p) { [weak self] result in
+            guard let self = self else {return}
+            self.isProcessed = false
             self.spiner.stopAnimating()
             switch result {
             case .success(let purchase):
@@ -128,6 +133,8 @@ class PaywallViewController: UIViewController {
     }
     
     @IBAction func restoreAction(_ sender: Any) {
+        if isProcessed {return}
+        isProcessed = true
         spiner.startAnimating()
         
         var appleValidator: AppleReceiptValidator!
@@ -136,7 +143,9 @@ class PaywallViewController: UIViewController {
 #else
         appleValidator = AppleReceiptValidator(service: .production, sharedSecret: "687343842f7d447999b8512ff6266f0d")
 #endif
-        SwiftyStoreKit.verifyReceipt(using: appleValidator) { result in
+        SwiftyStoreKit.verifyReceipt(using: appleValidator) { [weak self] result in
+            guard let self = self else {return}
+            self.isProcessed = false
             self.spiner.stopAnimating()
             switch result {
             case .success(let receipt):
