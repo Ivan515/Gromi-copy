@@ -30,12 +30,12 @@ class MotivationViewController: UIViewController {
     
     
     let data: [AffirmationModel] = [
-        .init(title: .mFeelHappy, image: R.image.mHappy()!, fileName: .happiness, smallImg: R.image.mHappy()!),
-        .init(title: .mBoostMotivation, image: R.image.mMotivation()!, fileName: .success, smallImg: R.image.mHappy()!),
-        .init(title: .mBuildSelf, image: R.image.mEsteem()!, fileName: .confidence, smallImg: R.image.mHappy()!),
-        .init(title: .mRelationships, image: R.image.mRelationships()!, fileName: .relation, smallImg: R.image.mHappy()!),
-        .init(title: .mAttractMoney, image: R.image.mMoney()!, fileName: .money, smallImg: R.image.mHappy()!),
-        .init(title: .mReduceAnexity, image: R.image.mAnexity()!, fileName: .relieve, smallImg: R.image.mHappy()!),
+        .init(title: .mFeelHappy, image: R.image.mHappy()!, fileName: .happiness, smallImg: UIImage(named: "HappiniesSm")!),
+        .init(title: .mBoostMotivation, image: R.image.mMotivation()!, fileName: .success, smallImg: UIImage(named: "SuccessSm")!),
+        .init(title: .mBuildSelf, image: R.image.mEsteem()!, fileName: .confidence, smallImg: UIImage(named: "ConfidenceSm")!),
+        .init(title: .mRelationships, image: R.image.mRelationships()!, fileName: .relation, smallImg: UIImage(named: "RelationsSm")!),
+        .init(title: .mAttractMoney, image: R.image.mMoney()!, fileName: .money, smallImg: UIImage(named: "MoneySm")!),
+        .init(title: .mReduceAnexity, image: R.image.mAnexity()!, fileName: .relieve, smallImg: UIImage(named: "ReleiveSm")!),
     ]
     
     override func viewDidLoad() {

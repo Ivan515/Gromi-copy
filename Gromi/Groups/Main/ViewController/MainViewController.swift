@@ -100,9 +100,9 @@ class MainViewController: UIViewController {
             router.openPushPermissions()
             return
         }
-        DispatchQueue.main.async {
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1, execute: {
             self.router.openToolTips(state: .affirm)
-        }
+        })
 //        router.openToolTips(state: .affirm)
     }
     
