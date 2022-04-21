@@ -32,7 +32,8 @@ class WellDoneAwardViewController: UIViewController {
     @IBAction func doneAction(_ sender: Any) {
         NotificationCenter.default.post(name: .seedsUpdate, object: nil)
         NotificationCenter.default.post(name: .updateTracker, object: nil)
-        self.view.window!.rootViewController?.dismiss(animated: true, completion: nil)
+        
+//        self.view.window!.rootViewController?.dismiss(animated: true, completion: nil)
 //        if isTask { return }
         if let model = affirmationModel {
 //            AnalyticsManager.shared.logEvent(name: "Affirmations", properties: [model.title.name: "Done"])
@@ -41,6 +42,10 @@ class WellDoneAwardViewController: UIViewController {
         if let model = breathModel {
 //            AnalyticsManager.shared.logEvent(name: "Breath", properties: [model.name: "Done"])
             AnalyticsManager.shared.logEvent(name: "Breath", properties: ["Task": "Done"]) //Analytycs#
+        }
+        dismiss(animated: true) {
+            UIApplication.topViewController()?.tabBarController?.setTabBar(hidden: false)
+            UIApplication.topViewController()?.navigationController?.popToRootViewController(animated: true)
         }
         
     }

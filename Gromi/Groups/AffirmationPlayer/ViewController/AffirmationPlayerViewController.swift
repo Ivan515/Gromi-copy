@@ -65,6 +65,7 @@ class AffirmationPlayerViewController: UIViewController {
         super.viewDidLoad()
         UIApplication.shared.isIdleTimerDisabled = true
         navigationController?.setNavigationBarHidden(true, animated: false)
+        tabBarController?.setTabBar(hidden: true)
         configure()
         
         AnalyticsManager.shared.logEvent(name: "Affirmations", properties: ["\(model.title.name)": "Push play"])
@@ -78,6 +79,8 @@ class AffirmationPlayerViewController: UIViewController {
     
     override func viewWillDisappear(_ animated: Bool) {
         super.viewWillDisappear(animated)
+        tabBarController?.setTabBar(hidden: false)
+        navigationController?.setNavigationBarHidden(false, animated: true)
         UIApplication.shared.isIdleTimerDisabled = false
         player?.stopAction()
         player = nil
@@ -114,13 +117,20 @@ class AffirmationPlayerViewController: UIViewController {
     }
     
     @IBAction func closeAction(_ sender: Any) {
-        let alert = alert(title: "Quit_session".localized, message: "Quit_session_af".localized)
-        alert.addAction(UIAlertAction(title: "Ok".localized, style: .default, handler: { _ in
-            //            self.isForceClose = true
-            self.dismiss(animated: true, completion: nil)
-        }))
-        alert.addAction(UIAlertAction(title: "Cancel".localized, style: .default, handler: nil))
-        present(alert, animated: true, completion: nil)
+        
+        if isPause == false {
+            let alert = alert(title: "Quit_session".localized, message: "Quit_session_af".localized)
+            alert.addAction(UIAlertAction(title: "Ok".localized, style: .default, handler: { _ in
+                //            self.isForceClose = true
+//                self.dismiss(animated: true, completion: nil)
+                self.tabBarController?.setTabBar(hidden: false)
+                self.navigationController?.popToRootViewController(animated: true)
+            }))
+            alert.addAction(UIAlertAction(title: "Cancel".localized, style: .default, handler: nil))
+            present(alert, animated: true, completion: nil)
+            return
+        }
+        navigationController?.popViewController(animated: true)
     }
     
 }
@@ -256,15 +266,18 @@ extension AffirmationPlayerViewController: PlayerDelegate {
         UIView.animate(withDuration: 0.3) {
             self.playerView.alpha = 0
         }
-
         currentSetCount = currentSetCount > 0 ? currentSetCount - 1 : 0
         if currentSetCount > 0 {
+            currentSecond -= 1
+            
             player?.stopAction()
             DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
+                self.updateTimeString()
                 self.player?.playSound(fileName: self.model.makeFilePath())
             }
             return
         }
+        
         updateTimeString()
         if UIApplication.topViewController() != self {
             UIApplication.topViewController()?.dismiss(animated: true, completion: nil)

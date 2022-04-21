@@ -109,12 +109,13 @@ extension AllAffirmationsViewController: UICollectionViewDelegate {
         vc.isTask = isTask
         vc.delegate = delegate
         vc.isOnboard = isOnboard
-        let navig = UINavigationController(rootViewController: vc)
-        navig.modalPresentationStyle = .overFullScreen
-        navig.modalTransitionStyle = .coverVertical
-        present(navig, animated: true) {
-            self.navigationController?.popViewController(animated: false)
-        }
+        navigationController?.pushViewController(vc, animated: true)
+//        let navig = UINavigationController(rootViewController: vc)
+//        navig.modalPresentationStyle = .overFullScreen
+//        navig.modalTransitionStyle = .coverVertical
+//        present(navig, animated: true) {
+//            self.navigationController?.popViewController(animated: false)
+//        }
     }
     
     func changeAF(indexPath: IndexPath) {

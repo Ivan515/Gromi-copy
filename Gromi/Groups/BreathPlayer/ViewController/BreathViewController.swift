@@ -53,16 +53,21 @@ class BreathViewController: UIViewController {
     weak var delegate: OnboardingDelegate?
     
     private var isForceClose = false
+    private var isPlaing = false
     
     override func viewDidLoad() {
         super.viewDidLoad()
         configure()
         UIApplication.shared.isIdleTimerDisabled = true
+        navigationController?.setNavigationBarHidden(true, animated: false)
+        tabBarController?.setTabBar(hidden: true)
 //        playerBotConstraint.constant = -SCREEN_SIZE.height
     }
     
     override func viewWillDisappear(_ animated: Bool) {
         super.viewWillDisappear(animated)
+        tabBarController?.setTabBar(hidden: false)
+        navigationController?.setNavigationBarHidden(false, animated: true)
         UIApplication.shared.isIdleTimerDisabled = false
         infoView.isHidden = true
         player?.stopAction()
@@ -76,20 +81,24 @@ class BreathViewController: UIViewController {
     }
     
     @IBAction func closeAction(_ sender: Any) {
-        if isTask {
+        if isPlaing {
             let alert = alert(title: "Quit_session".localized, message: "Quit_session_br".localized)
             alert.addAction(UIAlertAction(title: "Ok".localized, style: .default, handler: { _ in
                 self.isForceClose = true
-                self.dismiss(animated: true, completion: nil)
+//                self.dismiss(animated: true, completion: nil)
+                self.tabBarController?.setTabBar(hidden: false)
+                self.navigationController?.popToRootViewController(animated: true)
             }))
             alert.addAction(UIAlertAction(title: "Cancel".localized, style: .default, handler: nil))
             present(alert, animated: true, completion: nil)
             return
         }
-        dismiss(animated: true, completion: nil)
+//        dismiss(animated: true, completion: nil)
+        navigationController?.popViewController(animated: true)
     }
     
     @IBAction func plAction(_ sender: Any) {
+        isPlaing = true
         startBreath()
     }
 
@@ -288,8 +297,9 @@ extension BreathViewController: ChangeBreathModelDelegate {
             step += 1
             currentStepTime = 0
         }
-//        actionDurationLbl.text = "0\(currentStepTime + 1)" // count up
-        actionDurationLbl.text = "0\(allActionsArr[step].duration - currentStepTime)" // count down
+        var st = allActionsArr[step].duration - currentStepTime
+        st = st < 0 ? 0 : st
+        actionDurationLbl.text = "0\(st)" // count down
         return allActionsArr[step].name.localized
     }
     
