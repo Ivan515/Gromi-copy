@@ -23,6 +23,8 @@ class SmallTaskDetailsViewController: UIViewController {
     @IBOutlet weak var giveLbl: UILabel!
     @IBOutlet weak var giveDotView: UIView!
     @IBOutlet weak var giveValueLbl: UILabel!
+
+    @IBOutlet weak var givesSeedsLbl: UILabel!
     
     @IBOutlet weak var perDayMainView: UIView!
     
@@ -77,7 +79,7 @@ class SmallTaskDetailsViewController: UIViewController {
         imgView.makeRound()
         
         priceValueLbl.text = "\(model.treeCost) \("Seeds".localized.lowercased())"
-        giveValueLbl.text = "\(model.seedsRewardCount) \("Seeds".localized.lowercased())"
+        giveValueLbl.text = "\(model.seedsRewardCount)"
         
         priceValueLbl.changeFont(ofText: "Seeds".localized.lowercased(), with: UIFont.systemFont(ofSize: 12, weight: .medium))
         priceValueLbl.changeTextColor(ofText: "Seeds".localized.lowercased(), with: UIColor().hex("7987A2"))
@@ -152,5 +154,9 @@ extension SmallTaskDetailsViewController {
         taskDescrLbl.font = UIFont.systemFont(ofSize: 15, weight: .medium)
         taskDescrLbl.textColor = UIColor("7987A2")
         taskDescrLbl.text = "TaskCount".localized
+        
+        givesSeedsLbl.font = UIFont.systemFont(ofSize: 12, weight: .medium)
+        givesSeedsLbl.textColor = UIColor().hex("7987A2")
+        givesSeedsLbl.text = "SeedssInDay".localized.lowercased()
     }
 }

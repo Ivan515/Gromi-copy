@@ -190,6 +190,10 @@ class TaskDetailsViewController: UIViewController {
     }
     
     @IBAction func growNewAction(_ sender: Any) {
+        if model.id == 1000 {
+            grow()
+            return
+        }
         let currentSeeds = UserDefaults.standard.get(key: .seedsCount) as? Int ?? 0
         if model.treeCost > currentSeeds {
             showNoSeedsAlert()
