@@ -29,7 +29,7 @@ class AffirmationCollectionCell: UICollectionViewCell {
     }
     
     func set(model: AffirmationModel) {
-        imageView.image = model.image
+        imageView.image = model.smallImg
         titleLbl.text = model.title.name.localized
     }
     

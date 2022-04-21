@@ -22,12 +22,12 @@ class OnboardingMotivationCollectionCell: UICollectionViewCell {
     @IBOutlet weak var botConstraint: NSLayoutConstraint!
     
     lazy var data: [AffirmationModel] = [
-        .init(title: .afSuccess, image: R.image.success()!, fileName: .success, bigImg: R.image.sucessBig()!),
-        .init(title: .afLove, image: R.image.love()!, fileName: .love, bigImg: R.image.loveBig()!),
-        .init(title: .afMoney, image: R.image.money()!, fileName: .money, bigImg: R.image.moneyBig()!),
-        .init(title: .afRelieve, image: R.image.releive()!, fileName: .relieve, bigImg: R.image.anxietyBig()!),
-        .init(title: .afConfidence, image: R.image.confidence()!, fileName: .confidence, bigImg: R.image.confidanceBig()!),
-        .init(title: .afMindfulness, image: R.image.mindfulness()!, fileName: .mindfulness, bigImg: R.image.mindfullnessBig()!),
+        .init(title: .afSuccess, image: R.image.success()!, fileName: .success, bigImg: R.image.sucessBig()!, smallImg: R.image.success()!),
+        .init(title: .afLove, image: R.image.love()!, fileName: .love, bigImg: R.image.loveBig()!, smallImg: R.image.success()!),
+        .init(title: .afMoney, image: R.image.money()!, fileName: .money, bigImg: R.image.moneyBig()!, smallImg: R.image.success()!),
+        .init(title: .afRelieve, image: R.image.releive()!, fileName: .relieve, bigImg: R.image.anxietyBig()!, smallImg: R.image.success()!),
+        .init(title: .afConfidence, image: R.image.confidence()!, fileName: .confidence, bigImg: R.image.confidanceBig()!, smallImg: R.image.success()!),
+        .init(title: .afMindfulness, image: R.image.mindfulness()!, fileName: .mindfulness, bigImg: R.image.mindfullnessBig()!, smallImg: R.image.success()!),
     ]
     
     weak var delegate: OnboardMotivationDelegate?

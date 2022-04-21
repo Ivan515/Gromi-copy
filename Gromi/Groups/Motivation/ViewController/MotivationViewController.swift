@@ -30,12 +30,12 @@ class MotivationViewController: UIViewController {
     
     
     let data: [AffirmationModel] = [
-        .init(title: .mFeelHappy, image: R.image.mHappy()!, fileName: .happiness),
-        .init(title: .mBoostMotivation, image: R.image.mMotivation()!, fileName: .success),
-        .init(title: .mBuildSelf, image: R.image.mEsteem()!, fileName: .confidence),
-        .init(title: .mRelationships, image: R.image.mRelationships()!, fileName: .relation),
-        .init(title: .mAttractMoney, image: R.image.mMoney()!, fileName: .money),
-        .init(title: .mReduceAnexity, image: R.image.mAnexity()!, fileName: .relieve),
+        .init(title: .mFeelHappy, image: R.image.mHappy()!, fileName: .happiness, smallImg: R.image.mHappy()!),
+        .init(title: .mBoostMotivation, image: R.image.mMotivation()!, fileName: .success, smallImg: R.image.mHappy()!),
+        .init(title: .mBuildSelf, image: R.image.mEsteem()!, fileName: .confidence, smallImg: R.image.mHappy()!),
+        .init(title: .mRelationships, image: R.image.mRelationships()!, fileName: .relation, smallImg: R.image.mHappy()!),
+        .init(title: .mAttractMoney, image: R.image.mMoney()!, fileName: .money, smallImg: R.image.mHappy()!),
+        .init(title: .mReduceAnexity, image: R.image.mAnexity()!, fileName: .relieve, smallImg: R.image.mHappy()!),
     ]
     
     override func viewDidLoad() {

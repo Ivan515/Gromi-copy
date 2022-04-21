@@ -12,6 +12,7 @@ struct AffirmationModel {
     var image: UIImage
     var fileName: AffiramtionsFileName
     var bigImg: UIImage?
+    var smallImg: UIImage
     
     func makeFilePath() -> String {
         if let voiceId = UserDefaults.standard.get(key: .selectedVoiceId) as? String {
