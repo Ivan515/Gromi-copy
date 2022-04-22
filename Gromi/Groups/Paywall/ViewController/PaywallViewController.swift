@@ -97,7 +97,12 @@ class PaywallViewController: UIViewController {
      
     
     @IBAction func continueAction(_ sender: Any) {
-        guard let p = product else { return }
+        guard let p = product else {
+            let alert = alert(title: "Oops".localized, message: "SomethingError".localized)
+            alert.addAction(UIAlertAction(title: "Ok".localized, style: .cancel))
+            present(alert, animated: true)
+            return
+        }
         if isProcessed {return}
         isProcessed = true
         spiner.startAnimating()
@@ -271,7 +276,13 @@ extension PaywallViewController {
         trialLbl.textColor = gradientColor(bounds: trialLbl.bounds, gradientLayer: gradient3)
         trialLbl.text = "TrialText".localized.uppercased()
         
-        priceLbl.text = "PriceForWeek".localized(arguments: ["\(IAPManager.shared.getPriceFormatted(for: product!) ?? "")"])
+        if let p = product {
+            priceLbl.text = "PriceForWeek".localized(arguments: ["\(IAPManager.shared.getPriceFormatted(for: p) ?? "")"])
+        } else {
+            priceLbl.text = ""
+            // показать что нет продукта
+        }
+        
         priceLbl.font = UIFont.systemFont(ofSize: 15, weight: .regular)
         
         restoreBtn.titleLabel?.font = UIFont.systemFont(ofSize: 14, weight: .medium)

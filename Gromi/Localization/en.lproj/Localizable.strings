@@ -503,3 +503,6 @@
 
 "TrialEndTitle" = "Hi 👋 Just a quick reminder";
 "TrialEndText" = "Your trial period ends soon";
+
+"Oops" = "Oops...";
+"SomethingError" = "Something went wrong. Restart the app and try again";
