@@ -506,3 +506,7 @@
 
 "Oops" = "Oops...";
 "SomethingError" = "Something went wrong. Restart the app and try again";
+
+"Success" = "Success";
+"SubscriptionResotred" = "Subscription restored";
+"SubscriptionEnded" = "Subscription ended";

@@ -163,13 +163,12 @@ class PaywallViewController: UIViewController {
                     
                 switch purchaseResult {
                 case .purchased(let expiryDate, let items):
-                    self.accepted()
+                    self.showRestored()
                     print("\(productId) is valid until \(expiryDate)\n\(items)\n")
                 case .expired(let expiryDate, let items):
-                    let a = self.alert(title: "Ошибка", message: "Подписка закончилась")
-                    a.addAction(UIAlertAction(title: "Ок", style: .default, handler: { _R in
-                        self.dismiss(animated: true, completion: nil)
-                    }))
+                    let alert = self.alert(title: "Oops".localized, message: "SubscriptionEnded".localized)
+                    alert.addAction(UIAlertAction(title: "Ок", style: .default))
+                    self.present(alert, animated: true)
                     print("\(productId) is expired since \(expiryDate)\n\(items)\n")
                 case .notPurchased:
                     let a = self.alert(title: "Ошибка", message: "Ошибка при покупке")
@@ -201,6 +200,14 @@ class PaywallViewController: UIViewController {
         }
     }
     
+    func showRestored() {
+        let alert = alert(title: "Success".localized, message: "SubscriptionResotred".localized)
+        alert.addAction(UIAlertAction(title: "Ok".localized, style: .cancel, handler: { _ in
+            self.accepted()
+        }))
+        present(alert, animated: true)
+    }
+    
     
     func accepted() {
         if isOnboard {
@@ -219,6 +226,12 @@ class PaywallViewController: UIViewController {
         
         configureTrialReminder()
         UserDefaults.standard.save(value: true, key: .premium)
+        if isOnboard {
+            self.view.window!.rootViewController?.dismiss(animated: true, completion: {
+                NotificationCenter.default.post(name: .onboardEnded, object: nil)
+            })
+            return
+        }
         view.window!.rootViewController?.dismiss(animated: true, completion: {
             let top = UIApplication.topViewController()
             top?.tabBarController?.selectedIndex = 0
@@ -236,7 +249,7 @@ class PaywallViewController: UIViewController {
                                            date: remindDate,
                                            repeats: false,
                                            title: "TrialEndTitle".localized,
-                                           text: "TriallEndText".localized)
+                                           text: "TrialEndText".localized)
     }
 
 }
