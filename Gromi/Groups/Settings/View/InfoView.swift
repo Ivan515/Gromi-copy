@@ -36,9 +36,10 @@ class InfoView: BaseNibView {
     }
     
     @IBAction func switchChanged(_ sender: Any) {
-        if let action = theClosure {
-            action(actionSwitch.isOn)
-        }
+//        if let action = theClosure {
+//            action(actionSwitch.isOn)
+//        }
+        openPushSettings()
     }
     
     func set(title: String, state: State, switchIsOn: Bool = false, theClosure: @escaping ((_ isOn: Bool) -> Void)) {
@@ -48,6 +49,39 @@ class InfoView: BaseNibView {
         actionBtn.isHidden = state == .sswitch
         iconImg.isHidden = state == .sswitch
         actionSwitch.isOn = switchIsOn
+    }
+    
+    
+    func openPushSettings() {
+        let isPushEnabled = UserDefaults.standard.get(key: .pushIsEnabled) as? Bool ?? false
+        if isPushEnabled == true {
+            if let action = theClosure {
+                action(actionSwitch.isOn)
+            }
+            return
+        }
+        
+        guard let settingsUrl = URL(string: UIApplication.openSettingsURLString) else {
+            return
+        }
+        
+        UNUserNotificationCenter.current().getNotificationSettings { (settings) in
+            if settings.authorizationStatus == UNAuthorizationStatus.authorized {
+                UserDefaults.standard.save(value: true, key: .pushIsEnabled)
+                if let action = self.theClosure {
+                    action(self.actionSwitch.isOn)
+                }
+                return
+            }
+            if UIApplication.shared.canOpenURL(settingsUrl) {
+                DispatchQueue.main.async {
+                    self.actionSwitch.isOn = false
+                    UIApplication.shared.open(settingsUrl, completionHandler: { (success) in
+                        print("Settings opened: \(success)") // Prints
+                    })
+                }
+            }
+        }
     }
     
 }

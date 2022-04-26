@@ -55,7 +55,7 @@ extension SettingsPersonalTableCell {
         mainView.baseConfig()
         backgroundColor = .mainColor
         
-        titleLbl.text = "Personal".localized
+        titleLbl.text = "Language".localized
         
         topInfoView.set(title: "Account".localized, state: .action) { isOn in
             self.delegate?.openProfile()
