@@ -19,13 +19,6 @@ class NotificationInfoView: BaseNibView {
             case .treeReminders: return "Tree_reminders".localized
             }
         }
-        
-        var udKey: UserDefaultKeys {
-            switch self {
-            case .seedsCollection: return .seedsReminderPushIsOn
-            case .treeReminders: return .treeReminderPushIsOn
-            }
-        }
     }
     
     @IBOutlet weak var titleLbl: UILabel!
@@ -43,13 +36,11 @@ class NotificationInfoView: BaseNibView {
     }
     
     @IBAction func tapOnSwitchAction(_ sender: Any) {
-//        UserDefaults.standard.get(key: .push)
         let appDel = UIApplication.shared.delegate as! AppDelegate
         appDel.requestAuthForLocalNotifications { isOn in
             DispatchQueue.main.async {
                 self.switchView.isOn = isOn
                 UserDefaults.standard.save(value: isOn, key: .pushIsEnabled)
-                UserDefaults.standard.save(value: self.switchView.isOn, key: self.mode.udKey)
             }
         }
     }

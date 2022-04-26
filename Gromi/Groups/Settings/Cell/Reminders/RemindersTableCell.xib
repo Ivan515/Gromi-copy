@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="17701" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="20037" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
     <device id="retina6_1" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="17703"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="20020"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
@@ -19,7 +19,7 @@
                 <autoresizingMask key="autoresizingMask"/>
                 <subviews>
                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="wNI-aP-TNm">
-                        <rect key="frame" x="16" y="104" width="343" height="97"/>
+                        <rect key="frame" x="16" y="153" width="343" height="48"/>
                         <subviews>
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="qhf-hF-Kab" customClass="InfoView" customModule="Gromi" customModuleProvider="target">
                                 <rect key="frame" x="0.0" y="0.0" width="343" height="48"/>
@@ -28,42 +28,23 @@
                                     <constraint firstAttribute="height" constant="48" id="WLa-40-XRL"/>
                                 </constraints>
                             </view>
-                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="nRJ-i6-Fkt" customClass="InfoView" customModule="Gromi" customModuleProvider="target">
-                                <rect key="frame" x="0.0" y="49" width="343" height="48"/>
-                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
-                                <constraints>
-                                    <constraint firstAttribute="height" constant="48" id="bd8-31-QEc"/>
-                                </constraints>
-                            </view>
-                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="v0S-GN-hJS">
-                                <rect key="frame" x="0.0" y="48" width="343" height="1"/>
-                                <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
-                                <constraints>
-                                    <constraint firstAttribute="height" constant="1" id="GzL-Uc-VoS"/>
-                                </constraints>
-                            </view>
                         </subviews>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         <constraints>
-                            <constraint firstAttribute="trailing" secondItem="nRJ-i6-Fkt" secondAttribute="trailing" id="44z-lx-r0j"/>
-                            <constraint firstItem="v0S-GN-hJS" firstAttribute="leading" secondItem="wNI-aP-TNm" secondAttribute="leading" id="ENh-xy-vRF"/>
-                            <constraint firstItem="nRJ-i6-Fkt" firstAttribute="leading" secondItem="wNI-aP-TNm" secondAttribute="leading" id="O49-ql-Nen"/>
-                            <constraint firstAttribute="trailing" secondItem="v0S-GN-hJS" secondAttribute="trailing" id="VWZ-Xm-90B"/>
-                            <constraint firstAttribute="height" constant="97" id="X5c-q5-Kmc"/>
-                            <constraint firstAttribute="bottom" secondItem="nRJ-i6-Fkt" secondAttribute="bottom" id="l5u-AG-vVR"/>
+                            <constraint firstAttribute="height" constant="48" id="X5c-q5-Kmc"/>
                             <constraint firstItem="qhf-hF-Kab" firstAttribute="top" secondItem="wNI-aP-TNm" secondAttribute="top" id="qop-Xv-wyv"/>
                             <constraint firstItem="qhf-hF-Kab" firstAttribute="leading" secondItem="wNI-aP-TNm" secondAttribute="leading" id="qrf-hO-sfF"/>
-                            <constraint firstItem="nRJ-i6-Fkt" firstAttribute="top" secondItem="v0S-GN-hJS" secondAttribute="bottom" id="u5d-Ap-QgK"/>
                             <constraint firstAttribute="trailing" secondItem="qhf-hF-Kab" secondAttribute="trailing" id="x7T-vQ-8ie"/>
                         </constraints>
                     </view>
                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="AMA-LN-NGj">
-                        <rect key="frame" x="34" y="10" width="35.5" height="88"/>
+                        <rect key="frame" x="34" y="10" width="35.5" height="137"/>
                         <fontDescription key="fontDescription" type="system" pointSize="14"/>
                         <color key="textColor" red="0.47580802439999997" green="0.5273324251" blue="0.63530862330000004" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
                         <nil key="highlightedColor"/>
                     </label>
                 </subviews>
+                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                 <constraints>
                     <constraint firstAttribute="bottom" secondItem="wNI-aP-TNm" secondAttribute="bottom" constant="20" id="Igf-iC-CIw"/>
                     <constraint firstItem="wNI-aP-TNm" firstAttribute="top" secondItem="AMA-LN-NGj" secondAttribute="bottom" constant="6" id="N77-HH-N1Z"/>
@@ -74,8 +55,8 @@
                 </constraints>
             </tableViewCellContentView>
             <viewLayoutGuide key="safeArea" id="0C3-Jr-GGx"/>
+            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
             <connections>
-                <outlet property="botView" destination="nRJ-i6-Fkt" id="VqR-aL-Q1h"/>
                 <outlet property="mainView" destination="wNI-aP-TNm" id="QsM-p1-khr"/>
                 <outlet property="titleLbl" destination="AMA-LN-NGj" id="5IA-X6-Yat"/>
                 <outlet property="topView" destination="qhf-hF-Kab" id="SU5-Y8-ThY"/>

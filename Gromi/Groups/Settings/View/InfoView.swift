@@ -69,7 +69,9 @@ class InfoView: BaseNibView {
             if settings.authorizationStatus == UNAuthorizationStatus.authorized {
                 UserDefaults.standard.save(value: true, key: .pushIsEnabled)
                 if let action = self.theClosure {
-                    action(self.actionSwitch.isOn)
+                    DispatchQueue.main.async {
+                        action(self.actionSwitch.isOn)
+                    }
                 }
                 return
             }

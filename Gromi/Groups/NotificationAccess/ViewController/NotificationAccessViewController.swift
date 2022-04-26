@@ -56,8 +56,6 @@ class NotificationAccessViewController: UIViewController {
         let appDel = UIApplication.shared.delegate as! AppDelegate
         appDel.requestAuthForLocalNotifications { isOn in
             UserDefaults.standard.save(value: isOn, key: .pushIsEnabled)
-            UserDefaults.standard.save(value: isOn, key: .seedsReminderPushIsOn)
-            UserDefaults.standard.save(value: isOn, key: .treeReminderPushIsOn)
             DispatchQueue.main.async {
                 self.openMotivationVC()
             }

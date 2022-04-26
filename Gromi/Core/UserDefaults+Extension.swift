@@ -23,8 +23,6 @@ enum UserDefaultKeys: String {
             .seedsCollectionPushDate,
             .treeReminderPushDate,
             .firstCompletedTreeDate,
-            .treeReminderPushIsOn,
-            .seedsReminderPushIsOn,
             .pushPermissionShowed,
             .pushIsEnabled,
             .availableAffirmationsTaskCount,
@@ -58,8 +56,6 @@ enum UserDefaultKeys: String {
     case seedsCollectionPushDate = "seedsCollectionPushDate"
     case treeReminderPushDate = "treeReminderPushDate"
     case firstCompletedTreeDate = "firstCompletedTreeDate"
-    case treeReminderPushIsOn = "treeReminderPushIsOn"
-    case seedsReminderPushIsOn = "seedsReminderPushIsOn"
     case pushPermissionShowed = "pushPermissionShowed"
     case pushIsEnabled = "pushIsEnabled"
     case availableAffirmationsTaskCount = "availableAffirmationsTaskCount"

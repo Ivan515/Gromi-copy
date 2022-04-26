@@ -496,6 +496,10 @@ extension AppDelegate {
         UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: [type.id])
     }
     
+    func removeAllNotifications() {
+        UNUserNotificationCenter.current().removeAllPendingNotificationRequests()
+    }
+    
     func checkNotifications() {
         UNUserNotificationCenter.current().getPendingNotificationRequests { notifArr in
             print("\n\n\n*****\nPENDING NOTIFICATIONS\n*****\n\n\n")

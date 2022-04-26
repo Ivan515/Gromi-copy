@@ -185,6 +185,16 @@ extension TaskModel {
         return true
     }
     
+    func getDeadDate() -> Date? {
+        guard let lastTaskDate = UserDefaults.standard.get(key: .lastTaskDate) as? Date,
+              let deadDate = Calendar.current.date(byAdding: .minute, value: TIME_TO_TREE_DEAD, to: lastTaskDate) else {return nil}
+        if deadDate < Date() {
+            return nil
+        }
+        
+        return deadDate
+    }
+    
     func isNeedToResetProgressFromAffirmations() -> Bool {
         guard let lastTaskDate = UserDefaults.standard.get(key: .affirmationLastTaskDate) as? Date else {return false}
         let dif = Calendar.current.dateComponents([.minute], from: lastTaskDate, to: Date())

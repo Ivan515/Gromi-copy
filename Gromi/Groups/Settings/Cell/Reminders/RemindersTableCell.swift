@@ -12,7 +12,6 @@ class RemindersTableCell: UITableViewCell {
     @IBOutlet weak var titleLbl: UILabel!
     @IBOutlet weak var mainView: UIView!
     @IBOutlet weak var topView: InfoView!
-    @IBOutlet weak var botView: InfoView!
 
     private var isFirst = true
     private let appDel = UIApplication.shared.delegate as! AppDelegate
@@ -37,40 +36,26 @@ extension RemindersTableCell {
         
         titleLbl.text = "Reminders".localized
         
-//        let isPushEnabled = UserDefaults.standard.get(key: .pushIsEnabled) as? Bool ?? false
-        let isTreeReminder = UserDefaults.standard.get(key: .treeReminderPushIsOn) as? Bool ?? false
-        let isSeedsReminder = UserDefaults.standard.get(key: .seedsReminderPushIsOn) as? Bool ?? false
+        let isNotifEnabled = UserDefaults.standard.get(key: .pushIsEnabled) as? Bool ?? false
         
-        topView.set(title: "Tree_reminders".localized, state: .sswitch, switchIsOn: isTreeReminder) { isOn in
-            UserDefaults.standard.save(value: isOn, key: .treeReminderPushIsOn)
-            self.configurePush(type: .treeReminders, isOn: isOn)
+        topView.set(title: "Notifications".localized, state: .sswitch, switchIsOn: isNotifEnabled) { isOn in
+            UserDefaults.standard.save(value: isOn, key: .pushIsEnabled)
+            self.configurePush(isOn: isOn)
         }
         
-        botView.set(title: "Seed_collection".localized, state: .sswitch, switchIsOn: isSeedsReminder) { isOn in
-            UserDefaults.standard.save(value: isOn, key: .seedsReminderPushIsOn)
-            self.configurePush(type: .seedsCollection, isOn: isOn)
-        }
-        
-        topView.customCorners(corners: [.layerMinXMinYCorner, .layerMaxXMinYCorner])
-        botView.customCorners(corners: [.layerMinXMaxYCorner, .layerMaxXMaxYCorner])
-        
-        
+        topView.makeCorners()
     }
     
-    func configurePush(type: PushType, isOn: Bool) {
+    func configurePush(isOn: Bool) {
         if isOn {
-            switch type {
-            case .seedsCollection:
-                let firstCompletedTask = DatabaseManager.shared.getFirstCompletedTask()
-                let date = Calendar.current.date(byAdding: .minute, value: PUSH_SEEDS_COLLECTION_TIME_LAG, to: firstCompletedTask?.lastCollectDate ?? Date()) ?? Date()
-//                appDel.configureLocalNotifications(type: .seedsCollection, date: date, repeats: false)
-                let text = PushType.seedsCollection.makeLocalizedText(model: (firstCompletedTask ?? AllTasksArray.first!))
-//                UserDefaults.standard.save(value: text.title, key: .seedCollectionPushTitle1)
-                appDel.configureLocalNotifications(type: .seedsCollection, date: date, repeats: false, title: text.title,  text: text.text)
-            default: break
+            guard let model = DatabaseManager.shared.getInProgressTask() else {return}
+            let textD = PushType.deadReminder.makeLocalizedText(model: model)
+            // пуш на засыхание
+            if let d = model.getDeadDate() {
+                appDel.configureLocalNotifications(type: .deadReminder, date: d, repeats: false, title: textD.title, text: textD.text)
             }
             return
         }
-        appDel.removePendingNotification(type: type)
+        appDel.removeAllNotifications()
     }
 }
