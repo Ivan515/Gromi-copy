@@ -103,7 +103,6 @@ class MainViewController: UIViewController {
         DispatchQueue.main.asyncAfter(deadline: .now() + 1, execute: {
             self.router.openToolTips(state: .affirm)
         })
-//        router.openToolTips(state: .affirm)
     }
     
     @objc func paywallClosed() {

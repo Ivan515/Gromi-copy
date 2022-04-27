@@ -93,9 +93,6 @@ extension TreeOfferView {
         
         viewWithText.layer.cornerRadius = 14
         viewWithText.layer.insertSublayer(makeGradient(forView: viewWithText), at: 0)
-//        viewWithText.layer.addSublayer(makeGradient(forView: viewWithText))
-        
-        
     }
     
     func makeGradient(forView: UIView) -> CAGradientLayer {

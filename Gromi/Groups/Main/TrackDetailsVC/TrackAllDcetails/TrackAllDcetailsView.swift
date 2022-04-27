@@ -40,11 +40,7 @@ class TrackAllDcetailsView: BaseNibView {
         
         firstValueLbl.textColor = state.color
         firstValueLbl.text = "\(state.firstValue)"
-        
-//        secValueLbl.font = state.secondValue > 0 ?
-//        UIFont.systemFont(ofSize: 30, weight: .semibold) :
-//        UIFont.systemFont(ofSize: 30, weight: .light)
-//        secValueLbl.textColor = state.secondValue > 0 ? state.color : UIColor().hex("")
+
         secValueLbl.textColor = state.color
         secValueLbl.text = "\(state.secondValue)"
         if state == .trees {

@@ -8,7 +8,6 @@
 import UIKit
 
 class TrackDetailsViewController: UIViewController {
-
     
     @IBOutlet weak var headerView: MainViewTracker!
     @IBOutlet weak var mainView: TrackAllDcetailsView!

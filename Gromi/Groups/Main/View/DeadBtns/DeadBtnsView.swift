@@ -55,9 +55,6 @@ class DeadBtnsView: BaseNibView {
     }
     
     @IBAction func botAction(_ sender: Any) {
-        //if subbscriber {
-        // action1()
-        // else action2()
         if let premium = UserDefaults.standard.get(key: .premium) as? Bool, premium {
             delegate?.makeAlive()
             return
@@ -85,7 +82,6 @@ extension DeadBtnsView {
         botDescriptionLbl.text = "OrChooseNew".localized
         
         botView.baseConfig()
-//        subscriberConfigure()
         if let premium = UserDefaults.standard.get(key: .premium) as? Bool, premium {
             subscriberConfigure()
             return
