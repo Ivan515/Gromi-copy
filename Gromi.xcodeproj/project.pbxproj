@@ -1359,7 +1359,6 @@
 		AB3A23DA25DAAE7400755EC7 /* SupportingFiles */ = {
 			isa = PBXGroup;
 			children = (
-				ABF155502774955200DAFE04 /* SDK */,
 				AB2433922767838400473433 /* GoogleService-Info.plist */,
 				AB3FC91B260B482200F0A36B /* BreathSounds */,
 				ABD8075D25E64A90001989C6 /* Gif */,
@@ -2663,21 +2662,6 @@
 				ABF0281128086290005F77AC /* OneFeatureView.xib */,
 			);
 			path = FeatureView;
-			sourceTree = "<group>";
-		};
-		ABF155502774955200DAFE04 /* SDK */ = {
-			isa = PBXGroup;
-			children = (
-				ABF155512774955600DAFE04 /* FB */,
-			);
-			path = SDK;
-			sourceTree = "<group>";
-		};
-		ABF155512774955600DAFE04 /* FB */ = {
-			isa = PBXGroup;
-			children = (
-			);
-			path = FB;
 			sourceTree = "<group>";
 		};
 		F70939416CA33E863A497D66 /* Pods */ = {

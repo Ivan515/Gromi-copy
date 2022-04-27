@@ -72,9 +72,7 @@ extension DeadTreeAdViewController {
         view.backgroundColor = UIColor.black.withAlphaComponent(0.4)
         mainView.baseConfig()
         mainView.clipsToBounds = true
-//        gradientView.clipsToBounds = true
-//        gradientView.customCorners(corners: [.layerMinXMinYCorner, .layerMaxXMinYCorner])
-        
+
         skipBackView.baseConfig()
         skipBtn.baseConfig()
         

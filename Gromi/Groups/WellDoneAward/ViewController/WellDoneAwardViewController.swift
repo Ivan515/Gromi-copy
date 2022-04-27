@@ -32,15 +32,11 @@ class WellDoneAwardViewController: UIViewController {
     @IBAction func doneAction(_ sender: Any) {
         NotificationCenter.default.post(name: .seedsUpdate, object: nil)
         NotificationCenter.default.post(name: .updateTracker, object: nil)
-        
-//        self.view.window!.rootViewController?.dismiss(animated: true, completion: nil)
-//        if isTask { return }
-        if let model = affirmationModel {
-//            AnalyticsManager.shared.logEvent(name: "Affirmations", properties: [model.title.name: "Done"])
+    
+        if affirmationModel != nil {
             AnalyticsManager.shared.logEvent(name: "Affirmations", properties: ["Task": "Done"]) //Analytycs#
         }
-        if let model = breathModel {
-//            AnalyticsManager.shared.logEvent(name: "Breath", properties: [model.name: "Done"])
+        if breathModel != nil {
             AnalyticsManager.shared.logEvent(name: "Breath", properties: ["Task": "Done"]) //Analytycs#
         }
         dismiss(animated: true) {
@@ -68,8 +64,6 @@ extension WellDoneAwardViewController {
         UserDefaults.standard.save(value: currentValue + 3, key: .seedsCount)
         let inDayValue = UserDefaults.standard.get(key: .seedsInDay) as? Int ?? 0
         UserDefaults.standard.save(value: inDayValue + 3, key: .seedsInDay)
-        
-//        lineView.configureSmallShadow()
         
         mainView.backgroundColor = .mainColor
         mainView.makeCorners(radius: 18)
@@ -117,7 +111,6 @@ extension WellDoneAwardViewController {
         self.breathModel = breathModel
         self.affirmationModel = affirmationModel
     }
-    
 }
 
 

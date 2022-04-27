@@ -85,7 +85,6 @@ extension TreeAliveViewController {
         }
         
         if gifsArr.count == 3 { // 3 гифки только у выращенного
-//            UIApplication.topViewController()?.disableAllTabbarItems()
             let vc = (UIApplication.shared.delegate as! AppDelegate).window?.rootViewController?.children[0].children.first
             vc?.disableAllTabbarItems()
         }

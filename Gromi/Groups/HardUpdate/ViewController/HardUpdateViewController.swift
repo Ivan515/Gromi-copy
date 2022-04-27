@@ -54,11 +54,9 @@ extension HardUpdateViewController {
         let v = "Version".localized(arguments: [GET_VERSION(), "\(RemoteConfigManager.shared.getLastVersionString())"])
         versionLbl.text = v
         
-        
         botLbl.font = UIFont.systemFont(ofSize: 16, weight: .bold)
         botLbl.textColor = UIColor().hex("23314B")
         botLbl.text = "GoToUpdate".localized
-        
         
         botView.baseConfig()
         

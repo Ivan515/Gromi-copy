@@ -63,10 +63,6 @@ class NotificationAccessViewController: UIViewController {
     }
     
     func openMotivationVC() {
-//        let motivationVC = MotivationViewController.loadFromNib()
-//        motivationVC.modalPresentationStyle = .overFullScreen
-//        navigationController?.pushViewController(motivationVC, animated: true)
-//        present(motivationVC, animated: true, completion: nil)
         openTaskDetails()
     }
     
@@ -77,7 +73,6 @@ class NotificationAccessViewController: UIViewController {
         vc.isCompleted = false
         vc.isOnboard = true
         vc.modalPresentationStyle = .overCurrentContext
-//        present(vc, animated: true, completion: nil)
         navigationController?.pushViewController(vc, animated: true)
     }
 }
@@ -89,12 +84,10 @@ extension NotificationAccessViewController {
         isExp ? expState() : defState()
         
         btnView.baseConfig()
-//        actionBtn.setTitleColor(UIColor.btnTextMainColor.withAlphaComponent(0.7), for: .disabled)
-       
-
+        
         actionBtn.setTitle("OnboardNotificationMainBtnText".localized, for: .normal)
         botBtn.titleLabel?.font = UIFont.systemFont(ofSize: 14, weight: .medium)
-//        botBtn.titleLabel?.textColor = .red//.textMainColor
+
         botBtn.setTitleColor(.textMainColor, for: .normal)
         botBtn.setTitle("OnboardNotificationBotBtnText".localized, for: .normal)
         

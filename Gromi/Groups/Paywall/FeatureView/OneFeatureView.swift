@@ -25,18 +25,10 @@ class OneFeatureView: BaseNibView {
         backgroundColor = .mainColor
         mainView.backgroundColor = .clear
     }
-    
 }
 
 extension OneFeatureView {
     func configure() {
-//        mainView.makeRound()
-//        insideView.makeRound()
-//        insideView.backgroundColor = .mainColor
-//        mainView.configureSmallShadow()
-        
-//        insideView.makeGradient(colors: [UIColor("C2D9ED").withAlphaComponent(0.3).cgColor, UIColor("FFFFFF").withAlphaComponent(0.3).cgColor,], isHorizontal: false)
-        
         textLbl.font = UIFont.systemFont(ofSize: 13, weight: .semibold)
         textLbl.textColor = UIColor("7987A2")
     }

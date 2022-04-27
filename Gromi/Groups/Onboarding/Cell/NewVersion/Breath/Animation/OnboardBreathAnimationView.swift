@@ -19,7 +19,7 @@ class OnboardBreathAnimationView: BaseNibView {
     var repeatTimer: Timer?
     
     override func awakeFromNib() {
-        super.awakeFromNib(
+        super.awakeFromNib()
     }
 }
 
