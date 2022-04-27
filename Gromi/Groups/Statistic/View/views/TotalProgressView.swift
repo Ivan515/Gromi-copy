@@ -59,10 +59,9 @@ class TotalProgressView: BaseNibView {
         let afAngle = totalTime > 0 ? Double((Double(afDuration) / Double(totalTime)) * 360) : 0
         if progressAffirmation == nil || afAngle == 0 { return }
         progressAffirmation.trackColor = .breathColor
-//        DispatchQueue.main.async {
-            self.progressAffirmation.animate(toAngle: afAngle, duration: 0.3) { _ in
-            }
-//        }
+        self.progressAffirmation.animate(toAngle: afAngle, duration: 0.3) { _ in
+        
+        }
     }
 
 }
@@ -81,9 +80,6 @@ extension TotalProgressView {
     func configureText() {
         affirmationValueLbl.text = "Affirmations".localized
         breathValueLbl.text = "Breathing".localized
-        
-//        totalLbl.font = UIFont.systemFont(ofSize: 26, weight: .light)
-//        fixText()
     }
     
     func fixText() {

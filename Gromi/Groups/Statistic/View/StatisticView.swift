@@ -38,9 +38,6 @@ class StatisticView: BaseNibView {
         configure()
         mainBackView.baseConfig()
         mainBackView.configureSmallShadow(blackOpacity: 0.7)
-        
-//        separatorView.baseConfig()
-//        separatorView.configureShadow()
     }
     
     func set(model: BaseViewModel) {

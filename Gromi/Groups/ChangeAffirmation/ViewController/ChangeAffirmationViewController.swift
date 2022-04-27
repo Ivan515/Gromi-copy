@@ -32,7 +32,6 @@ class ChangeAffirmationViewController: UIViewController {
         if isFirst == false {return}
         tableBackView.configureShadow()
         bottomView.configureShadow()
-//        saveBackView.configureShadow()
         isFirst = false
     }
     
@@ -53,7 +52,6 @@ extension ChangeAffirmationViewController {
         descriptionLbl.text = "Change_affirmation_descr".localized
         saveBtn.setTitle("Save".localized, for: .normal)
         
-        
         configureAffirmation()
         
         tableView.register(cellClass: AffirmationTableCell.self)
@@ -73,8 +71,6 @@ extension ChangeAffirmationViewController {
         saveBtn.baseConfig()
         saveBtn.backgroundColor = .buttonOrange
         saveBtn.titleLabel?.textColor = .white
-//        saveBackView.baseConfig()
-//        saveBackView.clipsToBounds = true
     }
     
     func configureAffirmation() {

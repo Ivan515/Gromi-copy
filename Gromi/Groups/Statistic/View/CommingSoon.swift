@@ -24,7 +24,5 @@ extension CommingSoon {
         mainView.baseConfig()
         textLbl.font = UIFont.systemFont(ofSize: 28, weight: .bold)
         textLbl.text = "Coming_soon".localized
-//        baseConfig()
-//        configureShadow()
     }
 }

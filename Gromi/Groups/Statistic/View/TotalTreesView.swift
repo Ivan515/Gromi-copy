@@ -20,7 +20,6 @@ class TotalTreesView: BaseNibView {
     
     override  func awakeFromNib() {
         super.awakeFromNib()
-//        configure()
     }
     
     override func draw(_ rect: CGRect) {
@@ -37,8 +36,6 @@ class TotalTreesView: BaseNibView {
 
 extension TotalTreesView {
     func configure() {
-//        mainView.baseConfig()
-//        mainView.layer.borderWidth = 0
         mainView.backgroundColor = .mainColor
         grownTxtLbl.font = UIFont.systemFont(ofSize: 15)
         grownTxtLbl.textColor = UIColor().hex("7987A2")
@@ -56,6 +53,5 @@ extension TotalTreesView {
         
         topConstraint.constant = SCREEN_SIZE.height > 812 ? 20 : 0
         heightConstraint.constant = SCREEN_SIZE.height > 812 ? 105 : 85
-        
     }
 }

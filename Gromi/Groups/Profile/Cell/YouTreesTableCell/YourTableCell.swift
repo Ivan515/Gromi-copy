@@ -28,7 +28,6 @@ class YourTableCell: UITableViewCell {
 
     override func awakeFromNib() {
         super.awakeFromNib()
-//        configure()
     }
     
     override func draw(_ rect: CGRect) {
@@ -53,7 +52,6 @@ class YourTableCell: UITableViewCell {
 
 extension YourTableCell {
     func configure() {
-//        mainViewHeightConstraint.constant = 354
         emptyLbl.text = "No_grown_tree".localized
         emptyLbl.isHidden = !data.isEmpty
         
@@ -73,14 +71,11 @@ extension YourTableCell {
         mainColorView.baseConfig()
         backgroundColor = .mainColor
         
-//        titleLbl.text = "Your_trees".localized
 
         configureLayout()
         collectionView.register(cellClass: TreeCollectionCell.self)
         collectionView.dataSource = self
         collectionView.delegate = self
-        
-//        seeAllLbl.text = "See_all".localized
         
         var height = collectionView.collectionViewLayout.collectionViewContentSize.height + 53
         if height < 354 {
@@ -108,7 +103,6 @@ extension YourTableCell {
 
 extension YourTableCell: UICollectionViewDataSource {
     func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
-//        return data.count > 6 ? 6 : data.count
         return data.count
     }
  
@@ -122,13 +116,6 @@ extension YourTableCell: UICollectionViewDataSource {
 
 extension YourTableCell: UICollectionViewDelegate {
     func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
-//        let appDel = UIApplication.shared.delegate as? AppDelegate
-//        appDel?.notificationCenter.getPendingNotificationRequests(completionHandler: { notifArr in
-//            for notif in notifArr {
-//                print(notif)
-//            }
-//        })
-        
         var seeds = data[indexPath.row].seedsReward()
         if seeds > 0 {
             if let p = UserDefaults.standard.get(key: .premium) as? Bool, p {
@@ -166,9 +153,7 @@ extension YourTableCell: UICollectionViewDelegate {
             let c = cell as! TreeCollectionCell
             if c.isHaveReward {
                 c.collectSeeds { isEnd in
-//                    if index == cells.count - 1 {
-                        completion()
-//                    }
+                    completion()
                 }
             }
         }

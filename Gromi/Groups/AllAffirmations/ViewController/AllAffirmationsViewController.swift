@@ -16,6 +16,7 @@ class AllAffirmationsViewController: UIViewController {
     
     var isTask: Bool = false
     var isOnboard = false
+    
     weak var delegate: OnboardingDelegate?
 
     override func viewDidLoad() {
@@ -97,7 +98,6 @@ extension AllAffirmationsViewController: UICollectionViewDelegate {
                 AnalyticsManager.shared.logEvent(name: "Change affirmation", properties: ["Change_Affirmation": "Yes"]) //Analytycs#
             }))
             alert.addAction(UIAlertAction(title: "Cancel".localized, style: .default, handler: { _ in
-//                tableView.deselectRow(at: indexPath, animated: true)
                 AnalyticsManager.shared.logEvent(name: "Change affirmation", properties: ["Change_Affirmation": "No"]) //Analytycs#
             }))
             present(alert, animated: true, completion: nil)
@@ -110,16 +110,9 @@ extension AllAffirmationsViewController: UICollectionViewDelegate {
         vc.delegate = delegate
         vc.isOnboard = isOnboard
         navigationController?.pushViewController(vc, animated: true)
-//        let navig = UINavigationController(rootViewController: vc)
-//        navig.modalPresentationStyle = .overFullScreen
-//        navig.modalTransitionStyle = .coverVertical
-//        present(navig, animated: true) {
-//            self.navigationController?.popViewController(animated: false)
-//        }
     }
     
     func changeAF(indexPath: IndexPath) {
-//        UserDefaults.standard.save(value: data[indexPath.row].fileName.rawValue, key: .selectedAffirmationFileName)
         UserDefaults.standard.save(value: 0, key: .completedAffirmationInDay)
         UserDefaults.standard.save(value: 0, key: .completedBreathInDay)
         UserDefaults.standard.save(value: 0, key: .taskCountAffirmations)

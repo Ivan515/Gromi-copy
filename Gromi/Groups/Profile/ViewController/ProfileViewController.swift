@@ -48,7 +48,6 @@ class ProfileViewController: UIViewController {
         tableView.reloadData()
         
         let seedsCount = UserDefaults.standard.get(key: .seedsCount) as? Int ?? 0
-//        seedsCountLbl.text = "\(seedsCount)"
         if let aLabel = seedsCountLbl, seedsCountLbl.text != "\(seedsCount)" {
             aLabel.pushTransition(0.4) // Invoke before changing content
             aLabel.text = "\(seedsCount)"
@@ -86,12 +85,10 @@ class ProfileViewController: UIViewController {
         tableView.reloadData()
         seedsNameLbl.text = "Your_Seeds".localized
         tableView.reloadData()
-//        tabBarController?.localizeTabBar()
     }
     
     @objc func seedsUpdate() {
         let seedsCount = UserDefaults.standard.get(key: .seedsCount) as? Int ?? 0
-//        seedsCountLbl.text = "\(seedsCount)"
         if let aLabel = seedsCountLbl, seedsCountLbl.text != "\(seedsCount)" {
             aLabel.pushTransition(0.4) // Invoke before changing content
             aLabel.text = "\(seedsCount)"
