@@ -62,15 +62,9 @@ extension NewToolTipViewController {
         topConstraint.constant = SCREEN_SIZE.height > 700 ? 211 : 135
         topConstraint.constant = SCREEN_SIZE.height == 812 ? 170 : topConstraint.constant
         viewWithAlertHeight.constant = SCREEN_SIZE.height > 700 ? 270 : 220
-//        viewWithAlertHeight.constant = SCREEN_SIZE.height == 812 ? 320 : viewWithAlertHeight.constant
         btnsBotConstraint.constant = SCREEN_SIZE.height > 700 ? 95 : 60
         view.backgroundColor = UIColor.black.withAlphaComponent(0.4)
         confiugreAfBr()
-//        if toolTipState == .breath {
-//            configureToolTipBR()
-//            return
-//        }
-        
         
         viewWithImg.makeRound()
         imgView.makeRound()
@@ -93,13 +87,11 @@ extension NewToolTipViewController {
     }
     
     func configureToolTipBR() {
-        
         viewWithAfBr.isHidden = false
         brView.alpha = 1
         brView.isHidden = false
         viewWithAfBr.alpha = 1
         viewWithImg.isHidden = true
-//        circleView.isHidden = true
         viewWithAlert.isHidden = true
         counterLbl.isHidden = true
         
@@ -146,14 +138,12 @@ extension NewToolTipViewController: CustomAlertViewDelegate {
             circleView.alpha = 0
             counterLbl.isHidden = false
             viewWithAlertHeight.constant = SCREEN_SIZE.height >= 812 ? 340 : 330
-//            toolTipBotConstraint.constant = SCREEN_SIZE.height <= 812 ? -100 : -10
         case .af:
             viewWithAfBr.isHidden = false
             afView.alpha = 1
             afView.isHidden = false
             viewWithAfBr.alpha = 1
             counterLbl.alpha = 0
-//            toolTipBotConstraint.constant = -10
         case .treeEnd:
             configureToolTipBR()
             UIView.animate(withDuration: 0.3) {

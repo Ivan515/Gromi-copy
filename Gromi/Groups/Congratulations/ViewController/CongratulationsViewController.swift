@@ -76,14 +76,12 @@ extension CongratulationsViewController {
         mainView.layer.borderColor = UIColor.white.withAlphaComponent(0.2).cgColor
         mainView.makeShadow(shadowColor: UIColor().hex("3E4857").withAlphaComponent(0.21))
         
-//        topSeparator.makeShadow(shadowColor: UIColor().hex("3E4857"))
         topSeparator.makeSmallShadowOnBottom(shadowColor: UIColor().hex("3E4857"))
         
         titleLbl.configure(config: .viewControllerTitle)
         descrLbl.configure(config: .descr)
         
         treeImgView.makeRound()
-//        treeImgView.image = R.image.onboardTree3()
         
         botSeparator.backgroundColor = UIColor().hex("3C3C43").withAlphaComponent(0.36)
         

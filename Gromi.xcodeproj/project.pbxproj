@@ -1691,8 +1691,8 @@
 		AB3FC8CA260899CC00F0A36B /* Tree */ = {
 			isa = PBXGroup;
 			children = (
-				AB3FC8CB260899E800F0A36B /* TaskTreeView.xib */,
 				AB3FC8CE260899F300F0A36B /* TaskTreeView.swift */,
+				AB3FC8CB260899E800F0A36B /* TaskTreeView.xib */,
 			);
 			path = Tree;
 			sourceTree = "<group>";

@@ -58,7 +58,6 @@ extension OnboardBonusCollectionCell {
         descrLbl.text = "Onboard_bonus_descr".localized
         
         backView.baseConfig()
-//        backView.configureSmallShadow()
         
         bbackView.backgroundColor = .mainColor
         

@@ -74,8 +74,7 @@ extension OnboardingBreathCollectionCell {
         
         let gradient = getGradientLayer(bounds: botSelectedTextLbl.bounds)
         botSelectedTextLbl.textColor = gradientColor(bounds: botSelectedTextLbl.bounds, gradientLayer: gradient)
-//        Onboard_Breath_botText
-//        Onboard_Breath_botText_selected
+
         let m = BreathBaseModel(name: "Activation", oneSetRepeats: 60, oneSetDuration: 720, image: R.image.breathActivation()!,
                                 soundFileName: "Activation",
                                    actionsArr: [

@@ -46,8 +46,6 @@ extension TaskTreeView {
         titleLbl.configure(config: .viewControllerTitle)
         descrLbl.configure(config: .descr)
         
-        
-        
         makeSmallShadowOnBottom(shadowColor: UIColor().hex("8A9BBD").withAlphaComponent(0.38))
         
         seedsView.makeRound()

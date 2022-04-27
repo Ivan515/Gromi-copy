@@ -65,7 +65,5 @@ extension NotificationsPermissionViewController {
         
         treeBackView.baseConfig()
         seedsBackView.baseConfig()
-        
-        
     }
 }

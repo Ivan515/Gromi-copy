@@ -19,16 +19,13 @@ class OnboardBreathAnimationView: BaseNibView {
     var repeatTimer: Timer?
     
     override func awakeFromNib() {
-        super.awakeFromNib()
-//        configure()
+        super.awakeFromNib(
     }
-    
 }
 
 extension OnboardBreathAnimationView {
     func configure() {
         backgroundColor = .clear
-    
         
         smallView.backgroundColor = .clear
         smallView.makeRound()
@@ -50,19 +47,7 @@ extension OnboardBreathAnimationView {
             }
         }
         ieAnimation()
-                    repeatTimer = Timer.scheduledTimer(timeInterval: TimeInterval(model.getOneSetActionsDuration()), target: self, selector: #selector(ieAnimation), userInfo: nil, repeats: true)
-//        switch model.actionsArr.count {
-//        case 2:
-//            ieAnimation()
-//            repeatTimer = Timer.scheduledTimer(timeInterval: TimeInterval(model.getOneSetActionsDuration()), target: self, selector: #selector(ieAnimation), userInfo: nil, repeats: true)
-//        case 3:
-//            iheAnimation()
-//            repeatTimer = Timer.scheduledTimer(timeInterval: TimeInterval(model.getOneSetActionsDuration()), target: self, selector: #selector(iheAnimation), userInfo: nil, repeats: true)
-//        case 4:
-//            ihehAnimation()
-//            repeatTimer = Timer.scheduledTimer(timeInterval: TimeInterval(model.getOneSetActionsDuration()), target: self, selector: #selector(ihehAnimation), userInfo: nil, repeats: true)
-//        default: break
-//        }
+        repeatTimer = Timer.scheduledTimer(timeInterval: TimeInterval(model.getOneSetActionsDuration()), target: self, selector: #selector(ieAnimation), userInfo: nil, repeats: true)
     }
     
     func stopAnimate() {
@@ -128,43 +113,7 @@ extension OnboardBreathAnimationView {
     }
     
     func hold(isInhale: Bool, completion: @escaping(() -> ())) {
-        
-//        grayView.isHidden = true
-//        let pulse = CASpringAnimation(keyPath: "transform.scale")
-//        pulse.duration = 2
-//        pulse.fromValue = 1
-//        pulse.toValue = 1.01
-//        pulse.autoreverses = true
-//        pulse.repeatCount = .infinity
-//        pulse.initialVelocity = 1
-//        pulse.damping = 0.5
-//
-//        if isInhale {
-//            bigGrayView.isHidden = false
-//            bigGrayView.layer.add(pulse, forKey: "pulse")
-//        } else {
-//            smallGrayView.isHidden = false
-//            smallGrayView.layer.add(pulse, forKey: "pulse")
-//        }
-//
-//        DispatchQueue.main.asyncAfter(deadline: .now() + TimeInterval(holdDuration) - 0.3) {
-//            UIView.animate(withDuration: 0.3) {
-//                if isInhale {
-//                    self.bigGrayView.layer.removeAnimation(forKey: "pulse")
-//                    self.bigGrayView.transform = CGAffineTransform(scaleX: 1, y: 1)
-//                } else {
-//                    self.smallGrayView.layer.removeAnimation(forKey: "pulse")
-//                    self.smallGrayView.transform = CGAffineTransform(scaleX: 1, y: 1)
-//                }
-//            } completion: { (_) in
-//                self.smallGrayView.isHidden = true
-//                self.bigGrayView.isHidden = true
-//                self.grayView.isHidden = false
-//                completion()
-//            }
-//        }
-        
-        
+
     }
 }
 
@@ -186,7 +135,6 @@ extension CALayer {
         shapeLayer.strokeColor = UIColor.black.cgColor
         gradientLayer.mask = shapeLayer
         
-//        self.addSublayer(gradientLayer)
         self.insertSublayer(gradientLayer, at: 0)
     }
     

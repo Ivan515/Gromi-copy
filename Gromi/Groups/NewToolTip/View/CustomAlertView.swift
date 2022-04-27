@@ -12,7 +12,6 @@ protocol CustomAlertViewDelegate: AnyObject {
 }
 
 class CustomAlertView: BaseNibView {
-    
     enum State {
         case treeStart
         case counter

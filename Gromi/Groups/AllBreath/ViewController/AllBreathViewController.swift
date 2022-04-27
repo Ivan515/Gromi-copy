@@ -99,11 +99,5 @@ extension AllBreathViewController: UICollectionViewDelegate {
         vc.isOnboard = isOnboard
         vc.delegate = breathPlayerDelegate
         navigationController?.pushViewController(vc, animated: true)
-//        vc.modalPresentationStyle = .overFullScreen
-//        present(vc, animated: true) {
-//            self.navigationController?.popViewController(animated: false)
-//        }
-        
-        
     }
 }

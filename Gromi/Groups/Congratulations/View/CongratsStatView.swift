@@ -54,8 +54,6 @@ class CongratsStatView: BaseNibView {
     func set(mode: Mode, timesCount: Int) {
         mainView.backgroundColor = mode.color
         titleLbl.text = "\(timesCount)"
-//        minsLbl.isHidden = mode == .seeds
-//        titleLbl.text = mode.title
         
         if timesCount > 1, timesCount < 5 {
             minsLbl.text = "Timess".localized.lowercased()

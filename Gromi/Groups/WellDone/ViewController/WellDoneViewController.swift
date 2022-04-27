@@ -31,12 +31,10 @@ class WellDoneViewController: UIViewController {
         NotificationCenter.default.post(name: .updateTracker, object: nil)
         self.view.window!.rootViewController?.dismiss(animated: true, completion: nil)
         if isTask { return }
-        if let model = affirmationModel {
-//            AnalyticsManager.shared.logEvent(name: "Affirmations", properties: [model.title.name: "Done"])
+        if affirmationModel != nil {
             AnalyticsManager.shared.logEvent(name: "Affirmations", properties: ["Task": "Done"]) //Analytycs#
         }
-        if let model = breathModel {
-//            AnalyticsManager.shared.logEvent(name: "Breath", properties: [model.name: "Done"])
+        if breathModel != nil {
             AnalyticsManager.shared.logEvent(name: "Breath", properties: ["Task": "Done"]) //Analytycs#
         }
         
@@ -59,8 +57,7 @@ extension WellDoneViewController {
         titleLbl.text = "Well_done".localized
         
         descrLbl.configure(config: .descr)
-//        descrLbl.text = "".localized
-        
+
         actionBtn.baseConfig()
         actionBtn.setTitleColor(.titleTextColor, for: .normal)
         actionBtn.setTitleColor(UIColor.textMainColor.withAlphaComponent(0.7), for: .disabled)

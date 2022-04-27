@@ -25,7 +25,6 @@ class OnboardingCollectionCell: UICollectionViewCell {
         titleLbl.text = model.title
         descrLbl.text = model.descr
     }
-
 }
 
 extension OnboardingCollectionCell {

@@ -20,7 +20,6 @@ class OnboardingViewController: UIViewController {
     @IBOutlet weak var customPageControllv1: CHIBasePageControl!
     @IBOutlet weak var customPageControll: CHIBasePageControl!
     
-    
     @IBOutlet weak var actionView: UIView!
     @IBOutlet weak var actionBtn: UIButton!
     
@@ -109,13 +108,9 @@ extension OnboardingViewController {
         view.backgroundColor = .mainColor
         
         actionView.baseConfig()
-//        actionBtn.baseConfig()
-//        actionBtn.setTitleColor(.titleTextColor, for: .normal)
         actionBtn.setTitleColor(UIColor.btnTextMainColor.withAlphaComponent(0.7), for: .disabled)
         actionBtn.mainConfig(title: "Continue".localized)
         actionBtn.isEnabled = true
-        
-//        actionBtn.setTitle("Continue".localized, for: .normal)
         
         configureCollection()
         collectionView.register(cellClass: OnboardingCollectionCell.self)
@@ -126,15 +121,6 @@ extension OnboardingViewController {
         collectionView.register(cellClass: RegularityCollectionCell.self)
         collectionView.register(cellClass: OnboardHeadCollectionCell.self)
         collectionView.register(cellClass: OnboardBonusCollectionCell.self)
-        
-        
-        
-//        pageTopConstraint.constant = SCREEN_SIZE.height > 700 ? 64 : 20
-        
-//        customPageControll.borderWidth = 1
-        
-//        actionBtn.isHidden = isExp
-//        actionView.isHidden = isExp
     }
     
     func configureCollection() {

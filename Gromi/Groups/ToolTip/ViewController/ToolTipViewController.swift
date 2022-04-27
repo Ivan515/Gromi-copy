@@ -7,7 +7,7 @@
 
 import UIKit
 
-protocol ToolTipDelegate: class {
+protocol ToolTipDelegate: AnyObject {
     func affirmationTooltipAction()
     func breathToolTipAction()
 }
@@ -40,25 +40,6 @@ enum ToolTipState {
 
 
 class ToolTipViewController: UIViewController {
-//    enum State {
-//        case affirm
-//        case breath
-//
-//        var descr: String {
-//            switch self {
-//            case .affirm: return "Tooltip_affirmation".localized
-//            case .breath: return "Tooltip_breath".localized
-//            }
-//        }
-//
-//        var icon: UIImage {
-//            switch self {
-//            case .affirm: return R.image.orangeDot()!
-//            case .breath: return R.image.blueDot()!
-//            }
-//        }
-//    }
-
     @IBOutlet weak var titleLbl: UILabel!
     @IBOutlet weak var descrLbl: UILabel!
     @IBOutlet weak var actionIcon: UIImageView!
@@ -89,16 +70,13 @@ class ToolTipViewController: UIViewController {
     }
     
     @IBAction func affirmationAction(_ sender: Any) {
-//        set(state: .breath)
         AnalyticsManager.shared.logEvent(name: "Tutorial", properties: ["Affirmation_task": "Open"]) //Analytycs#
         dismiss(animated: true) {
             self.delegate?.affirmationTooltipAction()
         }
-//        dismiss(animated: true, completion: nil)
     }
     
     @IBAction func breathAction(_ sender: Any) {
-//        set(state: .affirm)
         AnalyticsManager.shared.logEvent(name: "Tutorial", properties: ["Breath_task": "Open"]) //Analytycs#
         delegate?.breathToolTipAction()
         dismiss(animated: true, completion: nil)
@@ -148,12 +126,6 @@ extension ToolTipViewController {
         
         set(state: state)
         
-//        mainBotCostraint.constant = SCREEN_SIZE.height == 812 ? 85 : 135                           // X
-//        mainBotCostraint.constant = SCREEN_SIZE.height >= 844 ? 115 : mainBotCostraint.constant     // 13 pro
-//        mainBotCostraint.constant = SCREEN_SIZE.height <= 736 ? 63 : mainBotCostraint.constant
-//        mainBotCostraint.constant = SCREEN_SIZE.height <= 667 ? 87 : mainBotCostraint.constant      // 8 7 6
-//        mainBotCostraint.constant = SCREEN_SIZE.height >= 900 ? 217 : mainBotCostraint.constant
-//        mainBotCostraint.constant = SCREEN_SIZE.height == 896 ? 187 : mainBotCostraint.constant
         switch SCREEN_SIZE.height {
         case 568: mainBotCostraint.constant = 63
         case 667: mainBotCostraint.constant = 57

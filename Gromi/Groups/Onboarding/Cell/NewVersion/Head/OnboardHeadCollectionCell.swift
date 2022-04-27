@@ -21,7 +21,6 @@ class OnboardHeadCollectionCell: UICollectionViewCell {
         super.awakeFromNib()
         configure()
     }
-
 }
 
 extension OnboardHeadCollectionCell {

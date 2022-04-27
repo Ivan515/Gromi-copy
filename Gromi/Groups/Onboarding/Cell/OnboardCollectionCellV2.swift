@@ -68,7 +68,6 @@ class OnboardCollectionCellV2: UICollectionViewCell {
         default: break
         }
     }
-
 }
  
 extension OnboardCollectionCellV2 {
@@ -91,6 +90,5 @@ extension OnboardCollectionCellV2 {
     
     func configureConstraint() {
         topConstraint.constant = SCREEN_SIZE.height > 800 ? 125 : 41
-//        botConstraint.constant = SCREEN_SIZE.height > 800 ? 261 : 200
     }
 }
