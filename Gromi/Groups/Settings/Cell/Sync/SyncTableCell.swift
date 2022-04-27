@@ -24,7 +24,6 @@ class SyncTableCell: UITableViewCell {
         mainView.configureSmallShadow()
         isFirst = false
     }
-    
 }
 
 extension SyncTableCell {

@@ -64,8 +64,6 @@ class BreathSetView: BaseNibView {
 
 extension BreathSetView {
     func configure() {
-//        titleLbl.font = UIFont.systemFont(ofSize: 24, weight: .bold)
-//        titleLbl.textColor = UIColor().hex("7987A2")
         setString(number: setCount)
         
         minusBtn.setTitleColor(.breathColor, for: .normal)

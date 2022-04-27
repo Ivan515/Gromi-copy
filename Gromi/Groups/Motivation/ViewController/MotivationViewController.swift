@@ -67,8 +67,6 @@ class MotivationViewController: UIViewController {
     @IBAction func continueAction(_ sender: Any) {
         saveSelectedAffirmationName()
         openTaskDetails()
-//        view.window!.rootViewController?.dismiss(animated: true, completion: nil)
-//        dismiss(animated: true, completion: nil)
     }
     
     func openTaskDetails() {
@@ -77,14 +75,12 @@ class MotivationViewController: UIViewController {
         vc.isCompleted = false
         vc.isOnboard = true
         vc.modalPresentationStyle = .overCurrentContext
-//        present(vc, animated: true, completion: nil)
         navigationController?.pushViewController(vc, animated: true)
     }
     
     func saveSelectedAffirmationName() {
         let fileName = data[selectedId!].fileName.rawValue
         UserDefaults.standard.save(value: fileName, key: .selectedAffirmationFileName)
-//        NotificationCenter.default.post(name: .progressChanged, object: nil)
     }
 }
 

@@ -65,8 +65,6 @@ extension SettingsViewController {
 
 extension SettingsViewController: UITableViewDataSource {
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-//        return IS_Production ? 3 : 4
-        
         #if TESTFLIGHT
         return 6
         #else
@@ -106,13 +104,6 @@ extension SettingsViewController: UITableViewDataSource {
             cell.notificationsConfig()
             cell.delegate = self
             return cell
-//            let cell = tableView.dequeueReusableCell(ofType: SyncTableCell.self)
-//            cell.configure()
-//            return cell
-//        case 3:
-//            let cell = tableView.dequeueReusableCell(ofType: SettingsGeneralTableCell.self)
-//            cell.configure()
-//            return cell
         default: return UITableViewCell()
         }
     }

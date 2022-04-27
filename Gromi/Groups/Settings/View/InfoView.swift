@@ -8,13 +8,11 @@
 import UIKit
 
 class InfoView: BaseNibView {
-    
     enum State {
         case action
         case sswitch
     }
     
-
     @IBOutlet weak var titleLbl: UILabel!
     @IBOutlet weak var iconImg: UIImageView!
     @IBOutlet weak var actionBtn: UIButton!
@@ -36,9 +34,6 @@ class InfoView: BaseNibView {
     }
     
     @IBAction func switchChanged(_ sender: Any) {
-//        if let action = theClosure {
-//            action(actionSwitch.isOn)
-//        }
         openPushSettings()
     }
     

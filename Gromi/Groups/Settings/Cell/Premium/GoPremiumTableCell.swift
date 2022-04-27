@@ -29,7 +29,6 @@ class GoPremiumTableCell: UITableViewCell {
 
     override func awakeFromNib() {
         super.awakeFromNib()
-//        configure()
     }
     
     override func draw(_ rect: CGRect) {
@@ -72,7 +71,7 @@ extension GoPremiumTableCell {
             mainShadowView.backgroundColor = .mainColor
         }
         
-        // проверка на мембера
+        // проверка на премиум
         if isPremium {
             subscriberConfig()
             return
@@ -95,7 +94,6 @@ extension GoPremiumTableCell {
     }
     
     func subscriberConfig() {
-//        mainView.backgroundColor = .red
         titleLbl.text = "SubscriptionIsOn".localized
         mainTitleLbl.font = UIFont.systemFont(ofSize: 16)
         mainTitleLbl.textColor = .black

@@ -29,7 +29,6 @@ class BreathDescriptionView: BaseNibView {
             case .hold: return "Hold".localized
             }
         }
-        
     }
     
     @IBOutlet weak var titleLbl: UILabel!
@@ -40,7 +39,6 @@ class BreathDescriptionView: BaseNibView {
 
     override func awakeFromNib() {
         super.awakeFromNib()
-//        configure()
     }
     
     func set(state: State, duration: Int) {
@@ -50,14 +48,8 @@ class BreathDescriptionView: BaseNibView {
         
         titleLbl.text = state.title
         durationLbl.text = "\(duration) \("Sec".localized.lowercased())"
-        
-//        if state == .hold {
-            circleView.makeDasshedBorder(isSmall: true)
-            circleView.layer.borderWidth = 0
-//            return
-//        }
-//        circleView.layer.borderWidth = 1
-//        circleView.layer.borderColor = UIColor.breathColor.cgColor
+        circleView.makeDasshedBorder(isSmall: true)
+        circleView.layer.borderWidth = 0
     }
 }
 

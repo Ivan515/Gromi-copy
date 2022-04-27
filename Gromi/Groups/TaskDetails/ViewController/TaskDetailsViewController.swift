@@ -73,7 +73,6 @@ class TaskDetailsViewController: UIViewController {
         super.viewDidLoad()
         configure()
         configureModel()
-//        navigationController?.setNavigationBarHidden(isOnboard, animated: false)
     }
     
     override func viewWillAppear(_ animated: Bool) {
@@ -85,7 +84,6 @@ class TaskDetailsViewController: UIViewController {
     override func viewDidLayoutSubviews() {
         if isFirst == false {return}
         actionBackView.configureBtnShadow(shadowRadius: 8)
-//        actionBackView.configureShadow()
         
         taskBackView.configureSmallShadow(blackOpacity: 0.7)
         affirmBackView.configureSmallShadow(blackOpacity: 0.7)
@@ -113,8 +111,6 @@ class TaskDetailsViewController: UIViewController {
         
         daysLbl.text = model.daysString()
         
-//        affirmCountLbl.text = "\(model.availableAffirmationsPerDay)"
-//        breathCountLbl.text = "\(model.availableBreathPerDay)"
         affirmCountLbl.text = "\(model.affiramtionsRepeatCount)"
         breathCountLbl.text = "\(model.breathRepeatCount)"
         
@@ -135,13 +131,9 @@ class TaskDetailsViewController: UIViewController {
         
         costLbl.text = "\(model.treeCost)"
         givesValueLbl.text = "\(model.seedsRewardCount)"
-        
-//        affirmDescrLbl.text = makeTimeString(count: model.availableAffirmationsPerDay)
-//        breathDescrLbl.text = makeTimeString(count: model.availableBreathPerDay)
-        
+    
         affirmDescrLbl.text = makeTimeString(count: model.affiramtionsRepeatCount)//"Times".localized.lowercased()
         breathDescrLbl.text = makeTimeString(count: model.breathRepeatCount)
-        //"Times".localized.lowercased()//makeTimeString(count: model.breathRepeatCount)
         
         if isOnboard, SCREEN_SIZE.height <= 700 {
             topConstraint.constant = 25
@@ -160,8 +152,6 @@ class TaskDetailsViewController: UIViewController {
     func configureTaskDetails() {
         taskDetailsBackView.customCorners(corners: [.layerMinXMaxYCorner, .layerMaxXMaxYCorner])
         taskDetailsMainView.customCorners(corners: [.layerMinXMaxYCorner, .layerMaxXMaxYCorner])
-        
-        
         
         taskDetailsCountLbl.font = UIFont.systemFont(ofSize: 36, weight: .light)
         taskDetailsCountLbl.textColor = UIColor("3E4857")
@@ -254,8 +244,6 @@ class TaskDetailsViewController: UIViewController {
         NotificationCenter.default.post(name: .progressBreathChanged, object: nil) // для обновления
         
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
-//            let mainVC = self.tabBarController?.children.first?.children.first as? MainViewController
-//            mainVC?.isNeedToCheckProgress = true
             UIApplication.topViewController()?.tabBarController?.setTabBar(hidden: false)
             self.navigationController?.popToRootViewController(animated: true)
             
@@ -277,12 +265,6 @@ class TaskDetailsViewController: UIViewController {
     }
     
     func showNoSeedsAlert() {
-//        let alert = UIAlertController(title: "Not_enough_seeds".localized, message: "Choose_another".localized, preferredStyle: .alert)
-//        alert.view.subviews.first?.subviews.first?.subviews.first?.backgroundColor = UIColor().hex("E3EDF7")
-//
-//        alert.addAction(UIAlertAction(title: "Ok".localized, style: .default, handler: nil))
-//        present(alert, animated: true, completion: nil)
-        
         let vc = NoSeedsViewController()
         vc.modalTransitionStyle = .crossDissolve
         vc.modalPresentationStyle = .overFullScreen

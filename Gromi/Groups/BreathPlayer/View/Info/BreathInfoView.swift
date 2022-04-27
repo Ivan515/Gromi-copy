@@ -7,14 +7,12 @@
 
 import UIKit
 
-protocol ChangeBreathModelDelegate: class {
+protocol ChangeBreathModelDelegate: AnyObject {
     func changedBreath(model: BreathBaseModel)
     func startBreath()
 }
 
 class BreathInfoView: BaseNibView {
-
-//    @IBOutlet weak var collectionView: UICollectionView!
     @IBOutlet weak var mainView: UIView!
     @IBOutlet weak var descriptionView: UIView!
     @IBOutlet weak var descriptionLineView: UIView!
@@ -84,8 +82,6 @@ extension BreathInfoView {
         descrLbl.font = UIFont.systemFont(ofSize: 18, weight: .bold)
         descrLbl.textColor = .darkTextColor
         descrLbl.text = "BreathingSession".localized
-        
-//        heightConstraint.constant = SCREEN_SIZE.height > 700 ? 314 : 280
     }
     
     func configureCollection() {

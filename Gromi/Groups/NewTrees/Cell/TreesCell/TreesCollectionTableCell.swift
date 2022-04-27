@@ -36,7 +36,7 @@ class TreesCollectionTableCell: UITableViewCell {
         self.isCompleted = isCompleted
         allTasks = isCompleted ? DatabaseManager.shared.getAllCompletedTasks(): configureTaskArr()
         if isCompleted == false {
-//            allTasks.removeAll(where: {$0.id == 1})
+
         }
         collectionView.reloadData()
         
@@ -122,7 +122,6 @@ extension TreesCollectionTableCell: UICollectionViewDelegate {
             NotificationCenter.default.post(name: .seedsUpdate, object: nil)
             return
         }
-//        delegate?.openTreeDetails(model: data[indexPath.row])
         delegate?.openTreeDetails(model: allTasks[indexPath.row], isCompleted: isCompleted)
     }
 }

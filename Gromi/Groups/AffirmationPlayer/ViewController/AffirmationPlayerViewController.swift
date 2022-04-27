@@ -96,7 +96,6 @@ class AffirmationPlayerViewController: UIViewController {
     override func viewDidLayoutSubviews() {
         super.viewDidLayoutSubviews()
         if isFirst == false {return}
-//        addCircless()
         isFirst = false
     }
     
@@ -121,8 +120,6 @@ class AffirmationPlayerViewController: UIViewController {
         if isPause == false {
             let alert = alert(title: "Quit_session".localized, message: "Quit_session_af".localized)
             alert.addAction(UIAlertAction(title: "Ok".localized, style: .default, handler: { _ in
-                //            self.isForceClose = true
-//                self.dismiss(animated: true, completion: nil)
                 self.tabBarController?.setTabBar(hidden: false)
                 self.navigationController?.popToRootViewController(animated: true)
             }))
@@ -297,7 +294,6 @@ extension AffirmationPlayerViewController: PlayerDelegate {
         let completedAF = UserDefaults.standard.get(key: .taskCountAffirmations) ?? 0
         let task = DatabaseManager.shared.getInProgressTask()
         let allTaskCount = task?.affiramtionsRepeatCount ?? 0
-        //        AnalyticsManager.shared.logEvent(name: "Affirmations", properties: ["\(completedAF)": "\(allTaskCount)"])
         AnalyticsManager.shared.logEvent(name: "Affirmations", properties: ["Done": "\(completedAF) - \(allTaskCount)"])//Analytycs#
         
         if isOnboard { AnalyticsManager.shared.logEvent(name: "Tutorial", properties: ["Affirmation_task":"Finished"])} //Analytycs#

@@ -8,7 +8,7 @@
 import UIKit
 import MediaPlayer
 
-protocol AffirmationsSettingsDelegate: class {
+protocol AffirmationsSettingsDelegate: AnyObject {
     func readerSelected(model: ReaderModel, volume: Float)
     func volumeChanged(lvl: Float)
     func showDefState()
@@ -25,7 +25,6 @@ class AffirmationsSettingsViewController: UIViewController {
     @IBOutlet weak var voiceLbl: UILabel!
     @IBOutlet weak var volumeSlider: UISlider!
     
-    
     @IBOutlet weak var slideUpBigView: UIView!
     @IBOutlet weak var slideUpSmallView: UIView!
     
@@ -33,7 +32,6 @@ class AffirmationsSettingsViewController: UIViewController {
     var currentVol: Float = 0
     
     private var data: [ReaderModel] = GetReaders(id: UserDefaults.standard.get(key: .selectedVoiceId) as! String)
-    
     
     var selectedModel = GetReaders(id: UserDefaults.standard.get(key: .selectedVoiceId) as! String).first(where: {$0.id.rawValue == UserDefaults.standard.get(key: .selectedVoiceId) as! String})
     

@@ -61,7 +61,6 @@ class BreathViewController: UIViewController {
         UIApplication.shared.isIdleTimerDisabled = true
         navigationController?.setNavigationBarHidden(true, animated: false)
         tabBarController?.setTabBar(hidden: true)
-//        playerBotConstraint.constant = -SCREEN_SIZE.height
     }
     
     override func viewWillDisappear(_ animated: Bool) {
@@ -85,7 +84,6 @@ class BreathViewController: UIViewController {
             let alert = alert(title: "Quit_session".localized, message: "Quit_session_br".localized)
             alert.addAction(UIAlertAction(title: "Ok".localized, style: .default, handler: { _ in
                 self.isForceClose = true
-//                self.dismiss(animated: true, completion: nil)
                 self.tabBarController?.setTabBar(hidden: false)
                 self.navigationController?.popToRootViewController(animated: true)
             }))
@@ -93,7 +91,6 @@ class BreathViewController: UIViewController {
             present(alert, animated: true, completion: nil)
             return
         }
-//        dismiss(animated: true, completion: nil)
         navigationController?.popViewController(animated: true)
     }
     
@@ -110,8 +107,6 @@ extension BreathViewController {
         timeLbl.textColor = UIColor().hex("3E4857")
         durationLbl.textColor = UIColor().hex("007AFF")
         view.backgroundColor = .mainColor
-//        animationView.set(startWidth: 68)
-        
         
         actionNameLbl.font = UIFont.systemFont(ofSize: 24, weight: .bold)
         actionNameLbl.textColor = UIColor().hex("007AFF")
@@ -137,8 +132,6 @@ extension BreathViewController {
         player = PlayerManager(mode: .breath)
         player?.delegate = self
         
-//        infoViewHeightConstraint.constant = SCREEN_SIZE.height > 700 ? 255 : 255
-        
         animationHeightConstraint.constant = SCREEN_SIZE.height > 700 ? 538 : 420
         animationHeightConstraint.constant = SCREEN_SIZE.height > 900 ? 700 : animationHeightConstraint.constant
          
@@ -154,7 +147,6 @@ extension BreathViewController {
         if isTask == false { return }
         analyticsOnEndPlay()
         updateUDonEndPlay()
-//        dismiss(animated: true, completion: nil)
     }
     
     func analyticsOnEndPlay() {
@@ -162,7 +154,6 @@ extension BreathViewController {
         let task = DatabaseManager.shared.getInProgressTask()
         let allTaskCount = task?.breathRepeatCount ?? 0
         print(completedBR)
-//        AnalyticsManager.shared.logEvent(name: "Breath", properties: ["\(completedBR)": "\(allTaskCount)"])
         AnalyticsManager.shared.logEvent(name: "Breath", properties: ["Done": "\(completedBR) - \(allTaskCount)"])//Analytycs#
         
         if isOnboard { AnalyticsManager.shared.logEvent(name: "Tutorial", properties: ["Breath_task":"Finished"])} //Analytycs#
@@ -215,8 +206,6 @@ extension BreathViewController: ChangeBreathModelDelegate {
     }
     
     func startBreath() {
-//        infoBotConstraint.constant = -SCREEN_SIZE.height
-//        playerBotConstraint.constant = 0
         infoTopConstraint.constant = -SCREEN_SIZE.height
         setBotConstraint.constant = -SCREEN_SIZE.height
         playBotConstraint.constant = -SCREEN_SIZE.height
@@ -230,9 +219,7 @@ extension BreathViewController: ChangeBreathModelDelegate {
         
         actionNameLbl.isHidden = false
         actionDurationLbl.isHidden = false
-//        timeLbl.isHidden = true
-//        durationLbl.isHidden = true
-        
+
         timer = Timer.scheduledTimer(timeInterval: 1, target: self, selector:#selector(timerAction), userInfo: nil, repeats: true)
         
         player?.playSound(fileName: model.soundFileName, breathSetsCount: currentNumberOfSets)
@@ -262,7 +249,6 @@ extension BreathViewController: ChangeBreathModelDelegate {
                 }
             }
         }
-
     }
     
     @objc func timerAction() {
@@ -288,8 +274,6 @@ extension BreathViewController: ChangeBreathModelDelegate {
             finishBreathSet()
             return
         }
-//        let progress: Float = Float(Double(currentTime) / (Double(totalSecondsDuration)))
-//        breathPlayerView.update(currentSecond: currentTime, progress: progress)
     }
     
     func chkeckSetpName() -> String {

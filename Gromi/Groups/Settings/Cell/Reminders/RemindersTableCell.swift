@@ -25,7 +25,6 @@ class RemindersTableCell: UITableViewCell {
         mainView.configureSmallShadow()
         isFirst = false
     }
-    
 }
 
 extension RemindersTableCell {

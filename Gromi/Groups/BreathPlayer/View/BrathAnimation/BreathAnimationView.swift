@@ -72,9 +72,6 @@ extension BreathAnimationView {
         backgroundColor = .mainColor
         
         blueView.makeRound()
-//        blueView.backgroundColor = .clear
-//        blueView.layer.borderWidth = 1
-//        blueView.layer.borderColor = UIColor.breathColor.cgColor
         blueView.backgroundColor = .breathColor
         blueView.clipsToBounds = true
         

@@ -64,9 +64,6 @@ extension SettingsPersonalTableCell {
         botInfoView.set(title: "Change_language".localized, state: .action) { isOn in
             self.delegate?.openChangeLanguage(isLang: true)
         }
-        
-//        topInfoView.customCorners(corners: [.layerMinXMinYCorner, .layerMaxXMinYCorner])
-//        botInfoView.customCorners(corners: [.layerMinXMaxYCorner, .layerMaxXMaxYCorner])
         botInfoView.makeCorners()
         
         topInfoView.isHidden = true
