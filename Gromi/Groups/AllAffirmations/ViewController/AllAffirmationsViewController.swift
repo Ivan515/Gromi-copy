@@ -48,6 +48,7 @@ extension AllAffirmationsViewController {
         layout.minimumInteritemSpacing = 19
         layout.sectionInset = UIEdgeInsets(top: 18, left: 20, bottom: 18, right: 20)
         layout.itemSize = makeCellSize()
+        collectionView.contentInset = UIEdgeInsets(top: 0, left: 0, bottom: 10, right: 0)
         collectionView.collectionViewLayout = layout
     }
     

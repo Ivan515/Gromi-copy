@@ -45,11 +45,11 @@ extension DeadTreeOverlayViewController {
 
         tapLbl.font = UIFont.systemFont(ofSize: 17, weight: .semibold)
         tapLbl.textColor = UIColor().hex("23314B")
-        tapLbl.text = "Tap".localized
+        tapLbl.text = "TapToAlive".localized
         
         textLbl.font = UIFont.systemFont(ofSize: 13)
         textLbl.textColor = UIColor().hex("23314B")
-        textLbl.text = "Dead_tree_descr".localized
+        textLbl.text = "TapToAliveText".localized
         
         titleLbl.textColor = .textMainColor
         titleLbl.font = UIFont.systemFont(ofSize: 22, weight: .bold)

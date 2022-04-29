@@ -250,6 +250,7 @@ extension TaskManager {
         let secondDate = Calendar.current.date(byAdding: .hour, value: 3, to: notificationDate)!
         let secondText = PushType.seedsCollection.makeLocalizedText(model: model)
         UserDefaults.standard.save(value: secondText.title, key: .seedCollectionPushTitle2)
+        appDelegate.removePendingNotification(type: .seedsCollectionSecond)
         appDelegate.configureLocalNotifications(type: .seedsCollectionSecond, date: secondDate, repeats: true, title: secondText.title, text: secondText.text)
     }
     

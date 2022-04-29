@@ -330,13 +330,19 @@ extension TaskModel {
 
 extension TaskModel {
     func getGrowGifFor(stage: Int) -> URL? {
-        let str = treeModel!.arrOfFiles.first(where: {$0.contains("_0\(stage)")})
-        return URL(string: str!)
+//        let str = treeModel!.arrOfFiles.first(where: {$0.contains("_0\(stage)")})
+//        if str == nil {
+            return Bundle.main.url(forResource: "\(treeModel!.name)_0\(stage)", withExtension: ".gif")
+//        }
+//        return URL(string: str!)
     }
     
     func getIdleGifFor(stage: Int) -> URL? {
-        let str = treeModel!.arrOfFiles.first(where: {$0.contains("idle_0\(stage)")})
-        return URL(string: str!)
+//        let str = treeModel!.arrOfFiles.first(where: {$0.contains("idle_0\(stage)")})
+//        if str == nil {
+            return Bundle.main.url(forResource: "\(treeModel!.name)_idle_0\(stage)", withExtension: ".gif")
+//        }
+//        return URL(string: str!)
     }
     
     func getLastGrowGif() -> URL? {
@@ -345,8 +351,9 @@ extension TaskModel {
     }
     
     func getLastIdleGif() -> URL? {
-        let str = treeModel!.arrOfFiles.first(where: {$0.hasSuffix("idle_0\(treeModel!.stageCount).gif")})
-        return URL(string: str!)
+        return Bundle.main.url(forResource: "\(treeModel!.name)_idle_0\(treeModel!.stageCount)", withExtension: ".gif")
+//        let str = treeModel!.arrOfFiles.first(where: {$0.hasSuffix("idle_0\(treeModel!.stageCount).gif")})
+//        return URL(string: str!)
     }
     
     func getFinGif() -> URL? {

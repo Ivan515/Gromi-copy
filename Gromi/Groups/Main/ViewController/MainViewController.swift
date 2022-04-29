@@ -114,7 +114,9 @@ class MainViewController: UIViewController {
     }
     
     @objc func progressChangedAction() {
-        mainView.set(model: progressTask, isTrackerExp: isTrackerExpiriment)
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
+//            self.mainView.set(model: self.progressTask, isTrackerExp: self.isTrackerExpiriment)
+        }
         if progressTask?.isTreeDead() ?? false {return}
         if progressTask?.isComplete ?? false {return}
     }

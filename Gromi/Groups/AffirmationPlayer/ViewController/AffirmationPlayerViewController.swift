@@ -274,12 +274,12 @@ extension AffirmationPlayerViewController: PlayerDelegate {
             }
             return
         }
-        
+        timer?.invalidate()
+        currentSecond = 0
         updateTimeString()
         if UIApplication.topViewController() != self {
             UIApplication.topViewController()?.dismiss(animated: true, completion: nil)
         }
-        timer?.invalidate()
         playerView.setNeedsLayout()
         playerView.finishPlaing()
         openWellDone()
