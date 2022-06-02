@@ -50,7 +50,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         configure()
         
         
-        AppsFlyerLib.shared().appsFlyerDevKey = "xiKef8kL4oNVbuctccme6e"
+        AppsFlyerLib.shared().appsFlyerDevKey = "ybYXhKKScSbsKWpE7vyhXT"//"xiKef8kL4oNVbuctccme6e"
         AppsFlyerLib.shared().appleAppID = "1561743713"
         
         ApplicationDelegate.shared.application(application, didFinishLaunchingWithOptions: launchOptions)
@@ -329,7 +329,9 @@ extension AppDelegate {
     
     func configureAnalytics() {
         Amplitude.instance().trackingSessionEvents = true
-        Amplitude.instance().initializeApiKey("f94716678961bf9dc2cfb48ba4b36214")
+//        Amplitude.instance().initializeApiKey("f94716678961bf9dc2cfb48ba4b36214")
+        Amplitude.instance().initializeApiKey("197ea909eacc473ce427d2daea41b60b")
+        Amplitude.instance().logEvent("test", withEventProperties: ["param": 1])
 //        Amplitude.instance().setUserId("userId")
 //        Amplitude.instance().logEvent("app_start")
     }
@@ -482,6 +484,7 @@ extension AppDelegate {
         content.body = text
         content.sound = UNNotificationSound.default
         content.badge = 1
+        
         
         let request = UNNotificationRequest(identifier: type.id, content: content, trigger: trigger)
 

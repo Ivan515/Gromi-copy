@@ -251,7 +251,7 @@ extension TaskManager {
         let secondText = PushType.seedsCollection.makeLocalizedText(model: model)
         UserDefaults.standard.save(value: secondText.title, key: .seedCollectionPushTitle2)
         appDelegate.removePendingNotification(type: .seedsCollectionSecond)
-        appDelegate.configureLocalNotifications(type: .seedsCollectionSecond, date: secondDate, repeats: true, title: secondText.title, text: secondText.text)
+        appDelegate.configureLocalNotifications(type: .seedsCollectionSecond, date: secondDate, repeats: false, title: secondText.title, text: secondText.text)
     }
     
     func configureDeadTreeReminder(model: TaskModel) {
