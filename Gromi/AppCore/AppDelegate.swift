@@ -37,7 +37,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         #endif
         
         #if TESTFLIGHT
-//        AppsFlyerLib.shared().isDebug = true
+        AppsFlyerLib.shared().isDebug = true
 //        UserDefaults.standard.save(value: 1000, key: .seedsCount)
         #endif
         
@@ -50,8 +50,9 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         configure()
         
         
-        AppsFlyerLib.shared().appsFlyerDevKey = "ybYXhKKScSbsKWpE7vyhXT"//"xiKef8kL4oNVbuctccme6e"
+        AppsFlyerLib.shared().appsFlyerDevKey = "xiKef8kL4oNVbuctccme6e"//"ybYXhKKScSbsKWpE7vyhXT"//"xiKef8kL4oNVbuctccme6e"
         AppsFlyerLib.shared().appleAppID = "1561743713"
+        AppsFlyerLib.shared().waitForATTUserAuthorization(timeoutInterval: 5)
         
         ApplicationDelegate.shared.application(application, didFinishLaunchingWithOptions: launchOptions)
         
@@ -86,6 +87,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
             if #available(iOS 15.0, *) {
                 ATTrackingManager.requestTrackingAuthorization(completionHandler: { status in
                     print(status)
+                    AppsFlyerLib.shared().start()
                 })
             }
         }
