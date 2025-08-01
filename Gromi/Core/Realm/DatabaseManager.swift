@@ -145,6 +145,21 @@ extension DatabaseManager {
         }
     }
     
+    func saveInpProgress2(task: TaskModel) {
+        let appDel = UIApplication.shared.delegate as! AppDelegate
+        appDel.removePendingNotification(type: .newTree)
+        try! realm.write {
+            let allTasks = realm.objects(TaskModel.self)
+            allTasks.forEach({$0.isInProgress = false})
+            realm.add(allTasks)
+            task.isInProgress = true
+            task.completeDate = nil
+            task.isComplete = false
+            task.isDead = false
+            realm.add(task)
+        }
+    }
+    
     func saveIsDead(m: TaskModel) {
         try! realm.write {
             m.isDead = true
